@@ -12725,6 +12725,10 @@ const topics = [
     "text": "응집도 높은 객체 단위로 **재사용성** 확보"
    }
   ],
+  "images": [
+   "se_encapsulation.png",
+   "se_info_hiding.png"
+  ],
   "detailTables": [
    {
     "head": [
@@ -12805,6 +12809,10 @@ const topics = [
     "type": "li",
     "text": "불변식 보호로 **결함과 오용**을 예방"
    }
+  ],
+  "images": [
+   "se_encapsulation.png",
+   "se_info_hiding.png"
   ],
   "detailTables": [
    {
@@ -12887,6 +12895,11 @@ const topics = [
     "text": "설계 단계에서 **안전 요구사항**을 도출"
    }
   ],
+  "images": [
+   "se_safety2.png",
+   "se_stpa1.png",
+   "se_stpa2.png"
+  ],
   "detailTables": [
    {
     "head": [
@@ -12961,6 +12974,11 @@ const topics = [
     "text": "결함수 정량화로 **발생 확률과 신뢰도** 산정"
    }
   ],
+  "images": [
+   "se_safety2.png",
+   "se_stpa1.png",
+   "se_stpa2.png"
+  ],
   "detailTables": [
    {
     "head": [
@@ -13034,6 +13052,11 @@ const topics = [
     "type": "li",
     "text": "설계·공정 개선 우선순위를 **객관적으로 결정**"
    }
+  ],
+  "images": [
+   "se_safety2.png",
+   "se_stpa1.png",
+   "se_stpa2.png"
   ],
   "detailTables": [
    {
@@ -13112,6 +13135,11 @@ const topics = [
     "type": "li",
     "text": "운전 조건 변화에 따른 **비정상 상황**을 사전 식별"
    }
+  ],
+  "images": [
+   "se_safety2.png",
+   "se_stpa1.png",
+   "se_stpa2.png"
   ],
   "detailTables": [
    {
@@ -14444,6 +14472,10 @@ const topics = [
     "text": "CI/CD·자동화로 **빈번한 배포**와 안정성 확보"
    }
   ],
+  "images": [
+   "se_cicd.png",
+   "se_devsecops.png"
+  ],
   "detailTables": [
    {
     "head": [
@@ -14513,6 +14545,10 @@ const topics = [
     "type": "li",
     "text": "**Shift Left**로 취약점을 조기에 자동 검출"
    }
+  ],
+  "images": [
+   "se_cicd.png",
+   "se_devsecops.png"
   ],
   "detailTables": [
    {
@@ -15191,6 +15227,10 @@ const topics = [
     "text": "블랙박스 시스템의 **이해와 개선**을 가능하게 함"
    }
   ],
+  "images": [
+   "se_3r1.png",
+   "se_3r2.png"
+  ],
   "detailTables": [
    {
     "head": [
@@ -15261,6 +15301,10 @@ const topics = [
     "text": "재공학·재사용의 **선행 분석** 근거 제공"
    }
   ],
+  "images": [
+   "se_3r1.png",
+   "se_3r2.png"
+  ],
   "detailTables": [
    {
     "head": [
@@ -15330,6 +15374,10 @@ const topics = [
     "type": "li",
     "text": "구조 개선으로 **유지보수 비용**을 절감"
    }
+  ],
+  "images": [
+   "se_3r1.png",
+   "se_3r2.png"
   ],
   "detailTables": [
    {
@@ -15482,6 +15530,10 @@ const topics = [
     "text": "모듈 단위 **병렬 개발·재사용**으로 생산성 향상"
    }
   ],
+  "images": [
+   "se_module.png",
+   "se_fanin.png"
+  ],
   "detailTables": [
    {
     "head": [
@@ -15555,6 +15607,10 @@ const topics = [
     "type": "li",
     "text": "인터페이스 기반 느슨한 결합으로 **교체 용이성** 확보"
    }
+  ],
+  "images": [
+   "se_module.png",
+   "se_fanin.png"
   ],
   "detailTables": [
    {
@@ -15633,6 +15689,10 @@ const topics = [
     "type": "li",
     "text": "기능적 응집을 지향해 **모듈 책임**을 명확화"
    }
+  ],
+  "images": [
+   "se_module.png",
+   "se_fanin.png"
   ],
   "detailTables": [
    {
@@ -36588,6 +36648,10 @@ const topics = [
     "text": "시스템 설계 시 **트레이드오프** 근거 제공"
    }
   ],
+  "images": [
+   "db_cap.png",
+   "db_pacelc.png"
+  ],
   "detailTables": [
    {
     "head": [
@@ -36668,6 +36732,10 @@ const topics = [
     "type": "li",
     "text": "PC/EC·PA/EL 등 **시스템 특성 분류** 기준 제공"
    }
+  ],
+  "images": [
+   "db_cap.png",
+   "db_pacelc.png"
   ],
   "detailTables": [
    {
@@ -37502,6 +37570,10 @@ const topics = [
     "text": "위치 투명성으로 **사용자 단일 뷰** 제공"
    }
   ],
+  "images": [
+   "db_distdb.png",
+   "db_2pc.png"
+  ],
   "detailTables": [
    {
     "head": [
@@ -37833,6 +37905,10 @@ const topics = [
     "type": "li",
     "text": "B+Tree·해시 등 **검색 유형**에 맞는 구조 선택"
    }
+  ],
+  "images": [
+   "db_index.png",
+   "db_clustered_index.png"
   ],
   "detailTables": [
    {
@@ -38478,6 +38554,10 @@ const topics = [
     "text": "도메인이 **자기 데이터를 제품으로** 관리하도록 전환"
    }
   ],
+  "images": [
+   "db_dataswamp.png",
+   "db_datamesh.png"
+  ],
   "detailTables": [
    {
     "head": [
@@ -38618,6 +38698,11 @@ const topics = [
     "type": "li",
     "text": "프로파일링-정제-모니터링의 **순환 관리**"
    }
+  ],
+  "images": [
+   "db_dqm.png",
+   "db_standard.png",
+   "db_mdm.png"
   ],
   "detailTables": [
    {
