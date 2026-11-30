@@ -44,7 +44,7 @@
                     <p class="text-slate-400 text-sm mb-6">원하는 문제를 골라 자유롭게 타이핑하고, 언제든 답안을 복사할 수 있습니다.</p>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto">
-                        <button onclick="openConfig('1교시')" class="p-6 bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-indigo-500 rounded-xl transition text-left group cursor-pointer">
+                        <button onclick="openConfig('1교시', 'ALL')" class="p-6 bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-indigo-500 rounded-xl transition text-left group cursor-pointer">
                             <div class="text-indigo-400 font-bold text-lg mb-1 flex items-center justify-between">
                                 <span>1교시형 (단답형)</span>
                                 <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
@@ -52,7 +52,7 @@
                             <p class="text-xs text-slate-400">10점 만점 콤팩트 백지 인출 연습 (총 104문제)</p>
                         </button>
 
-                        <button onclick="openConfig('2교시')" class="p-6 bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-indigo-500 rounded-xl transition text-left group cursor-pointer">
+                        <button onclick="openConfig('2교시', 'ALL')" class="p-6 bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-indigo-500 rounded-xl transition text-left group cursor-pointer">
                             <div class="text-indigo-400 font-bold text-lg mb-1 flex items-center justify-between">
                                 <span>2~4교시형 (서술형)</span>
                                 <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
@@ -61,11 +61,26 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- 도메인별 모의고사 바로가기 섹션 (신규 추가) -->
+                <div class="bg-slate-800/50 border border-slate-700/60 rounded-2xl p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group text-sky-400"></i> 도메인별 모의고사 구성 (8대 도메인)
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-0.5">특정 도메인만 집중적으로 1교시(13제) 또는 2교시(6제) 모의고사로 연습할 수 있습니다.</p>
+                        </div>
+                    </div>
+                    <div id="home-domain-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+                        <!-- Javascript로 8개 도메인 카드 동적 생성 -->
+                    </div>
+                </div>
             </section>
 
-            <!-- 1-2. 뷰: 모의고사 문제 개수 세팅 화면 (신규 추가) -->
+            <!-- 1-2. 뷰: 모의고사 문제 개수 및 도메인 세팅 화면 -->
             <section id="view-config" class="hidden space-y-6">
-                <div class="bg-slate-800/50 border border-slate-700/60 rounded-2xl p-6 max-w-lg mx-auto text-center space-y-6">
+                <div class="bg-slate-800/50 border border-slate-700/60 rounded-2xl p-6 max-w-xl mx-auto text-center space-y-6">
                     <div class="flex items-center justify-between">
                         <button onclick="switchView('mode-select')" class="text-sm text-slate-400 hover:text-white transition flex items-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-arrow-left"></i> 뒤로
@@ -74,8 +89,20 @@
                         <div class="w-10"></div>
                     </div>
 
-                    <div>
-                        <p class="text-slate-300 text-sm mb-4">이번 세트에서 풀고 싶은 문제 개수를 선택하세요.<br><span class="text-xs text-slate-400">선택한 개수만큼 무작위로 추출됩니다.</span></p>
+                    <!-- 도메인 선택 영역 -->
+                    <div class="text-left">
+                        <p class="text-slate-300 text-sm font-semibold mb-2.5 flex items-center justify-between">
+                            <span>1. 출제 도메인 선택</span>
+                            <span id="config-domain-count-hint" class="text-xs text-sky-400 font-normal"></span>
+                        </p>
+                        <div id="config-domain-buttons" class="grid grid-cols-3 gap-2">
+                            <!-- Javascript로 동적 생성 -->
+                        </div>
+                    </div>
+
+                    <div class="text-left border-t border-slate-700/60 pt-5">
+                        <p class="text-slate-300 text-sm font-semibold mb-1">2. 출제 문제 개수 선택</p>
+                        <p class="text-xs text-slate-400 mb-3">선택한 도메인 범위에서 지정한 개수만큼 추출됩니다.</p>
                         
                         <div class="grid grid-cols-2 gap-3 mb-6">
                             <button onclick="setQuestionCount(4)" id="btn-count-4" class="count-btn p-3 bg-slate-900 border border-slate-700 rounded-xl text-sm font-medium hover:border-indigo-500 transition cursor-pointer">
@@ -92,22 +119,30 @@
                             </button>
                         </div>
 
-                        <button onclick="startMockExam()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-3 rounded-xl font-bold transition shadow-lg cursor-pointer flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-dice"></i> 무작위 모의고사 시작하기
-                        </button>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button onclick="startMockExam(true)" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-3 rounded-xl font-bold transition shadow-lg cursor-pointer flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-dice"></i> 무작위 모의고사 시작
+                            </button>
+                            <button onclick="startMockExam(false)" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-100 py-3 rounded-xl font-bold transition shadow cursor-pointer flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-list-ol"></i> 번호순(원문순) 시작
+                            </button>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <!-- 2. 뷰: 문제 목록 대시보드 화면 -->
-            <section id="view-dashboard" class="hidden space-y-6">
-                <div class="flex justify-between items-center bg-slate-800/40 p-4 rounded-xl border border-slate-800">
+            <section id="view-dashboard" class="hidden space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-2 bg-slate-800/40 p-4 rounded-xl border border-slate-800">
                     <button onclick="switchView('config')" class="text-sm text-slate-400 hover:text-white transition flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-arrow-left"></i> 세팅 변경
                     </button>
                     <div id="dashboard-title" class="font-bold text-indigo-400 text-lg"></div>
                     <div id="completion-badge" class="text-xs bg-slate-700 px-3 py-1 rounded-full text-slate-300">작성 완료: 0 / 0</div>
                 </div>
+
+                <!-- 대시보드 내 도메인 빠른 필터 바 -->
+                <div id="dashboard-domain-filter" class="flex flex-wrap gap-2"></div>
 
                 <!-- 문제 카드 그리드 리스트 -->
                 <div id="question-list-container" class="space-y-3">
@@ -1238,9 +1273,12 @@
 
         // 앱 상태 변수
         let currentSession = null;
+        let selectedDomain = 'ALL'; // 'ALL' 또는 개별 도메인명
         let selectedCount = 4; // 기본 선택 개수
+        let dashboardDomainFilter = 'ALL'; // 대시보드 내 빠른 도메인 필터
         let currentQuestionIndex = 0;
-        let activeQuestions = []; // 현재 무작위 추출된 문제 목록
+        let activeQuestions = []; // 현재 추출된 전체 세트 문제 목록
+        const ALL_DOMAINS = [...new Set(mockData.map(q => q.domain))];
 
         // 로컬 스토리지에서 답안 불러오기
         function getStoredAnswers() {
@@ -1267,6 +1305,40 @@
             }, 300);
         }
 
+        // 홈 화면 8대 도메인별 바로가기 그리드 렌더링
+        function renderHomeDomainGrid() {
+            const gridEl = document.getElementById('home-domain-grid');
+            if (!gridEl) return;
+            const answers = getStoredAnswers();
+
+            gridEl.innerHTML = ALL_DOMAINS.map(domain => {
+                const domainItems = mockData.filter(q => q.domain === domain);
+                const s1Items = domainItems.filter(q => q.session === '1교시');
+                const s2Items = domainItems.filter(q => q.session === '2교시');
+                const answeredCount = domainItems.filter(q => answers[q.id] && answers[q.id].trim().length > 0).length;
+
+                return `
+                    <div class="bg-slate-800 border border-slate-700/80 hover:border-sky-500/70 rounded-xl p-4 flex flex-col justify-between gap-3 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-1 mb-1">
+                                <span class="font-bold text-sm text-sky-300">${domain}</span>
+                                <span class="text-[11px] bg-slate-900 text-slate-400 px-2 py-0.5 rounded-full border border-slate-700">${answeredCount}/${domainItems.length} 완료</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400">1교시 ${s1Items.length}제 · 2교시 ${s2Items.length}제</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button onclick="openConfig('1교시', '${domain}')" class="bg-slate-900 hover:bg-indigo-950 text-indigo-300 border border-slate-700 hover:border-indigo-500 rounded-lg py-1.5 text-xs font-semibold transition cursor-pointer">
+                                1교시 (${s1Items.length})
+                            </button>
+                            <button onclick="openConfig('2교시', '${domain}')" class="bg-slate-900 hover:bg-indigo-950 text-sky-300 border border-slate-700 hover:border-sky-500 rounded-lg py-1.5 text-xs font-semibold transition cursor-pointer">
+                                2교시 (${s2Items.length})
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         // 뷰 전환 함수
         function switchView(viewName) {
             document.getElementById('view-mode-select').classList.add('hidden');
@@ -1276,6 +1348,7 @@
 
             if (viewName === 'mode-select') {
                 document.getElementById('view-mode-select').classList.remove('hidden');
+                renderHomeDomainGrid();
             } else if (viewName === 'config') {
                 document.getElementById('view-config').classList.remove('hidden');
             } else if (viewName === 'dashboard') {
@@ -1287,11 +1360,53 @@
             }
         }
 
-        // 교시 선택 후 세팅 화면으로 이동
-        function openConfig(session) {
+        // 세팅 화면 내 도메인 선택 버튼 렌더링
+        function renderConfigDomains() {
+            const container = document.getElementById('config-domain-buttons');
+            const hintEl = document.getElementById('config-domain-count-hint');
+            if (!container) return;
+
+            const sessionPool = mockData.filter(q => q.session === currentSession);
+            const domainOptions = ['ALL', ...ALL_DOMAINS];
+
+            container.innerHTML = domainOptions.map(d => {
+                const count = d === 'ALL'
+                    ? sessionPool.length
+                    : sessionPool.filter(q => q.domain === d).length;
+                const isSelected = selectedDomain === d;
+                const activeClass = isSelected
+                    ? 'border-indigo-500 bg-indigo-950/50 text-indigo-200 font-bold'
+                    : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-indigo-500/60';
+                const label = d === 'ALL' ? `🌐 전체 도메인 (${count}제)` : `${d} (${count}제)`;
+                return `
+                    <button onclick="setConfigDomain('${d}')" class="p-2.5 border rounded-xl text-xs transition cursor-pointer truncate ${activeClass}">
+                        ${label}
+                    </button>
+                `;
+            }).join('');
+
+            const targetCount = selectedDomain === 'ALL'
+                ? sessionPool.length
+                : sessionPool.filter(q => q.domain === selectedDomain).length;
+            if (hintEl) {
+                hintEl.innerText = selectedDomain === 'ALL'
+                    ? `전체 8개 도메인 총 ${targetCount}문제`
+                    : `[${selectedDomain}] 도메인 총 ${targetCount}문제`;
+            }
+        }
+
+        function setConfigDomain(domain) {
+            selectedDomain = domain;
+            renderConfigDomains();
+        }
+
+        // 교시(+도메인) 선택 후 세팅 화면으로 이동
+        function openConfig(session, domain = 'ALL') {
             currentSession = session;
+            selectedDomain = domain || 'ALL';
             document.getElementById('config-title').innerText = `${session} 모의고사 세트 설정`;
-            setQuestionCount(4); // 기본 4개로 초기화
+            renderConfigDomains();
+            setQuestionCount(domain === 'ALL' ? 4 : 'all'); // 특정 도메인 진입 시 기본 '전체 보기'로 세팅
             switchView('config');
         }
 
@@ -1305,19 +1420,28 @@
             document.getElementById(targetId).classList.add('border-indigo-500', 'bg-indigo-950/40');
         }
 
-        // 🎲 무작위 모의고사 세트 생성 및 시작
-        function startMockExam() {
-            const pool = mockData.filter(q => q.session === currentSession);
+        // 🎲 모의고사 세트 생성 및 시작 (isRandom: true 무작위 / false 번호순)
+        function startMockExam(isRandom = true) {
+            const pool = mockData.filter(q => {
+                if (q.session !== currentSession) return false;
+                if (selectedDomain !== 'ALL' && q.domain !== selectedDomain) return false;
+                return true;
+            });
             
-            // 무작위 셔플 후 지정된 개수만큼 자르기
-            const shuffled = [...pool].sort(() => 0.5 - Math.random());
+            const ordered = isRandom ? [...pool].sort(() => 0.5 - Math.random()) : [...pool];
             if (selectedCount === 'all') {
-                activeQuestions = shuffled;
+                activeQuestions = ordered;
             } else {
-                activeQuestions = shuffled.slice(0, Math.min(selectedCount, shuffled.length));
+                activeQuestions = ordered.slice(0, Math.min(selectedCount, ordered.length));
             }
+            dashboardDomainFilter = 'ALL';
 
             switchView('dashboard');
+        }
+
+        function setDashboardDomainFilter(domain) {
+            dashboardDomainFilter = domain;
+            renderDashboard();
         }
 
         function goBackToDashboard() {
@@ -1326,9 +1450,31 @@
 
         // 대시보드 렌더링
         function renderDashboard() {
-            document.getElementById('dashboard-title').innerText = `${currentSession} 무작위 모의고사 (${activeQuestions.length}제)`;
+            const domainLabel = selectedDomain === 'ALL' ? '전체 도메인' : selectedDomain;
+            document.getElementById('dashboard-title').innerText = `${currentSession} · ${domainLabel} 모의고사 (${activeQuestions.length}제)`;
             const container = document.getElementById('question-list-container');
+            const filterContainer = document.getElementById('dashboard-domain-filter');
             const answers = getStoredAnswers();
+
+            // 대시보드 내 도메인 빠른 필터 탭 렌더링 (세트 내 도메인이 2개 이상일 때 표시)
+            const domainsInSet = [...new Set(activeQuestions.map(q => q.domain))];
+            if (filterContainer) {
+                if (domainsInSet.length > 1) {
+                    const filterTabs = ['ALL', ...domainsInSet];
+                    filterContainer.innerHTML = filterTabs.map(d => {
+                        const cnt = d === 'ALL'
+                            ? activeQuestions.length
+                            : activeQuestions.filter(q => q.domain === d).length;
+                        const activeCls = dashboardDomainFilter === d
+                            ? 'bg-indigo-600 text-white border-indigo-500'
+                            : 'bg-slate-800 text-slate-300 border-slate-700 hover:border-indigo-400';
+                        const txt = d === 'ALL' ? `전체 (${cnt})` : `${d} (${cnt})`;
+                        return `<button onclick="setDashboardDomainFilter('${d}')" class="text-xs px-3 py-1.5 rounded-full border font-medium transition cursor-pointer ${activeCls}">${txt}</button>`;
+                    }).join('');
+                } else {
+                    filterContainer.innerHTML = '';
+                }
+            }
 
             let completedCount = 0;
             let html = '';
@@ -1336,6 +1482,10 @@
             activeQuestions.forEach((q, idx) => {
                 const isAnswered = answers[q.id] && answers[q.id].trim().length > 0;
                 if (isAnswered) completedCount++;
+
+                if (dashboardDomainFilter !== 'ALL' && q.domain !== dashboardDomainFilter) {
+                    return;
+                }
 
                 html += `
                     <div onclick="openSolveView(${idx})" class="bg-slate-800 hover:bg-slate-750 border border-slate-700/80 hover:border-indigo-500 rounded-xl p-4 transition cursor-pointer flex items-center justify-between group">
@@ -1357,6 +1507,9 @@
             container.innerHTML = html;
             document.getElementById('completion-badge').innerText = `작성 완료: ${completedCount} / ${activeQuestions.length}`;
         }
+
+        // 초기 홈 도메인 그리드 렌더링 실행
+        renderHomeDomainGrid();
 
         // 개별 문제 열기
         function openSolveView(index) {
@@ -1406,7 +1559,8 @@
             const textarea = document.getElementById('answer-textarea');
             if (textarea) textarea.value = "";
 
-            // 대시보드 및 작성 화면 즉시 갱신 (새로고침 없이 상태 동기화)
+            // 홈 도메인 그리드, 대시보드 및 작성 화면 즉시 갱신 (새로고침 없이 상태 동기화)
+            renderHomeDomainGrid();
             if (!document.getElementById('view-dashboard').classList.contains('hidden')) {
                 renderDashboard();
             }
