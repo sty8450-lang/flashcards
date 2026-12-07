@@ -307,6 +307,7 @@
         .recall-options { display: none; flex-wrap: wrap; gap: 8px; align-items: center; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 12px; padding: 10px 12px; font-size: 0.8rem; color: var(--text-secondary); }
         body.mode-recall .recall-options { display: flex; }
         .recall-options label { display: flex; align-items: center; gap: 5px; }
+        .recall-export-btn { margin-left: auto; background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.5); color: #6ee7b7; font-weight: 800; font-size: 0.78rem; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
         .recall-options select { background: var(--card-bg); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 8px; padding: 4px 6px; font-size: 0.8rem; }
         #recall-view { display: none; flex-direction: column; flex: 1; min-height: 0; gap: 10px; padding-bottom: 20px; }
         .recall-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -386,6 +387,7 @@
                         <option value="weak">약점 우선</option><option value="random">무작위</option>
                     </select>
                 </label>
+                <button class="recall-export-btn" onclick="exportRecallReport()">📋 학습 기록 내보내기</button>
             </div>
 
             <!-- 실전 모의고사 시뮬레이터 진입 배너 -->
@@ -678,6 +680,7 @@
                     <div id="recall-sum-list"></div>
                 </div>
                 <div class="recall-actions">
+                    <button class="recall-btn" onclick="exportRecallReport()">📋 기록 내보내기</button>
                     <button class="recall-btn" onclick="goHome()">홈으로</button>
                     <button class="recall-btn primary" id="recall-redo-btn" onclick="redoWeakRecall()">80% 미만만 다시</button>
                 </div>
@@ -2747,6 +2750,8 @@ ${purpose ? `- 목적·필요성: ${purpose}
                 prev.last = pct;
                 prev.best = Math.max(prev.bestBefore || 0, pct);
                 prev.miss = misses;
+                prev.hint = recallHintUsed;
+                if (Array.isArray(prev.h) && prev.h.length) prev.h[prev.h.length - 1] = pct;
             } else {
                 recallStats[key] = {
                     n: (prev ? prev.n : 0) + 1,
@@ -2754,6 +2759,8 @@ ${purpose ? `- 목적·필요성: ${purpose}
                     best: Math.max(prev ? prev.best : 0, pct),
                     bestBefore: prev ? prev.best : 0,
                     miss: misses,
+                    hint: recallHintUsed,
+                    h: [...((prev && prev.h) || []), pct].slice(-5),
                     ts: Date.now()
                 };
                 recallCurrent.committed = true;
@@ -2899,6 +2906,52 @@ ${purpose ? `- 목적·필요성: ${purpose}
             const redo = document.getElementById('recall-redo-btn');
             redo.disabled = !weak.length;
             redo.textContent = weak.length ? `80% 미만 ${weak.length}개 다시` : '모두 80% 이상 🎉';
+        }
+        function buildRecallReport() {
+            loadRecallStats();
+            const now = new Date();
+            const fmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const entries = topics.map(t => ({ t, st: recallStats[getTopicKey(t)] })).filter(e => e.st);
+            if (!entries.length) return '';
+            const weekAgo = Date.now() - 7 * 24 * 3600 * 1000;
+            const recent = entries.filter(e => e.st.ts >= weekAgo);
+            const avg = list => list.length ? Math.round(list.reduce((s, e) => s + e.st.last, 0) / list.length) : 0;
+            const lines = [];
+            lines.push(`# 기술사 암기장 · 키워드 인출 학습 기록 (${fmt(now)})`);
+            lines.push(`전체: ${entries.length} / ${topics.length}개 토픽 시도 · 평균 인출률 ${avg(entries)}% · 80% 이상 ${entries.filter(e => e.st.last >= 80).length}개`);
+            lines.push(`최근 7일: ${recent.length}개 토픽 · 평균 ${avg(recent)}% · 총 시도 ${entries.reduce((s, e) => s + e.st.n, 0)}회`);
+            lines.push('');
+            lines.push('## 도메인별');
+            const domains = [...new Set(topics.map(t => t.domain))];
+            domains.forEach(d => {
+                const total = topics.filter(t => t.domain === d).length;
+                const list = entries.filter(e => e.t.domain === d);
+                if (!list.length) { lines.push(`- ${d}: 미시도 (0/${total})`); return; }
+                lines.push(`- ${d}: 평균 ${avg(list)}% · 시도 ${list.length}/${total} · 80% 미만 ${list.filter(e => e.st.last < 80).length}개`);
+            });
+            lines.push('');
+            const weak = entries.filter(e => e.st.last < 80).sort((a, b) => a.st.last - b.st.last || b.st.n - a.st.n);
+            lines.push(`## 약한 토픽 (80% 미만 ${weak.length}개, 낮은 순 최대 40개)`);
+            lines.push('형식: [도메인] 토픽 | 최근% (최고%, 시도 n회, 추이) | 놓친 키워드');
+            weak.slice(0, 40).forEach(e => {
+                const st = e.st;
+                const trend = Array.isArray(st.h) && st.h.length > 1 ? `, 추이 ${st.h.join('→')}` : '';
+                const hint = st.hint ? ', 힌트 사용' : '';
+                lines.push(`- [${e.t.domain}] ${e.t.topic} | ${st.last}% (최고 ${st.best}%, ${st.n}회${trend}${hint}) | ${(st.miss || []).join(', ') || '-'}`);
+            });
+            const strong = entries.filter(e => e.st.last >= 80);
+            if (strong.length) {
+                lines.push('');
+                lines.push(`## 80% 이상 토픽 ${strong.length}개`);
+                lines.push(strong.map(e => e.t.topic).join(' / '));
+            }
+            return lines.join('\n');
+        }
+        async function exportRecallReport() {
+            const text = buildRecallReport();
+            if (!text) { alert('아직 키워드 인출 기록이 없습니다. 몇 토픽 풀어 본 뒤 내보내 주세요.'); return; }
+            const ok = await copyTextToClipboard(text);
+            alert(ok ? '📋 학습 기록을 복사했습니다. Claude 채팅에 붙여 넣어 분석을 요청하세요.' : '복사에 실패했습니다. 브라우저 권한을 확인해 주세요.');
         }
         function redoWeakRecall() {
             const weak = recallSessionResults.filter(r => r.pct < 80).map(r => r.card);
