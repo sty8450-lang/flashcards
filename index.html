@@ -292,6 +292,61 @@
         .extra-note { font-size: 0.76rem; color: #cbd5e1; line-height: 1.5; margin-top: 2px; }
         .card-image-grid { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 8px; }
         .card-image-grid img { width: 100%; max-width: 100%; border-radius: 8px; border: 1px solid #334155; background: #f8fafc; }
+        /* ==========================================================
+         * 🔑 키워드 인출 모드 (#recall-view)
+         * ========================================================== */
+        :root { --recall-accent: #34d399; --recall-gradient: linear-gradient(135deg, #059669 0%, #0ea5e9 100%); }
+        .mode-switcher.three { grid-template-columns: repeat(3, 1fr); }
+        .mode-switcher.three .mode-tab { font-size: 0.82rem; padding: 10px 6px; white-space: normal; text-align: center; line-height: 1.25; }
+        .mode-tab.active-recall { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.6); color: #6ee7b7; box-shadow: 0 0 14px rgba(52, 211, 153, 0.25); }
+        body.mode-recall h1 { color: var(--recall-accent); }
+        body.mode-recall .mode-indicator-pill { background: rgba(52, 211, 153, 0.15); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.45); }
+        .hero-card.recall-theme { background: var(--recall-gradient); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3); }
+        .domain-btn.recall-card-btn { border-color: rgba(52, 211, 153, 0.35); }
+        .domain-btn.recall-card-btn:hover { border-color: var(--recall-accent); }
+        .recall-options { display: none; flex-wrap: wrap; gap: 8px; align-items: center; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 12px; padding: 10px 12px; font-size: 0.8rem; color: var(--text-secondary); }
+        body.mode-recall .recall-options { display: flex; }
+        .recall-options label { display: flex; align-items: center; gap: 5px; }
+        .recall-options select { background: var(--card-bg); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 8px; padding: 4px 6px; font-size: 0.8rem; }
+        #recall-view { display: none; flex-direction: column; flex: 1; min-height: 0; gap: 10px; padding-bottom: 20px; }
+        .recall-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .recall-timer { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 0.9rem; color: #6ee7b7; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.4); padding: 4px 10px; border-radius: 999px; min-width: 64px; text-align: center; }
+        .recall-timer.warn { color: #fca5a5; background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.5); }
+        .recall-prompt { background: linear-gradient(145deg, rgba(6, 78, 59, 0.45), rgba(30, 41, 59, 0.95)); border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+        .recall-sub { font-size: 0.74rem; color: #6ee7b7; font-weight: 700; }
+        .recall-title { font-size: 1.12rem; font-weight: 800; line-height: 1.4; word-break: keep-all; }
+        .recall-goal { font-size: 0.8rem; color: var(--text-secondary); }
+        .recall-goal b { color: #fef3c7; }
+        .recall-hint { display: none; font-size: 0.84rem; color: #fde68a; background: rgba(120, 53, 15, 0.3); border: 1px dashed rgba(251, 191, 36, 0.5); border-radius: 8px; padding: 7px 10px; }
+        .recall-input { width: 100%; min-height: 130px; resize: vertical; background: #0b1324; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; font-size: 0.95rem; line-height: 1.6; }
+        .recall-input:focus { outline: none; border-color: var(--recall-accent); }
+        .recall-live { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary); }
+        .recall-live b { color: #6ee7b7; }
+        .recall-actions { display: flex; gap: 8px; }
+        .recall-btn { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-primary); font-weight: 800; font-size: 0.9rem; cursor: pointer; }
+        .recall-btn.primary { background: var(--recall-gradient); border-color: transparent; color: #fff; }
+        .recall-btn:disabled { opacity: 0.5; cursor: default; }
+        .recall-result { display: none; flex-direction: column; gap: 10px; background: #0b1a2c; border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 16px; padding: 14px; }
+        .recall-score { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+        .recall-score-num { font-size: 1.6rem; font-weight: 900; }
+        .recall-score-num.good { color: #4ade80; } .recall-score-num.mid { color: #fbbf24; } .recall-score-num.bad { color: #f87171; }
+        .recall-score-meta { font-size: 0.78rem; color: var(--text-secondary); text-align: right; }
+        .recall-section-label { font-size: 0.76rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 6px; }
+        .kw-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .kw-chip { font-size: 0.84rem; padding: 5px 10px; border-radius: 999px; border: 1px solid; cursor: pointer; user-select: none; line-height: 1.3; }
+        .kw-chip.hit { background: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.6); color: #86efac; }
+        .kw-chip.partial { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.6); color: #fde68a; }
+        .kw-chip.miss { background: rgba(239, 68, 68, 0.13); border-color: rgba(239, 68, 68, 0.55); color: #fca5a5; }
+        .kw-chip.bonus { background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.4); color: #bae6fd; cursor: default; }
+        .kw-chip.bonus.hit { background: rgba(34, 197, 94, 0.12); }
+        .recall-tip { font-size: 0.72rem; color: #64748b; }
+        .recall-answer-line { font-size: 0.84rem; color: #fef3c7; background: rgba(2, 6, 23, 0.55); border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 8px; padding: 8px 10px; line-height: 1.55; }
+        .recall-mnemonic { font-size: 0.84rem; color: #fde68a; }
+        .recall-summary { display: none; flex-direction: column; gap: 12px; }
+        .recall-summary-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px; }
+        .recall-summary-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid rgba(51, 65, 85, 0.6); font-size: 0.85rem; }
+        .recall-summary-row:last-child { border-bottom: none; }
+        .recall-summary-row .miss-list { color: #fca5a5; font-size: 0.78rem; margin-top: 2px; }
     </style>
 </head>
 <body>
@@ -308,9 +363,29 @@
         <!-- Home View -->
         <div id="home-view">
             <!-- 1. 메인 홈 화면 모드 전환 탭 -->
-            <div class="mode-switcher">
-                <button class="mode-tab active-study" id="tab-study-mode" onclick="switchHomeMode('STUDY')">🎴 플래시카드 암기</button>
-                <button class="mode-tab" id="tab-test-mode" onclick="switchHomeMode('TEST')">📝 실전 백지 테스트</button>
+            <div class="mode-switcher three">
+                <button class="mode-tab active-study" id="tab-study-mode" onclick="switchHomeMode('STUDY')">🎴 플래시카드</button>
+                <button class="mode-tab" id="tab-recall-mode" onclick="switchHomeMode('RECALL')">🔑 키워드 인출</button>
+                <button class="mode-tab" id="tab-test-mode" onclick="switchHomeMode('TEST')">📝 백지 테스트</button>
+            </div>
+
+            <!-- 🔑 키워드 인출 옵션 (인출 모드에서만 노출) -->
+            <div class="recall-options" id="recall-options">
+                <label>⏱ 제한시간
+                    <select id="recall-opt-seconds" onchange="handleRecallOptionChange()">
+                        <option value="30">30초</option><option value="45">45초</option><option value="60">60초</option><option value="90">90초</option><option value="0">무제한</option>
+                    </select>
+                </label>
+                <label>문항
+                    <select id="recall-opt-size" onchange="handleRecallOptionChange()">
+                        <option value="10">10개</option><option value="20">20개</option><option value="40">40개</option><option value="0">전체</option>
+                    </select>
+                </label>
+                <label>순서
+                    <select id="recall-opt-order" onchange="handleRecallOptionChange()">
+                        <option value="weak">약점 우선</option><option value="random">무작위</option>
+                    </select>
+                </label>
             </div>
 
             <!-- 실전 모의고사 시뮬레이터 진입 배너 -->
@@ -542,6 +617,72 @@
                 <button class="ctrl-btn primary" style="background: var(--test-gradient); color:#fff;" onclick="nextTestCard()">다음 문제 →</button>
             </div>
         </div>
+
+        <!-- 🔑 Keyword Recall View (토픽명만 보고 핵심 키워드 인출) -->
+        <div id="recall-view">
+            <div class="recall-header">
+                <button class="back-btn" onclick="goHome()">← 홈으로</button>
+                <span class="recall-timer" id="recall-timer">--</span>
+                <div class="progress-text card-counter" id="recall-progress">1 / 10</div>
+            </div>
+
+            <div id="recall-play" style="display:flex; flex-direction:column; gap:10px;">
+                <div class="recall-prompt">
+                    <span class="recall-sub" id="recall-sub">DOMAIN · 키워드 인출</span>
+                    <div class="recall-title" id="recall-title">토픽 제목</div>
+                    <div class="recall-goal" id="recall-goal">핵심 키워드 <b>0개</b>를 떠올려 적어 보세요</div>
+                    <div class="recall-hint" id="recall-hint"></div>
+                </div>
+                <textarea id="recall-input" class="recall-input" oninput="handleRecallInput()" onkeydown="handleRecallKeydown(event)" placeholder="떠오르는 키워드를 쉼표·줄바꿈으로 구분해 빠르게 적으세요.&#10;예) MTTR, RCA, KEDB, Workaround&#10;(Ctrl/⌘+Enter로 제출)"></textarea>
+                <div class="recall-live">
+                    <span>맞힌 키워드 <b id="recall-live-count">0</b> / <span id="recall-live-total">0</span></span>
+                    <span id="recall-best"></span>
+                </div>
+                <div class="recall-actions">
+                    <button class="recall-btn" id="recall-hint-btn" onclick="showRecallHint()">💡 두음 힌트</button>
+                    <button class="recall-btn primary" onclick="submitRecall()">제출 · 채점</button>
+                </div>
+            </div>
+
+            <div class="recall-result" id="recall-result">
+                <div class="recall-score">
+                    <span class="recall-score-num" id="recall-score-num">0%</span>
+                    <span class="recall-score-meta" id="recall-score-meta"></span>
+                </div>
+                <div>
+                    <div class="recall-section-label">핵심 키워드 (빨강을 눌러 동의어로 썼으면 정답 처리)</div>
+                    <div class="kw-chips" id="recall-kw-chips"></div>
+                </div>
+                <div id="recall-bonus-wrap">
+                    <div class="recall-section-label">답안에 쓰면 좋은 추가 키워드 (본문 강조어)</div>
+                    <div class="kw-chips" id="recall-bonus-chips"></div>
+                </div>
+                <div class="recall-mnemonic" id="recall-mnemonic"></div>
+                <div class="recall-answer-line" id="recall-answer-line"></div>
+                <button class="recall-btn" id="recall-ai-btn" onclick="aiJudgeRecallMisses()">🤖 놓친 키워드 AI 동의어 재판정</button>
+                <div class="recall-tip">입력한 내용: <span id="recall-my-input"></span></div>
+                <div class="recall-actions">
+                    <button class="recall-btn" onclick="retryRecallCard()">↻ 다시</button>
+                    <button class="recall-btn primary" id="recall-next-btn" onclick="nextRecallCard()">다음 토픽 →</button>
+                </div>
+            </div>
+
+            <div class="recall-summary" id="recall-summary">
+                <div class="recall-summary-card" style="text-align:center;">
+                    <div style="font-size:0.85rem; color:var(--text-secondary);">세션 평균 키워드 인출률</div>
+                    <div class="recall-score-num" id="recall-sum-avg" style="font-size:2.2rem;">0%</div>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);" id="recall-sum-meta"></div>
+                </div>
+                <div class="recall-summary-card">
+                    <div class="recall-section-label">토픽별 결과 (낮은 순)</div>
+                    <div id="recall-sum-list"></div>
+                </div>
+                <div class="recall-actions">
+                    <button class="recall-btn" onclick="goHome()">홈으로</button>
+                    <button class="recall-btn primary" id="recall-redo-btn" onclick="redoWeakRecall()">80% 미만만 다시</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- 일괄 채점 종합 성적표 모달 레이어 (#batch-grade-modal) -->
@@ -639,7 +780,7 @@
         let currentDeck = [];
         let currentIndex = 0;
         let isFlipped = false;
-        let homeMode = 'STUDY'; // 'STUDY' | 'TEST'
+        let homeMode = 'STUDY'; // 'STUDY' | 'TEST' | 'RECALL'
         let masteredSet = new Set();
         const MASTERED_STORAGE_KEY = 'itpe_mastered_topics_v1';
         const GEMINI_KEY_STORAGE = 'gemini_api_key';
@@ -675,7 +816,11 @@
         }
 
         function switchHomeMode(mode) {
-            homeMode = mode === 'TEST' ? 'TEST' : 'STUDY';
+            homeMode = (mode === 'TEST' || mode === 'RECALL') ? mode : 'STUDY';
+            const recallTab = document.getElementById('tab-recall-mode');
+            recallTab.className = homeMode === 'RECALL' ? 'mode-tab active-recall' : 'mode-tab';
+            document.body.classList.toggle('mode-recall', homeMode === 'RECALL');
+            document.getElementById('home-hero-card').classList.toggle('recall-theme', homeMode === 'RECALL');
             const studyTab = document.getElementById('tab-study-mode');
             const testTab = document.getElementById('tab-test-mode');
             const heroCard = document.getElementById('home-hero-card');
@@ -693,6 +838,16 @@
                 heroDesc.innerText = `전체 ${typeof topics !== 'undefined' ? topics.length : 382}개 토픽 무작위 백지 인출 및 초고속 AI 실시간 채점`;
                 modePill.innerText = '📝 실전 백지 테스트 모드';
                 sectionLabel.innerText = '도메인별 실전 백지 테스트 선택';
+            } else if (homeMode === 'RECALL') {
+                document.body.classList.remove('mode-test');
+                studyTab.className = 'mode-tab';
+                testTab.className = 'mode-tab';
+                heroCard.classList.remove('test-theme');
+                heroTitle.innerText = '전체 키워드 인출';
+                heroDesc.innerText = '토픽명만 보고 핵심 키워드를 시간 안에 적기 · 즉시 채점 · 약점 토픽 우선 출제';
+                modePill.innerText = '🔑 키워드 인출 모드';
+                sectionLabel.innerText = '도메인별 키워드 인출';
+                syncRecallOptionsUi();
             } else {
                 document.body.classList.remove('mode-test');
                 studyTab.className = 'mode-tab active-study';
@@ -709,6 +864,8 @@
         function handleHeroStart() {
             if (homeMode === 'TEST') {
                 startTestMode('ALL');
+            } else if (homeMode === 'RECALL') {
+                startRecallMode('ALL');
             } else {
                 startStudy('ALL');
             }
@@ -716,6 +873,7 @@
 
         function initApp() {
             loadMastered();
+            loadRecallStats();
             if (typeof topics === 'undefined' || !topics.length) {
                 document.getElementById('domain-grid').innerHTML = '<p style="color:red; grid-column:span 2;">topics.js 로드 대기 중...</p>';
                 return;
@@ -739,7 +897,15 @@
                 const total = domainCounts[domain];
                 const done = domainMasteredCounts[domain] || 0;
                 const btn = document.createElement('div');
-                if (homeMode === 'TEST') {
+                if (homeMode === 'RECALL') {
+                    const rs = domainRecallSummary(domain);
+                    btn.className = 'domain-btn recall-card-btn';
+                    btn.onclick = () => startRecallMode(domain);
+                    btn.innerHTML = `
+                        <div class="domain-name"><span>${domain}</span><span>🔑</span></div>
+                        <div class="domain-count">${total}개 · ${rs.tried ? `<span style="color:${rs.avg >= 80 ? '#4ade80' : rs.avg >= 50 ? '#fbbf24' : '#f87171'};">평균 ${rs.avg}%</span> (${rs.tried}개 시도)` : '미시도'}</div>
+                    `;
+                } else if (homeMode === 'TEST') {
                     btn.className = 'domain-btn test-card-btn';
                     btn.onclick = () => startTestMode(domain);
                     btn.innerHTML = `
@@ -775,6 +941,7 @@
             document.getElementById('app-header').style.display = 'none';
             document.getElementById('home-view').style.display = 'none';
             document.getElementById('test-view').style.display = 'none';
+            document.getElementById('recall-view').style.display = 'none';
             document.getElementById('study-view').style.display = 'flex';
             renderCard();
         }
@@ -792,6 +959,7 @@
             document.getElementById('app-header').style.display = 'none';
             document.getElementById('home-view').style.display = 'none';
             document.getElementById('study-view').style.display = 'none';
+            document.getElementById('recall-view').style.display = 'none';
             document.getElementById('test-view').style.display = 'flex';
             document.getElementById('test-domain-badge').innerText = domain === 'ALL' ? '📝 전체 셔플 테스트' : `📝 ${domain} 테스트`;
             renderTestCard();
@@ -803,6 +971,8 @@
                 activeStreamAbortController = null;
             }
             isTestGrading = false;
+            stopRecallTimer();
+            document.getElementById('recall-view').style.display = 'none';
             document.getElementById('study-view').style.display = 'none';
             document.getElementById('test-view').style.display = 'none';
             document.getElementById('app-header').style.display = 'flex';
@@ -2325,6 +2495,417 @@ ${purpose ? `- 목적·필요성: ${purpose}
                 logEl.scrollTop = logEl.scrollHeight;
             }
         }
+
+        /* ==========================================================
+         * 🔑 키워드 인출 모드
+         *  - 토픽명만 보고 핵심 키워드(card.keywords)를 빠르게 적어 내는 인출 훈련
+         *  - 로컬 매칭으로 즉시 채점, 놓친 키워드는 탭으로 동의어 인정 / AI 재판정
+         *  - 토픽별 인출률을 localStorage에 기록해 약점 우선 출제
+         * ========================================================== */
+        const RECALL_STATS_KEY = 'itpe_kw_recall_v1';
+        const RECALL_SETTINGS_KEY = 'itpe_kw_recall_settings_v1';
+        let recallStats = {};
+        let recallSettings = { seconds: 60, size: 20, order: 'weak' };
+        let recallDeck = [];
+        let recallIndex = 0;
+        let recallTimerId = null;
+        let recallRemaining = 0;
+        let recallHintUsed = false;
+        let recallSubmitted = false;
+        let recallCurrent = null; // { card, kws:[{kw, score, status, override}], bonus:[{term, hit}], input }
+        let recallSessionResults = [];
+
+        function loadRecallStats() {
+            try { recallStats = JSON.parse(localStorage.getItem(RECALL_STATS_KEY) || '{}') || {}; } catch (e) { recallStats = {}; }
+            try { Object.assign(recallSettings, JSON.parse(localStorage.getItem(RECALL_SETTINGS_KEY) || '{}') || {}); } catch (e) {}
+        }
+        function saveRecallStats() {
+            try { localStorage.setItem(RECALL_STATS_KEY, JSON.stringify(recallStats)); } catch (e) {}
+        }
+        function saveRecallSettings() {
+            try { localStorage.setItem(RECALL_SETTINGS_KEY, JSON.stringify(recallSettings)); } catch (e) {}
+        }
+        function syncRecallOptionsUi() {
+            const s = document.getElementById('recall-opt-seconds');
+            const z = document.getElementById('recall-opt-size');
+            const o = document.getElementById('recall-opt-order');
+            if (s) s.value = String(recallSettings.seconds);
+            if (z) z.value = String(recallSettings.size);
+            if (o) o.value = recallSettings.order;
+        }
+        function handleRecallOptionChange() {
+            recallSettings.seconds = parseInt(document.getElementById('recall-opt-seconds').value, 10) || 0;
+            recallSettings.size = parseInt(document.getElementById('recall-opt-size').value, 10) || 0;
+            recallSettings.order = document.getElementById('recall-opt-order').value;
+            saveRecallSettings();
+        }
+
+        /* ---------- 매칭 로직 ---------- */
+        function normKw(s) {
+            return String(s || '').toLowerCase().replace(/\*\*/g, '').replace(/[^0-9a-z가-힣]/g, '');
+        }
+        function keywordVariants(kw) {
+            const raw = String(kw || '');
+            const insides = [...raw.matchAll(/\(([^)]*)\)/g)].map(m => m[1]);
+            const outside = raw.replace(/\([^)]*\)/g, ' ').trim();
+            const variants = [outside, ...insides].filter(v => normKw(v));
+            return variants.map(v => {
+                let parts = v.split(/[·・,\/.]|\s+vs\.?\s+|\s+&\s+/i).map(normKw).filter(Boolean);
+                if (parts.length > 1) parts = parts.filter(p => p.length >= 2 || /^[0-9a-z]+$/.test(p));
+                return parts.length ? parts : [normKw(v)];
+            });
+        }
+        function scoreKeyword(kw, normInput) {
+            if (!normInput) return 0;
+            const full = normKw(kw);
+            if (full && normInput.includes(full)) return 1;
+            let best = 0;
+            keywordVariants(kw).forEach(parts => {
+                const found = parts.filter(p => normInput.includes(p)).length;
+                best = Math.max(best, found / parts.length);
+            });
+            return best;
+        }
+        function statusFromScore(score) {
+            if (score >= 0.999) return 'hit';
+            if (score >= 0.5) return 'partial';
+            return 'miss';
+        }
+        function extractBonusTerms(card, kws) {
+            const texts = [];
+            const pushItems = items => {
+                if (!items) return;
+                if (typeof items === 'string') { texts.push(items); return; }
+                if (Array.isArray(items)) items.forEach(it => texts.push(it && typeof it === 'object' ? (it.text || '') : String(it)));
+            };
+            pushItems(card.definition); pushItems(card.purpose); pushItems(card.application); pushItems(card.differentiation);
+            (card.detailTables || []).forEach(t => (t.rows || []).forEach(r => r.forEach(c => texts.push(String(c)))));
+            const kwNorms = kws.map(normKw);
+            const titleNorm = normKw(card.topic);
+            const seen = new Set();
+            const out = [];
+            texts.join(' ').replace(/\*\*([^*]{2,40})\*\*/g, (_, term) => {
+                const t = term.trim();
+                const n = normKw(t);
+                if (n.length < 2 || seen.has(n)) return '';
+                if (titleNorm.includes(n) || kwNorms.some(k => k.includes(n) || n.includes(k))) return '';
+                seen.add(n);
+                out.push(t);
+                return '';
+            });
+            return out.slice(0, 10);
+        }
+        function getCardKeywords(card) {
+            return Array.isArray(card.keywords) ? card.keywords.filter(k => normKw(k).length > 0) : [];
+        }
+
+        /* ---------- 통계 ---------- */
+        function getRecallStat(card) { return recallStats[getTopicKey(card)] || null; }
+        function domainRecallSummary(domain) {
+            let n = 0, sum = 0;
+            topics.forEach(t => {
+                if (t.domain !== domain) return;
+                const st = recallStats[getTopicKey(t)];
+                if (st) { n++; sum += st.last; }
+            });
+            return { tried: n, avg: n ? Math.round(sum / n) : null };
+        }
+
+        /* ---------- 세션 ---------- */
+        function buildRecallDeck(pool) {
+            const shuffled = [...pool].sort(() => Math.random() - 0.5);
+            let deck = shuffled;
+            if (recallSettings.order === 'weak') {
+                deck = shuffled.sort((a, b) => {
+                    const sa = getRecallStat(a), sb = getRecallStat(b);
+                    const va = sa ? sa.last : -1, vb = sb ? sb.last : -1;
+                    return va - vb;
+                });
+            }
+            const size = recallSettings.size || deck.length;
+            return deck.slice(0, size);
+        }
+        function startRecallMode(domain, presetDeck) {
+            loadRecallStats();
+            const pool = presetDeck || (domain === 'ALL' ? topics : topics.filter(t => t.domain === domain)).filter(t => getCardKeywords(t).length);
+            if (!pool.length) { alert('해당 도메인에 키워드가 있는 토픽이 없습니다.'); return; }
+            recallDeck = presetDeck ? [...presetDeck] : buildRecallDeck(pool);
+            recallIndex = 0;
+            recallSessionResults = [];
+            document.getElementById('app-header').style.display = 'none';
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('study-view').style.display = 'none';
+            document.getElementById('test-view').style.display = 'none';
+            document.getElementById('recall-view').style.display = 'flex';
+            renderRecallCard();
+        }
+        function stopRecallTimer() {
+            if (recallTimerId) { clearInterval(recallTimerId); recallTimerId = null; }
+        }
+        function updateRecallTimerUi() {
+            const el = document.getElementById('recall-timer');
+            if (!recallSettings.seconds) { el.textContent = '⏱ 무제한'; el.classList.remove('warn'); return; }
+            el.textContent = `⏱ ${recallRemaining}s`;
+            el.classList.toggle('warn', recallRemaining <= 10);
+        }
+        function startRecallTimer() {
+            stopRecallTimer();
+            recallRemaining = recallSettings.seconds;
+            updateRecallTimerUi();
+            if (!recallSettings.seconds) return;
+            recallTimerId = setInterval(() => {
+                recallRemaining--;
+                updateRecallTimerUi();
+                if (recallRemaining <= 0) {
+                    stopRecallTimer();
+                    submitRecall(true);
+                }
+            }, 1000);
+        }
+        function renderRecallCard() {
+            const card = recallDeck[recallIndex];
+            if (!card) { showRecallSummary(); return; }
+            const kws = getCardKeywords(card);
+            recallSubmitted = false;
+            recallHintUsed = false;
+            recallCurrent = { card, kws: kws.map(kw => ({ kw, score: 0, status: 'miss', override: false })), bonus: [], input: '' };
+
+            document.getElementById('recall-play').style.display = 'flex';
+            document.getElementById('recall-result').style.display = 'none';
+            document.getElementById('recall-summary').style.display = 'none';
+            document.getElementById('recall-progress').textContent = `${recallIndex + 1} / ${recallDeck.length}`;
+            document.getElementById('recall-sub').textContent = `${card.domain}${card.exam ? ' · ' + card.exam : ''} · 키워드 인출`;
+            document.getElementById('recall-title').textContent = card.topic;
+            document.getElementById('recall-goal').innerHTML = `핵심 키워드 <b>${kws.length}개</b>를 떠올려 적어 보세요`;
+            const hint = document.getElementById('recall-hint');
+            hint.style.display = 'none';
+            hint.textContent = '';
+            const hintBtn = document.getElementById('recall-hint-btn');
+            hintBtn.disabled = !card.mnemonic;
+            hintBtn.textContent = card.mnemonic ? '💡 두음 힌트' : '💡 두음 없음';
+            const st = getRecallStat(card);
+            document.getElementById('recall-best').textContent = st ? `지난번 ${st.last}% · 최고 ${st.best}% (${st.n}회)` : '첫 도전';
+            const input = document.getElementById('recall-input');
+            input.value = '';
+            handleRecallInput();
+            startRecallTimer();
+            setTimeout(() => input.focus(), 50);
+        }
+        function showRecallHint() {
+            const card = recallCurrent && recallCurrent.card;
+            if (!card || !card.mnemonic) return;
+            recallHintUsed = true;
+            const hint = document.getElementById('recall-hint');
+            hint.textContent = `💡 ${card.mnemonic}`;
+            hint.style.display = 'block';
+        }
+        function handleRecallInput() {
+            if (!recallCurrent || recallSubmitted) return;
+            const normInput = normKw(document.getElementById('recall-input').value);
+            let hits = 0;
+            recallCurrent.kws.forEach(k => { if (scoreKeyword(k.kw, normInput) >= 0.999) hits++; });
+            document.getElementById('recall-live-count').textContent = hits;
+            document.getElementById('recall-live-total').textContent = recallCurrent.kws.length;
+        }
+        function handleRecallKeydown(e) {
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                submitRecall();
+            }
+        }
+        function recallPercent() {
+            const list = recallCurrent.kws;
+            if (!list.length) return 0;
+            const pts = list.reduce((s, k) => s + (k.override || k.status === 'hit' ? 1 : k.status === 'partial' ? 0.5 : 0), 0);
+            return Math.round(pts / list.length * 100);
+        }
+        function submitRecall(byTimeout) {
+            if (!recallCurrent || recallSubmitted) return;
+            recallSubmitted = true;
+            stopRecallTimer();
+            const rawInput = document.getElementById('recall-input').value;
+            const normInput = normKw(rawInput);
+            recallCurrent.input = rawInput;
+            recallCurrent.byTimeout = !!byTimeout;
+            recallCurrent.kws.forEach(k => {
+                k.score = scoreKeyword(k.kw, normInput);
+                k.status = statusFromScore(k.score);
+            });
+            const card = recallCurrent.card;
+            recallCurrent.bonus = extractBonusTerms(card, recallCurrent.kws.map(k => k.kw))
+                .map(term => ({ term, hit: scoreKeyword(term, normInput) >= 0.999 }));
+            renderRecallResult();
+            commitRecallResult();
+        }
+        function commitRecallResult() {
+            const card = recallCurrent.card;
+            const pct = recallPercent();
+            const key = getTopicKey(card);
+            const prev = recallStats[key];
+            const misses = recallCurrent.kws.filter(k => !k.override && k.status !== 'hit').map(k => k.kw);
+            if (recallCurrent.committed && prev) {
+                prev.last = pct;
+                prev.best = Math.max(prev.bestBefore || 0, pct);
+                prev.miss = misses;
+            } else {
+                recallStats[key] = {
+                    n: (prev ? prev.n : 0) + 1,
+                    last: pct,
+                    best: Math.max(prev ? prev.best : 0, pct),
+                    bestBefore: prev ? prev.best : 0,
+                    miss: misses,
+                    ts: Date.now()
+                };
+                recallCurrent.committed = true;
+            }
+            saveRecallStats();
+            const existing = recallSessionResults.findIndex(r => r.key === key);
+            const entry = { key, card, pct, misses, hint: recallHintUsed };
+            if (existing >= 0) recallSessionResults[existing] = entry; else recallSessionResults.push(entry);
+        }
+        function renderRecallResult() {
+            const pct = recallPercent();
+            const numEl = document.getElementById('recall-score-num');
+            numEl.textContent = `${pct}%`;
+            numEl.className = 'recall-score-num ' + (pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'bad');
+            const hitN = recallCurrent.kws.filter(k => k.override || k.status === 'hit').length;
+            const meta = [`${hitN} / ${recallCurrent.kws.length} 키워드`];
+            if (recallSettings.seconds) meta.push(recallCurrent.byTimeout ? '⏰ 시간 초과' : `${recallSettings.seconds - recallRemaining}초 소요`);
+            if (recallHintUsed) meta.push('💡 힌트 사용');
+            document.getElementById('recall-score-meta').textContent = meta.join(' · ');
+
+            const chips = document.getElementById('recall-kw-chips');
+            chips.innerHTML = '';
+            recallCurrent.kws.forEach((k, i) => {
+                const span = document.createElement('span');
+                const status = k.override ? 'hit' : k.status;
+                span.className = `kw-chip ${status}`;
+                span.textContent = (status === 'hit' ? '✓ ' : status === 'partial' ? '△ ' : '✗ ') + k.kw + (k.override ? ' (인정)' : '');
+                span.title = status === 'hit' && !k.override ? '정답' : '탭하여 정답 인정/취소';
+                span.onclick = () => toggleRecallOverride(i);
+                chips.appendChild(span);
+            });
+
+            const bonusWrap = document.getElementById('recall-bonus-wrap');
+            const bonusChips = document.getElementById('recall-bonus-chips');
+            bonusChips.innerHTML = '';
+            bonusWrap.style.display = recallCurrent.bonus.length ? 'block' : 'none';
+            recallCurrent.bonus.forEach(b => {
+                const span = document.createElement('span');
+                span.className = 'kw-chip bonus' + (b.hit ? ' hit' : '');
+                span.textContent = (b.hit ? '✓ ' : '') + b.term;
+                bonusChips.appendChild(span);
+            });
+
+            const card = recallCurrent.card;
+            const mn = document.getElementById('recall-mnemonic');
+            mn.style.display = card.mnemonic ? 'block' : 'none';
+            mn.textContent = card.mnemonic ? `💡 두음: ${card.mnemonic}` : '';
+            const al = document.getElementById('recall-answer-line');
+            al.style.display = card.answerLine ? 'block' : 'none';
+            al.innerHTML = card.answerLine ? safeInline(card.answerLine) : '';
+            document.getElementById('recall-my-input').textContent = recallCurrent.input.trim() ? recallCurrent.input.trim().replace(/\s*\n\s*/g, ', ') : '(없음)';
+            const hasMiss = recallCurrent.kws.some(k => !k.override && k.status !== 'hit');
+            const aiBtn = document.getElementById('recall-ai-btn');
+            aiBtn.style.display = hasMiss && recallCurrent.input.trim() ? 'block' : 'none';
+            aiBtn.disabled = false;
+            aiBtn.textContent = '🤖 놓친 키워드 AI 동의어 재판정';
+            document.getElementById('recall-next-btn').textContent = recallIndex + 1 >= recallDeck.length ? '결과 보기 →' : '다음 토픽 →';
+
+            document.getElementById('recall-play').style.display = 'none';
+            document.getElementById('recall-result').style.display = 'flex';
+        }
+        function toggleRecallOverride(i) {
+            const k = recallCurrent.kws[i];
+            if (!k || (k.status === 'hit' && !k.override)) return;
+            k.override = !k.override;
+            commitRecallResult();
+            renderRecallResult();
+        }
+        async function aiJudgeRecallMisses() {
+            const apiKey = getSavedApiKey();
+            if (!apiKey) {
+                alert('상단 ⚙️ 버튼에서 Gemini API 키를 먼저 저장해 주세요.');
+                return;
+            }
+            const misses = recallCurrent.kws.map((k, i) => ({ i, kw: k.kw, k })).filter(x => !x.k.override && x.k.status !== 'hit');
+            if (!misses.length) return;
+            const btn = document.getElementById('recall-ai-btn');
+            btn.disabled = true;
+            btn.textContent = '🤖 판정 중...';
+            const card = recallCurrent.card;
+            const prompt = `정보관리기술사 키워드 인출 채점이다. 토픽: "${card.topic}".\n수험생이 적은 키워드: """${recallCurrent.input}"""\n\n아래 정답 키워드 각각에 대해, 수험생이 같은 개념을 동의어·영문/한글 표기·약어·풀어쓴 형태로 적었으면 true, 아니면 false로 판정하라. 단순히 관련만 있는 다른 개념은 false.\n정답 키워드 목록:\n${misses.map((m, n) => `${n}. ${m.kw}`).join('\n')}\n\n출력은 JSON 배열만: [{"idx":0,"ok":true}, ...]`;
+            try {
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                        generationConfig: { temperature: 0, maxOutputTokens: 400, responseMimeType: 'application/json' }
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+                const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '[]';
+                const arr = JSON.parse((text.match(/\[[\s\S]*\]/) || ['[]'])[0]);
+                let accepted = 0;
+                arr.forEach(r => {
+                    const m = misses[r.idx];
+                    if (m && r.ok === true) { m.k.override = true; accepted++; }
+                });
+                commitRecallResult();
+                renderRecallResult();
+                const b = document.getElementById('recall-ai-btn');
+                b.style.display = 'block';
+                b.disabled = true;
+                b.textContent = accepted ? `🤖 ${accepted}개 동의어로 인정됨` : '🤖 추가로 인정된 키워드 없음';
+            } catch (err) {
+                btn.disabled = false;
+                btn.textContent = '🤖 놓친 키워드 AI 동의어 재판정';
+                alert('AI 판정 오류: ' + err.message);
+            }
+        }
+        function retryRecallCard() {
+            renderRecallCard();
+        }
+        function nextRecallCard() {
+            recallIndex++;
+            if (recallIndex >= recallDeck.length) showRecallSummary();
+            else renderRecallCard();
+        }
+        function showRecallSummary() {
+            stopRecallTimer();
+            document.getElementById('recall-play').style.display = 'none';
+            document.getElementById('recall-result').style.display = 'none';
+            document.getElementById('recall-summary').style.display = 'flex';
+            document.getElementById('recall-timer').textContent = '완료';
+            document.getElementById('recall-timer').classList.remove('warn');
+            const res = recallSessionResults;
+            const avg = res.length ? Math.round(res.reduce((s, r) => s + r.pct, 0) / res.length) : 0;
+            const avgEl = document.getElementById('recall-sum-avg');
+            avgEl.textContent = `${avg}%`;
+            avgEl.className = 'recall-score-num ' + (avg >= 80 ? 'good' : avg >= 50 ? 'mid' : 'bad');
+            const weak = res.filter(r => r.pct < 80);
+            document.getElementById('recall-sum-meta').textContent = `${res.length}개 토픽 · 80% 이상 ${res.length - weak.length}개 · 보완 필요 ${weak.length}개`;
+            document.getElementById('recall-sum-list').innerHTML = [...res].sort((a, b) => a.pct - b.pct).map(r => `
+                <div class="recall-summary-row">
+                    <div style="min-width:0;">
+                        <div>${escapeHtml(r.card.topic)}</div>
+                        ${r.misses.length ? `<div class="miss-list">✗ ${r.misses.map(escapeHtml).join(', ')}</div>` : ''}
+                    </div>
+                    <b style="white-space:nowrap; color:${r.pct >= 80 ? '#4ade80' : r.pct >= 50 ? '#fbbf24' : '#f87171'};">${r.pct}%</b>
+                </div>`).join('') || '<div style="color:var(--text-secondary); font-size:0.85rem;">푼 토픽이 없습니다.</div>';
+            const redo = document.getElementById('recall-redo-btn');
+            redo.disabled = !weak.length;
+            redo.textContent = weak.length ? `80% 미만 ${weak.length}개 다시` : '모두 80% 이상 🎉';
+        }
+        function redoWeakRecall() {
+            const weak = recallSessionResults.filter(r => r.pct < 80).map(r => r.card);
+            if (!weak.length) return;
+            startRecallMode('ALL', weak.sort(() => Math.random() - 0.5));
+        }
+
         window.onload = () => {
             initApp();
             setupSwipeGesture();
