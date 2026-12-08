@@ -2749,10 +2749,16 @@ ${purpose ? `- 목적·필요성: ${purpose}
             const key = getTopicKey(card);
             const prev = recallStats[key];
             const misses = recallCurrent.kws.filter(k => !k.override && k.status !== 'hit').map(k => k.kw);
+            const hitKws = recallCurrent.kws.filter(k => k.override || k.status === 'hit').map(k => k.kw);
+            const partKws = recallCurrent.kws.filter(k => !k.override && k.status === 'partial').map(k => k.kw);
+            const myInput = String(recallCurrent.input || '').trim().replace(/\s*\n\s*/g, ', ').slice(0, 300);
             if (recallCurrent.committed && prev) {
                 prev.last = pct;
                 prev.best = Math.max(prev.bestBefore || 0, pct);
                 prev.miss = misses;
+                prev.hits = hitKws;
+                prev.part = partKws;
+                prev.input = myInput;
                 prev.hint = recallHintUsed;
                 if (Array.isArray(prev.h) && prev.h.length) prev.h[prev.h.length - 1] = pct;
             } else {
@@ -2762,6 +2768,9 @@ ${purpose ? `- 목적·필요성: ${purpose}
                     best: Math.max(prev ? prev.best : 0, pct),
                     bestBefore: prev ? prev.best : 0,
                     miss: misses,
+                    hits: hitKws,
+                    part: partKws,
+                    input: myInput,
                     hint: recallHintUsed,
                     h: [...((prev && prev.h) || []), pct].slice(-5),
                     ts: Date.now()
@@ -2912,41 +2921,47 @@ ${purpose ? `- 목적·필요성: ${purpose}
         }
         function buildRecallReport() {
             loadRecallStats();
-            const now = new Date();
             const fmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const md = ts => { const d = new Date(ts); return `${d.getMonth() + 1}/${d.getDate()}`; };
             const entries = topics.map(t => ({ t, st: recallStats[getTopicKey(t)] })).filter(e => e.st);
             if (!entries.length) return '';
-            const weekAgo = Date.now() - 7 * 24 * 3600 * 1000;
-            const recent = entries.filter(e => e.st.ts >= weekAgo);
             const avg = list => list.length ? Math.round(list.reduce((s, e) => s + e.st.last, 0) / list.length) : 0;
+            const totalTries = entries.reduce((s, e) => s + (e.st.n || 1), 0);
             const lines = [];
-            lines.push(`# 기술사 암기장 · 키워드 인출 학습 기록 (${fmt(now)})`);
-            lines.push(`전체: ${entries.length} / ${topics.length}개 토픽 시도 · 평균 인출률 ${avg(entries)}% · 80% 이상 ${entries.filter(e => e.st.last >= 80).length}개`);
-            lines.push(`최근 7일: ${recent.length}개 토픽 · 평균 ${avg(recent)}% · 총 시도 ${entries.reduce((s, e) => s + e.st.n, 0)}회`);
-            lines.push('');
-            lines.push('## 도메인별');
+            lines.push(`# 암기장 인출 기록 ${fmt(new Date())} · ${entries.length}/${topics.length} 토픽 · 평균 ${avg(entries)}% · 80%↑ ${entries.filter(e => e.st.last >= 80).length}개 · 총 ${totalTries}회`);
+
+            // 시도한 도메인만 한 줄로
             const domains = [...new Set(topics.map(t => t.domain))];
-            domains.forEach(d => {
-                const total = topics.filter(t => t.domain === d).length;
-                const list = entries.filter(e => e.t.domain === d);
-                if (!list.length) { lines.push(`- ${d}: 미시도 (0/${total})`); return; }
-                lines.push(`- ${d}: 평균 ${avg(list)}% · 시도 ${list.length}/${total} · 80% 미만 ${list.filter(e => e.st.last < 80).length}개`);
-            });
+            const tried = domains.map(d => ({ d, list: entries.filter(e => e.t.domain === d) })).filter(x => x.list.length);
+            lines.push('도메인: ' + tried.map(x => `${x.d} ${avg(x.list)}%(${x.list.length})`).join(' · '));
+
+            const weak = entries.filter(e => e.st.last < 80).sort((a, b) => a.st.last - b.st.last || (b.st.n || 1) - (a.st.n || 1));
             lines.push('');
-            const weak = entries.filter(e => e.st.last < 80).sort((a, b) => a.st.last - b.st.last || b.st.n - a.st.n);
-            lines.push(`## 약한 토픽 (80% 미만 ${weak.length}개, 낮은 순 최대 40개)`);
-            lines.push('형식: [도메인] 토픽 | 최근% (최고%, 시도 n회, 추이) | 놓친 키워드');
+            lines.push(`## 80% 미만 ${weak.length}개` + (weak.length > 40 ? ' (낮은 순 40개)' : ''));
             weak.slice(0, 40).forEach(e => {
                 const st = e.st;
-                const trend = Array.isArray(st.h) && st.h.length > 1 ? `, 추이 ${st.h.join('→')}` : '';
-                const hint = st.hint ? ', 힌트 사용' : '';
-                lines.push(`- [${e.t.domain}] ${e.t.topic} | ${st.last}% (최고 ${st.best}%, ${st.n}회${trend}${hint}) | ${(st.miss || []).join(', ') || '-'}`);
+                const meta = [];
+                if (Array.isArray(st.h) && st.h.length > 1) meta.push(`추이 ${st.h.join('→')}`);
+                else if ((st.n || 1) > 1) meta.push(`${st.n}회`);
+                if (st.best > st.last) meta.push(`최고 ${st.best}%`);
+                if (st.hint) meta.push('힌트');
+                if (st.ts) meta.push(md(st.ts));
+                lines.push(`- [${e.t.domain}] ${e.t.topic} | ${st.last}%${meta.length ? ' (' + meta.join(', ') + ')' : ''}`);
+                if (typeof st.input === 'string') lines.push(`  내 답: ${st.input.replace(/\s*\n\s*/g, ', ') || '(빈칸)'}`);
+                if (Array.isArray(st.hits) && st.hits.length) lines.push(`  맞힘: ${st.hits.join(', ')}`);
+                if (Array.isArray(st.part) && st.part.length) lines.push(`  부분: ${st.part.join(', ')}`);
+                const missOnly = (st.miss || []).filter(k => !(st.part || []).includes(k));
+                if (missOnly.length) lines.push(`  놓침: ${missOnly.join(', ')}`);
             });
             const strong = entries.filter(e => e.st.last >= 80);
             if (strong.length) {
                 lines.push('');
-                lines.push(`## 80% 이상 토픽 ${strong.length}개`);
-                lines.push(strong.map(e => e.t.topic).join(' / '));
+                lines.push(`## 80% 이상 ${strong.length}개: ` + strong.map(e => e.t.topic).join(' / '));
+            }
+            const legacy = entries.filter(e => typeof e.st.input !== 'string').length;
+            if (legacy) {
+                lines.push('');
+                lines.push(`(참고: ${legacy}개 토픽은 이전 버전 기록이라 '내 답'이 없음. 다시 풀면 채워짐)`);
             }
             return lines.join('\n');
         }
