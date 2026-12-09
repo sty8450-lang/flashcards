@@ -41860,12 +41860,12 @@ const topics = [
   "differentiation": "텍스트 마이닝 표준 파이프라인 5단계(① 텍스트 수집/정제 → ② 자연어 전처리: 토큰화·형태소 분석·불용어 제거·어간/표제어 추출 → ③ 수치 벡터화: BoW/TDM/TF-IDF 또는 Dense Embedding → ④ 마이닝 기법 적용: 토픽 모델링 LDA·문서 분류·군집화·개체명 인식 NER·요약 → ⑤ 시각화 및 인사이트 도출)를 도식화하고, TF-IDF = TF(문서 내 단어 빈도) × log((전체 문서 수 / 해당 단어가 등장한 문서 수 DF))의 의미(흔한 조사/관사는 가중치를 낮추고 특정 문서에만 자주 나오는 핵심 키워드 가중치 부여!)를 설명!",
   "answerLine": "텍스트 마이닝은 형태소 분석·벡터화·토픱모델링 등으로 대량 텍스트에서 지식을 추출하는 기법이다.",
   "keywords": [
-   "Text Mining",
+   "자연어 처리(NLP)",
+   "형태소 분석",
    "TF-IDF",
    "LDA 토픽모델링",
-   "오피니언 마이닝(ABSA)",
-   "웹 마이닝",
-   "SNA(연결·근접·매개·위세 중심성)"
+   "문서 분류·군집",
+   "워드 임베딩"
   ],
   "extra": [
    "최신 기술 동향: 전통적인 빈도 기반 통계 기법(TF-IDF, LDA)에서 트랜스포머 임베딩과 클러스터링(UMAP + HDBSCAN)을 결합한 BERTopic 및 LLM을 이용한 제로샷 정보 추출(개체명·관계 추출 → 지식그래프 자동 구축)로 고도화",
@@ -41945,12 +41945,12 @@ const topics = [
   "differentiation": "접근 방식 2가지 비교(감성 사전 기반 Lexicon: 사전 구축된 긍/부정 단어 점수 합산·도메인별 신조어/반어법 처리 취약 vs 기계학습/LLM 기반: 문맥과 반어법·비꼬기 Sarcasm까지 파악 가능) 및 문서/문장 수준 감성분석 vs 속성 기반 감성분석(ABSA)을 3단락 차별화 포인트로 제시하면 고득점 확보!",
   "answerLine": "오피니언 마이닝은 감성 분석으로 여론의 극성과 이슈를 정량화해 의사결정에 활용하는 기법이다.",
   "keywords": [
-   "Text Mining",
-   "TF-IDF",
-   "LDA 토픽모델링",
-   "오피니언 마이닝(ABSA)",
-   "웹 마이닝",
-   "SNA(연결·근접·매개·위세 중심성)"
+   "감성 분석",
+   "긍정·부정·중립",
+   "감성 사전",
+   "ABSA(속성 기반)",
+   "의견 추출",
+   "딥러닝 감성 분류"
   ],
   "extra": [
    "최신 기술 동향: 문장 전체를 단순 '긍정/부정' 하나로 뭉뚱그리는 문서 단위 감성분석의 한계를 넘어, '배터리는 오래가서 좋은데(배터리=긍정), 무게가 너무 무겁고 발열이 심하다(무게/발열=부정)'처럼 세부 평가 대상(Aspect/속성)별로 감성 극성을 정밀 분리 추출하는 ABSA(속성 기반 감성분석)가 제품 기획 및 VoC 분석의 표준으로 정착!",
@@ -51884,11 +51884,13 @@ const topics = [
   ],
   "answerLine": "공공 SLA는 2027년 의무화를 앞두고 무상 하자보수·과업변경 분쟁을 없애기 위해 시스템 중요도 등급(A1~A4)별 SLI/SLO와 페널티·인센티브를 계약에 명문화하는 체계다.",
   "keywords": [
-   "SLI",
-   "SLO",
-   "MTTR",
-   "CSI",
-   "Multi-Vendor OLA/UC"
+   "2027 공공 SLA 의무화",
+   "SLI(측정지표)",
+   "SLO(목표수준)",
+   "페널티·인센티브",
+   "가용률·MTTR",
+   "과업변경 통제",
+   "CSI(지속적 개선)"
   ],
   "note": "SLA의 표준 조항(당사자·계약기간·비용·해지·책임한계)은 이 카드 원문에 없어 카드 19(SLA)와 대조해야 함. 다중 공급자(MSP·CSP) 환경의 OLA·UC는 원문에 개념만 있고 계약 구조 예시는 없음",
   "detailNote": [],
@@ -51984,11 +51986,13 @@ const topics = [
   ],
   "answerLine": "AI 거버넌스는 투명·공정·책임 원칙을 CAIO·윤리위원회 조직과 생애주기 통제(데이터 검증→가드레일→드리프트 감시)로 집행하는 체계이며, 문서형 거버넌스의 한계는 LLMOps 파이프라인의 Policy-as-Code로 극복한다.",
   "keywords": [
-   "ISO 42001",
+   "투명성(XAI)",
+   "공정성(편향 제거)",
+   "책임성",
+   "안전성·프라이버시",
+   "ISO/IEC 42001",
    "EU AI Act",
-   "XAI",
-   "레드팀",
-   "AI 워싱[남·전·무·다]"
+   "AI 기본법"
   ],
   "note": "**경영 원문에 AI 거버넌스 단독 카드가 없어** 모의고사 카드로 작성하고, 경영 #12(AX)·#34(AI워싱)를 ④⑤에 결합함. AI 거버넌스 상세(AI-DLC 단계별 리스크)는 AI 도메인 05-AI.md 카드와 대조 필요",
   "detailNote": [],
@@ -52112,10 +52116,13 @@ const topics = [
   ],
   "answerLine": "ISP는 경영전략과 정렬된 중장기 로드맵을, ISMP는 특정 사업의 상세 요구사항과 FP 기반 RFP를 산출하며, ISP가 What/Why, ISMP가 How를 답하는 교량 관계다.",
   "keywords": [
+   "ISP 환경분석·현황분석",
+   "ISP 미래모델·이행계획",
    "As-Is/To-Be",
-   "EA",
-   "FP",
-   "과업심의위원회"
+   "ISMP 요구정의",
+   "상세 RFP",
+   "기능점수(FP)",
+   "EA"
   ],
   "note": "ISMP 두음(착·방·정·요·이)의 각 단계 명칭이 원문 표에는 4단계로만 제시되어 두음과 단계 수가 일치하지 않음 → 서브노트 대조 필요. 단계별 산출물 명칭은 원문 문장에서 재구성함",
   "detailNote": [],
@@ -52211,9 +52218,13 @@ const topics = [
   ],
   "answerLine": "위험관리는 정성분석(P-I 매트릭스)으로 전체 위험의 우선순위를 정하고 정량분석(몬테카를로·EMV)으로 핵심 위험의 예비비를 산정한 뒤, 위협 [에·회·전·완·수]와 기회 [에·활·공·증·수]로 대응하는 절차다.",
   "keywords": [
+   "위험 식별",
+   "정성적 분석(P-I 매트릭스)",
+   "정량적 분석(EMV·몬테카를로)",
+   "회피·전가·완화·수용",
+   "에스컬레이션",
    "위험등록부",
-   "EMV",
-   "예비비"
+   "예비비(우발성·관리)"
   ],
   "note": "원문 #6(정량적 위험분석)의 「예시」 칸이 노션 링크로 대체되어 있고, 몬테카를로·EMV의 계산 예시는 없음 → 서브노트 대조 필요",
   "detailNote": [],
@@ -52316,9 +52327,12 @@ const topics = [
   ],
   "answerLine": "KPI는 보상과 직결된 현상 유지형 측정지표이고 OKR은 평가와 분리된 도전적 정렬 체계이므로, 안정 운영은 KPI·혁신 과제는 OKR로 이원화하고 BSC로 선행·후행 지표를 균형 있게 묶는다.",
   "keywords": [
-   "굿하트의 법칙",
-   "Moonshot",
-   "선행지표",
+   "Objective·Key Results",
+   "도전적 목표(Stretch)",
+   "KPI(성과 측정)",
+   "달성률 60~70%",
+   "보상과 분리",
+   "선행·후행 지표",
    "BSC"
   ],
   "detailNote": [],
@@ -52417,10 +52431,13 @@ const topics = [
   ],
   "answerLine": "BIA로 핵심 업무와 RTO·RPO를 정하고(MTD ≥ RTO + WRT), BCP로 전사 복구 절차를, DRP로 IT 복구를 설계하며, DRS는 Mirror·Hot·Warm·Cold로 RTO 목표에 맞춰 등급을 고른다.",
   "keywords": [
+   "BIA(업무영향분석)",
+   "RTO·RPO",
+   "MTD·WRT",
+   "복구 우선순위",
+   "BCP 수립 절차",
    "ISO 22301",
-   "BCMS",
-   "Failover/Failback",
-   "소산"
+   "DRS"
   ],
   "note": "DRS 유형별 RTO는 원문이 \"Hot ≤ 2H / Warm ≤ 1주 / Cold ≤ 수개월\"로만 제시(비용·복제 방식의 정량 비교는 미기재). 클라우드DR 4단계(Backup&Restore → Pilot Light → Warm Standby → Multi-Site)는 명칭만 있어 단계별 RTO는 서브노트 대조 필요",
   "detailNote": [],
@@ -52506,11 +52523,13 @@ const topics = [
   ],
   "answerLine": "ISO 21500은 PMBOK·PRINCE2를 조화시킨 De Jure 표준으로 5개 프로세스군 × 10개 주제군 39개 프로세스의 I/O 흐름을 규정하며, PMBOK 7판이 원칙·성과영역 중심으로 이동한 것과 대비된다.",
   "keywords": [
-   "De Jure",
+   "De Jure 표준",
+   "5대 프로세스 그룹",
+   "10대 주제 그룹",
    "39개 프로세스",
    "ISO 21502",
-   "IPM",
-   "SAFe"
+   "PMBOK과 비교",
+   "테일러링"
   ],
   "note": "39개 프로세스의 개별 명칭·매핑표는 원문에 없어 주제군 단위까지만 제시 가능",
   "detailNote": [],
@@ -52600,11 +52619,13 @@ const topics = [
   ],
   "answerLine": "SCM은 채찍효과를 없애는 것이 핵심으로, 실시간 수요정보 공유와 VMI·CPFR로 정보 지연을 줄이고 SCOR의 Plan-Source-Make-Deliver-Return 5프로세스로 계획(SCP)과 실행(SCE)을 분리해 최적화한다.",
   "keywords": [
-   "채찍효과",
+   "SCP(공급망 계획)",
+   "SCE(공급망 실행)",
+   "SCOR 모델",
+   "채찍효과(Bullwhip)",
    "VMI",
    "CPFR",
-   "DSC",
-   "수요예측"
+   "디지털 SCM"
   ],
   "note": "원문 차별점 칸이 외부 링크(Google Drive)로 대체되어 있어, 링크 내용은 확인하지 못했고 비교표는 원문 표 행(채찍효과·SCOR)으로 재구성함",
   "detailNote": [],
@@ -52700,9 +52721,12 @@ const topics = [
   ],
   "answerLine": "IT 투자평가는 사전·중간·사후 생애주기로 돌리면서 NPV·IRR·TCO 같은 정량 지표와 IT-BSC·IPM 같은 정성 체계를 결합해야 하며, BSC 4관점을 IT-BSC의 기업기여·사용자지향·운영우수성·미래지향으로 1:1 전환해 IT를 Value Center로 평가한다.",
   "keywords": [
-   "IPM",
-   "CBAM",
-   "EVA",
+   "ROI",
+   "NPV",
+   "IRR",
+   "Payback",
+   "TCO",
+   "IT-BSC",
    "실물옵션"
   ],
   "detailNote": [],
@@ -52793,10 +52817,13 @@ const topics = [
   ],
   "answerLine": "애자일은 4대 가치(개인·작동 SW·협업·변화 대응)를 12원칙으로 구체화해 짧은 주기의 작동하는 소프트웨어로 위험을 조기 소거하는 철학이며, 대규모에서는 SAFe·하이브리드로, 문제 정의 단계는 디자인싱킹과 결합한다.",
   "keywords": [
-   "회고",
-   "자기조직화",
-   "SAFe",
-   "더블 다이아몬드"
+   "애자일 선언문 4대 가치",
+   "12대 원칙",
+   "작동하는 SW",
+   "고객 협업",
+   "변화 대응",
+   "자기조직화 팀",
+   "회고"
   ],
   "note": "**경영·PM 원문에 애자일 카드가 없어** 모의고사 카드(4대 가치 + 12원칙 중 2개)로 작성함. 12원칙 12개 문장 전체 목록은 원문에 없어 서브노트 대조 필요. 디자인싱킹은 경영 #13 카드로 ⑤만 보강",
   "detailNote": [],
@@ -52891,9 +52918,11 @@ const topics = [
   "answerLine": "PLM은 제품 정보의 단일 원천으로 E-BOM을 M-BOM으로 흘려 ERP·MES와 연결하고, 최근에는 IoT 센서를 설계로 되돌리는 디지털 스레드와 생성형 설계로 R&D 리드타임을 줄이는 방향으로 진화한다.",
   "keywords": [
    "PDM",
-   "E-BOM/M-BOM",
+   "E-BOM / M-BOM",
+   "CAD/CAM/CAE",
    "디지털 스레드",
-   "동시공학"
+   "동시공학",
+   "ERP·MES 연계"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -52983,12 +53012,13 @@ const topics = [
   ],
   "answerLine": "EVM 보고서는 PV·EV·AC 3지표와 SV·CV 차이, SPI·CPI 지수, EAC·ETC 예측으로 구성하며, WBS 통제계정을 기준으로 측정해야 지수가 의미를 갖는다.",
   "keywords": [
-   "BAC",
-   "EAC",
-   "ETC",
-   "VAC",
-   "TCPI",
-   "통제계정"
+   "PV(BCWS)",
+   "EV(BCWP)",
+   "AC(ACWP)",
+   "SV·CV",
+   "SPI·CPI",
+   "EAC·ETC",
+   "TCPI"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -53078,10 +53108,13 @@ const topics = [
   ],
   "answerLine": "품질비용은 적합비용(예방+평가)과 비적합비용(내·외부 실패)의 합이며, 1:10:100 법칙대로 예방·평가에 먼저 투자해 출시 후 외부실패 비용을 줄이는 것이 총비용을 최소화한다.",
   "keywords": [
-   "CoC/CoNC",
-   "1:10:100 법칙",
-   "Shift-Left",
-   "리워크"
+   "적합비용(CoC)",
+   "예방비용",
+   "평가비용",
+   "비적합비용(CoNC)",
+   "내부실패비용",
+   "외부실패비용",
+   "1:10:100 법칙"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -53171,12 +53204,13 @@ const topics = [
   ],
   "answerLine": "ESG 경영의 IT 역할은 Scope 1·2·3 데이터를 SSOT로 모아 리니지로 검증하고 XBRL로 공시하는 데이터 거버넌스와, Green of IT(그린 데이터센터)와 Green by IT(전사 탄소 감축)의 양방향 프레임워크로 나눠 제시한다.",
   "keywords": [
-   "EU CSRD",
-   "ISSB",
-   "Scope 3",
+   "ESG 공시 의무화",
+   "EU CSRD·ISSB",
+   "Scope 1·2·3",
+   "Green of IT / Green by IT",
+   "데이터 거버넌스",
    "데이터 리니지",
-   "SSOT",
-   "XBRL"
+   "SSOT"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -53266,11 +53300,12 @@ const topics = [
   ],
   "answerLine": "BI는 ETL→DW/DM→OLAP→시각화 파이프라인으로 의사결정을 지원하며, 전통 BI의 리포트 적체를 Self-Service BI가 현업 탐색으로 풀고, Generative BI가 시맨틱 레이어 위에서 자연어를 SQL로 바꿔 환각을 통제하며 분석을 민주화한다.",
   "keywords": [
-   "DW",
-   "DM",
+   "DW·DM",
    "OLAP",
-   "시맨틱 레이어",
-   "SEM",
+   "ETL",
+   "전통 BI 한계(IT 병목)",
+   "Self-Service BI",
+   "Generative BI",
    "Text-to-SQL"
   ],
   "note": "원문 BI 카드의 구성도(details)는 표 형식만 일부 수록되어 있어 파이프라인 도식은 첨언의 \"수집→저장→분석→시각화\" 문장으로 작도함",
@@ -53365,10 +53400,13 @@ const topics = [
   ],
   "answerLine": "IT 프로젝트 실패는 요구 불명확·Output 중심 관리·거버넌스 부재·기술부채·조직 동기 부족에서 오며, 전략부터 가치 피드백까지 이어지는 VDS 위에서 ISO 38500 거버넌스와 BRM·OKR·기술부채 상환 쿼터로 Outcome까지 관리해야 성공한다.",
   "keywords": [
-   "BRM",
-   "VMO",
+   "요구 불명확·잦은 변경",
+   "철의 삼각형 편중",
+   "기술부채",
+   "가치 전달 체계(VDS)",
    "Output vs Outcome",
-   "ADR"
+   "IT 거버넌스",
+   "BRM·VMO"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -53470,9 +53508,13 @@ const topics = [
   ],
   "answerLine": "PESTEL로 거시환경의 기회·위협을, 3C로 고객 Pain Point와 경쟁사 대비 자사 KSF를 도출한 뒤, SWOT의 SO·ST·WO·WT 교차 전략으로 실행안을 확정하는 3단 구조로 답안을 구성한다.",
   "keywords": [
+   "PEST(EL)",
+   "3C(고객·경쟁사·자사)",
+   "SWOT",
+   "SO·ST·WO·WT 전략",
    "KSF",
-   "전략적 삼각형",
-   "AHP-SWOT"
+   "적용 조건",
+   "전략적 삼각형"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -53558,11 +53600,13 @@ const topics = [
   ],
   "answerLine": "지식재산권은 저작권·산업재산권·신지식재산권으로 나뉘고, AI 시대에는 학습 단계(TDM 면책·옵트아웃·보상)와 산출물 단계(인간 창작성 입증·권리 귀속·워터마킹)를 분리해 각각 규율해야 한다.",
   "keywords": [
-   "공정이용",
-   "TDM",
-   "C2PA",
+   "저작권",
+   "산업재산권",
+   "신지식재산권",
+   "인간 창작성 요건",
+   "TDM·공정이용",
    "옵트아웃",
-   "AI 기본법 제31조"
+   "C2PA 워터마크"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -53657,10 +53701,12 @@ const topics = [
   "answerLine": "ITSM은 ITIL의 서비스 수명주기·SVS 위에서 SLI⊂SLO⊂SLA 3계층으로 품질을 계량하고, 위반은 인시던트(복구)→문제(RCA)→변경(RFC) 흐름과 에러 버짓·CSI로 사전 예방하며, 다중 공급자는 OLA·UC와 조달 계약으로 책임을 배분한다.",
   "keywords": [
    "ITIL 4 SVS",
+   "인시던트·문제·변경 관리",
+   "SLI",
+   "SLO",
+   "SLA",
    "에러 버짓",
-   "KEDB",
-   "CAB",
-   "디지털안전3법[방·정·전]"
+   "SLA 위반 페널티"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -53750,10 +53796,13 @@ const topics = [
   ],
   "answerLine": "테일러링은 표준 방법론을 버리는 것이 아니라 내부 요인(규모·납기·기술)·외부 요인(규제·감리)을 근거로 생략·추가·수정·병합해 산출물 오버헤드를 줄이고 프로젝트 고유 위험에 대응하는 재단 작업이다.",
   "keywords": [
-   "ISO/IEC 12207",
-   "Bimodal",
+   "표준 방법론 재단",
+   "프로젝트 특성 반영",
+   "내·외부 고려요인",
    "산출물 가감",
-   "하이브리드"
+   "하이브리드 방법론",
+   "ISO/IEC 12207",
+   "Bimodal"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -53849,9 +53898,12 @@ const topics = [
   "answerLine": "STPA는 부품 고장이 아니라 제어 구조를 모델링해 미제공·부적절 제공·타이밍·지속시간 4유형의 불안전 제어행위를 찾고, 그 인과 시나리오에서 안전 요구사항을 도출하는 시스템 이론 기반 기법이다.",
   "keywords": [
    "STAMP",
-   "Nancy Leveson",
-   "UCA",
-   "Safety-II"
+   "낸시 레브슨",
+   "제어 구조",
+   "UCA(불안전 제어 행동)",
+   "손실 시나리오",
+   "Safety-II",
+   "FTA·FMEA와 비교"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -53949,10 +54001,13 @@ const topics = [
   ],
   "answerLine": "노코드는 사전 정의된 시각적 블록으로 자유도를 제한해 현업이 안정적으로 앱을 만들고, 바이브 코딩은 자연어 의도로 실제 코드를 무제한 생성해 속도를 얻는 대신 블랙박스 기술부채·취약점을 남기므로 SDD·TDD·SAST 게이트로 통제해야 한다.",
   "keywords": [
+   "노코드(GUI·드래그앤드롭)",
    "시민 개발자",
+   "로우코드",
+   "바이브 코딩(자연어)",
+   "Andrej Karpathy",
    "Shadow IT",
-   "Vendor Lock-in",
-   "SDD"
+   "Vendor Lock-in"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -54056,10 +54111,13 @@ const topics = [
   ],
   "answerLine": "라이선스는 소스 공개 의무가 없는 Permissive(MIT·BSD·Apache)와 파생물 공개를 요구하는 Copyleft(LGPL<MPL<GPL<AGPL)로 나뉘며, SBOM과 SCA로 구성요소를 식별해 GPL 계열의 전염성 리스크를 사전에 차단한다.",
   "keywords": [
-   "SBOM",
-   "SCA",
+   "Permissive(MIT·BSD·Apache)",
+   "Weak Copyleft(LGPL·MPL)",
+   "Strong Copyleft(GPL·AGPL)",
+   "소스 공개 의무",
    "Viral Effect",
-   "특허 조항"
+   "SBOM",
+   "SCA"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -54149,9 +54207,12 @@ const topics = [
   ],
   "answerLine": "SQA는 QC보다 상위 개념으로 프로세스를 감사해 결함 발생 원인을 예방하고, QC는 산출물을 검사해 결함을 적발하며, 인스펙션·자동화 품질 게이트로 CI/CD 전 구간에 상시 적용한다.",
   "keywords": [
+   "SQA(프로세스 중심)",
+   "QC(제품 중심)",
    "FTR",
-   "Fagan",
-   "ISO 25010",
+   "Fagan 인스펙션",
+   "ISO/IEC 25010",
+   "품질 감사",
    "Quality Gate"
   ],
   "detailNote": [],
@@ -54239,8 +54300,11 @@ const topics = [
   "answerLine": "CBAM은 ATAM이 도출한 품질속성 트레이드오프에 구현 비용과 효용-응답 곡선을 얹어 ROI(효익/비용) 순으로 아키텍처 전략의 투자 우선순위를 결정하는 경제성 평가 기법이다.",
   "keywords": [
    "SEI",
-   "Utility-Response Curve",
-   "FinOps",
+   "ATAM 후속",
+   "효용-응답 곡선",
+   "비용·편익 분석",
+   "ROI(효용/비용)",
+   "아키텍처 전략 우선순위",
    "ADR"
   ],
   "detailNote": [],
@@ -54335,10 +54399,13 @@ const topics = [
   ],
   "answerLine": "비용산정은 정보량이 적을 때는 하향식(전문가·델파이)로, 설계 후에는 상향식(WBS·LOC)으로, 규모 기반 예측은 수학적 모형(COCOMO·FP·Putnam)으로 접근하며, 공공사업은 언어 독립적인 FP가 표준이다.",
   "keywords": [
-   "델파이",
+   "하향식(전문가·델파이)",
+   "상향식(WBS·LOC)",
+   "수학적(COCOMO)",
+   "기능점수(FP)",
+   "Putnam(SLIM)",
    "M/M",
-   "SLIM",
-   "간이법"
+   "간이법/정통법"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -54435,10 +54502,13 @@ const topics = [
   ],
   "answerLine": "GS는 완성된 제품을 ISO 25023 기반으로 시험해 1·2등급을 주는 제품 인증이고, SP는 개발 조직의 5대 영역 프로세스 역량을 1~3등급으로 심사하는 프로세스 인증으로, 제품과 프로세스를 상호보완한다.",
   "keywords": [
-   "ISO 25023",
-   "NIPA",
-   "TTA",
-   "CSAP"
+   "GS 인증(제품)",
+   "SP 인증(프로세스)",
+   "SW진흥법",
+   "ISO/IEC 25023",
+   "GS 1·2등급",
+   "SP 1~3등급",
+   "TTA·NIPA"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -54528,9 +54598,13 @@ const topics = [
   ],
   "answerLine": "현장감리는 예비조사 후 착수회의→산출물 검토·실증 시험→보고서(안) 합의→종료회의 4단계로 수행하고, 이후 시정조치를 확인하며, 최근에는 TC 전수·취약점 스캐닝·부하시험 등 실증 중심으로 전환되고 있다.",
   "keywords": [
-   "행안부 고시 2021-4호",
-   "3단계 감리",
-   "개선권고(필수/권고)"
+   "행안부 감리기준 고시",
+   "착수회의",
+   "검토·시험",
+   "감리보고서",
+   "종료회의",
+   "개선권고(필수/권고)",
+   "요구정의·설계·종료 단계"
   ],
   "note": "**SW 원문에 감리 카드가 없어** 모의고사 카드(감리기준 고시)로 작성함. 감리기준 고시의 감리 대상·절차 조문과 감리법인 요건은 원문에 없어 서브노트 대조 필요",
   "detailNote": [],
@@ -54625,10 +54699,13 @@ const topics = [
   ],
   "answerLine": "유지보수는 수정·적응·완전화·예방 4유형으로 나뉘고 비중은 완전화가 가장 크며, 레거시는 역공학으로 설계를 복원하고 재공학으로 재구축하되 스트랭글러 패턴으로 점진 전환한다.",
   "keywords": [
+   "수정(Corrective)",
+   "적응(Adaptive)",
+   "완전화(Perfective)",
+   "예방(Preventive)",
    "ISO/IEC 14764",
-   "Lehman",
-   "3R",
-   "클린룸"
+   "Lehman 법칙",
+   "3R(역공학·재공학·재사용)"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -54718,11 +54795,13 @@ const topics = [
   ],
   "answerLine": "RTM은 요구사항 ID를 설계·코드·TC에 양방향으로 연결해 순방향으로는 누락을, 역방향으로는 Gold Plating을 막고, 변경 시 영향 범위와 회귀 테스트 대상을 즉시 식별하게 하는 관리 대장이다.",
   "keywords": [
-   "Traceability",
-   "CCB",
-   "Gold Plating",
-   "Scope Creep",
-   "Live RTM"
+   "순방향 추적",
+   "역방향 추적",
+   "양방향 추적성",
+   "변경 영향도 분석",
+   "Gold Plating 방지",
+   "Scope Creep 통제",
+   "CCB"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -54812,9 +54891,12 @@ const topics = [
   ],
   "answerLine": "회귀 테스트는 변경의 부작용을 잡는 것이 목적으로, 영향 범위 분석으로 Selective·Priority 대상을 정하고 자동화·CI/CD·예측적 테스트 선택으로 시간 폭발을 억제한다.",
   "keywords": [
+   "Retest-All",
+   "Selective(선택적)",
+   "Priority(우선순위)",
+   "변경 영향 분석",
    "Side Effect",
-   "Ripple Effect",
-   "Test Automation",
+   "테스트 자동화",
    "CI/CD"
   ],
   "detailNote": [],
@@ -54910,9 +54992,13 @@ const topics = [
   ],
   "answerLine": "설계 원리는 추상화·정보은닉·분할정복·모듈화·단계적 분해로 응집도를 높이고 결합도를 낮추는 것이며, 그 결과를 SOLID·디자인 패턴으로 구체화하고 ASR 기반 4+1 뷰로 아키텍처에 반영한다.",
   "keywords": [
-   "ASR",
-   "팬인/팬아웃 7±2",
-   "다형성"
+   "추상화",
+   "모듈화",
+   "정보은닉",
+   "결합도↓ 응집도↑",
+   "캡슐화",
+   "SOLID",
+   "팬인/팬아웃"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -55019,10 +55105,13 @@ const topics = [
   ],
   "answerLine": "기술부채는 원인과 비용, 코드스멜은 그 징후, 리팩토링은 치료로 이어지는 3단 연결이며, 리팩토링은 반드시 자동화된 회귀 테스트를 전제로 외부 동작을 바꾸지 않고 수행해야 한다.",
   "keywords": [
-   "보이스카우트 규칙",
+   "기술부채(워드 커닝햄)",
+   "코드스멜(마틴 파울러)",
+   "긴 메서드·거대 클래스",
    "Shotgun Surgery",
-   "TDR",
-   "Ripple Effect"
+   "리팩토링",
+   "메서드 추출",
+   "보이스카우트 규칙"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -55108,11 +55197,12 @@ const topics = [
   ],
   "answerLine": "SW는 비가시·복잡·순응·변경의 본질적 어려움을 가지므로 프로세스·방법론·도구의 공학으로 다루며, AI 시대에도 본질적 어려움은 남아 명세·아키텍처·관찰가능성이 좋은 SW의 조건이 된다.",
   "keywords": [
+   "SW 4대 특성(비가시성·복잡성·변경성·순응성)",
    "No Silver Bullet",
+   "프로세스·방법론·도구",
+   "품질·생산성",
    "ISO/IEC 25010",
-   "MSA",
-   "SAGA",
-   "EDA"
+   "유지보수성·신뢰성"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -55215,11 +55305,13 @@ const topics = [
   ],
   "answerLine": "UI/UX 설계는 페르소나·여정지도로 사용자를 이해하고 IA·와이어프레임·프로토타입으로 구조화한 뒤, 전문가 휴리스틱 평가(신속·저비용)와 실사용자 사용성 테스트(정량 실증)를 함께 적용해 검증한다.",
   "keywords": [
+   "UI/UX 설계 절차",
    "페르소나",
-   "CJM",
-   "카드소팅",
-   "Think-Aloud",
-   "Generative UI"
+   "CJM(고객여정지도)",
+   "와이어프레임·프로토타입",
+   "휴리스틱 평가(닐슨)",
+   "사용성 테스트",
+   "Think-Aloud"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -55314,10 +55406,13 @@ const topics = [
   ],
   "answerLine": "무중단 배포는 롤링·블루그린·카나리·섀도를 배포 목적(비용·롤백 속도·위험)에 따라 선택하고, DB 스키마는 Expand and Contract로, 보안은 DevSecOps 파이프라인 게이트로 함께 해결해야 완성된다.",
   "keywords": [
-   "Progressive Delivery",
+   "롤링 배포",
+   "블루-그린 배포",
+   "카나리 배포",
+   "섀도 배포",
    "Feature Toggle",
-   "CALMS",
-   "SAST/DAST/IAST/RASP"
+   "Progressive Delivery",
+   "롤백"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -55407,11 +55502,13 @@ const topics = [
   ],
   "answerLine": "형상관리는 식별→통제(CCB)→감사→기록 4절차로 기준선을 관리하며, AI 서비스에서는 코드에 더해 데이터·모델 가중치·프롬프트를 한 세트로 버전 관리해야 재현성이 보장된다.",
   "keywords": [
-   "CCB",
-   "CR",
+   "형상식별",
+   "형상통제(CCB)",
+   "형상감사",
+   "형상기록",
+   "기능·분배·설계·제품 기준선",
    "GitOps",
-   "DVC",
-   "Model Registry"
+   "DVC·Model Registry"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -55497,11 +55594,13 @@ const topics = [
   ],
   "answerLine": "테스트는 7대 원리로 자원 배분의 한계를 인정하고, 명세·구조·경험 기반 기법을 단계(단위→통합→시스템→인수)에 맞춰 조합하며, 자동화는 테스트 피라미드와 Flaky 관리, AI는 메타모픽 테스트로 오라클 부재를 보완한다.",
   "keywords": [
-   "MC/DC",
-   "Stub/Driver",
-   "Pact",
-   "Chaos",
-   "Metamorphic"
+   "테스트 7대 원리",
+   "명세 기반(동등분할·경계값)",
+   "구조 기반(구문·결정·MC/DC)",
+   "경험 기반(탐색적)",
+   "테스트 자동화",
+   "테스트 피라미드",
+   "Stub/Driver"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -55608,8 +55707,11 @@ const topics = [
   ],
   "answerLine": "SOAP은 XML Envelope와 WS-Security로 강한 계약·트랜잭션을 보장하는 프로토콜이고, REST는 URI·메서드·표현으로 무상태 통신을 하는 아키텍처 스타일로 경량·확장에 강하며, 현업은 공개 API는 REST, 내부 통신은 gRPC로 혼용한다.",
   "keywords": [
-   "WSDL",
-   "UDDI",
+   "SOAP(XML·WSDL·UDDI)",
+   "WS-Security",
+   "REST(자원·HTTP 메서드)",
+   "Stateless",
+   "Uniform Interface",
    "HATEOAS",
    "리차드슨 성숙도"
   ],
@@ -55714,11 +55816,13 @@ const topics = [
   ],
   "answerLine": "오픈소스 AI는 코드·데이터·가중치를 모두 공개해 재현·감사가 가능하고, 오픈웨이트는 가중치만 공개해 파인튜닝·온프레미스는 되지만 데이터 재현이 불가하며 라이선스 제약이 있으므로 소버린 AI 구축 시 투트랙으로 판단해야 한다.",
   "keywords": [
-   "OSAID",
-   "오픈워싱",
-   "소버린 AI",
-   "라이선스",
-   "From Scratch"
+   "오픈소스 AI(OSAID)",
+   "오픈웨이트",
+   "가중치 공개",
+   "학습데이터·코드 공개 여부",
+   "재현성",
+   "라이선스 제약",
+   "오픈워싱"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -55817,11 +55921,13 @@ const topics = [
   ],
   "answerLine": "AI 데이터센터는 연산(GPU/HBM/CXL)·무손실 네트워크(InfiniBand/RoCEv2)·스토리지(NVMe-oF)·액침냉각·전력 4계층으로 설계하고, DCIM·SDDC로 PUE와 자원을 통합 관제해 꼬리 지연과 전력 병목을 제거한다.",
   "keywords": [
-   "RDMA",
-   "GPUDirect",
+   "GPU·HBM",
+   "RDMA(InfiniBand/RoCEv2)",
+   "GPUDirect Storage",
+   "Spine-Leaf",
+   "액침냉각·D2C 수냉",
    "PUE",
-   "액침냉각",
-   "Spine-Leaf"
+   "AI 팩토리"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -55913,8 +56019,11 @@ const topics = [
   "keywords": [
    "FaaS",
    "BaaS",
-   "Provisioned Concurrency",
-   "Wasm"
+   "이벤트 기반",
+   "자동 확장(Scale to Zero)",
+   "종량제 과금",
+   "콜드 스타트",
+   "Provisioned Concurrency"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -56008,10 +56117,12 @@ const topics = [
   ],
   "answerLine": "AI 네이티브 개발 플랫폼은 SDD·IDP·가드레일 3축 위에서 요구분석부터 배포까지 에이전트가 수행하고, 복잡 과업은 MAS로 역할을 분담하되 HITL·최소권한·종료조건으로 통제하는 체계다.",
   "keywords": [
-   "SDD",
-   "IDP",
+   "SDD(스펙 주도 개발)",
+   "IDP(골든 패스)",
+   "AI 코딩 에이전트",
    "MCP",
    "A2A",
+   "가드레일",
    "HITL"
   ],
   "detailNote": [],
@@ -56102,10 +56213,13 @@ const topics = [
   ],
   "answerLine": "멀티 클라우드는 종속 방지·재해복구·Best-of-Breed를 위해 2개 이상 CSP를 쓰는 전략으로, CMP·K8s·IaC로 이식성과 통합관제를 확보하고, 지오패트리에이션·데이터 주권 규제에 대응해 자국 클라우드와 조합한다.",
   "keywords": [
-   "데이터 주권",
-   "소버린 클라우드",
-   "HYOK",
-   "IDS-RAM"
+   "둘 이상 CSP",
+   "벤더 종속 회피",
+   "CMP",
+   "K8s·IaC 이식성",
+   "FinOps",
+   "하이브리드 클라우드와 비교",
+   "데이터 주권"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -56208,10 +56322,12 @@ const topics = [
   "answerLine": "엣지 컴퓨팅은 MEC·경량 K8s·모델 경량화·마이크로 데이터센터를 데이터 근접지에 배치해 초저지연·대역폭 절감·프라이버시를 얻고, 대규모 학습만 클라우드가 담당하는 3계층 구조로 완성된다.",
   "keywords": [
    "MEC",
-   "K3s",
-   "NPU",
+   "5G URLLC",
+   "K3s(경량 오케스트레이션)",
+   "경량 AI(NPU)",
+   "마이크로 데이터센터",
    "연합학습",
-   "Prefabricated"
+   "포그 컴퓨팅"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -56301,9 +56417,11 @@ const topics = [
   ],
   "answerLine": "SDM은 제어 로직을 하드웨어에서 떼어내 가상화된 엣지에서 컨테이너로 배포함으로써, 공정 변경을 설비 재배치 없이 소프트웨어와 디지털 트윈 시뮬레이션만으로 처리하는 재구성형 제조 체계다.",
   "keywords": [
+   "SW 정의 제조",
    "Virtual PLC",
    "IEC 61499",
    "OPC-UA",
+   "디지털 트윈",
    "IDMZ",
    "IEC 62443"
   ],
@@ -56391,11 +56509,13 @@ const topics = [
   ],
   "answerLine": "APIM은 API Gateway(실행평면)에 개발자 포털과 수명주기·과금·분석(관리평면)을 더한 플랫폼으로, 인증·유량제한·버전관리를 중앙화하고 최근에는 AI Gateway로 LLM 호출 통제까지 확장한다.",
   "keywords": [
-   "OpenAPI",
-   "BOLA",
+   "API Gateway",
+   "개발자 포털",
+   "API 매니저(관리 콘솔)",
+   "분석·모니터링",
    "Rate Limiting",
-   "AI Gateway",
-   "JWT"
+   "OpenAPI",
+   "AI Gateway"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -56493,10 +56613,13 @@ const topics = [
   ],
   "answerLine": "온톨로지는 클래스·인스턴스·속성·관계·공리로 도메인 지식을 형식화해 LLM의 환각을 막는 문맥 기반이 되며, RDF→RDFS→OWL→SPARQL 스택과 지식그래프·GraphRAG로 구현된다.",
   "keywords": [
-   "트리플",
-   "시맨틱",
+   "클래스·인스턴스",
+   "관계·속성·공리",
+   "RDF 트리플",
+   "OWL",
+   "지식그래프",
    "GraphRAG",
-   "디지털 트윈"
+   "시맨틱"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -56582,9 +56705,13 @@ const topics = [
   ],
   "answerLine": "안면인식 결제는 검출→특징추출→라이브니스(PAD)→매칭→토큰화 승인으로 구성되며, 생체정보는 변경 불가하므로 원본 대신 비가역 특징벡터만 분할 암호화해 저장하고 IR·3D 카메라와 AI PAD로 딥페이크·마스크 공격을 차단한다.",
   "keywords": [
-   "FAR/FRR/EER",
+   "3D 얼굴인식",
+   "FAR / FRR / EER",
+   "라이브니스 탐지",
    "Cancelable Biometrics",
-   "Liveness"
+   "생체정보 암호화",
+   "비접촉 결제",
+   "프라이버시"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -56689,11 +56816,12 @@ const topics = [
   "answerLine": "ADAS와 ADS를 가르는 기준은 성능이 아니라 ODD 내 동적 운전 과업(DDT)의 수행 주체와 사고 책임으로, Lv2까지는 운전자가 환경을 감시하고 Lv3부터 시스템이 감시하되 TOR·MRC 같은 전환·안전 개념이 필요하다.",
   "keywords": [
    "SAE J3016",
+   "ADAS(Lv 1~2)",
+   "ADS(Lv 3~5)",
+   "DDT·OEDR",
    "ODD",
-   "DDT",
-   "TOR",
-   "MRC",
-   "DMS"
+   "TOR(제어권 전환)",
+   "MRC"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -56779,11 +56907,13 @@ const topics = [
   ],
   "answerLine": "ISO 26262는 HARA로 심각도·노출도·통제가능성을 조합해 ASIL A~D를 산정하고, V-모델로 개념부터 SW(MC/DC)·반도체까지 안전 활동을 요구하며, 고장이 아닌 성능 한계는 SOTIF(ISO 21448)로 보완한다.",
   "keywords": [
+   "ISO 26262",
    "HARA",
-   "PFD/PFH",
+   "S·E·C",
+   "ASIL A~D·QM",
+   "V-모델 안전 생명주기",
    "SOTIF",
-   "ISO/SAE 21434",
-   "MC/DC"
+   "ISO/SAE 21434"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -56878,10 +57008,13 @@ const topics = [
   ],
   "answerLine": "VM은 하이퍼바이저 위 Guest OS로 강한 격리를, 컨테이너는 커널 공유(Namespace·cgroups·UnionFS)로 경량·고속을 얻고, 쿠버네티스가 Pod 단위로 오케스트레이션하며 HPA(Pod 수)·VPA(자원)·CA(노드)로 3차원 확장한다.",
   "keywords": [
-   "Hypervisor",
-   "HPA/VPA/CA",
-   "DaaS",
-   "Firecracker"
+   "하이퍼바이저(Type 1/2)",
+   "VM(게스트 OS)",
+   "컨테이너(커널 공유)",
+   "Namespace·cgroups",
+   "쿠버네티스",
+   "HPA",
+   "VPA·CA"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -56971,11 +57104,13 @@ const topics = [
   ],
   "answerLine": "AI 시대 노동시장은 엔트리급 과업 대체와 직무 재정의로 양극화되므로, AI 리터러시·비판적 검증·도메인 통찰을 기본 역량으로 삼고 Re-skilling·Up-skilling과 CoE·HITL로 주니어 클리프를 막는 육성 체계를 갖춰야 한다.",
   "keywords": [
+   "엔트리급 일자리 감소",
    "Job Redesign",
-   "Junior Cliff",
-   "CoE",
+   "AI 리터러시",
+   "비판적 검증",
    "HITL",
-   "AX"
+   "AI CoE",
+   "리스킬링·업스킬링"
   ],
   "note": "**DS 원문에 노동시장 카드가 없어** 모의고사 카드로 작성하고, DS #4(DX)를 배경(④)으로 결합함. 직무별 통계·임금 데이터는 원문에 없음",
   "detailNote": [],
@@ -57073,12 +57208,13 @@ const topics = [
   ],
   "answerLine": "마이크로 그리드는 재생에너지·ESS·EMS를 PCC/STS로 계통과 연계하다 정전 시 독립운전으로 전환하는 자립 전력망이고, AMI는 양방향 검침으로 수요반응을 가능하게 하며, 인터미턴트 컴퓨팅은 체크포인팅으로 무배터리 IoT의 전원 단절을 견딘다.",
   "keywords": [
-   "ESS/EMS",
-   "PCC",
-   "Island Mode",
-   "DR",
-   "FRAM",
-   "TinyML"
+   "분산전원·ESS",
+   "EMS",
+   "PCC·Island Mode",
+   "AMI(양방향 검침)",
+   "수요반응(DR)",
+   "인터미턴트 컴퓨팅",
+   "에너지 하베스팅"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -57177,11 +57313,13 @@ const topics = [
   ],
   "answerLine": "클라우드 네이티브는 MSA·컨테이너·CI/CD·DevOps 4대 기둥과 12-Factor로 클라우드의 탄력성을 실현하는 방식이며, Lift & Shift를 넘어 성숙도 Lv0~5로 단계화하고 IaC·GitOps로 자동화하며 N2SF 같은 보안체계와 함께 간다.",
   "keywords": [
-   "12-Factor",
+   "MSA",
+   "Container",
+   "CI/CD",
+   "DevOps",
    "IaC",
-   "멱등성",
-   "N2SF",
-   "CDS"
+   "12-Factor",
+   "클라우드 네이티브 성숙도"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -57276,10 +57414,12 @@ const topics = [
   ],
   "answerLine": "CBDC는 중앙은행 발행·시중은행 유통의 2계층 구조로 설계해 뱅크런은 보유한도·무이자로, 프라이버시는 ZKP로, 오프라인은 SE 보안칩으로 해결하며, 스테이블코인과는 대체가 아니라 무위험 결제 기준점과 민간 결제수단의 공존 관계다.",
   "keywords": [
+   "중앙은행 디지털화폐",
+   "단층형·이층형",
    "DLT",
-   "ZKP",
-   "Holding Limit",
-   "PoR",
+   "프라이버시(ZKP)",
+   "보유 한도",
+   "스테이블코인 비교",
    "예금 토큰"
   ],
   "detailNote": [],
@@ -57374,11 +57514,13 @@ const topics = [
   ],
   "answerLine": "디지털 트윈은 IoT·3D·물리모델·Digital Thread 4요소로 물리 공장을 실시간 동기화해 모사→관제→모의→연합→자율로 성숙하며, 도입에는 AAS·ISO 23247 표준화, 5G/TSN, IEC 62443 OT 보안이 선행되어야 한다.",
   "keywords": [
+   "데이터·모델·연동·제어",
    "OPC-UA",
-   "AAS",
-   "PdM",
-   "Sim-to-Real",
-   "Digital Thread"
+   "AAS(자산관리쉘)",
+   "실시간 동기화",
+   "예지보전(PdM)",
+   "What-if 시뮬레이션",
+   "표준화·보안"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -57468,11 +57610,13 @@ const topics = [
   ],
   "answerLine": "의사결정나무는 엔트로피·지니 불순도의 정보이득이 최대인 변수로 분기해 규칙을 만들고, 과적합은 사전·사후 가지치기와 랜덤포레스트·부스팅 앙상블로 억제하는 화이트박스 모델이다.",
   "keywords": [
-   "Information Gain",
-   "Pruning",
-   "Bagging",
-   "Boosting",
-   "SVM 커널"
+   "Root·Node·Leaf",
+   "정보이득(ID3·C4.5)",
+   "지니계수(CART)",
+   "카이제곱(CHAID)",
+   "가지치기",
+   "Bagging·Boosting",
+   "해석 용이성"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -57575,11 +57719,13 @@ const topics = [
   ],
   "answerLine": "클라우드 AI는 성능·확장, 온디바이스 AI는 초저지연·프라이버시가 강점이므로 양자화·가지치기·지식증류로 단말 모델을 경량화하고, 작업 난이도에 따라 라우팅하는 하이브리드 AI가 현실적 해법이다.",
   "keywords": [
-   "NPU",
+   "클라우드 AI(GPU 클러스터·MaaS)",
+   "온디바이스 AI(NPU)",
    "sLLM",
-   "MaaS",
-   "vLLM",
-   "VLA"
+   "양자화·지식증류",
+   "지연·프라이버시",
+   "하이브리드 AI",
+   "비용"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -57668,10 +57814,12 @@ const topics = [
   ],
   "answerLine": "등분산성은 잔차 산점도가 깔때기 모양이면 이분산으로 보고 변수변환·WLS·강건 표준오차로 대응하고, 다중공선성은 VIF≥10이면 변수 제거·PCA·Ridge/Lasso 정규화로 해결한다.",
   "keywords": [
-   "OLS",
-   "BLUE",
-   "VIF",
+   "OLS·BLUE",
+   "등분산성",
+   "이분산성 검정(Breusch-Pagan)",
    "WLS",
+   "다중공선성",
+   "VIF ≥ 10",
    "Ridge/Lasso"
   ],
   "detailNote": [],
@@ -57762,10 +57910,12 @@ const topics = [
   ],
   "answerLine": "ANN은 HNSW(속도·재현율, 메모리 큼)·IVF(클러스터 분할)·PQ(양자화 압축)를 데이터 규모와 메모리 예산에 맞춰 조합해, RAG의 수억 벡터 검색을 수 ms로 처리하는 근사 검색 기법이다.",
   "keywords": [
-   "Recall@K",
-   "QPS",
+   "Exact KNN vs ANN",
+   "HNSW",
    "IVF-PQ",
    "DiskANN",
+   "Recall@K",
+   "QPS",
    "차원의 저주"
   ],
   "note": "**AI 원문에 ANN 검색 카드가 없어**(유사 명칭의 ANN은 인공신경망) 모의고사 카드로 작성하고, 임베딩(워드임베딩)·차원 축소 카드를 ③④에 결합함",
@@ -57857,10 +58007,12 @@ const topics = [
   "answerLine": "AI 영향평가는 고영향 AI에 대해 편향·설명가능성·안전·기본권 영향을 사전 진단하고 완화조치를 이행·재평가하는 제도로, AI 기본법·EU AI Act(FRIA)·ISO 42005를 근거로 PIA와 통합 운영하는 것이 효율적이다.",
   "keywords": [
    "고영향 AI",
-   "FRIA",
-   "ISO 42005",
-   "HITL",
-   "AI 워싱"
+   "AI 기본법",
+   "편향·차별",
+   "설명가능성",
+   "안전·보안",
+   "ISO/IEC 42005",
+   "FRIA"
   ],
   "note": "AI 원문에는 영향평가 단독 카드가 없어 모의고사 카드로 작성하고, AI 윤리·기본법·거버넌스·리터러시·워싱·프론티어 AI 카드를 ④⑤에 결합함",
   "detailNote": [],
@@ -57954,11 +58106,13 @@ const topics = [
   ],
   "answerLine": "노이즈는 측정 오류로 반드시 제거·평활화하지만, 아웃라이어는 사기·고장 같은 신호일 수 있어 원인을 확인해 보존·분리하고 이상탐지 모델로 활용하는 것이 정답이다.",
   "keywords": [
+   "아웃라이어(정보 가치 있음)",
+   "노이즈(무작위 오류)",
    "IQR",
+   "Z-Score",
    "LOF",
    "Isolation Forest",
-   "RobustScaler",
-   "Cleanlab"
+   "평활화·필터링"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -58048,10 +58202,12 @@ const topics = [
   ],
   "answerLine": "파인튜닝은 도메인 어조·추론 방식·출력 형식을 모델에 내재화하는 작업이며, 비용과 망각을 줄이려면 원본을 동결하고 LoRA(ΔW=B·A)·QLoRA로 0.1%만 학습하는 PEFT를 쓰고, 실무 표준은 PEFT+DPO+RAG 결합이다.",
   "keywords": [
+   "Full Fine-tuning",
+   "PEFT",
    "LoRA",
    "QLoRA",
-   "DAPT",
    "Catastrophic Forgetting",
+   "파라미터 vs 하이퍼파라미터",
    "HPO"
   ],
   "detailNote": [],
@@ -58147,8 +58303,12 @@ const topics = [
   ],
   "answerLine": "Hold-out은 Train·Validation·Test 3분할로 빠르게 일반화를 추정하지만 분할 편향이 있어, 소규모·불균형 데이터는 Stratified K-Fold, 시계열은 전진 분할로 보완하고 전처리는 반드시 분할 후 Train에만 fit해 누수를 막는다.",
   "keywords": [
-   "Data Leakage",
+   "Hold-out(Train/Val/Test)",
    "K-Fold",
+   "Stratified K-Fold",
+   "LOOCV",
+   "일반화 성능",
+   "Data Leakage",
    "Early Stopping"
   ],
   "note": "**AI 원문에 Hold-out 단독 카드가 없어** K-fold 카드(홀드아웃의 한계 설명 포함)와 모의고사 카드로 작성함",
@@ -58235,10 +58395,13 @@ const topics = [
   ],
   "answerLine": "가드레일은 입력(인젝션·PII)·추론(도구 권한)·출력(환각·유해성)·운영(로깅·폴백) 4계층으로 구성하고, 지연을 줄이려면 경량 분류기와 규칙 엔진을 앞단에 두는 다계층 경량 아키텍처로 설계한다.",
   "keywords": [
-   "Input/Output Rail",
+   "Input Rail",
+   "Output Rail",
    "PII 마스킹",
-   "Groundedness",
-   "Fallback"
+   "프롬프트 인젝션 차단",
+   "Groundedness 검증",
+   "Fallback",
+   "운영 모니터링"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -58333,11 +58496,13 @@ const topics = [
   ],
   "answerLine": "데이터 공격(Poisoning·Evasion)은 무결성을, 모델 공격(Extraction·Inversion·MIA)은 기밀성을 노리므로, 학습 단계는 데이터 검증·백도어 스캔, 추론 단계는 적대적 학습·쿼리 제한·차분프라이버시로 단계별 방어한다.",
   "keywords": [
-   "FGSM",
-   "PGD",
+   "데이터 공격(Poisoning·Backdoor)",
+   "Evasion(적대적 예제)",
+   "Model Extraction",
+   "Model Inversion·MIA",
+   "적대적 학습",
    "DP-SGD",
-   "MIA",
-   "Backdoor"
+   "FGSM·PGD"
   ],
   "note": "AI 원문 카드(#24 적대적공격)에 Extraction·Inversion·MIA가 포함되어 있고, 데이터/모델 공격 구분은 모의고사 카드로 보강함",
   "detailNote": [],
@@ -58432,9 +58597,11 @@ const topics = [
   ],
   "answerLine": "혼동행렬은 TP·TN·FP·FN으로 정밀도(FP 최소)·재현율(FN 최소)·F1을 도출하며, 불균형 데이터에서는 정확도 대신 F1·PR-AUC를 쓰고 도메인별 오류 비용에 따라 임계값을 조정한다.",
   "keywords": [
-   "Precision",
-   "Recall",
-   "F1",
+   "TP·FP·FN·TN",
+   "정확도",
+   "정밀도(Precision)",
+   "재현율(Recall)",
+   "F1-Score",
    "ROC-AUC",
    "임계값"
   ],
@@ -58535,9 +58702,13 @@ const topics = [
   ],
   "answerLine": "군집화는 거리 기반 K-Means(빠르지만 K·초기값·구형 가정)와 밀도 기반 DBSCAN(K 불필요·임의 형상·노이즈 분리)을 데이터 형상에 따라 선택하고, 실루엣 계수로 타당성을 검증한다.",
   "keywords": [
+   "K-Means",
    "K-Means++",
-   "HDBSCAN",
-   "Silhouette"
+   "DBSCAN",
+   "계층적 군집",
+   "실루엣 계수",
+   "엘보우 기법",
+   "HDBSCAN"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -58627,9 +58798,13 @@ const topics = [
   ],
   "answerLine": "정서 AI는 표정·음성·언어·생체신호를 융합해 Valence-Arousal로 감정을 추정하고 공감 반응을 생성하지만, 외면과 내면의 불일치·문화 편향, 그리고 EU AI Act가 직장·교육기관의 감정 추론 AI를 금지한다는 규제 제약을 함께 써야 한다.",
   "keywords": [
-   "FACS",
-   "HRV",
-   "EU AI Act 금지 영역"
+   "멀티모달 감정인식",
+   "FACS(표정)",
+   "음성·언어 분석",
+   "생체신호(HRV·EEG)",
+   "범주형 vs 차원형(V-A)",
+   "EU AI Act 금지 영역",
+   "프라이버시"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -58732,10 +58907,13 @@ const topics = [
   ],
   "answerLine": "파인튜닝은 모델의 습관을, RAG는 사실 근거를 담당하므로 둘을 결합하고, 정렬은 RLHF(SFT→RM→PPO, 또는 DPO)로, 검색 노이즈 대응은 방해 문서를 섞어 인용을 학습하는 RAFT로 해결한다.",
   "keywords": [
+   "파인튜닝(내재화)",
+   "RAG(외부 검색)",
+   "환각 감소",
+   "RLHF(SFT·RM·PPO)",
    "DPO",
-   "LoRA",
-   "ReAct",
-   "MoE"
+   "RAFT(Distractor 문서)",
+   "비용·최신성"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -58830,11 +59008,13 @@ const topics = [
   ],
   "answerLine": "LLMOps는 MLOps의 자동화 골격에 프롬프트 레지스트리·RAG 인덱스·PEFT 어댑터·가드레일을 더하고, 정답이 없는 출력은 RAGAS·LLM-as-a-Judge로 평가해 CI/CD 게이트에 넣는 운영 체계다.",
   "keywords": [
-   "RAGAS",
-   "LLM-as-a-Judge",
+   "MLOps(CI/CD/CT)",
+   "LLMOps",
    "Prompt Registry",
-   "vLLM",
-   "Langfuse"
+   "RAG 파이프라인",
+   "RAGAS·LLM-as-a-Judge",
+   "가드레일",
+   "토큰 비용"
   ],
   "note": "**AI 원문에 MLOps·LLMOps 카드가 없어** 모의고사 카드 2장으로 작성함. 공공부문 고려사항의 법·제도 조문은 원문에 없음",
   "detailNote": [],
@@ -58919,11 +59099,13 @@ const topics = [
   ],
   "answerLine": "LLM 보안은 프롬프트 인젝션(특히 간접)을 최상위 위협으로 보고 데이터(RBAC·비식별)·모델(서명·AI-BOM)·애플리케이션(가드레일·최소권한·HITL) 3계층으로 방어하며, MCP·SBOM 같은 공급망과 에이전트 권한을 별도 통제해야 한다.",
   "keywords": [
-   "Indirect Prompt Injection",
+   "LLM01 프롬프트 인젝션",
+   "LLM02 민감정보 노출",
+   "공급망 취약점",
    "Excessive Agency",
-   "Spotlighting",
-   "AI-BOM",
-   "Purple Teaming"
+   "시스템 프롬프트 유출",
+   "AI 레드티밍",
+   "AI-BOM"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -59023,11 +59205,13 @@ const topics = [
   ],
   "answerLine": "폰노이만의 메모리 월은 HBM→PIM→뉴로모픽 순으로 극복하며, 뉴로모픽은 뉴런·시냅스를 크로스바로 통합하고 임계치 초과 시에만 스파이크를 발화하는 SNN으로 수 mW급 초저전력 엣지 AI를 가능하게 한다.",
   "keywords": [
+   "폰노이만 병목",
    "Memory Wall",
    "PIM",
+   "뉴로모픽",
    "SNN",
    "멤리스터",
-   "Loihi"
+   "저전력"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -59117,10 +59301,13 @@ const topics = [
   ],
   "answerLine": "생성형 AI 데이터 품질은 계획(저작권·개인정보)→구축(정제·합성·라벨링)→운영(편향·드리프트) 전 주기로 관리하고, 사실 부합성·다양성·무해성·적법성을 지표로 삼아 모델 중심과 데이터 중심 접근을 융합한다.",
   "keywords": [
+   "생성형 AI 데이터 품질",
+   "품질지표(v2.0)",
    "Data-Centric AI",
-   "Synthetic Data",
+   "합성데이터",
+   "저작권·편향 검수",
    "Cleanlab",
-   "SISA"
+   "데이터 라벨링"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -59210,11 +59397,13 @@ const topics = [
   ],
   "answerLine": "RAG는 청킹·임베딩·하이브리드 검색·리랭킹 파이프라인으로 근거를 주입하는 기술이며, Advanced(검색 전·중·후 최적화)→Modular(모듈 조합)→Agentic(계획·다중 도구·자기검증)으로 진화하고 전역·다중 홉 질의는 GraphRAG로 보완한다.",
   "keywords": [
-   "HyDE",
-   "RRF",
+   "RAG(검색+생성)",
+   "Pre-Retrieval(쿼리 재작성·HyDE)",
+   "Hybrid Search",
    "Reranker",
-   "CRAG",
-   "Self-RAG"
+   "Modular RAG",
+   "Agentic RAG",
+   "Self-RAG·CRAG"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -59302,10 +59491,13 @@ const topics = [
   ],
   "answerLine": "공격 표면 관리는 노출 자산·인터페이스·권한을 식별해 축소하는 활동이며, 가용성 측면의 대표 위협인 DDoS(봇넷 직접 폭주)와 DRDoS(IP 스푸핑+반사·증폭)를 분류해 클린존·SYN Cookie·BCP 38로 계층 방어한다.",
   "keywords": [
-   "Scrubbing",
+   "공격 표면",
+   "디지털·물리·사회공학",
+   "외부 노출 자산(EASM)",
+   "DDoS·DRDoS",
    "SYN Cookie",
    "BCP 38",
-   "RRL"
+   "공격 표면 축소"
   ],
   "note": "보안 원문에 '공격 표면' 단독 카드가 없어, 노출 지점과 직접 연결되는 DDoS·DRDoS 카드로 작성함. ASM(공격 표면 관리) 도구·지표는 원문에 없어 서브노트 대조 필요",
   "detailNote": [],
@@ -59400,10 +59592,13 @@ const topics = [
   ],
   "answerLine": "접근제어는 식별→인증→인가→책임추적성 절차로 운영하고, DAC·MAC·RBAC·ABAC 중 환경에 맞는 정책을 골라 최소권한·직무분리(SoD)를 지키며, 제로트러스트에서는 실시간 속성 기반 ABAC와 PDP/PEP 집행이 표준이다.",
   "keywords": [
-   "최소권한",
-   "SoD",
-   "PDP/PEP",
-   "XACML"
+   "식별·인증·인가·감사",
+   "DAC",
+   "MAC(Bell-LaPadula)",
+   "RBAC",
+   "ABAC",
+   "최소권한·직무분리",
+   "PDP/PEP"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -59493,12 +59688,13 @@ const topics = [
   ],
   "answerLine": "PET는 데이터 변형(가명·k-익명성·차분 프라이버시·합성데이터), 암호 연산(동형암호·SMPC·ZKP), 분산(연합학습·TEE) 3계층으로 분류되며, 단일 기법의 한계는 DP+FL 같은 복합 결합으로 보완한다.",
   "keywords": [
-   "k-익명성",
-   "DP",
-   "HE",
-   "FL",
+   "변형 기술(가명·익명·k-익명성)",
+   "차분 프라이버시",
+   "동형암호(HE)",
    "SMPC",
-   "CDR"
+   "연합학습(FL)",
+   "합성데이터",
+   "TEE"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -59588,9 +59784,12 @@ const topics = [
   ],
   "answerLine": "NHI는 기계 신원으로 인간 계정의 수십 배로 늘었지만 MFA·퇴사 처리가 없어 방치되므로, 시크릿 볼트와 OIDC·SPIFFE 기반 단기 토큰·자동 회전으로 Secretless 아키텍처를 구축하고 최소권한을 강제해야 한다.",
   "keywords": [
-   "Vault",
-   "SPIFFE/SPIRE",
+   "Non-Human Identity",
+   "서비스 계정·API 키",
+   "시크릿 관리(Vault)",
+   "단기 토큰·자동 회전",
    "Workload Identity",
+   "SPIFFE/SPIRE",
    "OWASP NHI Top 10"
   ],
   "note": "**보안 원문에 NHI 카드가 없어** 모의고사 카드로 작성함",
@@ -59682,8 +59881,12 @@ const topics = [
   "answerLine": "PIA는 5만·50만·100만 명 기준의 공공 개인정보 파일에 대해 설계 완료 전에 수행해 개선계획을 설계에 반영하고 개통 전 이행점검까지 해야 실효성이 있으며, AI 도입 시에는 AI 영향평가와 통합 운영한다.",
   "keywords": [
    "개인정보보호법 제33조",
+   "대상 기준(5만·50만·100만)",
+   "설계 완료 전 수행",
+   "PIA 기관",
+   "개선계획·이행점검",
    "PbD",
-   "이행점검"
+   "AI 영향평가 연계"
   ],
   "note": "**보안 원문에 PIA 카드가 없어** 모의고사 카드로 작성함",
   "detailNote": [],
@@ -59782,11 +59985,13 @@ const topics = [
   ],
   "answerLine": "변조는 정상 데이터를 바꿔 무결성을, 위조는 정상 송신자로 가장해 인증성을 깨므로, 각각 해시·전자서명과 인증서·DNSSEC·DAI·출발지 필터링으로 대응하고 전 구간 암호화로 스니핑까지 함께 막는다.",
   "keywords": [
+   "변조(무결성 침해)",
+   "위조(인증성 침해)",
    "MITM",
-   "DAI",
-   "BCP 38",
-   "DNSSEC",
-   "무결성/인증성"
+   "ARP·IP·DNS 스푸핑",
+   "해시·HMAC",
+   "전자서명(PKI)",
+   "DNSSEC"
   ],
   "note": "보안 원문에 변조·위조 단독 카드가 없어 스니핑·스푸핑 카드(무결성/인증성 침해 매핑)로 작성함. 변조·위조의 공격 유형 분류(전송 중·저장 중)는 서브노트 대조 필요",
   "detailNote": [],
@@ -59880,11 +60085,13 @@ const topics = [
   ],
   "answerLine": "Security for AI는 AI 시스템을 공격에서 지키는 것이고 Security by AI는 AI로 방어를 자동화하는 것으로, Attack by AI에 대응하려면 두 방향을 결합한 양방향 AI 보안 거버넌스가 필요하다.",
   "keywords": [
+   "Security for AI",
+   "Security by AI",
+   "AI 모델·데이터 보호",
    "AI 가드레일",
-   "UEBA",
-   "XDR",
-   "AI-BOM",
-   "자율 SOC"
+   "AI-SOC",
+   "UEBA·XDR",
+   "Attack by AI"
   ],
   "note": "**보안 원문에 해당 카드가 없어** 모의고사 카드로 작성함",
   "detailNote": [],
@@ -59966,11 +60173,13 @@ const topics = [
   ],
   "answerLine": "HNDL은 지금 수집한 암호문을 미래 양자컴퓨터로 푸는 공격으로, 모스카 부등식상 기밀 유지 기간과 전환 기간의 합이 Q-Day보다 길면 이미 위험하므로, 하이브리드 PQC 키교환과 CBOM 기반 암호 민첩성을 지금 도입해야 한다.",
   "keywords": [
-   "Shor",
-   "ML-KEM",
+   "Harvest Now Decrypt Later",
+   "Shor 알고리즘",
+   "RSA·ECC 무력화",
+   "PQC(ML-KEM)",
+   "QKD",
    "CBOM",
-   "Crypto-Agility",
-   "Q-Day"
+   "Crypto-Agility"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -60070,9 +60279,12 @@ const topics = [
   ],
   "answerLine": "CTEM은 공격자 관점에서 노출 자산을 상시 식별·우선순위화·침투 검증·조치하는 순환 체계로, WAF·IPS·SIEM·SOAR를 통합 관제하고 APT의 횡적이동은 마이크로세그멘테이션과 EDR로 차단한다.",
   "keywords": [
+   "CTEM 5단계",
+   "범위 설정·발견",
+   "우선순위화",
+   "검증(BAS)",
+   "동원(Mobilization)",
    "EASM",
-   "UEBA",
-   "XDR",
    "MITRE ATT&CK"
   ],
   "note": "보안 원문에 CTEM 단독 카드가 없어, 노출 지점을 다루는 WAF·IDS·IPS·SIEM·SOAR·APT 카드로 작성함. CTEM 5단계(범위설정·발견·우선순위·검증·동원) 명칭은 원문에 없어 서브노트 대조 필요",
@@ -60159,10 +60371,13 @@ const topics = [
   ],
   "answerLine": "섀도우 AI는 통제 밖 생성형 AI 사용으로 기밀·PII가 유출되는 위협이므로, 무조건 차단하지 말고 DLP·PII 마스킹이 내장된 사내 AI 게이트웨이를 보급하고 CASB로 비인가 사용만 선별 통제하는 활성화 거버넌스가 답이다.",
   "keywords": [
+   "비승인 AI 사용",
+   "기밀 유출",
+   "저작권·컴플라이언스",
    "CASB",
    "DLP",
-   "Enterprise AI Portal",
-   "프롬프트 유출"
+   "기업용 AI 포털",
+   "AI 사용 정책"
   ],
   "note": "**보안 원문에 해당 카드가 없어** 모의고사 카드로 작성함",
   "detailNote": [],
@@ -60252,8 +60467,12 @@ const topics = [
   ],
   "answerLine": "PbD는 사전예방·기본값 보호·설계 내재화 등 7원칙과 데이터(최소화·은닉·분리·집계)·프로세스(통지·통제·준수·입증) 8전략으로 개인정보보호를 설계에 내장하는 것으로, AI 시대에는 수집 최소화·차분 프라이버시·온디바이스 처리가 핵심이다.",
   "keywords": [
+   "PbD 7원칙",
+   "사전 예방",
+   "기본값 보호(Privacy as Default)",
+   "설계 내재화",
+   "전 생애주기 보호",
    "ISO/IEC 31700",
-   "Privacy as Default",
    "PIA 연계"
   ],
   "note": "**보안 원문에 PbD 카드가 없어** 모의고사 카드로 작성함",
@@ -60340,9 +60559,13 @@ const topics = [
   ],
   "answerLine": "N2SF는 획일적 물리 망분리를 폐지하고 데이터를 기밀·민감·공개 3등급으로 나눠 차등 통제하며, 등급 간 연계는 CDS, 접근은 제로트러스트로 검증해 공공의 클라우드·생성형 AI 활용을 허용하는 체계다.",
   "keywords": [
+   "망분리 개선",
+   "C·S·O 등급 분류",
+   "등급별 차등 통제",
    "다계층 보안(MLS)",
-   "망연계",
-   "공공 AX"
+   "CDS",
+   "제로 트러스트",
+   "공공 AX·클라우드"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -60432,10 +60655,13 @@ const topics = [
   ],
   "answerLine": "디지털 포렌식은 정당성·재현성·신속성·연계보관성·무결성 5원칙 아래 휘발성 순서로 수집하고 Write Blocker·해시로 무결성을 증명하며, SSD TRIM·파일리스 환경에서는 라이브 메모리·클라우드 로그 분석으로 대응한다.",
   "keywords": [
+   "증거 수집·보존",
    "Chain of Custody",
-   "RFC 3227",
-   "Timestomping",
-   "Volatility"
+   "Write Blocker",
+   "해시(SHA-256) 무결성",
+   "휘발성 순서(RFC 3227)",
+   "카빙",
+   "안티포렌식 대응"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -60525,9 +60751,13 @@ const topics = [
   ],
   "answerLine": "제로 트러스트는 PE·PA(PDP)가 신원·단말·맥락을 지속 평가하고 PEP가 리소스 단위로 집행하는 구조로, 레거시는 6대 요소별 성숙도 진단 후 ZTNA·리버스 프록시 PEP부터 단계 적용하고 VPN의 횡적이동 문제를 해소한다.",
   "keywords": [
-   "Never Trust Always Verify",
-   "마이크로세그멘테이션",
-   "SDP"
+   "Never Trust, Always Verify",
+   "PE·PA(PDP)",
+   "PEP",
+   "마이크로 세그멘테이션",
+   "지속 검증·MFA",
+   "SDP·ZTNA",
+   "NIST SP 800-207"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -60621,11 +60851,13 @@ const topics = [
   ],
   "answerLine": "크리덴셜 스터핑은 다수 계정에 1회씩 대입해 계정 잠금을 우회하므로 패스키·MFA와 행위 기반 탐지로 막고, 이미 침해될 수 있다는 전제에서 불변 백업과 마이크로세그멘테이션으로 회복탄력성을 확보한다.",
   "keywords": [
-   "FIDO2",
+   "크리덴셜 스터핑",
+   "무차별 대입(Brute Force)",
+   "비밀번호 재사용",
+   "MFA·FIDO2",
    "Assume Breach",
-   "WORM",
-   "IAB",
-   "Multi-Extortion"
+   "사이버 회복탄력성",
+   "불변 백업(WORM)"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -60711,10 +60943,13 @@ const topics = [
   ],
   "answerLine": "MCP는 표준화 이점의 대가로 툴 포이즈닝·러그 풀·과도한 권한이라는 공격 표면을 만들므로, 중앙 MCP 게이트웨이에서 스키마 고정·가드레일·감사로 통제하고 샌드박스 격리와 OAuth 2.1 최소권한·HITL 승인을 강제해야 한다.",
   "keywords": [
-   "Tool Poisoning",
-   "Rug Pull",
-   "Shadowing",
-   "HITL"
+   "MCP 구조(호스트·클라이언트·서버)",
+   "툴 포이즈닝",
+   "간접 프롬프트 인젝션",
+   "러그 풀(Rug Pull)",
+   "인증·권한 부재",
+   "최소 권한",
+   "HITL 승인"
   ],
   "note": "보안 원문에는 MCP 카드가 없어 모의고사 카드(AI 도메인 #49와 동일 원문)로 작성함",
   "detailNote": [],
@@ -60813,9 +61048,12 @@ const topics = [
   ],
   "answerLine": "식별은 신원 주장, 인증은 그 주장의 검증으로, 보안 요구사항은 다른 유형 2개 이상을 결합한 MFA와 재사용·피싱을 막는 패스키이며, 생체는 FAR·FRR·EER로 성능과 보안을 함께 평가한다.",
   "keywords": [
+   "식별(Identification)",
+   "인증(Authentication)",
+   "지식·소유·생체·행위",
    "MFA",
    "FIDO2/Passkey",
-   "FAR/FRR/EER",
+   "FAR / FRR / EER",
    "지속적 인증"
   ],
   "detailNote": [],
@@ -60911,9 +61149,12 @@ const topics = [
   ],
   "answerLine": "암호화는 혼돈·확산 원리로 COA→CCA까지 강해지는 공격에 대응하며, 대칭키는 속도·공개키는 키분배·부인방지를 담당하는 하이브리드로 쓰고, 양자 위협에는 쇼어가 깨는 공개키를 격자 기반 PQC로, 그로버에 대비해 대칭키 길이를 2배로 늘린다.",
   "keywords": [
-   "AES-GCM",
-   "Feistel/SPN",
-   "해시 3성질",
+   "혼돈과 확산",
+   "COA·KPA·CPA·CCA",
+   "대칭키(AES)",
+   "공개키(RSA·ECC)",
+   "하이브리드 암호",
+   "PQC",
    "Crypto-Agility"
   ],
   "detailNote": [],
@@ -61004,10 +61245,13 @@ const topics = [
   ],
   "answerLine": "ISMS-P는 ISMS 80개에 개인정보 처리단계 21개를 더한 101개 기준의 국가 인증으로, 소규모 기업에는 간편인증(40~44개)을 적용하고 2026~2027년에는 강화·표준·간편 3단계 차등과 현장 실증 심사·중대사고 시 인증 취소로 실효성을 높인다.",
   "keywords": [
+   "ISMS-P(관리체계+개인정보)",
+   "인증 기준 101개",
+   "ISMS 80개 비교",
+   "의무 대상",
    "간편인증",
-   "현장실증",
-   "EASM",
-   "원스트라이크 아웃"
+   "KISA",
+   "사후 심사 강화"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -61097,10 +61341,12 @@ const topics = [
   ],
   "answerLine": "데이터 거버넌스는 원칙·조직(CDO·스튜어드)·프로세스 3축으로 데이터를 자산화하는 체계이며, 리니지로 계보를 추적하고 Data Mesh의 도메인 소유·데이터 제품(DaaP)·셀프서비스·연합 거버넌스로 확장한다.",
   "keywords": [
+   "원칙·조직·프로세스·기술",
    "DAMA-DMBOK",
    "CDO",
-   "리니지",
-   "카탈로그",
+   "데이터 표준·품질",
+   "메타데이터·리니지",
+   "데이터 카탈로그",
    "SSOT"
   ],
   "detailNote": [],
@@ -61203,11 +61449,13 @@ const topics = [
   ],
   "answerLine": "비정형 마이닝은 원천을 전처리·벡터화해 정형화한 뒤 텍스트(토픽·NER)·오피니언(감성)·웹·SNA 마이닝을 적용하는 기법으로, 연관규칙은 지지도·신뢰도·향상도로, 군집은 실루엣 계수로 평가한다.",
   "keywords": [
-   "CRISP-DM",
-   "LDA",
-   "TF-IDF",
-   "Apriori",
-   "실루엣"
+   "텍스트 마이닝(TF-IDF·LDA)",
+   "오피니언 마이닝",
+   "웹 마이닝",
+   "SNA(중심성)",
+   "연관규칙",
+   "군집분석",
+   "CRISP-DM"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -61297,9 +61545,13 @@ const topics = [
   ],
   "answerLine": "DQ 인증은 데이터산업법 제20조에 따라 내용(Class A~C)·구조·관리체계를 공인하는 제도이고, 공공데이터 품질인증은 공공데이터법 제22조의2에 따라 기관 전체 DB의 값·관리·개방활용을 종합 심사하는 별도 제도다.",
   "keywords": [
-   "DQC-M",
-   "NIA",
-   "개방활용 20점"
+   "데이터산업법 제20조",
+   "DQ 인증",
+   "DQC-V(데이터 값)",
+   "DQC-M(관리체계)",
+   "정형·비정형·AI 데이터",
+   "NIA·K-DATA",
+   "공공데이터 품질인증 비교"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -61398,10 +61650,13 @@ const topics = [
   ],
   "answerLine": "벡터 DB는 임베딩 유사도로 국소 문맥 검색에, 지식그래프는 트리플 관계로 다중 홉 추론과 전역 요약에 강하며, GraphRAG로 두 방식을 결합해 RAG의 관계 단절 한계를 보완한다.",
   "keywords": [
-   "HNSW",
-   "IVF-PQ",
-   "Cypher",
-   "GraphRAG"
+   "지식그래프(노드·엣지)",
+   "벡터 DB(임베딩)",
+   "관계 추론 vs 유사도 검색",
+   "Cypher·SPARQL",
+   "HNSW·IVF-PQ",
+   "GraphRAG",
+   "하이브리드 RAG"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -61487,9 +61742,12 @@ const topics = [
   ],
   "answerLine": "AI 학습 데이터 품질관리는 프로파일링으로 오류를 진단하고 클렌징으로 정제한 뒤 라벨 일관성·편향을 검증하고 드리프트를 상시 관리하는 활동으로, 값·구조·프로세스 3계층 DQM으로 체계화한다.",
   "keywords": [
+   "데이터 값·구조·프로세스",
+   "데이터 프로파일링",
+   "데이터 클렌징",
+   "라벨 품질 검수",
    "Data-Centric AI",
-   "Cleanlab",
-   "드리프트",
+   "데이터 드리프트",
    "머신 언러닝"
   ],
   "detailNote": [],
@@ -61571,9 +61829,12 @@ const topics = [
   ],
   "answerLine": "데이터 안심구역은 데이터산업법 제11조에 따라 미개방 데이터를 폐쇄망에서 분석하고 반출심사를 거쳐 통계치·모델만 반출하는 제도로, AI 모델은 암기 위험이 있어 MIA·차분 프라이버시 적용 여부를 감사해야 한다.",
   "keywords": [
-   "데이터산업법 제11조",
-   "VDI",
-   "MIA",
+   "데이터산업법",
+   "데이터 안심구역",
+   "물리·기술 보호",
+   "원격 분석(VDI)",
+   "반출 심사",
+   "MIA 위험",
    "DP-SGD"
   ],
   "note": "**DB 원문에 카드가 없어** 모의고사 카드로 작성함",
@@ -61665,8 +61926,11 @@ const topics = [
   "answerLine": "데이터 레이크는 Schema-on-Read로 원본을 저비용 저장하고 Bronze·Silver·Gold 메달리온으로 정제하며, 카탈로그 부재 시 데이터 늪이 되므로 Iceberg 같은 오픈 테이블 포맷으로 ACID·타임트래블을 더한 레이크하우스로 진화한다.",
   "keywords": [
    "Schema-on-Read",
+   "원천 데이터 저장",
+   "메달리온(Bronze·Silver·Gold)",
    "Data Swamp",
-   "Iceberg",
+   "레이크하우스",
+   "Iceberg·Delta Lake",
    "타임트래블"
   ],
   "note": "**DB 원문에 카드가 없어** 모의고사 카드로 작성함",
@@ -61753,8 +62017,12 @@ const topics = [
   ],
   "answerLine": "조인은 논리 유형(Inner·Outer·Cross·Self)과 물리 알고리즘(NL·Sort-Merge·Hash)으로 나뉘며, 소량 OLTP는 인덱스 기반 NL, 대용량 등가 조인은 Hash, 범위 조인은 Sort-Merge를 옵티마이저가 비용으로 선택한다.",
   "keywords": [
-   "Driving/Driven",
+   "Nested Loop Join",
+   "Sort-Merge Join",
+   "Hash Join",
+   "Driving/Driven 테이블",
    "Build/Probe",
+   "인덱스 활용",
    "CBO"
   ],
   "note": "**DB 원문에 조인 단독 카드가 없어** 모의고사 카드로 작성함",
@@ -61850,9 +62118,12 @@ const topics = [
   ],
   "answerLine": "DB 암호화는 API·Plug-in·TDE·하이브리드 4방식으로 적용하고, 암호화 시 인덱스·범위 검색이 제한되므로 검색 컬럼은 앱 암호화와 해시 인덱스로, 키는 KMS/HSM으로 분리·회전하는 것이 핵심이다.",
   "keywords": [
-   "KMS",
-   "HSM",
-   "키 분리",
+   "API 방식",
+   "Plug-in 방식",
+   "TDE",
+   "하이브리드 방식",
+   "KMS·HSM",
+   "키 분리 보관",
    "토큰화"
   ],
   "note": "**DB 원문에 DB 암호화 카드가 없어** 모의고사 카드로 작성함",
@@ -61943,9 +62214,13 @@ const topics = [
   ],
   "answerLine": "정규화는 1NF~BCNF로 함수종속을 제거해 삽입·갱신·삭제 이상을 없애고, 역정규화는 철저한 정규화 후 물리 단계에서 인덱스·파티셔닝으로 해결되지 않을 때만 중복 컬럼·테이블 병합으로 적용하며 정합성 동기화 대책을 함께 둔다.",
   "keywords": [
+   "이상현상(삽입·갱신·삭제)",
+   "함수적 종속",
+   "1NF~BCNF",
    "무손실 분해",
-   "함수종속",
-   "이상현상"
+   "역정규화",
+   "성능 vs 정합성",
+   "정합성 보완"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -62045,10 +62320,13 @@ const topics = [
   ],
   "answerLine": "병행제어는 락·2PL·낙관적 검증·타임스탬프·MVCC로 4대 이상현상을 막는 기법이며, 상용 DB는 MVCC로 읽기·쓰기를 비차단하고 쓰기 충돌만 행 락으로 제어해 동시성과 직렬성을 함께 확보한다.",
   "keywords": [
+   "2PL",
    "Strict 2PL",
+   "타임스탬프 순서",
+   "낙관적 검증",
+   "MVCC",
    "Lock Escalation",
-   "Thomas Write Rule",
-   "Vacuum"
+   "교착상태"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -62134,10 +62412,13 @@ const topics = [
   ],
   "answerLine": "데이터 표준화는 표준 용어·단어·도메인·코드 사전으로 명칭과 형식을 통일해 시스템 간 통합과 AI 학습을 가능하게 하고, MDM으로 마스터 데이터의 골든 레코드(SSOT)를 확보하는 기반이 된다.",
   "keywords": [
-   "SSOT",
+   "표준 용어·단어",
+   "표준 도메인",
+   "표준 코드",
+   "데이터 품질 향상",
+   "통합·연계 용이",
    "MDM",
-   "Golden Record",
-   "DQM"
+   "SSOT"
   ],
   "note": "표준화 구성요소(용어·단어·도메인·코드)는 원문 #49(DQM) 표에 수록되어 있어 교차 인용함",
   "detailNote": [],
@@ -62237,10 +62518,13 @@ const topics = [
   ],
   "answerLine": "격리수준은 RU·RC·RR·Serializable 4단계로 Dirty·Non-Repeatable·Phantom 이상현상을 단계적으로 차단하며, 기본값은 DBMS마다 다르고(RC vs RR) Phantom은 범위 락·Next-Key Lock으로 막는다.",
   "keywords": [
+   "Read Uncommitted",
+   "Read Committed",
+   "Repeatable Read",
+   "Serializable",
+   "Dirty·Non-Repeatable·Phantom",
    "Next-Key Lock",
-   "SSI",
-   "스냅샷",
-   "NOLOCK 위험"
+   "SSI·스냅샷"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -62330,9 +62614,12 @@ const topics = [
   ],
   "answerLine": "무결성 제약은 개체(PK)·참조(FK)·도메인(CHECK)·고유·사용자 정의로 나뉘며, 성능과 확장을 위해 MSA에서는 물리 FK를 논리 참조로 바꾸고 Saga와 정합성 검증으로 대체한다.",
   "keywords": [
-   "PK/FK",
-   "CHECK",
+   "개체 무결성(PK)",
+   "참조 무결성(FK)",
+   "도메인 무결성",
+   "업무 규칙 무결성(CHECK)",
    "Trigger",
+   "물리 FK vs 논리 참조",
    "Reconciliation"
   ],
   "note": "**DB 원문에 무결성 제약조건 카드가 없어** 모의고사 카드로 작성함",
@@ -62423,9 +62710,13 @@ const topics = [
   ],
   "answerLine": "논리 모델링은 엔터티→주식별자→관계→속성→정규화 순으로 DBMS 독립적 구조를 확정하는 과정이며, 이력은 조회 성능을 위해 점 이력보다 선분 이력(시작·종료일)으로 설계한다.",
   "keywords": [
-   "SCD Type 2",
+   "엔터티·속성·관계",
+   "식별·비식별 관계",
+   "기수성·선택성",
+   "점 이력",
    "선분 이력",
-   "기수성"
+   "SCD Type 2",
+   "슈퍼·서브타입"
   ],
   "note": "**DB 원문에 논리 모델링 카드가 없어** 모의고사 카드로 작성함",
   "detailNote": [],
@@ -62521,9 +62812,12 @@ const topics = [
   "answerLine": "NoSQL은 Query-Driven 설계로 임베딩·참조를 정하고 BASE와 수평 확장을 택하는 DBMS로, CAP에서는 CP·AP를, PACELC에서는 정상 시에도 지연과 일관성의 트레이드오프를 비즈니스 특성에 맞춰 선택한다.",
   "keywords": [
    "BASE",
-   "Eventual Consistency",
-   "2PC",
-   "Embedding"
+   "CAP / PACELC",
+   "Key-Value·Document",
+   "Wide-Column·Graph",
+   "Query-Driven Modeling",
+   "Embedding vs Referencing",
+   "Eventual Consistency"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -62606,9 +62900,12 @@ const topics = [
   "answerLine": "회복은 WAL로 로그를 선기록하고 체크포인트 이후만 스캔해 커밋 완료는 REDO, 미완료는 UNDO하며, 그림자 페이징은 포인터 전환으로 복구하지만 동시성 한계가 있어 상용 DB는 ARIES(Analysis-Redo-Undo)를 쓴다.",
   "keywords": [
    "WAL",
-   "Steal/No-Force",
-   "After-Image",
-   "멱등성"
+   "Undo / Redo",
+   "Steal / No-Force",
+   "체크포인트",
+   "그림자 페이징",
+   "ARIES",
+   "로그 기반 회복"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -62698,10 +62995,13 @@ const topics = [
   ],
   "answerLine": "DB 성능 개선은 응용(SQL·N+1 제거)→모델링(인덱스·파티셔닝·반정규화)→DBMS 파라미터→인프라 순으로 접근하고, 단일 인스턴스 한계는 샤딩·Read Replica·캐시로 확장하며 옵티마이저 통계를 최신으로 유지한다.",
   "keywords": [
-   "B+Tree",
-   "CBO",
-   "Pruning",
-   "Shard Key"
+   "SQL 튜닝(실행계획)",
+   "인덱스",
+   "옵티마이저(CBO)",
+   "파티셔닝",
+   "샤딩",
+   "버퍼 캐시 히트율",
+   "하드파싱 감소"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -62791,10 +63091,13 @@ const topics = [
   ],
   "answerLine": "트랜잭션은 ACID를 만족하는 논리적 작업 단위로, 원자성은 Undo, 일관성은 제약조건, 고립성은 병행제어, 영속성은 WAL/Redo가 보장하며, 분산 환경에서는 2PC와 Saga로 확장한다.",
   "keywords": [
-   "WAL",
+   "ACID",
+   "Active→Partially Committed→Committed",
+   "Failed→Aborted",
+   "Undo/Redo(원자성·영속성)",
+   "2PL·MVCC(고립성)",
    "2PC",
-   "Saga",
-   "Group Commit"
+   "Saga"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -62894,10 +63197,12 @@ const topics = [
   ],
   "answerLine": "서브네팅은 내부 관리·보안을 위해 마스크를 늘려 쪼개고, 슈퍼네팅은 외부 경로 광고를 위해 마스크를 줄여 합친다. 두 주소가 라우팅 테이블에 동시에 있으면 라우터는 항상 마스크가 가장 긴 경로를 고른다(**Longest Prefix Match**).",
   "keywords": [
-   "CIDR",
+   "서브네팅(마스크 비트 증가)",
    "VLSM",
+   "브로드캐스트 도메인 분할",
+   "슈퍼네팅(마스크 비트 감소)",
+   "CIDR",
    "Route Aggregation",
-   "브로드캐스트 도메인",
    "LPM"
   ],
   "note": "슈퍼네팅 성립 3조건(연속 블록·2^n 개·시작 주소 정렬)은 원문 첨언에만 한 줄로 있어, 비트 연산 예시는 직접 작도해야 함",
@@ -62994,10 +63299,13 @@ const topics = [
   ],
   "answerLine": "소켓은 5-Tuple로 식별되는 응용–전송계층 창구이며, 서버 호출 순서는 socket→bind→listen→accept다. C10K/C10M 문제는 스레드 1:1 블로킹을 버리고 논블로킹 소켓 + 이벤트 루프(epoll)로 해결한다.",
   "keywords": [
-   "File Descriptor",
-   "epoll",
-   "IOCP",
-   "RFC 6455"
+   "IP+Port 종단점",
+   "스트림(SOCK_STREAM, TCP)",
+   "데이터그램(SOCK_DGRAM, UDP)",
+   "Raw 소켓",
+   "WebSocket",
+   "socket·bind·listen·accept",
+   "epoll·IOCP"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -63095,8 +63403,11 @@ const topics = [
   "answerLine": "2계층은 홉 단위 물리 오류를 CRC로 잡고, 4계층은 2계층이 볼 수 없는 라우터 큐 손실·순서 역전·중복을 종단에서 시퀀스와 ACK로 잡는다. 중복처럼 보이지만 제어 범위가 달라 둘 다 필요하다.",
   "keywords": [
    "ISO 7498",
-   "FCS",
-   "Fast Retransmit",
+   "2계층 Hop-by-Hop",
+   "프레임·CRC(FCS)",
+   "4계층 End-to-End",
+   "세그먼트·Checksum",
+   "재전송(Fast Retransmit)",
    "SACK"
   ],
   "detailNote": [],
@@ -63203,9 +63514,13 @@ const topics = [
   ],
   "answerLine": "폴리싱은 경찰 단속처럼 초과분을 그 자리에서 버리거나 등급을 낮춰 지연은 없지만 재전송을 유발하고(Ingress), 쉐이핑은 톨게이트 신호등처럼 큐에 세워 일정 속도로 내보내 loss는 줄지만 큐잉 지연이 생긴다(Egress). 실시간 음성·추론에는 폴리싱, 대용량 전송 송신단에는 쉐이핑이다.",
   "keywords": [
+   "트래픽 폴리싱(Token Bucket)",
+   "초과 폐기·마킹",
+   "트래픽 쉐이핑(Leaky Bucket)",
+   "버퍼링·지연",
    "CIR/CBS",
-   "Three-Color Marker",
-   "Noisy Neighbor"
+   "Ingress vs Egress",
+   "Three-Color Marker"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -63307,9 +63622,13 @@ const topics = [
   ],
   "answerLine": "저궤도는 고도를 낮춰 지연을 20~40ms로 줄인 대신 커버리지가 좁아 수천 기 군집이 필요하고, 그 대가로 생기는 초고속 핸드오버와 도플러 천이를 위성 간 레이저 메쉬(ISL)와 위상배열 빔포밍, 궤도예측 선제 핸드오버(Make-Before-Break)로 해결한다.",
   "keywords": [
+   "저궤도(300~1,500km)",
+   "저지연",
+   "위성 간 링크(ISL)",
+   "위상배열 안테나",
    "메가 컨스텔레이션",
-   "HAPS",
-   "SATIN"
+   "핸드오버",
+   "D2D(Direct-to-Device)"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -63404,9 +63723,12 @@ const topics = [
   "answerLine": "5G가 지상 2차원 커버리지의 완성이라면, 6G는 저궤도 위성을 내재화한 3차원 공간망에 통신·센싱(ISAC)·AI를 융합해 망 자체가 센서이자 두뇌가 되는 구조다.",
   "keywords": [
    "IMT-2030",
-   "어퍼미드밴드",
-   "E-MIMO",
-   "HAPS"
+   "Sub-THz·어퍼미드밴드",
+   "RIS",
+   "NTN(비지상망)",
+   "AI-Native",
+   "ISAC(통신·센싱)",
+   "E-MIMO"
   ],
   "note": "없음(원문 근거 충분). 구성도는 원문이 텍스트뿐 → 6대 시나리오 그림은 직접 작도",
   "detailNote": [],
@@ -63491,11 +63813,13 @@ const topics = [
   ],
   "answerLine": "연결은 SYN+ACK를 합쳐 3-Way로 끝나지만, 종료는 서버의 잔여 데이터 전송(Half-Close)을 보장해야 하므로 ACK와 FIN을 분리한 4-Way이며, 마지막 ACK를 보낸 능동 종료자가 2MSL 동안 TIME_WAIT로 남는 이유는 ACK 유실 재전송 대응과 지연 패킷 소멸이다.",
   "keywords": [
+   "SYN·SYN+ACK·ACK",
    "ISN",
+   "FIN·ACK",
    "Half-Close",
-   "TIME_WAIT",
+   "TIME_WAIT(2MSL)",
    "CLOSE_WAIT",
-   "SYN Flooding(SYN Cookie)"
+   "SYN Flooding·SYN Cookie"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -63592,11 +63916,13 @@ const topics = [
   ],
   "answerLine": "언더레이는 물리적 도달성을 보장하는 바닥 도로망(Spine-Leaf + ECMP)이고, 오버레이는 그 위에 L2 프레임을 UDP로 감싸 얹은 가상 터널(VXLAN + VTEP)이다. 캡슐화로 50B가 늘어나므로 MTU를 1550 이상 점보 프레임으로 올려야 하며, 물리·가상 토폴로지를 통합 관제해야 장애 가시성을 확보한다.",
   "keywords": [
+   "언더레이(물리망)",
+   "Spine-Leaf(Clos)",
+   "오버레이(가상망)",
+   "VXLAN",
    "VTEP",
    "VNI",
-   "MP-BGP EVPN",
-   "Jumbo Frame",
-   "Clos"
+   "MP-BGP EVPN"
   ],
   "note": "없음. 다만 두 원문 카드의 구성표가 완전히 동일해, 답안에서는 언더레이=Spine-Leaf/ECMP, 오버레이=VXLAN/VTEP로 역할을 갈라 써야 함(현재 원문은 양쪽에 같은 표를 중복 게재)",
   "detailNote": [],
@@ -63685,10 +64011,12 @@ const topics = [
   "answerLine": "CDN의 최적화는 ①최단 PoP 연결(GSLB·Anycast) ②계층 캐시로 오리진 보호(Origin Shield·Request Coalescing) ③프로토콜 최적화(HTTP/3·Brotli) ④캐싱 불가 트래픽의 동적 가속(DSA) 4단으로 나누어 작도하고, 최근에는 엣지에서 서버리스 코드와 경량 AI 추론까지 수행하는 Edge Cloud로 진화했다.",
   "keywords": [
    "Edge PoP",
+   "캐싱",
+   "GSLB·Anycast 라우팅",
    "Origin Shield",
-   "Request Coalescing",
-   "DSA",
-   "Semantic Cache"
+   "동적 가속(DSA)",
+   "HTTP/3·QUIC",
+   "DDoS 방어"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -63785,11 +64113,13 @@ const topics = [
   ],
   "answerLine": "슬라이싱은 코어만 쪼개는 것으로 끝나지 않는다. 단말–RAN(자원블록)–전송망–코어(UPF) 전 구간을 E2E로 격리해야 SLA가 성립하며, 기반은 SDN+NFV/CNF+MEC, 식별은 S-NSSAI다.",
   "keywords": [
-   "CUPS",
+   "eMBB",
+   "URLLC",
+   "mMTC",
+   "NFV·SDN",
    "S-NSSAI",
-   "NSI",
-   "NSMF",
-   "CNF"
+   "슬라이스 격리",
+   "E2E 오케스트레이션"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -63883,10 +64213,13 @@ const topics = [
   ],
   "answerLine": "Wi-Fi 7의 결정적 차이는 MLO다. 대역을 동시에 묶어 대역폭을 합산하거나 간섭 없는 링크로 즉시 전환해, 유선 수준의 결정론적 저지연을 무선에서 확보한다.",
   "keywords": [
-   "EHT",
+   "IEEE 802.11be(EHT)",
+   "320MHz 채널",
+   "4096-QAM",
+   "MLO(Multi-Link Operation)",
    "Multi-RU",
-   "6GHz",
-   "Wi-Fi 8(802.11bn UHR)"
+   "6GHz 대역",
+   "최대 46Gbps"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -64003,8 +64336,11 @@ const topics = [
   ],
   "answerLine": "MQTT는 TCP 위 중앙 브로커로 공간·시간·동기화를 분리해 다수 구독에 강하고, CoAP는 UDP 4바이트 헤더에 REST 메서드를 얹어 제약 기기의 1:1 제어에, XMPP는 XML 스트림으로 Presence 기반 실시간 메시징에 적합하다.",
   "keywords": [
+   "MQTT(Pub/Sub·브로커)",
+   "QoS 0·1·2",
+   "CoAP(UDP·RESTful)",
    "DTLS",
-   "OSCORE",
+   "XMPP(XML·Presence)",
    "CON/NON",
    "LWT"
   ],
@@ -64096,9 +64432,12 @@ const topics = [
   ],
   "answerLine": "SDN은 L2~L3 경로 제어를 중앙으로 올린 것이고, NFV는 방화벽·IPS·LB 같은 L4~L7 전용 장비를 범용 서버의 VM/컨테이너로 내린 것이다. 둘은 대체가 아니라 상호보완이며, 단일 컨트롤러의 SPOF는 분산 클러스터로, 다음 단계는 의도만 선언하면 자가 치유되는 IBN이다.",
   "keywords": [
+   "제어·전달 평면 분리",
+   "SDN 컨트롤러",
+   "Northbound API",
+   "Southbound(OpenFlow)",
    "Flow Table",
    "P4",
-   "IBN",
    "SD-WAN"
   ],
   "note": "없음(단, 구성도는 원문 텍스트 도식 → 3계층 그림 작도 권장)",
@@ -64185,11 +64524,13 @@ const topics = [
   ],
   "answerLine": "프로토콜 문항은 3요소[구·의·타]와 기능[단·캡·연·오·흐·혼·동·다]를 짝지어 표로 제시하고, 차별화로 흐름제어(RWND, 끝단)와 혼잡제어(CWND, 망 전체)의 제어 주체 차이를 쓴다.",
   "keywords": [
-   "PDU=SDU+PCI",
-   "MTU",
-   "gRPC",
-   "HTTP/3",
-   "MCP"
+   "구문(Syntax)",
+   "의미(Semantics)",
+   "타이밍(Timing)",
+   "흐름제어·오류제어",
+   "캡슐화(PDU=SDU+PCI)",
+   "주소지정·라우팅",
+   "HTTP/3·gRPC"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -64302,10 +64643,13 @@ const topics = [
   ],
   "answerLine": "RIP는 이웃이 말해준 거리만 믿어 루프(Count-to-Infinity)에 취약하고, OSPF는 전 라우터가 동일한 LSDB를 공유해 SPF 트리를 스스로 계산하므로 루프가 원천 배제된다. 대규모에서는 LSA 플러딩을 DR/BDR 선출과 Area 계층 분할로 줄인다.",
   "keywords": [
-   "LSDB",
-   "ABR/ASBR",
-   "ECMP",
-   "Split Horizon"
+   "경로 결정·패킷 전달",
+   "정적 vs 동적 라우팅",
+   "RIP(Distance Vector·홉 수)",
+   "OSPF(Link State·SPF)",
+   "Area·LSA",
+   "BGP(EGP)",
+   "수렴 속도"
   ],
   "note": "\"라우터를 사용하는 주요 목적(가)\"은 원문에 구성표 1행(“브로드캐스트 도메인 분리 및 이기종 망 간 최적 경로 설정”)만 있어, 3~4개 항목(도메인 분리·경로 선택·브로드캐스트 차단·보안/ACL·NAT 등)으로 늘리려면 서브노트 대조 필요",
   "detailNote": [],
@@ -64411,11 +64755,13 @@ const topics = [
   ],
   "answerLine": "FEC는 역방향 채널 없이 지연을 일정하게 유지하는 대신 상시 대역폭을 쓰고, ARQ는 평시 효율이 좋지만 오류 시 왕복 지연이 커진다. 5G는 둘을 결합한 HARQ로 가벼운 오류는 자가 정정하고 심한 오류만 소프트 결합 재전송한다.",
   "keywords": [
-   "해밍",
-   "리드-솔로몬",
-   "LDPC",
-   "Polar",
-   "Chase/IR"
+   "FEC(전진오류수정)",
+   "해밍·리드솔로몬·LDPC",
+   "ARQ(자동재전송)",
+   "Stop-and-Wait",
+   "Go-Back-N",
+   "Selective Repeat",
+   "HARQ"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -64511,9 +64857,13 @@ const topics = [
   ],
   "answerLine": "실제 송신량은 min(rwnd, cwnd)이며, SWS는 송신측 원인을 Nagle로, 수신측 원인을 Clark(절반 또는 MSS 확보까지 rwnd=0)로 양쪽에서 막는다. 저지연 서비스에서는 Nagle을 끈다.",
   "keywords": [
-   "Zero Window",
-   "Persist Timer",
-   "TCP_NODELAY"
+   "흐름제어",
+   "RWND(수신 윈도우)",
+   "슬라이딩 윈도우",
+   "Zero Window·Persist Timer",
+   "Silly Window Syndrome",
+   "Nagle 알고리즘",
+   "Clark 해결책"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -64610,11 +64960,13 @@ const topics = [
   ],
   "answerLine": "AI-RAN은 기지국을 전파 중계소에서 분산 엣지 AI 데이터센터로 바꾸는 6G 아키텍처다. AI-for-RAN(망 지능화)·AI-and-RAN(GPU 멀티테넌시)·AI-on-RAN(엣지 AI 서비스) 3축으로 구분해 제시하면 된다.",
   "keywords": [
-   "AI-RAN Alliance",
-   "Open RAN",
-   "vRAN",
-   "Aerial",
-   "AI Grid"
+   "AI-RAN",
+   "AI-for-RAN",
+   "AI-and-RAN",
+   "AI-on-RAN",
+   "vRAN·Open RAN",
+   "GPU 기반 기지국",
+   "AI-RAN Alliance"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -64709,10 +65061,12 @@ const topics = [
   ],
   "answerLine": "IntServ는 흐름별 RSVP 예약으로 완벽하지만 상태 저장 부하로 확장 불가, DiffServ는 경계에서 DSCP로 등급만 찍고 코어는 PHB로 처리해 확장성이 좋다. AI 시대에는 추론(LLQ/PQ)과 학습(WFQ+쉐이핑)을 이원화하고 ECN으로 재전송 지연을 줄인다.",
   "keywords": [
-   "CBWFQ",
-   "LLQ",
+   "대역폭·지연·지터·손실",
+   "IntServ(RSVP)",
+   "DiffServ(DSCP·PHB)",
+   "CBWFQ·LLQ",
    "WRED",
-   "Elephant vs Mice",
+   "Elephant vs Mice Flow",
    "Tail Latency"
   ],
   "detailNote": [],
@@ -64808,10 +65162,13 @@ const topics = [
   ],
   "answerLine": "교착상태는 상호배제·점유대기·비선점·환형대기 4조건이 모두 성립할 때 발생하므로, 조건 제거(예방)·안전 상태 검사(회피)·사이클 탐지 후 선점 복구(탐지)를 비용과 발생 빈도에 따라 선택하고 실무는 타임아웃·탐지 복구를 기본으로 한다.",
   "keywords": [
-   "Wait-for Graph",
-   "Banker",
-   "Victim",
-   "TCO"
+   "상호배제",
+   "점유와 대기",
+   "비선점",
+   "환형 대기",
+   "예방·회피(은행가)",
+   "탐지·복구(Wait-for Graph)",
+   "무시(타조)"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -64901,11 +65258,13 @@ const topics = [
   ],
   "answerLine": "파이프라인 해저드는 자원 충돌(구조적)·데이터 의존(RAW/WAR/WAW)·분기 미결정(제어)으로 발생하며, 캐시 분리·전방전달·레지스터 재명명·분기 예측과 투기적 실행으로 제거하고 슈퍼스칼라·VLIW로 병렬성을 높인다.",
   "keywords": [
-   "RAW",
-   "Stall",
-   "BTB",
-   "OoO",
-   "VLIW"
+   "구조적 해저드",
+   "데이터 해저드(RAW)",
+   "제어 해저드",
+   "Stall·포워딩",
+   "분기 예측(BTB)",
+   "Out-of-Order 실행",
+   "지연 슬롯"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -64991,10 +65350,13 @@ const topics = [
   ],
   "answerLine": "선점형 스케줄링은 RR(시간 할당량)·SRT(남은 시간 최소)·선점 우선순위(Aging으로 기아 방지)·MLFQ(동적 다단 큐)로 응답시간을 보장하며, 비선점의 호위 효과를 해소하는 대신 문맥교환 비용을 감수한다.",
   "keywords": [
-   "Convoy Effect",
+   "RR(Time Quantum)",
+   "SRT",
+   "MLQ",
+   "MLFQ",
+   "선점 vs 비선점",
    "Aging",
-   "Time Quantum",
-   "EDF"
+   "Convoy Effect"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -65080,10 +65442,13 @@ const topics = [
   ],
   "answerLine": "HA 클러스터링은 Heartbeat로 장애를 감지해 Standby로 Failover하며 MTTR을 수 초~수 분으로 단축하는 구조로, 스플릿 브레인은 쿼럼과 STONITH 펜싱으로 방지하고 무중단이 필요하면 FTS로 확장한다.",
   "keywords": [
+   "Active-Standby",
+   "Active-Active",
+   "Failover",
+   "Heartbeat",
    "Split-Brain",
-   "STONITH",
-   "MTTR",
-   "RPO"
+   "STONITH(Fencing)",
+   "MTTR"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -65169,9 +65534,13 @@ const topics = [
   ],
   "answerLine": "FTS는 CPU·메모리를 Lock-step·TMR로 물리 중복해 부품 고장 시 0ms 무중단·무손실로 연산을 지속하는 시스템으로, 순단을 허용하며 MTTR을 줄이는 HA와 달리 고장 자체를 은폐한다.",
   "keywords": [
-   "Redundancy",
+   "무정지",
+   "하드웨어 이중화",
+   "Lock-step",
+   "TMR(삼중 중복)",
    "Voting",
-   "Zero Downtime"
+   "장애 은폐",
+   "HA와 비교"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -65257,9 +65626,13 @@ const topics = [
   ],
   "answerLine": "스래싱은 MPD가 임계점을 넘어 페이지 부재가 폭증하며 스와핑에 매몰되는 현상으로, 워킹셋 모델로 최소 프레임을 보장하고 PFF로 부재 빈도를 감시해 MPD를 조절하며 지역 교체로 전파를 막는다.",
   "keywords": [
-   "Locality",
-   "Working Set",
-   "PFF"
+   "스래싱",
+   "페이지 부재 급증",
+   "CPU 이용률 저하",
+   "지역성",
+   "워킹셋",
+   "PFF",
+   "지역 교체"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -65350,9 +65723,12 @@ const topics = [
   "answerLine": "GPU는 수천 경량 코어의 SIMT 구조로 행렬 병렬 연산의 처리량을 극대화하는데, 매 연산마다 레지스터·메모리를 오가는 전력 부담이 있어 행렬곱 전용 시스톨릭 어레이(TPU)가 전성비를 더 높인다.",
   "keywords": [
    "SIMT",
-   "Systolic Array",
+   "CUDA 코어",
+   "Tensor Core",
+   "SM",
+   "HBM",
    "NVLink",
-   "Flynn"
+   "TPU와 비교"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -65438,10 +65814,13 @@ const topics = [
   ],
   "answerLine": "DMA는 DMA 컨트롤러가 CPU 개입 없이 메모리와 I/O 장치 간 데이터를 블록 단위로 전송하고 완료 시에만 인터럽트를 걸어 CPU를 다른 작업에 쓸 수 있게 하며, 가상메모리에서는 IOMMU로 주소 변환을 보호한다.",
   "keywords": [
+   "DMA 컨트롤러",
+   "CPU 개입 최소화",
    "Cycle Stealing",
    "Burst Mode",
-   "IOMMU",
-   "Scatter-Gather"
+   "Programmed·Interrupt I/O 비교",
+   "Scatter-Gather",
+   "IOMMU"
   ],
   "note": "**CAOS 원문에 DMA 카드가 없어** 일반 개념으로 작성함(원문 근거 아님). 서브노트 입출력 파트로 대조·보강 필요",
   "detailNote": [],
@@ -65522,10 +65901,13 @@ const topics = [
   ],
   "answerLine": "인터럽트는 외부 하드웨어의 비동기 신호와 내부 예외(동기 Trap), 시스템 콜로 나뉘며, 발생 시 상태를 PCB·커널 스택에 보존하고 벡터 테이블로 ISR을 실행한 뒤 복구·복귀하며 폴트는 원인 해결 후 같은 명령을 재실행한다.",
   "keywords": [
+   "외부 인터럽트",
+   "내부 인터럽트(Trap)",
+   "SW 인터럽트(SVC)",
    "ISR",
-   "Vector Table",
-   "Mask",
-   "SVC"
+   "인터럽트 벡터 테이블",
+   "문맥 저장·복원",
+   "인터럽트 마스크"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -65619,10 +66001,13 @@ const topics = [
   ],
   "answerLine": "인터럽트 판별은 소프트웨어 폴링(저비용·최악 응답), 하드웨어 데이지체인(우선순위 직렬·후순위 기아), 벡터 방식(장치가 번호 전송·최고 속도)으로 나뉘며 현대는 벡터 방식 인터럽트 컨트롤러를 쓴다.",
   "keywords": [
-   "Daisy Chain",
-   "Vector",
-   "APIC",
-   "Priority"
+   "폴링(Polling)",
+   "데이지 체인",
+   "벡터 인터럽트",
+   "우선순위 판별",
+   "HW·SW 판별",
+   "인터럽트 컨트롤러(APIC)",
+   "응답 속도"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -65712,10 +66097,13 @@ const topics = [
   ],
   "answerLine": "UPS는 정류기·축전지·인버터·절체 스위치로 구성되어 정전 시 배터리 전원을 교류로 변환해 공급하며, 데이터센터는 절체 시간 0ms의 온라인 이중변환 방식으로 정전압·정주파수와 노이즈 차단을 함께 보장한다.",
   "keywords": [
-   "CVCF",
-   "Sag",
-   "Surge",
-   "이중변환"
+   "정류기",
+   "축전지",
+   "인버터",
+   "절체 스위치",
+   "오프라인 UPS",
+   "온라인 이중변환",
+   "CVCF"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -65801,10 +66189,13 @@ const topics = [
   ],
   "answerLine": "경쟁조건은 비원자적 Read-Modify-Write가 인터럽트·선점·멀티코어로 끼어들어 결과가 깨지는 현상으로, 임계영역을 상호배제·진행·한정대기 3조건을 만족하도록 원자 명령과 락·세마포어·모니터로 보호해야 한다.",
   "keywords": [
-   "CAS",
-   "Spinlock",
-   "Mutex",
-   "Semaphore"
+   "경쟁조건",
+   "임계영역",
+   "상호배제",
+   "진행(Progress)",
+   "한정 대기(Bounded Waiting)",
+   "Mutex·Semaphore",
+   "CAS"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -65894,9 +66285,13 @@ const topics = [
   ],
   "answerLine": "은행가 알고리즘은 Max·Allocation·Need·Available로 요청 승인 후 안전 순서열이 존재하는지 검사해 안전할 때만 자원을 할당하는 교착상태 회피 기법으로, 최대 요구량을 알 수 없는 일반 시스템에는 적용이 제한된다.",
   "keywords": [
-   "Safe State",
-   "Safe Sequence",
-   "Avoidance"
+   "교착상태 회피",
+   "Max·Allocation·Need·Available",
+   "안전 상태",
+   "안전 순서열",
+   "자원 요청 검사",
+   "다익스트라",
+   "자원 활용률 저하"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -65986,10 +66381,13 @@ const topics = [
   ],
   "answerLine": "캐시는 시간적·공간적 지역성을 이용해 직접·완전연관·집합연관 사상과 LRU 교체, Write-back/through 정책으로 메모리 월을 완충하며, 직접 사상은 충돌 미스가, 완전연관은 하드웨어 비용이 한계다.",
   "keywords": [
-   "Locality",
-   "LRU",
-   "TLB",
-   "더티 비트"
+   "직접 사상",
+   "완전 연관 사상",
+   "집합 연관 사상",
+   "LRU·FIFO 교체",
+   "Write-Through·Write-Back",
+   "시간·공간 지역성",
+   "TLB"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -66084,10 +66482,13 @@ const topics = [
   ],
   "answerLine": "뉴로모픽은 폰노이만의 메모리 월과 데이터 이동 전력을 근본적으로 없애기 위해 뉴런·시냅스를 크로스바로 통합하고 임계치 초과 시에만 스파이크를 발화하는 SNN으로 수 mW급 엣지 추론을 가능하게 한다.",
   "keywords": [
+   "폰노이만 병목",
    "Memory Wall",
-   "Memristor",
+   "뉴런·시냅스",
    "SNN",
-   "Loihi"
+   "멤리스터 크로스바",
+   "PIM",
+   "저전력 이벤트 구동"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -66169,10 +66570,13 @@ const topics = [
   ],
   "answerLine": "내부 단편화는 고정 블록이 요구보다 커서 블록 내부에 남는 낭비이고 외부 단편화는 가변 할당 반복으로 연속 공간이 없어지는 현상이며, 각각 슬랩 할당자와 페이징·압축·버디 시스템으로 해결한다.",
   "keywords": [
-   "Hole",
-   "Compaction",
-   "Buddy",
-   "Slab"
+   "내부 단편화",
+   "외부 단편화",
+   "통합(Coalescing)",
+   "압축(Compaction)",
+   "페이징",
+   "버디 시스템",
+   "슬랩 할당자"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -66262,9 +66666,12 @@ const topics = [
   ],
   "answerLine": "프로세스 메모리는 Code(읽기 전용 명령)·Data(전역·정적)·Heap(동적 할당)·Stack(함수 호출 LIFO) 4영역으로 나뉘며, 정적 영역은 로드 시 확정되고 Stack은 SP 조작으로 초고속 자동 해제, Heap은 GC·단편화 관리가 필요하다.",
   "keywords": [
-   "BSS",
+   "Code 영역",
+   "Data/BSS 영역",
+   "Heap(동적 할당)",
+   "Stack(지역변수·호출)",
    "Stack Overflow",
-   "GC",
+   "메모리 누수·GC",
    "ASLR"
   ],
   "detailNote": [],
@@ -66359,11 +66766,13 @@ const topics = [
   ],
   "answerLine": "동기화는 CAS·Test-and-Set 원자 명령을 기반으로 짧은 구간은 스핀락, 긴 구간은 뮤텍스·세마포어, 구조적 보호는 모니터, 읽기 폭증에는 RCU를 선택해 상호배제와 성능을 함께 확보한다.",
   "keywords": [
-   "CAS",
-   "P/V",
+   "Spinlock",
+   "Mutex",
+   "Semaphore(P/V)",
    "Monitor",
+   "RCU",
    "RW Lock",
-   "Lock-Free"
+   "CAS·Lock-Free"
   ],
   "detailNote": [],
   "differentiation": [],
@@ -66453,11 +66862,13 @@ const topics = [
   ],
   "answerLine": "메모리 월은 HBM(TSV 적층·1024-bit 광폭 I/O로 대역폭), HBF(3D NAND 적층으로 테라바이트 용량·비휘발), CXL 3.0(캐시 일관성 패브릭으로 메모리 풀링·공유)으로 각각 속도·용량·확장을 해결하는 3축 전략이다.",
   "keywords": [
-   "TSV",
-   "Interposer",
-   "1024-bit",
-   "CXL.cache/mem",
-   "Fabric"
+   "Memory Wall",
+   "HBM(TSV 적층)",
+   "인터포저",
+   "HBF(플래시 적층)",
+   "CXL 3.0",
+   "CXL.cache/.mem",
+   "Memory Pooling"
   ],
   "detailNote": [],
   "differentiation": [],
