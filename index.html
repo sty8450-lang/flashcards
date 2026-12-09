@@ -2576,11 +2576,17 @@ ${purpose ? `- 목적·필요성: ${purpose}
             const insides = [...raw.matchAll(/\(([^)]*)\)/g)].map(m => m[1]);
             const outside = raw.replace(/\([^)]*\)/g, ' ').trim();
             const variants = [outside, ...insides].filter(v => normKw(v));
-            return variants.map(v => {
+            const GENERIC = /^(시스템|기법|방식|영역|알고리즘|모델|관리|기반|구조|방법|유형|단계|기술|체계|할당자|system|allocator|model|method)$/i;
+            const out = [];
+            variants.forEach(v => {
                 let parts = v.split(/[·・,\/.]|\s+vs\.?\s+|\s+&\s+/i).map(normKw).filter(Boolean);
                 if (parts.length > 1) parts = parts.filter(p => p.length >= 2 || /^[0-9a-z]+$/.test(p));
-                return parts.length ? parts : [normKw(v)];
+                out.push(parts.length ? parts : [normKw(v)]);
+                // 띄어쓰기 단위로 쪼개고 '시스템·기법' 같은 일반어·조사를 뺀 핵심어 조합도 정답으로 인정
+                const core = v.split(/[\s·・,\/.]+/).map(w => w.replace(/(과|와|및|의)$/, '')).filter(w => w && !GENERIC.test(w)).map(normKw).filter(p => p.length >= 2 || /^[0-9a-z]+$/.test(p));
+                if (core.length && core.join('|') !== out[out.length - 1].join('|')) out.push(core);
             });
+            return out;
         }
         function scoreKeyword(kw, normInput) {
             if (!normInput) return 0;
