@@ -378,11 +378,6 @@
                         <option value="30">30초</option><option value="45">45초</option><option value="60">60초</option><option value="90">90초</option><option value="0">무제한</option>
                     </select>
                 </label>
-                <label>문항
-                    <select id="recall-opt-size" onchange="handleRecallOptionChange()">
-                        <option value="10">10개</option><option value="20">20개</option><option value="40">40개</option><option value="0">전체</option>
-                    </select>
-                </label>
                 <label>순서
                     <select id="recall-opt-order" onchange="handleRecallOptionChange()">
                         <option value="weak">약점 우선</option><option value="random">무작위</option>
@@ -900,6 +895,7 @@
             grid.innerHTML = '';
 
             Object.keys(domainCounts).forEach(domain => {
+                if (homeMode === 'RECALL' && RECALL_EXCLUDED_DOMAINS.includes(domain)) return;
                 const total = domainCounts[domain];
                 const done = domainMasteredCounts[domain] || 0;
                 const btn = document.createElement('div');
@@ -2512,6 +2508,33 @@ ${purpose ? `- 목적·필요성: ${purpose}
         const RECALL_SETTINGS_KEY = 'itpe_kw_recall_settings_v1';
         let recallStats = {};
         let recallSettings = { seconds: 60, size: 20, order: 'weak' };
+        // 모의고사 도메인은 백지 테스트 전용: 키워드 인출에서 제외
+        const RECALL_EXCLUDED_DOMAINS = ['모의고사'];
+        function openRecallCountPicker(domain, available) {
+            closeRecallCountPicker();
+            const last = recallSettings.size || 0;
+            const presets = [5, 10, 20, 40].filter(n => n < available);
+            const wrap = document.createElement('div');
+            wrap.id = 'recall-count-picker';
+            wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.72);display:flex;align-items:center;justify-content:center;padding:16px;';
+            const btn = (n, label) => `<button onclick="startRecallMode('${domain.replace(/'/g, "\\'")}', null, ${n}); closeRecallCountPicker();" style="flex:1 1 30%;min-width:70px;padding:12px 6px;border-radius:10px;border:1px solid ${n === last ? '#34d399' : 'rgba(148,163,184,0.4)'};background:${n === last ? 'rgba(52,211,153,0.18)' : 'rgba(30,41,59,0.9)'};color:#e2e8f0;font-weight:800;font-size:0.95rem;cursor:pointer;">${label}</button>`;
+            wrap.innerHTML = `<div style="width:100%;max-width:380px;background:#0f172a;border:1px solid rgba(52,211,153,0.45);border-radius:16px;padding:18px;color:#e2e8f0;">
+                <div style="font-weight:900;font-size:1.05rem;margin-bottom:4px;">몇 문제 풀까요?</div>
+                <div style="font-size:0.82rem;color:#94a3b8;margin-bottom:14px;">${domain === 'ALL' ? '전체(모의고사 제외)' : domain} · 풀 수 있는 토픽 ${available}개</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">${presets.map(n => btn(n, n + '문제')).join('')}${btn(0, '전체 ' + available)}</div>
+                <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;">
+                    <input id="recall-count-custom" type="number" min="1" max="${available}" placeholder="직접 입력" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(148,163,184,0.4);background:#1e293b;color:#e2e8f0;font-size:0.95rem;">
+                    <button onclick="(function(){const v=parseInt(document.getElementById('recall-count-custom').value,10);if(!v||v<1){return;}startRecallMode('${domain.replace(/'/g, "\\'")}', null, Math.min(v, ${available}));closeRecallCountPicker();})()" style="padding:10px 14px;border-radius:10px;border:none;background:#10b981;color:#052e16;font-weight:900;cursor:pointer;">시작</button>
+                </div>
+                <button onclick="closeRecallCountPicker()" style="width:100%;padding:9px;border-radius:10px;border:1px solid rgba(148,163,184,0.3);background:transparent;color:#94a3b8;cursor:pointer;">취소</button>
+            </div>`;
+            wrap.addEventListener('click', e => { if (e.target === wrap) closeRecallCountPicker(); });
+            document.body.appendChild(wrap);
+        }
+        function closeRecallCountPicker() {
+            const el = document.getElementById('recall-count-picker');
+            if (el) el.remove();
+        }
         let recallDeck = [];
         let recallIndex = 0;
         let recallTimerId = null;
@@ -2536,12 +2559,10 @@ ${purpose ? `- 목적·필요성: ${purpose}
             const z = document.getElementById('recall-opt-size');
             const o = document.getElementById('recall-opt-order');
             if (s) s.value = String(recallSettings.seconds);
-            if (z) z.value = String(recallSettings.size);
             if (o) o.value = recallSettings.order;
         }
         function handleRecallOptionChange() {
             recallSettings.seconds = parseInt(document.getElementById('recall-opt-seconds').value, 10) || 0;
-            recallSettings.size = parseInt(document.getElementById('recall-opt-size').value, 10) || 0;
             recallSettings.order = document.getElementById('recall-opt-order').value;
             saveRecallSettings();
         }
@@ -2631,10 +2652,16 @@ ${purpose ? `- 목적·필요성: ${purpose}
             const size = recallSettings.size || deck.length;
             return deck.slice(0, size);
         }
-        function startRecallMode(domain, presetDeck) {
+        function startRecallMode(domain, presetDeck, chosenSize) {
             loadRecallStats();
-            const pool = presetDeck || (domain === 'ALL' ? topics : topics.filter(t => t.domain === domain)).filter(t => getCardKeywords(t).length);
+            const pool = presetDeck || (domain === 'ALL' ? topics.filter(t => !RECALL_EXCLUDED_DOMAINS.includes(t.domain)) : topics.filter(t => t.domain === domain)).filter(t => getCardKeywords(t).length);
             if (!pool.length) { alert('해당 도메인에 키워드가 있는 토픽이 없습니다.'); return; }
+            if (!presetDeck && chosenSize === undefined) { openRecallCountPicker(domain, pool.length); return; }
+            if (!presetDeck) {
+                recallSettings.size = chosenSize;
+                saveRecallSettings();
+                syncRecallOptionsUi();
+            }
             recallDeck = presetDeck ? [...presetDeck] : buildRecallDeck(pool);
             recallIndex = 0;
             recallSessionResults = [];
