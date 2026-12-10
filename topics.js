@@ -9047,7 +9047,7 @@ const topics = [
   ]
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "ESG",
   "mnemonic": "환사지",
   "definition": [
@@ -9121,10 +9121,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: EU CSRD 및 국내 ESG 공시 의무화에 따라 Scope 3 공급망 탄소 데이터 자동 수집 플랫폼 및 저전력 AI 반도체(NPU) 도입 가속화",
    "실전 암기 팁: 두음 [환·사·지]와 함께 '측정(단일 진실 공급원 SSOT) → 검증(데이터 리니지) → 공시(XBRL)' 흐름으로 2~3단락 구조화"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "ISP",
   "mnemonic": "환형정목통\n사실규",
   "definition": [
@@ -9198,10 +9199,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 정적 3~5년 중장기 계획의 한계를 보완하기 위해 Agile ISP 및 AI 전환(AX) 로드맵 통합 수립 확산",
    "실전 암기 팁: 절차 두음 [환·현·정·목·통 / 사·실·규](환경분석→현황분석→정보화전략→목표모델→통합이행계획)로 2단락 프로세스 도식화"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "EA",
   "mnemonic": "바다아타사",
   "definition": [
@@ -9270,10 +9272,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 클라우드 네이티브·MSA 및 AI 거버넌스를 수용하는 적응형(Adaptive) EA로 진화",
    "실전 암기 팁: [바·다·아·타·사] 5대 아키텍처와 5대 참조모델(성과·업무·데이터·서비스·기술) 매핑 암기"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "ITA",
   "mnemonic": "다아타사",
   "definition": [
@@ -9328,10 +9331,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 멀티 클라우드 및 개방형 표준(Open API, 컨테이너) 기반 상호운용성 확보 중심으로 운영",
    "실전 암기 팁: 두음 [다·아·타·사]를 중심으로 현행(As-Is) → 목표(To-Be) → 이행계획(Transition Plan) 흐름 작성"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "ISMP",
   "mnemonic": "착방정요이",
   "definition": [
@@ -9409,10 +9413,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 대형 공공 SW 사업의 과업변경 분쟁 예방을 위해 요구사항 상세화 및 적정 대가 산정 기준으로 ISMP 필수화",
    "실전 암기 팁: 두음 [착·방·정·요·이](착수→방향성수립→정보화현황분석→요구사항정의→이행계획/RFP작성) 암기"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "BI",
   "mnemonic": "전통BI(IT주도) → 셀프BI(현업) → GenBI(자연어·자율)",
   "definition": [
@@ -9470,10 +9475,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 자연어 프롬프트로 SQL·차트를 즉시 생성하는 Generative BI(Text-to-SQL + LLM) 및 실시간 스트리밍 BI 도입",
    "실전 암기 팁: '수집(ETL) → 저장(DW/DM) → 분석(OLAP/AI) → 시각화(Dashboard)' 4단계 파이프라인 개념도"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "균형성과기록표 BSC",
   "mnemonic": "재고내학",
   "definition": [
@@ -9534,10 +9540,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 정량 재무 지표 편중을 극복하고 ESG·AI 디지털 역량 지표를 학습/성장 관점에 통합",
    "실전 암기 팁: 두음 [재·고·내·학] 및 인과 흐름 [학→내→고→재]로 선행지표와 후행지표 구분"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "IT-BSC",
   "mnemonic": "기사운미",
   "definition": [
@@ -9590,10 +9597,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: IT 부서를 단순 비용 부서(Cost Center)에서 비즈니스 가치 창출 파트너(Value Center)로 평가하는 지표 고도화",
    "실전 암기 팁: 두음 [기·사·운·미](기업기여·사용자·운영·미래) 암기"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "IT-ROI 모델",
   "mnemonic": "전중후",
   "definition": [
@@ -9650,10 +9658,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 클라우드(OPEX) 및 생성형 AI 투자 확대에 따라 무형적 가치(생산성·의사결정 속도)를 포함한 다차원 ROI 모델 적용",
    "실전 암기 팁: 두음 [전·중·후] 생애주기 단계별 평가 목적과 산출물 매핑"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "IT-ROI 측정기법 지표",
   "mnemonic": "정량적 : PRNIT\n정성적 : VBIII",
   "definition": [
@@ -9713,10 +9722,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: TCO 산정 시 온프레미스 구축비(CAPEX)와 클라우드 구독·토큰 과금(OPEX) 비교 분석 필수화",
    "실전 암기 팁: 정량 [P·R·N·I·T](PP·ROI·NPV·IRR·TCO) vs 정성 [V·B·I·I·I] 대비표로 작성"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "가치전달체계 VDS",
   "mnemonic": "가거기 환고",
   "definition": [
@@ -9782,10 +9792,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 산출물(Output) 인도 중심에서 비즈니스 성과·가치(Outcome & Value) 전달 중심으로 PM 패러다임 전환",
    "실전 암기 팁: PMBOK 7판 가치전달체계 5대 구성요소 [가·거·기·환·고](가치창출·거버넌스·기능·환경·고려사항) 숙지"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "AX",
   "mnemonic": "'인프라(Cloud/GPU) → 데이터(RAG/지식그래프) → 모델(sLLM/PEFT) → 서비스(Agent) → 거버넌스(AI 기본법)' 5계층 아키텍처",
   "definition": [
@@ -9838,10 +9849,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 단순 챗봇 도입을 넘어 전사 핵심 워크플로우를 AI 에이전트 중심으로 재설계하는 AI-Native Enterprise 전환 가속",
    "실전 암기 팁: '인프라(Cloud/GPU) → 데이터(RAG/지식그래프) → 모델(sLLM/PEFT) → 서비스(Agent) → 거버넌스(AI 기본법)' 5계층 아키텍처"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "디자인싱킹",
   "mnemonic": "공정아프테피",
   "definition": [
@@ -9894,10 +9906,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 생성형 AI를 활용한 신속 프로토타이핑(바이브 코딩)과 결합하여 아이디어 검증 주기 극단적 단축",
    "실전 암기 팁: 스탠포드 d.school 5단계 두음 [공·정·아·프·테(+피)](공감→정의→아이디어→프로토타입→테스트)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "공공SLA",
   "mnemonic": "서·지·목·평·보 / 적·투·품·자",
   "definition": [
@@ -9976,10 +9989,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 2027년 공공 정보화 운영 사업 SLA 의무화 시행에 대비해 시스템 중요도 등급(A1~A4)별 차등 목표치 적용",
    "실전 암기 팁: 등급 산정 기준(중요도·연속성·사용자수·파급도·대체가능성) 및 표준 절차 숙지"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "SLA 서비스 수준 협약서",
   "mnemonic": "기소카/관목성보",
   "definition": [
@@ -10061,10 +10075,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 클라우드·AI 서비스 확산에 따라 평균 응답시간 대신 꼬리 지연(P95/P99 Latency) 및 토큰 처리량(TPS) 지표 추가",
    "실전 암기 팁: 구성요소 두음 [기·소·카 / 관·목·성·보] 및 'SLI ⊂ SLO ⊂ SLA' 부등식 도식화"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "ITSM",
   "mnemonic": "인조기프",
   "definition": [
@@ -10146,10 +10161,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: ITIL v3(5단계 수명주기)에서 ITIL v4(서비스 가치 시스템 SVS 및 34개 프랙티스)로 전환 및 AIOps 기반 장애 예측 자동화",
    "실전 암기 팁: 두음 [인·조·기·프] 및 ITIL 핵심 프로세스(인시던트·문제·변경·구성관리 CMDB) 연계"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "인시던트 Incident",
   "mnemonic": "탐분진해종사",
   "definition": [
@@ -10210,10 +10226,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: AIOps 기반 이벤트 상관분석을 통해 대량 알람 폭주(Alert Storm)를 필터링하고 자동 복구 스크립트(Runbook) 즉시 실행",
    "실전 암기 팁: 절차 두음 [탐·분·진·해·종·사](탐지/등록→분류/우선순위→진단→해결/복구→종결→사후검토)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "문제 Problem",
   "mnemonic": "문우분사",
   "definition": [
@@ -10273,10 +10290,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: LLM 기반 로그·트레이스 분석으로 장애의 근본 원인(Root Cause) 후보를 자동 추론하고 KEDB 문서를 자동 생성",
    "실전 암기 팁: 절차 두음 [문·우·분·사](문제식별→우선순위→분석/진단/해결→사후검토) 및 KEDB 등록 흐름"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "OKR",
   "mnemonic": "O(도전적 목표) + KR(측정가능 결과) + CFR",
   "definition": [
@@ -10342,10 +10360,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 애자일 스쿼드 조직에서 분기별 도전적 혁신 목표(Moonshot) 설정과 투명한 전사 정렬 도구로 OKR 보편화",
    "실전 암기 팁: 'O(가슴 뛰는 정성적 목표) + KR(측정 가능한 3~5개 정량 결과) + Initiative/Action(실행 과제)' 구조"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "KPI",
   "mnemonic": "S·M·A·R·T / CSF 연계",
   "definition": [
@@ -10411,10 +10430,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 후행 결과 지표 위주에서 실시간 데이터 파이프라인 기반 선행 예측 지표(Leading Indicator) 중심으로 고도화",
    "실전 암기 팁: 'CSF(무엇을 성공해야 하는가) → KPI(어떻게 측정할 것인가)' 연계"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "BCM",
   "mnemonic": "PDCA\n조리계\n지운\n성\n개",
   "definition": [
@@ -10475,10 +10495,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 판교 데이터센터 화재 및 글로벌 클라우드 마비 사태 이후 물리 재해뿐 아니라 랜섬웨어·클라우드 장애를 포괄하는 전사 BCM 의무화",
    "실전 암기 팁: 두음 [조·리·계 / 지·운 / 성 / 개](조직상황·리더십·기획 → 지원·운영 → 성과평가 → 개선)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "BCP",
   "mnemonic": "분석·설계·구현·시험·유지 / R·R·M·W",
   "definition": [
@@ -10556,10 +10577,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 멀티 클라우드 기반 Active-Active 무중단 아키텍처와 연계한 자동화된 BCP 시나리오(Playbook) 운영",
    "실전 암기 팁: '분석(BIA·RA) → 전략수립 → 계획작성(BCP) → 교육/모의훈련 → 유지관리' 5단계 프로세스"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "BIA",
   "mnemonic": "핵중요\n대손우필",
   "definition": [
@@ -10633,10 +10655,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 마이크로서비스(MSA) 의존성 그래프 분석을 통해 핵심 서비스 중단 시 파급 영향도와 재무적 손실을 정밀 시뮬레이션",
    "실전 암기 팁: 두음 [핵·중·요 / 대·손·우·필] 및 'RPO(데이터 손실 허용 시점) vs RTO(서비스 중단 허용 시간 ≤ MTD)'"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "DRP",
   "mnemonic": "'비상선포 → 초기대응 → DR센터 전환(Failover) → 데이터 복구 → 원상복구(Failback)' 절차",
   "definition": [
@@ -10692,10 +10715,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 인프라 코드화(IaC)와 클라우드 DR(Pilot Light, Warm Standby)을 결합해 재해 시 수 분 내 인프라 자동 프로비저닝",
    "실전 암기 팁: '비상선포 → 초기대응 → DR센터 전환(Failover) → 데이터 복구 → 원상복구(Failback)' 절차"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "DRS",
   "mnemonic": "미핫웜콜\n상공외독",
   "definition": [
@@ -10755,10 +10779,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 금융·공공 핵심계는 Active-Active(Mirror) 구성을 확대하고, 일반 업무계는 하이브리드 클라우드 DR로 비용 최적화",
    "실전 암기 팁: 유형 두음 [미·핫·웜·콜](RTO: 0 / 수시간 / 수일 / 수주~수개월) 및 운영 방식 [상·공·외·독]"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "클라우드DR",
   "mnemonic": "복모오백",
   "definition": [
@@ -10818,10 +10843,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: AWS·Azure 등 클라우드 네이티브 DR 아키텍처(Backup & Restore → Pilot Light → Warm Standby → Multi-Site) 4단계 모델 표준화",
    "실전 암기 팁: 동작 두음 [복·모·오·백](데이터복제 → 모니터링 → Failover → Failback)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "SCM",
   "mnemonic": "계실관",
   "definition": [
@@ -10903,10 +10929,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 지정학적 공급망 위기 대응을 위해 AI 수요예측, 블록체인 원산지 추적, 디지털 트윈 기반 공급망 시뮬레이션 결합",
    "실전 암기 팁: 구성 두음 [계·실·관](SCP 공급망계획 → SCE 공급망실행 → SCM 성과모니터링)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "IT거버넌스",
   "mnemonic": "전자가위성\n원조프",
   "definition": [
@@ -10958,10 +10985,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 클라우드·섀도우 AI 확산에 따라 통제 일변도에서 비즈니스 민첩성과 규정 준수(Compliance)를 동시 달성하는 가드레일형 거버넌스로 진화",
    "실전 암기 팁: 5대 영역 두음 [전·자·가·위·성](전략적정렬·자원관리·가치전달·위험관리·성과측정)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "ISO38500",
   "mnemonic": "책준전구성인",
   "definition": [
@@ -11020,10 +11048,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 인공지능 경영시스템(ISO/IEC 42001) 및 데이터 거버넌스 표준의 상위 지배구조 프레임워크로 연계 활용",
    "실전 암기 팁: 6원칙 [책·준·전·구·성·인](책임·준거·전략·구매·성과·인간행동) + 3작업 [평·지·모]"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "전략적 기업경영 SEM",
   "mnemonic": "SEM 3대 핵심 축 'VBM(가치경영) + ABM(활동기준관리) + BSC(성과관리)'",
   "definition": [
@@ -11079,10 +11108,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 전사 ERP·DW 데이터에 AI 시뮬레이션을 결합하여 실시간 경영 콕핏(Management Cockpit) 및 시나리오 플래닝 고도화",
    "실전 암기 팁: SEM 3대 핵심 축 'VBM(가치경영) + ABM(활동기준관리) + BSC(성과관리)'"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "PESTEL",
   "mnemonic": "정경사기환법",
   "definition": [
@@ -11160,10 +11190,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 기존 PEST(정치·경제·사회·기술)에 기후변화/ESG(Environment)와 AI 기본법 등 규제(Legal)를 추가한 PESTEL 분석이 기술사 표준으로 정착",
    "실전 암기 팁: 두음 [정·경·사·기·환·법](Political·Economic·Social·Technological·Environmental·Legal)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "3C",
   "mnemonic": "고객(Customer) · 경쟁사(Competitor) · 자사(Company)",
   "definition": [
@@ -11229,10 +11260,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 디지털 플랫폼 경제에서 고정된 산업 경계가 무너지며 경쟁사(Competitor) 분석 시 빅테크·이종 산업 잠재 진입자 분석 필수화",
    "실전 암기 팁: '외부 거시(PESTEL) → 외부 미시(3C: 고객·경쟁사) + 내부(자사) → SWOT(OT·SW) 연결'"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "SWOT",
   "mnemonic": "소워\n스트워트",
   "definition": [
@@ -11301,10 +11333,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 단순 요인 나열을 넘어 AI 전환(AX) 기회와 사이버 보안/규제 위협을 교차한 정량적 가중치 SWOT(AHP-SWOT) 활용",
    "실전 암기 팁: 외부환경(PESTEL/3C → O·T 도출) + 내부역량(Value Chain → S·W 도출) → 2×2 SO/ST/WO/WT 매트릭스"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "AI워싱",
   "mnemonic": "남전무다",
   "definition": [
@@ -11363,10 +11396,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 단순 규칙 기반(Rule-based) 조건문이나 외부 API 래핑만 해놓고 독자 AI 모델인 것처럼 투자자·소비자를 기만하는 사례에 대한 글로벌 제재 강화",
    "실전 암기 팁: 유형 두음 [남·전·무·다](기술용어 남용·일부를 전체로 포장·무관한 기술 적용·타사 기술 둔갑)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "기술부채",
   "mnemonic": "코설테문인",
   "definition": [
@@ -11444,10 +11478,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 생성형 AI 코딩 도구 확산으로 단기 구현 속도는 빨라졌으나 검증되지 않은 AI 생성 코드가 누적되는 'AI 기술부채' 관리가 핵심 화두로 부상",
    "실전 암기 팁: 유형 두음 [코·설·테·문·인](코드·설계·테스트·문서·인프라 부채)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "PLM",
   "mnemonic": "통협자시실유",
   "definition": [
@@ -11509,10 +11544,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 제품 설계부터 제조·운영·폐기까지 전 데이터를 실시간 연결하는 디지털 스레드(Digital Thread) 및 생성형 설계(Generative Design) 결합",
    "실전 암기 팁: 특징 두음 [통·협·자·시·실·유](통합성·협업성·자동화·시장적시성·실시간성·유연성)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "디지털안전3법",
   "mnemonic": "방정전",
   "definition": [
@@ -11576,10 +11612,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 2022년 판교 IDC 화재 이후 일정 규모 이상의 부가통신사업자(카카오·네이버 등) 및 IDC 사업자까지 국가 재난관리 체계에 의무 편입",
    "실전 암기 팁: 두음 [방·정·전](방송통신발전기본법·정보통신망법·전기통신사업법)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "Architect",
   "mnemonic": "ESTAD",
   "definition": [
@@ -11645,10 +11682,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 클라우드 네이티브 및 AI 플랫폼 도입에 따라 인프라·데이터·보안을 아우르는 AI Architect 및 Cloud Solution Architect 역할 부각",
    "실전 암기 팁: 계층 관계 'EA > BA + GA(AA · SA · TA · DA)' 구조도"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "지식재산권",
   "mnemonic": "저산신",
   "definition": [
@@ -11726,10 +11764,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 생성형 AI의 학습 데이터 수집(크롤링) 공정 이용 여부와 AI 생성물의 저작물성 불인정(인간 창작적 기여 필요) 및 워터마킹(AI 기본법 제31조) 이슈 급부상",
    "실전 암기 팁: 두음 [저·산·신](저작권: 인격/재산권 · 산업재산권: 특/실/디/상 · 신지식재산권: 영업비밀/반도체배치설계/SW)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "ISO21500",
   "mnemonic": "착계실통조\n1+3+1+RCR+PS",
   "definition": [
@@ -11807,10 +11846,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: ISO 21500 기반 위에 프로젝트·프로그램·포트폴리오 거버넌스 시리즈(ISO 21502~21505)로 확장되어 글로벌 공공·다국적 프로젝트 표준 지침으로 활용",
    "실전 암기 팁: 프로세스 두음 [착·계·실·통·종] + 10대 주제 [통·이·범·자·시·원·위·품·조·의](1+3+1+RCR+PS)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "프로젝트유형",
   "mnemonic": "위계 '전사 비전/전략 → 포트폴리오(선택과 집중) → 프로그램(시너지/편익) → 프로젝트(산출물/목표달성)'",
   "definition": [
@@ -11865,10 +11905,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 전사 전략 목표 달성을 위해 개별 프로젝트 관리에서 포트폴리오 우선순위 투자(IPM) 및 애자일 프로그램 관리(SAFe)로 고도화",
    "실전 암기 팁: 위계 '전사 비전/전략 → 포트폴리오(선택과 집중) → 프로그램(시너지/편익) → 프로젝트(산출물/목표달성)'"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "WBS",
   "mnemonic": "W216백",
   "definition": [
@@ -11928,10 +11969,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 애자일 환경에서는 경직된 WBS 대신 Epic → Feature → User Story → Task 형태의 제품 백로그 기반 분해 구조(ABS)와 하이브리드 결합",
    "실전 암기 팁: 계층 'Project > Control Account(CA) > Planning Package(PP) > Work Package(WP)' 및 두음 [W·2·1·6·백]"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "EVM",
   "mnemonic": "측정지수\nBAC : 총예산\nAC : 현시점비용\nEV : 획득가치\nPV : 계획가치",
   "definition": [
@@ -12017,10 +12059,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 애자일 번다운/번업 차트(Story Point 기준)와 EVM을 결합한 Agile EVM을 통해 반복 주기별 벨로시티와 예산 소진율을 동시 추적",
    "실전 암기 팁: 'EV가 항상 기준(앞자리)! CV = EV-AC, SV = EV-PV, CPI = EV/AC, SPI = EV/PV (음수면 초과/지연, 1 미만이면 비효율)'"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "프로젝트 위험관리",
   "mnemonic": "부정-에회전완수\n긍정-에활공증수\n계식성량대감",
   "definition": [
@@ -12082,10 +12125,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 과거 유사 프로젝트 데이터를 학습한 AI 리스크 예측 모델로 일정 지연·인력 이탈·요구사항 비대화(Scope Creep) 징후를 조기 탐지",
    "실전 암기 팁: 절차 [계·식·성·량·대·감] + 위협 [에·회·전·완·수](에스컬레이션·회피·전가·완화·수용) + 기회 [에·활·공·증·수](활용·공유·증대)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "정량적 위험분석",
   "mnemonic": "시민의금",
   "definition": [
@@ -12140,10 +12184,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 클라우드 기반 확률 시뮬레이션 도구를 활용해 수천 회의 난수 반복 실험으로 프로젝트 완료 확률 분포(예: 85% 확률로 6개월 내 완료) 도출",
    "실전 암기 팁: 기법 두음 [시·민·의·금](몬테카를로 시뮬레이션 · 민감도분석/토네이도 차트 · 의사결정나무 EMV · 금전적 예비비 산정)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "정성적 위험분석",
   "mnemonic": "핵심 도구 'P-I 매트릭스(발생확률 × 영향도 등급표) + 계층 차트(버블 차트: X축·Y축·버블크기)'",
   "definition": [
@@ -12194,10 +12239,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 확률(Probability)과 영향도(Impact) 2차원 평가를 넘어 근접성(Proximity)·통제가능성(Controllability)·감지가능성(Detectability)을 포함한 3차원 버블 차트 시각화 활용",
    "실전 암기 팁: 핵심 도구 'P-I 매트릭스(발생확률 × 영향도 등급표) + 계층 차트(버블 차트: X축·Y축·버블크기)'"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "품질비용",
   "mnemonic": "예평내외",
   "definition": [
@@ -12275,10 +12321,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: Shift-Left 테스팅 및 DevSecOps(SAST/DAST 자동화)를 통해 초기 예방·평가 비용 투자를 늘려 치명적인 운영 단계 외부실패비용을 극소화",
    "실전 암기 팁: 두음 [예·평·내·외](적합비용: 예방·평가 / 부적합비용: 내부실패·외부실패)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "동기부여",
   "mnemonic": "내과강\n강문철수타",
   "definition": [
@@ -12339,10 +12386,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 자율성과 심리적 안전감(Psychological Safety)을 중시하는 애자일 자기조직화 팀(Self-Organizing Team) 및 코드 리뷰 문화와 결합",
    "실전 암기 팁: 동기부여 [내·과·강] + 갈등해결 [강·문·철·수·타](강요·문제해결/직면·철회/회피·수용/완화·타협)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "조달관리",
   "mnemonic": "계수통",
   "definition": [
@@ -12403,10 +12451,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: AI·클라우드 구축 사업 특성상 초기 요구사항 확정이 어려워 고정가(Fixed Price) 대신 애자일 타임앤머티리얼(T&M) 및 성과기반 계약 도입 확대",
    "실전 암기 팁: 절차 두음 [계·수·통](계획: Make-or-Buy·계약유형·RFI/RFP → 수행: 입찰·제안서 기술/가격 평가·협상 → 통제: 검수·클레임/변경관리·종료)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "전자정부 정보시스템 운영성과",
   "definition": [
    {
@@ -12473,10 +12522,11 @@ const topics = [
    "만족도",
    "비용 효율",
    "성과지표"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "전자정부 평가 지수",
   "definition": [
    {
@@ -12580,10 +12630,11 @@ const topics = [
    "통신기반",
    "인적자본"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "프로젝트 관리 (IT 프로젝트 관리, 프로그램 관리, 포트폴리오 관리)",
   "definition": [
    {
@@ -12609,10 +12660,11 @@ const topics = [
    "프로젝트",
    "전략 정렬",
    "PMO"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "데이터 커머스(Data Commerce)",
   "definition": [
    {
@@ -12758,10 +12810,11 @@ const topics = [
    "중개 플랫폼",
    "구독",
    "품질인증"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "IEEE, IEC표준",
   "definition": [
    {
@@ -12794,10 +12847,11 @@ const topics = [
    "적합성",
    "상호운용성"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "ISO 14000",
   "definition": [
    {
@@ -12908,10 +12962,11 @@ const topics = [
    "환경영향",
    "지속가능성"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "차세대 시스템 전환",
   "definition": [
    {
@@ -12953,10 +13008,11 @@ const topics = [
    "안정화",
    "전환 리스크"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "AI 기반의 업무 프로세스 재설계(BPR) 도입 효과",
   "definition": [
    {
@@ -13016,10 +13072,11 @@ const topics = [
    "에이전트",
    "자동화",
    "생산성"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "다중지역 동시 가동방식 (Multi-Region Active-Active) 재해복구시스템",
   "definition": [
    {
@@ -13051,10 +13108,11 @@ const topics = [
    "RPO",
    "트래픽 분산",
    "데이터 동기화"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "POP(Point of Production)",
   "definition": [
    {
@@ -13081,10 +13139,11 @@ const topics = [
    "설비",
    "현장"
   ],
-  "note": "노션 본문이 짧아 정의·목적·키워드 중심으로 정리(보완 권장)"
+  "note": "노션 본문이 짧아 정의·목적·키워드 중심으로 정리(보완 권장)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "IT 투자평가",
   "definition": [
    {
@@ -13112,10 +13171,11 @@ const topics = [
    "AHP",
    "포트폴리오"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "디지털세",
   "definition": [
    {
@@ -13157,10 +13217,11 @@ const topics = [
    "과세권",
    "디지털 서비스세"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "가트너 2027",
   "definition": [
    {
@@ -13200,10 +13261,11 @@ const topics = [
    "플랫폼 엔지니어링",
    "양자 안전",
    "테마"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "반도체 산업 생태계",
   "definition": [
    {
@@ -13315,10 +13377,11 @@ const topics = [
    "소재·장비",
    "공급망"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "다크 팩토리(Dark Factory)",
   "definition": [
    {
@@ -13370,10 +13433,11 @@ const topics = [
    "AI",
    "스마트팩토리",
    "품질 일관성"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "Value Chain 가치사슬",
   "definition": [
    {
@@ -13423,10 +13487,11 @@ const topics = [
    "차별화",
    "원가"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "AHP",
   "definition": [
    {
@@ -13468,10 +13533,11 @@ const topics = [
    "일관성 비율",
    "다기준"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "IT 아웃소싱",
   "definition": [
    {
@@ -13513,10 +13579,11 @@ const topics = [
    "종속 리스크",
    "보안"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "MECE(Mutually Exclusive, Collectively Exhaustive)",
   "definition": [
    {
@@ -13558,10 +13625,11 @@ const topics = [
    "이슈 트리",
    "구조화"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "전자정부 사업관리 위탁 제도 (PMO)",
   "definition": [
    {
@@ -13650,10 +13718,11 @@ const topics = [
    "발주기관",
    "진척 관리",
    "리스크"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "화이트 레이블 마케팅 (White Lable marketing)",
   "definition": [
    {
@@ -13695,10 +13764,11 @@ const topics = [
    "브랜드",
    "파트너십"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "디지털플랫폼정부",
   "definition": [
    {
@@ -13769,10 +13839,11 @@ const topics = [
    "AI",
    "협업"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "ISO 31000",
   "definition": [
    {
@@ -13862,10 +13933,11 @@ const topics = [
    "리스크 기반 사고",
    "전사 위험"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "터크만 사다리 모델(Tuckman Ladder Model)",
   "definition": [
    {
@@ -13891,10 +13963,11 @@ const topics = [
    "규범기",
    "수행기",
    "해체기"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "디지털 리터러시 (al Literacy)",
   "definition": [
    {
@@ -13928,10 +14001,11 @@ const topics = [
    "역량",
    "활용"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "SLO(Service Level Objective), 에러 버짓(Error Budget)",
   "definition": [
    {
@@ -14019,10 +14093,11 @@ const topics = [
    "에러 버짓",
    "릴리스 정책"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "Scope Creep과 Gold Plating (범위 확대·과잉 구현)",
   "mnemonic": "크립=요구확대(발주자), 골드=과잉구현(수행자) / 통제: 범위기준선·CCB / RTM·DoD",
   "definition": [
@@ -14136,10 +14211,11 @@ const topics = [
    "요구사항 추적표(RTM)",
    "품질비용(CoQ)",
    "가치공학(VE)"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "FinOps (클라우드 재무 운영)",
   "mnemonic": "정·최·운(Inform·Optimize·Operate) / 협·가·소·데·변",
   "definition": [
@@ -14242,10 +14318,11 @@ const topics = [
    "RI/SP",
    "단위 경제성",
    "이상 비용 탐지"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "마케팅 전략 기법과 시장세분화 조건 (STP·4P)",
   "mnemonic": "STP(세·표·포) + 4P/7P / 세분화 조건: 측·접·규·차·실",
   "definition": [
@@ -14367,10 +14444,11 @@ const topics = [
    "규모성",
    "차별성",
    "실행가능성"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "PM",
   "topic": "프로젝트 납기지연 법칙과 크리티컬 체인 방법론(CCM)",
   "mnemonic": "파·브·학·계·멀 / CCM=크리티컬 체인+프로젝트·피딩·리소스 버퍼",
   "definition": [
@@ -14488,10 +14566,11 @@ const topics = [
    "피딩 버퍼",
    "버퍼 소진율",
    "릴레이 레이스"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "경영·PM",
+  "domain": "IT경영",
   "topic": "경영전략 수립 절차와 환경분석 도구(생성형 AI 활용)",
   "mnemonic": "비·외·내·대·선·실·평 / 외부 P·5·3·시, 내부 S·V·값·7",
   "definition": [
@@ -14616,10 +14695,11 @@ const topics = [
    "BSC",
    "RAG",
    "휴먼인더루프"
-  ]
+  ],
+  "prevDomain": "경영·PM"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "소프트웨어 공학",
   "mnemonic": "도프방패\n절활산도기\n유신효수",
   "definition": [
@@ -14697,10 +14777,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 전통적 인간 중심 코딩 공학에서 LLM·코딩 에이전트를 활용하는 AI-Native 소프트웨어 공학(프롬프트·스펙 중심 설계 및 자동 검증)으로 패러다임 진화",
    "실전 암기 팁: 구성요소 [도·프·방·패] / 방법론 [절·활·산·도·기] / 좋은 SW [유·신·효·수]"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "V-모델",
   "mnemonic": "요분설개-\n단통시인",
   "definition": [
@@ -14766,10 +14847,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 자동차 기능안전(ISO 26262) 및 의료·국방 등 미션 크리티컬 임베디드 SW에서 STPA 안전분석을 결합한 확장 V-모델(W-모델) 필수 적용",
    "실전 암기 팁: 좌측 [요·분·설·개] ↔ 우측 [인·시·통·단] 대칭 매핑 및 Verification(올바르게 만들고 있는가) vs Validation(올바른 제품을 만들었는가)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "ISO25000 SQuRE",
   "mnemonic": "관모측요평",
   "definition": [
@@ -14837,10 +14919,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: AI 시스템 품질 평가를 위해 ISO/IEC 25059(AI SQuaRE 확장 표준)가 제정되어 투명성·편향성·견고성 등 AI 특화 품질 속성 추가",
    "실전 암기 팁: 5대 구조 두음 [관·모·측·요·평](0·1·2·3·4) + 8대 품질특성 [기·성·호·사·신·보·유·이]"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "SW 설계원리",
   "mnemonic": "추정분모단",
   "definition": [
@@ -14922,10 +15005,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: AI 바이브 코딩 시대일수록 스파게티 코드 생성을 막기 위해 모듈 경계 분리와 인터페이스 추상화 등 고전 설계 원리의 가드레일 적용이 더욱 중요해짐",
    "실전 암기 팁: 두음 [추·정·분·모·단](추상화·정보은닉·분할정복·모듈화·단계적 상세화)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "SW 주요 특성",
   "mnemonic": "비복유무장복",
   "definition": [
@@ -15003,10 +15087,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 비가시성과 복잡성이 초거대 AI 모델(블랙박스 가중치) 결합으로 더욱 심화되어 XAI 및 SBOM/AIBOM 기반 가시성 확보 기술 대두",
    "실전 암기 팁: 두음 [비·복·유·무·장·복](비가시성·복잡성·유연성/순응성·무형성·장수성/비마모성·복제가능성)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "좋은  SW 조건",
   "mnemonic": "정신강성사유재",
   "definition": [
@@ -15084,10 +15169,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 생성형 AI 시대에는 인간과 AI 에이전트 모두가 이해하고 수정하기 쉬운 명확한 인터페이스·타입 안정성·관찰가능성(Observability)이 좋은 SW의 추가 조건으로 부상",
    "실전 암기 팁: 두음 [정·신·강·성·사·유·재](정확성·신뢰성·강인성·성능·사용용이성·유지보수성·재사용성)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "스크럼",
   "mnemonic": "스크럼의 3대 기둥 [투·검·적](투명성·검토·적응) + 3·3·5 프레임워크",
   "definition": [
@@ -15148,10 +15234,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 대규모 조직 확장을 위한 스케일드 애자일 프레임워크(SAFe, LeSS, Scrum@Scale) 및 AI 코딩 어시스턴트 결합 스프린트 운영",
    "실전 암기 팁: 스크럼의 3대 기둥 [투·검·적](투명성·검토·적응) + 3·3·5 프레임워크"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "폭포수 개발방법론",
   "mnemonic": "단계 '계획 → 요구분석 → 설계 → 구현 → 테스트 → 유지보수' 및 한계점(후반부 결함 발견 시 막대한 수정 비용)",
   "definition": [
@@ -15208,10 +15295,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 요구사항이 명확하고 안전 규제가 엄격한 국방·항공·원전 코어 시스템에서는 여전히 폭포수/V-모델을 유지하되 하위 모듈에 애자일을 결합한 하이브리드 모델 적용",
    "실전 암기 팁: 단계 '계획 → 요구분석 → 설계 → 구현 → 테스트 → 유지보수' 및 한계점(후반부 결함 발견 시 막대한 수정 비용)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "애자일 개발방법론",
   "mnemonic": "개작고변",
   "definition": [
@@ -15295,10 +15383,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: DevOps CI/CD 파이프라인 및 AI 네이티브 개발 플랫폼과 결합하여 하루에도 수십 번 배포하는 초민첩(Hyper-Agile) 개발 실현",
    "실전 암기 팁: 4대 가치 두음 [개·작·고·변](개인과 상호작용 > 프로세스/도구 · 작동하는 SW > 포괄적 문서 · 고객과의 협력 > 계약 협상 · 변화에 대응 > 계획 고수)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "테일러링",
   "mnemonic": "특표상세문",
   "definition": [
@@ -15376,10 +15465,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 전통 기간계(폭포수)와 대고객 디지털 채널/AI 서비스(애자일)를 프로젝트 특성에 맞춰 재단하는 Bimodal(양모드) 테일러링 확산",
    "실전 암기 팁: 절차 두음 [특·표·상·세·문](프로젝트 특성파악 → 표준방법론 선정 → 상위 생명주기 조정 → 세부 활동/산출물 조정 → 문서화 및 승인)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "요구공학",
   "mnemonic": "추분명검\n협기변확\n정명일 완수 이검추",
   "definition": [
@@ -15465,10 +15555,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: LLM을 활용해 비정형 고객 인터뷰 녹취록에서 기능/비기능 요구사항을 자동 추출하고 모호성·상충 여부를 검증하는 AI 요구공학 도구 확산",
    "실전 암기 팁: 개발 [추·분·명·검] + 관리 [협·기·변·확] + 품질속성 [정·명·일·완·수·이·검·추]"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "명세서(SRS)",
   "mnemonic": "개범목시일 / 기외성논제",
   "definition": [
@@ -15546,10 +15637,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 상세 SRS 작성 지연을 줄이기 위해 실행 가능한 명세(Executable Specification, BDD Given-When-Then) 및 스펙 기반 AI 코드 생성(SDD)과 결합",
    "실전 암기 팁: IEEE 830 목차 두음 [개·범·목·시·일 / 기·외·성·논·제]"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "요구사항 추적표 RTM",
   "mnemonic": "요분설개테\n테요출",
   "definition": [
@@ -15617,10 +15709,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: Jira·Git·CI/CD 테스트 결과를 자동 연동한 Live RTM을 통해 요구사항 변경 시 영향받는 소스코드와 테스트케이스를 실시간 하이라이트",
    "실전 암기 팁: 매핑 두음 [요·분·설·개·테](요구사항ID ↔ 분석/설계서 ↔ 소스모듈 ↔ 테스트케이스ID)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "아키텍처 설계 절차",
   "mnemonic": "요참모프배",
   "definition": [
@@ -15676,10 +15769,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 초기 빅디자인(BDUF) 대신 핵심 품질속성(성능·보안·확장성)을 중심으로 점진적으로 진화하는 진화형 아키텍처(Evolutionary Architecture) 채택",
    "실전 암기 팁: 절차 두음 [요·참·모·프·배](요구사항/품질속성 파악 → 참조아키텍처 선정 → 아키텍처 모델링/4+1뷰 → 프로토타입 검증 → 배포/문서화)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "아키텍처 스타일",
   "mnemonic": "유리PD\n사설프통엔",
   "definition": [
@@ -15752,10 +15846,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 단일 스타일 고수보다 게이트웨이(계층형) + 내부 도메인(MSA) + 비동기 메시징(EDA)을 결합한 폴리글랏 하이브리드 아키텍처가 표준화",
    "실전 암기 팁: 4+1 뷰 두음 [유·리·P·D / 사·설·프·통·엔](Usecase·Logical·Implementation·Process·Deployment)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "아키텍처 평가기법",
   "mnemonic": "협·기·상·후 (A비아·식품분·브분결) / 시·효·접·선",
   "definition": [
@@ -15824,10 +15919,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 무거운 워크숍 방식의 ATAM을 경량화한 Light-ATAM 및 Git 저장소 내 마크다운 기반 ADR(아키텍처 의사결정 기록) 상시 관리 확산",
    "실전 암기 팁: 'ATAM(품질속성 Trade-off 분석) + CBAM(비즈니스 경제성 ROI 추가)' 연계 암기"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "CBAM",
   "mnemonic": "시·품·전략·효용·ROI / ATAM 후속 경제성 평가",
   "definition": [
@@ -15904,10 +16000,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 클라우드 인프라 비용(FinOps) 및 GPU 추론 비용 급증에 따라 아키텍처 전술 선택 시 비용 대비 효익을 정량화하는 CBAM의 중요성 재조명",
    "실전 암기 팁: 5단계 '이해관계자 목표 확인 → ATAM 트레이드오프 식별 → 시나리오 효용/비용 산정 → ROI 계산 → 투자 우선순위 결정'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "디자인 패턴",
   "mnemonic": "생(5)·구(7)·행(11) / 추·팩·싱·빌·프 / 어·브·컴·데·퍼·플·프",
   "definition": [
@@ -15976,10 +16073,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 클래스 수준 GoF 패턴을 넘어 분산 클라우드 환경의 회복탄력성 패턴(서킷브레이커·벌크헤드·사가·CQRS·사이드카)으로 확장",
    "실전 암기 팁: '아키텍처 스타일(시스템 전체 거시 구조) vs 디자인 패턴(모듈/클래스 단위 미시 설계 해법) vs 이디엄(특정 언어 구현 기법)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "SOA",
   "mnemonic": "저·파·계·엠·마·클·이",
   "definition": [
@@ -16051,10 +16149,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 중앙 집중형 무거운 ESB의 단일장애점(SPOF) 한계를 극복하기 위해 Smart Endpoint & Dumb Pipe 철학의 MSA로 진화",
    "실전 암기 팁: SOA 3대 구성요소 '서비스 제공자(Provider) ↔ 서비스 저장소(UDDI) ↔ 서비스 요청자(Requester)' 삼각형 모델"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "MSA",
   "mnemonic": "독·분·자·격 / 폴·데·C",
   "definition": [
@@ -16126,10 +16225,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: MSA 운영 복잡도(분산 추적·인증·트래픽 제어)를 비즈니스 코드에서 분리하기 위해 사이드카 프록시 기반 서비스 메시(Service Mesh) 및 eBPF 기반 Ambient Mesh 도입",
    "실전 암기 팁: 핵심 구성 '외부 단일 접점(API Gateway) + 내부 통신(Service Mesh) + 분산 데이터(Database per Service + SAGA/CQRS)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "SAGA Pattern",
   "mnemonic": "코오\n보상이벤트",
   "definition": [
@@ -16202,10 +16302,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 분산 MSA에서 DB 락을 길게 잡는 2PC의 성능 병목을 피하기 위해 Kafka 이벤트 브로커와 결합한 비동기 SAGA + Transactional Outbox 패턴이 실무 표준으로 정착",
    "실전 암기 팁: 두음 [코·오 / 보상이벤트] 및 'ACID 강한 일관성 대신 BASE 결과적 일관성(실패 시 역순 보상 트랜잭션 실행)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "서킷브레이커",
   "mnemonic": "COH",
   "definition": [
@@ -16258,10 +16359,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 코드 레벨 라이브러리(Resilience4j) 방식에서 쿠버네티스 서비스 메시(Istio Envoy 프록시) 인프라 설정 방식으로 전환되어 애플리케이션 코드 침투 없이 장애 격리 수행",
    "실전 암기 팁: 상태 두음 [C·O·H](Closed → Open → Half-Open) 상태전이도 필수"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "객체지향",
   "mnemonic": "4대 특성 [캡·추·다·상] + 5대 설계원칙 [S·O·L·I·D]",
   "definition": [
@@ -16316,10 +16418,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 객체지향(도메인 모델링)과 함수형 프로그래밍(불변성·부수효과 제거·병렬처리 안전성)을 결합한 멀티 패러다임 설계가 현대 백엔드 개발의 주류",
    "실전 암기 팁: 4대 특성 [캡·추·다·상] + 5대 설계원칙 [S·O·L·I·D]"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "SOLID 원칙",
   "mnemonic": "SOLID",
   "definition": [
@@ -16389,10 +16492,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: MSA 도메인 주도 설계(DDD) 및 헥사고날 아키텍처(Ports & Adapters)에서 외부 인프라 의존성을 도메인 코어로부터 역전시키는 핵심 원리로 DIP·OCP 적극 활용",
    "실전 암기 팁: 두음 [S·O·L·I·D](단일책임·확장엔 열리고 수정엔 닫힘·하위타입 치환가능·클라이언트별 인터페이스 분리·구체클래스 아닌 추상인터페이스 의존)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "객체지향 특징",
   "mnemonic": "캡추다정상",
   "definition": [
@@ -16449,10 +16553,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 무분별한 상속(Inheritance)이 부모-자식 간 강한 결합도를 유발하는 문제를 해결하기 위해 '상속보다 합성(Composition over Inheritance)' 원칙 강조",
    "실전 암기 팁: 두음 [캡·추·다·정·상](캡슐화·추상화·다형성·정보은닉·상속성)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "캡슐화",
   "mnemonic": "캡·추·다·정·상",
   "definition": [
@@ -16537,10 +16642,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 마이크로서비스(MSA)에서도 서비스 내부 DB 스키마를 외부에 숨기고 API 계약(Contract)으로만 통신하는 아키텍처 수준 캡슐화로 확장",
    "실전 암기 팁: 'Tell, Don't Ask(객체의 데이터를 꺼내서 밖에서 처리하지 말고, 객체에게 행위를 시켜라)' 원칙 제시"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "정보은닉",
   "mnemonic": "캡·추·다·정·상",
   "definition": [
@@ -16625,10 +16731,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 모듈 시스템(Java Jigsaw, ES Modules) 및 패키지 가시성 제어를 통해 아키텍처 계층 간 우회 참조를 컴파일 타임에 원천 차단",
    "실전 암기 팁: '캡슐화(묶는 틀·수단) → 정보은닉(내부 구현 은폐·목적) → 낮은 결합도(파급효과 차단·효과)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "안정성분석평가기법",
   "mnemonic": "사·제·유·원 (사고/손실 정의 · 제어구조 모델링 · UCA 식별 · 손실시나리오 도출)",
   "definition": [
@@ -16706,10 +16813,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 하드웨어 부품 고장 중심의 전통 안전분석(FTA/FMEA)에서 SW·AI·인간·센서 간 제어 상호작용 오류를 분석하는 시스템 이론 기반 STPA로 전환",
    "실전 암기 팁: 'FTA(Top-Down 논리게이트) · FMEA(Bottom-Up RPN=심×발×검) · HAZOP(가이드워드×파라미터) · STPA(제어구조 UCA)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "FTA",
   "mnemonic": "사·제·유·원 (사고/손실 정의 · 제어구조 모델링 · UCA 식별 · 손실시나리오 도출)",
   "definition": [
@@ -16785,10 +16893,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 모델 기반 시스템 엔지니어링(MBSE) 아키텍처 다이어그램에서 고장 수(Fault Tree)를 자동 생성하고 발생 확률을 정량 계산하는 도구 보편화",
    "실전 암기 팁: 'Top-Down 연역적 분석 + 논리 게이트(AND/OR) + 최소 컷셋(사고 유발 최소 기본사건 집합) 도출'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "FMEA",
   "mnemonic": "심발검",
   "definition": [
@@ -16870,10 +16979,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 기존 단순 곱셈(RPN = S × O × D)의 한계(심각도가 높아도 검출도가 낮으면 총점이 같아지는 왜곡)를 보완하기 위해 AIAG-VDA FMEA에서는 AP(Action Priority: H/M/L) 방식을 도입",
    "실전 암기 팁: 두음 [심·발·검](심각도 × 발생도 × 검출도 = RPN) 및 Bottom-Up 귀납적 분석"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "HAZOP",
   "mnemonic": "범이영위\n\n가이드워드 * 파라미터",
   "definition": [
@@ -16955,10 +17065,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 화학·플랜트 공정 안전에서 출발하여 자율주행(SOTIF, ISO 21448) 및 스마트팩토리 데이터 흐름 이탈(Deviation) 분석 기법으로 확대 적용",
    "실전 암기 팁: 두음 [범·이·영·위](범위정의 → 가이드워드×파라미터 이탈도출 → 원인/영향분석 → 위험도평가)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "STPA",
   "mnemonic": "사도U원\n미부순지",
   "definition": [
@@ -17040,10 +17151,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 개별 부품 고장이 전혀 없어도 SW 요구사항 결함이나 AI 판단 착오로 사고가 발생하는 자율주행·CPS·AI 에이전트 시스템의 필수 안전성 분석 기법으로 채택",
    "실전 암기 팁: 4단계 [사·도·U·원](사고/위험 정의 → 제어구조 도식화 → UCA 도출 → 손실 시나리오/원인 도출) + UCA 4유형 [미·부·순·지](미제공·부적절제공·순서/타이밍오류·지속시간오류)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "이벤트기반아키텍처(EDA)",
   "mnemonic": "생·중·소 / 코·오·보·멱",
   "definition": [
@@ -17116,10 +17228,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 실시간 데이터 스트리밍과 LLM 에이전트 트리거를 결합한 Event-Driven AI Agent 아키텍처로 발전",
    "실전 암기 팁: 'Event Producer → Event Broker/Channel(Kafka) → Event Consumer' 비동기 파이프라인 및 멱등성(Idempotency) 보장 필수 언급"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "로우코드",
   "mnemonic": "의·생·실·피·반 (의도전달 · 코드생성 · 실행검증 · 피드백 · 반복개선)",
   "definition": [
@@ -17184,10 +17297,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 로우코드 플랫폼(OutSystems, Mendix, Power Apps)에 생성형 AI 코파일럿이 결합되어 자연어로 화면·워크플로우 스켈레톤을 생성한 뒤 개발자가 커스텀 스크립트로 마감하는 방식 보편화",
    "실전 암기 팁: '시민 개발자 확산에 따른 섀도우 IT(보안 취약점·데이터 파편화) 방지를 위한 중앙 IT 거버넌스(CoE) 수립'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "노코드",
   "mnemonic": "GUI 드래그앤드롭 · 시민개발자 · 사전정의 템플릿",
   "definition": [
@@ -17261,10 +17375,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 사내 DB·SaaS API와 노코드 빌더 및 LLM 에이전트를 연결해 현업 부서가 직접 AI 업무 자동화 앱을 제작하는 환경 확산",
    "실전 암기 팁: 핵심 구성 '시각적 드래그앤드롭 UI 빌더 + 워크플로우 엔진 + 사전 구축 API 커넥터 + 중앙 거버넌스'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "바이브코딩",
   "mnemonic": "자연감자",
   "definition": [
@@ -17342,10 +17457,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 2025년 안드레이 카파시가 주창한 개념으로, 개발자가 구문(Syntax)을 직접 짜는 대신 자연어 의도(Vibe)와 실행 결과 피드백만으로 AI 에이전트에게 코딩·디버깅을 전임하는 개발 방식",
    "실전 암기 팁: 두음 [자·연·감·자](자연어 중심·AI 에이전트 연동·감각/의도 중심 개발·디버깅 자동화)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "SW 테스트",
   "mnemonic": "결완초집살정오\n요분설개\n단통시인",
   "definition": [
@@ -17423,10 +17539,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: AI 기반 테스트 케이스 자동 생성 및 자가 치유(Self-Healing) 테스트 스크립트 도입으로 UI 변경 시 깨지는 자동화 테스트 유지보수 비용 절감",
    "실전 암기 팁: 7대 원리 두음 [결·완·초·집·살·정·오](결함 존재 증명·완벽한 테스트 불가·초기 테스트 집중·결함 집중 파레토·살충제 패러독스·정황 의존성·오류 부재의 궤변)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "ISO 29119",
   "mnemonic": "개프문테키",
   "definition": [
@@ -17492,10 +17609,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 분산되어 있던 IEEE 829(문서), IEEE 1008(단위테스트), BS 7925-2(기법)를 단일 국제 표준 체계로 통합한 ISO/IEC/IEEE 29119(Part 1~5)가 감리 및 품질인증의 기준점으로 활용",
    "실전 암기 팁: 파트 두음 [개·프·문·테·키](개념·프로세스·문서·테스트기법·키워드주도)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "블랙박스 테스트",
   "mnemonic": "블동경의상\n유분페원오",
   "definition": [
@@ -17573,10 +17691,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 조합 폭발 문제를 해결하는 직교배열/페어와이즈(Pairwise) 기법과 요구사항 명세서로부터 LLM이 경계값 TC를 자동 도출하는 기법 결합",
    "실전 암기 팁: 두음 [블·동·경·의·상 / 유·분·페·원·오](동등분할·경계값분석·의사결정테이블·상태전이·유스케이스·분류트리·페어와이즈·원인효과그래프)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "화이트박스 테스트",
   "mnemonic": "화제루커",
   "definition": [
@@ -17654,10 +17773,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 항공(DO-178C)·자동차(ISO 26262 ASIL-D) 등 고신뢰 안전 SW에서는 개별 조건이 전체 결정에 독립적으로 영향을 미치는지 검증하는 MC/DC(변형 조건/결정 커버리지) 100% 달성을 법적 강제",
    "실전 암기 팁: 두음 [화·제·루·커](기본경로/제어흐름 · 루프테스트 · 데이터흐름 · 커버리지: 문장-분기-조건-MC/DC)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "통합 테스트",
   "mnemonic": "스·드·빅·샌 (하향식 Stub · 상향식 Driver) / 적·녹·리 (Red · Green · Refactor)",
   "definition": [
@@ -17723,10 +17843,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 마이크로서비스(MSA) 환경에서는 전체 서비스를 다 띄우는 무거운 통합 테스트 대신 소비자 주도 계약 테스트(Consumer-Driven Contract Testing, Pact)로 API 인터페이스 호환성을 경량 검증",
    "실전 암기 팁: '상향식 = 하위 모듈부터 클러스터 결합 + 가짜 상위 호출자 Test Driver / 하향식 = 상위 제어 모듈부터 결합 + 가짜 하위 피호출자 Test Stub'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "상향식 통합 테스트",
   "mnemonic": "스·드·빅·샌 (하향식 Stub · 상향식 Driver) / 적·녹·리 (Red · Green · Refactor)",
   "definition": [
@@ -17796,10 +17917,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: JUnit/PyTest 등 단위·통합 테스트 러너가 자동으로 Test Driver 역할을 수행하여 CI 파이프라인에서 하위 비즈니스 모듈을 즉시 검증",
    "실전 암기 팁: '아래에서 위로(Bottom-Up) 올라가니 위에서 운전해 줄 운전수(Driver)가 필요함!'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "하향식 통합 테스트",
   "mnemonic": "스·드·빅·샌 (하향식 Stub · 상향식 Driver) / 적·녹·리 (Red · Green · Refactor)",
   "definition": [
@@ -17869,10 +17991,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 외부 결제망·타사 API 등 아직 연동되지 않은 하위 의존성을 WireMock·Mockito 등 가상 스텁(Service Virtualization)으로 대체하여 상위 워크플로우를 조기 검증",
    "실전 암기 팁: '위에서 아래로(Top-Down) 내려가니 아래에 받쳐줄 토막/대역(Stub)이 필요함!'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "카오스테스트",
   "mnemonic": "정·가·주·검·개 / 메·로·트 (Metrics · Logs · Traces)",
   "definition": [
@@ -17942,10 +18065,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 쿠버네티스 환경에서 Chaos Mesh·LitmusChaos를 활용해 Pod 강제 종료, 네트워크 지연·패킷 손실, AZ(가용영역) 단절을 CI/CD 파이프라인에서 상시 주입(GameDay 훈련)",
    "실전 암기 팁: '예측 불가능한 분산 클라우드 장애를 기다리지 않고, 통제된 폭발 반경(Blast Radius) 내에서 선제적으로 고장 내어 회복탄력성(Resilience)을 증명'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "메타모픽 테스트",
   "mnemonic": "돌·관·재·무·비·성 (돌연변이·관계검증·재검증·무작위·비교실험·성능검증)",
   "definition": [
@@ -18015,10 +18139,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 정답(Oracle)을 사전에 알기 어려운 초거대 언어모델(LLM), 자율주행 인식 모델, 과학 시뮬레이션 SW의 신뢰성 검증 핵심 기법으로 부각",
    "실전 암기 팁: '정답(Oracle)을 모를 때 → 입력 변환 규칙(MR: Metamorphic Relation)에 따른 출력 일관성으로 결함 검출!'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "회귀 테스트",
   "mnemonic": "유형 : 리셀프",
   "definition": [
@@ -18098,10 +18223,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 코드 변경 커밋 시 의존성 그래프와 과거 결함 이력을 AI로 분석하여 실패 확률이 가장 높은 테스트케이스만 선별 실행하는 예측적 테스트 선택(Predictive Test Selection) 도입",
    "실전 암기 팁: 3대 유형 두음 [리·셀·프](Retest-All 전체재시험 · Selective 영향범위 선별 · Priority 중요도/위험도 우선)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "TDD",
   "mnemonic": "테코리빌체",
   "definition": [
@@ -18171,10 +18297,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: AI 코딩 에이전트에게 구현을 맡기기 전 인간 개발자가 실패하는 단위 테스트(TDD Red)를 먼저 작성해 주면 AI가 통과하는 코드(Green)를 생성하는 'TDD 기반 AI 에이전트 코딩'이 최고 모범사례로 정착",
    "실전 암기 팁: 두음 [테·코·리·빌·체] 및 'Red(실패 TC) → Green(통과 구현) → Blue/Refactor(구조 개선)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "BDD",
   "mnemonic": "'Given(사전 조건/문맥) → When(사용자 이벤트/행동) → Then(기대 결과/검증)'",
   "definition": [
@@ -18231,10 +18358,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 자연어 기반 Given-When-Then 시나리오가 기획자·개발자·QA 간 의사소통 문서이자 동시에 LLM 코드 생성의 정확한 프롬프트 명세(SDD)로 활용",
    "실전 암기 팁: 'Given(사전 조건/문맥) → When(사용자 이벤트/행동) → Then(기대 결과/검증)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "DevOps",
   "mnemonic": "C·A·L·M·S / 정·구·동·자 (SAST·SCA·DAST·RASP)",
   "definition": [
@@ -18307,10 +18435,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 개발자에게 과도한 인프라 운영 부담이 전가되는 문제를 해결하기 위해 셀프서비스 내부 개발자 플랫폼(IDP)을 제공하는 플랫폼 엔지니어링(Platform Engineering)으로 진화",
    "실전 암기 팁: 무한루프 'Plan → Code → Build → Test → Release → Deploy → Operate → Monitor'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "DevSecOps",
   "mnemonic": "C·A·L·M·S / 정·구·동·자 (SAST·SCA·DAST·RASP)",
   "definition": [
@@ -18383,10 +18512,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 출시 직전 일회성 보안성 검토의 병목을 깨고, IDE 코딩 시점부터 Git 커밋·빌드·컨테이너 레지스트리·런타임 전 주기에 보안 스캐닝 게이트를 자동 내장",
    "실전 암기 팁: '보안의 좌측 이동(Shift-Left Security): 코딩(Pre-commit) → 빌드(SAST/SCA) → 테스트(DAST/IAST) → 배포/운영(RASP)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "SAST",
   "mnemonic": "'SAST = White-box 정적 분석(코딩/빌드 시점, 빠른 발견, 오탐 주의) vs DAST = Black-box 동적 분석(실행 시점, 런타임 취약점 검",
   "definition": [
@@ -18443,10 +18573,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: AST(추상구문트리) 및 데이터 흐름 분석에 LLM을 결합하여 정적 분석의 고질적 문제인 오탐(False Positive)을 필터링하고 취약 코드 패치(Auto-Fix PR)까지 자동 생성",
    "실전 암기 팁: 'SAST = White-box 정적 분석(코딩/빌드 시점, 빠른 발견, 오탐 주의) vs DAST = Black-box 동적 분석(실행 시점, 런타임 취약점 검증)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "DAST",
   "mnemonic": "'빌드 전 SAST(코드 정적검사) → 스테이징 DAST/IAST(실행 중 동적검증) → 운영 RASP/WAF(실시간 방어)'",
   "definition": [
@@ -18502,10 +18633,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: SAST와 DAST의 단점을 보완하기 위해 WAS 내부에 에이전트를 심어 실행 중 데이터 흐름을 실시간 추적하는 IAST 및 운영 중 공격을 즉시 차단하는 RASP와 결합 운영",
    "실전 암기 팁: '빌드 전 SAST(코드 정적검사) → 스테이징 DAST/IAST(실행 중 동적검증) → 운영 RASP/WAF(실시간 방어)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "소프트웨어 유지보수 유형",
   "mnemonic": "수완예적\n계예응지\n데프문시",
   "definition": [
@@ -18583,10 +18715,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 전체 유지보수 비용의 70% 이상을 차지하는 기능 개선(완전화) 및 환경 변화 대응(적응) 작업에 AI 코드 변환·문서 자동화 에이전트를 투입하여 유지보수 생산성 혁신",
    "실전 암기 팁: 두음 [수·완·예·적](수정 Corrective: 결함패치 · 적응 Adaptive: OS/DB/법규 환경변화 · 완전 Perfective: 기능추가/성능개선 · 예방 Preventive: 미래 유지보수성 향상 리팩토링)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "형상관리",
   "mnemonic": "식통감기",
   "definition": [
@@ -18667,10 +18800,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 소스코드와 문서를 넘어 인프라 설정(IaC), 쿠버네티스 매니페스트(GitOps), AI 학습 데이터(DVC)·모델 가중치(Model Registry)·프롬프트 템플릿까지 통합 버전 관리",
    "실전 암기 팁: 절차 두음 [식·통·감·기] 및 '임의 수정 금지 → 변경요청(CR) → 영향도 분석 → CCB 심의/승인 → 체크아웃/수정/체크인 → 기준선 갱신'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "형상 베이스라인",
   "mnemonic": "계요설개테운\n기분설시제운",
   "definition": [
@@ -18752,10 +18886,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: AI 서비스에서는 코드뿐 아니라 '데이터셋 버전 + 하이퍼파라미터 + 모델 가중치 + 프롬프트' 4요소가 한 세트로 묶여야 재현성(Reproducibility)이 보장되므로 통합 AI Baseline 관리 필수",
    "실전 암기 팁: 두음 [기·분·설·시·제·운] + 3단락 AI 형상관리(Code Git + Data DVC + Model Registry + Prompt Registry)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "기술부채",
   "mnemonic": "요설코테문유",
   "definition": [
@@ -18825,10 +18960,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: SonarQube 등 정적 분석 도구로 기술부채 비율(Technical Debt Ratio, TDR = 수정비용 / 개발비용, 5% 이내 관리 권장)을 CI/CD 대시보드에서 정량 모니터링",
    "실전 암기 팁: 두음 [요·설·코·테·문·유] + 파울러 사분면(의도적/비의도적 × 신중한/무모한)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "코드스멜",
   "mnemonic": "이분일통재",
   "definition": [
@@ -18910,10 +19046,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: IDE 내장 AI 어시스턴트가 중복 코드(Duplicated Code), 거대 클래스(God Class), 긴 메서드(Long Method), 기능 편애(Feature Envy) 등 코드 스멜을 실시간 감지해 리팩토링 코드 스니펫 제안",
    "실전 암기 팁: '기술부채(관리/비용 관점의 원인·결과) → 코드 스멜(코드에서 나타나는 이상 징후·진단) → 리팩토링(외부 동작 유지 내부 구조 개선·치료)' 3단 연결고리!"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "리팩토링",
   "mnemonic": "스멜(중복·거대·긴파라미터·산탄총) → 리팩토링(외부동작 유지·내부개선)",
   "definition": [
@@ -18995,10 +19132,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 레거시 모놀리식 코드를 MSA로 분리하거나 언어 버전을 업그레이드할 때 AST(추상구문트리) 변환 도구(OpenRewrite)와 LLM을 결합한 대규모 자동 리팩토링 수행",
    "실전 암기 팁: '선행조건(자동화된 회귀 테스트 확보) → 스멜 식별 → 소규모 단계적 변환(Extract Method, Move Field, Replace Conditional with Polymorphism) → 즉시 테스트 실행'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "3R",
   "mnemonic": "수·완·예·적 / 계·복·자·조·친·지·감·피 / 논·자·구·모·의·부·모·기",
   "definition": [
@@ -19071,10 +19209,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 노후 코볼(COBOL)·레거시 자바 시스템을 생성형 AI로 분석해 비즈니스 규칙 명세서를 역추출(역공학)한 뒤 클라우드 네이티브 코드로 재작성(재공학)하는 AI 기반 레거시 현대화 급증",
    "실전 암기 팁: '3R = Reverse Engineering(역공학: 코드→설계도 추출) + Re-engineering(재공학: 분석→재구성→개선) + Reuse(재사용: 컴포넌트/패턴 재활용)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "역공학",
   "mnemonic": "수·완·예·적 / 계·복·자·조·친·지·감·피 / 논·자·구·모·의·부·모·기",
   "definition": [
@@ -19147,10 +19286,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 문서가 유실된 레거시 시스템의 소스코드·DB 스키마·로그를 AI가 분석하여 ERD·아키텍처 다이어그램·API 명세를 자동 복원하는 AI 역공학 도구 활용",
    "실전 암기 팁: '구현물(코드/바이너리) → 추상화 수준 향상 → 설계서/요구사항 명세 복원 (기능 변경 없음)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "재공학",
   "mnemonic": "수·완·예·적 / 계·복·자·조·친·지·감·피 / 논·자·구·모·의·부·모·기",
   "definition": [
@@ -19223,10 +19363,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 빅뱅 방식의 차세대 전면 재구축 실패 리스크를 줄이기 위해 레거시 외곽 기능부터 하나씩 MSA로 대체해 나가는 스트랭글러(Strangler Fig) 패턴 기반 점진적 재공학 확산",
    "실전 암기 팁: 두음 [분·구·역·이] 또는 [구·모·의] 및 '유지보수 비용이 신규 개발 비용을 초과하기 직전 시점에 재공학 결단'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "무중단배포",
   "mnemonic": "롤블카",
   "definition": [
@@ -19304,10 +19445,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: Argo Rollouts·Flagger와 Prometheus 메트릭을 연동하여 카나리 배포 중 에러율이나 지연시간이 임계치를 넘으면 인간 개입 없이 1초 내 자동 롤백하는 점진적 전달(Progressive Delivery) 보편화",
    "실전 암기 팁: 3대 방식 두음 [롤·블·카](롤링: 점진 교체·자원절약 / 블루그린: 2배 인프라·즉시 전환 및 즉각 롤백 / 카나리: 소수 트래픽 선검증·위험 최소화)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "모듈화",
   "mnemonic": "우·논·시·절·통·순·기 / 내·공·외·제·스·자",
   "definition": [
@@ -19384,10 +19526,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 단일 코드베이스 내에서는 엄격한 모듈 경계를 유지하다가 트래픽 병목 시에만 독립 서비스로 분리하는 '모듈형 모놀리스(Modular Monolith)' 아키텍처가 실무 대세로 부상",
    "실전 암기 팁: '독립성 극대화 공식 = 응집도(Cohesion, 모듈 내부 집중도) ↑ + 결합도(Coupling, 모듈 간 의존도) ↓'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "결합도",
   "mnemonic": "내공외제스자",
   "definition": [
@@ -19468,10 +19611,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 분산 MSA 환경에서는 코드 수준 결합도뿐 아니라 동기 호출 체인에 의한 '시간적 결합(Temporal Coupling)'을 줄이기 위해 이벤트 브로커 기반 비동기 느슨한 결합 적용",
    "실전 암기 팁: 두음 [내·공·외·제·스·자](내용→공통→외부→제어→스탬프→자료, 우측으로 갈수록 결합도 낮아져 품질 우수!)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "응집도",
   "mnemonic": "우논시절통순기",
   "definition": [
@@ -19552,10 +19696,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 모듈 내 모든 요소가 단 하나의 액터(Actor)와 단일 비즈니스 책임만을 위해 응집되도록 설계하는 클린 아키텍처의 SRP 원칙과 직결",
    "실전 암기 팁: 두음 [우·논·시·절·통·순·기](우연→논리→시간→절차→통신→순차→기능, 우측 끝 '기능적 응집도'가 최상!)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "UI/UX",
   "mnemonic": "직일피접반",
   "definition": [
@@ -19636,10 +19781,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 정해진 메뉴 트리를 탐색하는 GUI에서 사용자의 자연어 의도에 맞춰 동적으로 인터페이스를 생성·수행하는 생성형 UI(Generative UI) 및 대화형 에이전트 UX(AX)로 진화",
    "실전 암기 팁: 설계원칙 [직·일·피·접·반] + 절차 '사용자조사(페르소나/CJM) → IA/와이어프레임 → 프로토타이핑 → 사용성평가(휴리스틱 vs 사용성테스트)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "품질보증(QA)",
   "mnemonic": "계획·기준·감사·보고 / 계·개·준·검·재·후 (인스펙션 6단계)",
   "definition": [
@@ -19713,10 +19859,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 개발 완료 후 산출물 검수 위주에서 CI/CD 파이프라인 내 자동화된 품질 게이트(Quality Gate)를 통한 상시 프로세스 보증(Continuous QA)으로 발전",
    "실전 암기 팁: 'QA(프로세스 관점 결함 예방·품질감사) vs QC(산출물 관점 결함 검출·테스트/리뷰)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "품질통제(QC)",
   "mnemonic": "'QA는 과정(Process)을 보증하고, QC는 결과물(Product)을 검사한다!'",
   "definition": [
@@ -19773,10 +19920,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 정적 분석(SonarQube), 자동화 단위/통합 테스트, AI 코드 리뷰 봇을 결합하여 코드 병합(Merge Request) 시점에 결함 유입을 자동 차단",
    "실전 암기 팁: 'QA는 과정(Process)을 보증하고, QC는 결과물(Product)을 검사한다!'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "인스펙션",
   "mnemonic": "계사작검시",
   "definition": [
@@ -19850,10 +19998,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 오프라인 회의실 인스펙션에서 GitHub Pull Request(PR) 기반 비동기 코드 리뷰 및 AI 리뷰 에이전트(보안·성능·컨벤션 사전 체크) 결합 방식으로 진화",
    "실전 암기 팁: 절차 두음 [계·사·작·검·시](계획수립 → 사전교육 Overview → 개별준비 Preparation → 인스펙션 검토회의 → 재작업 Rework → 추적확인 Follow-up)"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "GS 인증",
   "mnemonic": "SP(프로세스·조직·3등급) vs GS(제품·ISO25023·2등급)",
   "definition": [
@@ -19931,10 +20080,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: SaaS 및 AI 탑재 소프트웨어 확산에 따라 클라우드 보안인증(CSAP) 연계 및 AI 신뢰성·품질 평가 항목과의 정합성 강화",
    "실전 암기 팁: 'GS인증 = 제품(Product) 품질 인증(20조, TTA/KTL 시험, 공공 우선구매 혜택) vs SP인증 = 프로세스(Process) 역량 인증(21조, NIPA 심사)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "SP 인증",
   "mnemonic": "프개지조개",
   "definition": [
@@ -20016,10 +20166,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 해외 고비용 CMMI 인증의 국내 중소·중견 SW 기업 부담을 덜기 위해 제정된 제도로, 공공 SW 사업 기술성 평가 시 가점 부여 및 하도급 자격 요건으로 활용",
    "실전 암기 팁: 5대 영역 두음 [프·개·지·조·개] 및 '2등급(프로젝트 단위 관리) vs 3등급(전사 조직 표준화 및 정량적 개선)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "CC 인증",
   "mnemonic": "'PP(수요자 보안요구서) ↔ ST(공급자 보안명세서) ↔ TOE(평가대상 제품) ↔ EAL 1~7(보증등급)'",
   "definition": [
@@ -20075,10 +20226,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 국가·공공기관 도입 정보보호제품의 CC인증 및 암호모듈검증(KCMVP)에 더해 클라우드·제로트러스트 장비에 대한 신속 확인제 도입",
    "실전 암기 팁: 'PP(수요자 보안요구서) ↔ ST(공급자 보안명세서) ↔ TOE(평가대상 제품) ↔ EAL 1~7(보증등급)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "소프트웨어 비용 산정",
   "mnemonic": "상하수\nLOC,M/M\n전문가, 델파이\nFP점수, 코코모",
   "definition": [
@@ -20160,10 +20312,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 국내 공공·금융 SW 사업은 기능점수(FP: ILF·EIF·EI·EO·EQ) 방식을 표준으로 사용하며, 애자일 사업이나 AI 모델 구축 사업을 위한 Story Point 및 AI 학습데이터 구축 대가산정 기준이 신설·보완됨",
    "실전 암기 팁: 3분류 [상·하·수] + FP 5대 요소 '데이터 기능(내부논리파일 ILF · 외부연계파일 EIF) + 트랜잭션 기능(외부입력 EI · 외부출력 EO · 외부조회 EQ)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "OSS 오픈 소스 소프트웨어 라이선스",
   "mnemonic": "Permissive(MIT·Apache·BSD) vs Copyleft(GPL·AGPL·LGPL)",
   "definition": [
@@ -20250,10 +20403,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 클라우드 SaaS 형태로 서비스를 제공할 때 일반 GPLv2/v3의 소스 공개 의무를 우회하는 허점을 막기 위해 네트워크 접속만으로도 소스 공개 의무를 부과하는 AGPL 및 오픈웨이트 LLM 라이선스(Llama Community License 등) 분쟁 급증",
    "실전 암기 팁: 공개 강도 'MIT/BSD < Apache 2.0(특허조항 포함) < MPL(파일단위 공개) < LGPL(정적링크 시 공개, 동적링크 면제) < GPL(전체 파생코드 공개) < AGPL(네트워크/SaaS 서비스 시에도 공개)'"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "플랫폼 엔지니어링(Platform Engineering)",
   "definition": [
    {
@@ -20339,10 +20493,11 @@ const topics = [
    "셀프서비스",
    "개발자 경험",
    "백스테이지"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "UML (시퀀스, 클래스)",
   "definition": [
    {
@@ -20446,10 +20601,11 @@ const topics = [
    "동적 모델",
    "스테레오타입"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "AOP (Aspect Oriented Programming)",
   "definition": [
    {
@@ -20512,10 +20668,11 @@ const topics = [
    "Weaving",
    "관심사 분리"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "뮤테이션 테스트(Mutation Test)",
   "definition": [
    {
@@ -20579,10 +20736,11 @@ const topics = [
    "커버리지 한계",
    "살아남은 뮤턴트"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "제품계열(Product Line)",
   "definition": [
    {
@@ -20694,10 +20852,11 @@ const topics = [
    "재사용",
    "피처 모델"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "CI/CD(Continuous Integration/Continuous Delivery)",
   "definition": [
    {
@@ -20723,10 +20882,11 @@ const topics = [
    "파이프라인",
    "자동화",
    "배포"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "소프트웨어(이하 SW) 운영단계 대가산정",
   "definition": [
    {
@@ -20752,10 +20912,11 @@ const topics = [
    "유지관리",
    "과업범위",
    "적정 대가"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "정보시스템 장애예방 및 대응",
   "definition": [
    {
@@ -20851,10 +21012,11 @@ const topics = [
    "재발방지",
    "비상대응"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "성능 요구사항 작성 시 고려할 성능 지표 및 내용",
   "definition": [
    {
@@ -20946,10 +21108,11 @@ const topics = [
    "가용성",
    "측정 조건"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "상주감리",
   "definition": [
    {
@@ -20975,10 +21138,11 @@ const topics = [
    "리스크",
    "산출물",
    "자문"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "소프트웨어 품질 성능 평가시험",
   "definition": [
    {
@@ -21063,10 +21227,11 @@ const topics = [
    "공공 조달",
    "시험기관",
    "객관성"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "임베디드 소프트웨어 테스트(Embedded Software Test)",
   "definition": [
    {
@@ -21154,10 +21319,11 @@ const topics = [
    "정적 분석",
    "안전성"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "의존성 주입 (Dependency Injection)",
   "definition": [
    {
@@ -21236,10 +21402,11 @@ const topics = [
    "결합도",
    "테스트 용이성"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "정보시스템 감리와  PMO",
   "definition": [
    {
@@ -21265,10 +21432,11 @@ const topics = [
    "제3자 검증",
    "사업관리",
    "품질"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "소프트웨어 아키텍처 분석 방법",
   "definition": [
    {
@@ -21300,10 +21468,11 @@ const topics = [
    "품질속성 시나리오",
    "민감점",
    "트레이드오프"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "소프트웨어기술성평가기준지침",
   "definition": [
    {
@@ -21385,10 +21554,11 @@ const topics = [
    "배점",
    "공공 조달",
    "객관성"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "CanaryTest",
   "definition": [
    {
@@ -21456,10 +21626,11 @@ const topics = [
    "롤백",
    "지표 모니터링",
    "블루-그린"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "테스트 커버리지와 코드 커버리지",
   "definition": [
    {
@@ -21529,10 +21700,11 @@ const topics = [
    "테스트 공백",
    "품질 한계"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "Benchmark Test, PoC(Proof of Concept), Pilot Test",
   "definition": [
    {
@@ -21644,10 +21816,11 @@ const topics = [
    "리스크",
    "도입 검증"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "소프트웨어사업 영향평가",
   "definition": [
    {
@@ -21679,10 +21852,11 @@ const topics = [
    "상용 SW",
    "사전 검토",
    "과업 심의"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "소프트웨어 진흥법(시행 2023.10.19)",
   "definition": [
    {
@@ -21750,10 +21924,11 @@ const topics = [
    "대가산정",
    "상용 SW",
    "산업 진흥"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "오픈소스 라이선스 정책 변경",
   "definition": [
    {
@@ -21970,10 +22145,11 @@ const topics = [
    "SBOM",
    "컴플라이언스",
    "포크"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "소프트웨어 규모산정",
   "definition": [
    {
@@ -21999,10 +22175,11 @@ const topics = [
    "보정계수",
    "생산성",
    "규모"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "A/B Test",
   "definition": [
    {
@@ -22044,10 +22221,11 @@ const topics = [
    "통계적 유의성",
    "실험 설계"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "운영, 유지보수 감리",
   "definition": [
    {
@@ -22183,10 +22361,11 @@ const topics = [
    "SLA",
    "성능",
    "보안 점검"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "오픈소스 (개념, 특징, 현황, 4차산업혁명 시사점)",
   "definition": [
    {
@@ -22212,10 +22391,11 @@ const topics = [
    "SBOM",
    "커뮤니티",
    "공급망 보안"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "순차 다이어그램 (목적, 작성순서, 구성요소별 표기법)",
   "definition": [
    {
@@ -22279,10 +22459,11 @@ const topics = [
    "동기/비동기",
    "UML"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "ISO/IEC 25010의 주특성 및 부특성",
   "definition": [
    {
@@ -22350,10 +22531,11 @@ const topics = [
    "품질모델",
    "SQuaRE",
    "평가"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "클라우드 정보화 사업 감리 점검가이드",
   "definition": [
    {
@@ -22379,10 +22561,11 @@ const topics = [
    "보안",
    "종속성",
    "점검 항목"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "정보시스템 하드웨어 규모산정 지침",
   "definition": [
    {
@@ -22470,10 +22653,11 @@ const topics = [
    "서버 규모",
    "스토리지",
    "가용성"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "맥케이브 순환 복잡도",
   "definition": [
    {
@@ -22593,10 +22777,11 @@ const topics = [
    "분기",
    "테스트 케이스",
    "복잡도"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "애자일 추정(Agile Estimation: 스토리 포인트·속도)",
   "mnemonic": "상대크기(SP)×속도(Velocity)=예측 / 포·티·친·3·델",
   "definition": [
@@ -22710,10 +22895,11 @@ const topics = [
    "3점 추정",
    "몬테카를로",
    "Cone of Uncertainty"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "SW",
+  "domain": "SW공학",
   "topic": "스크럼과 칸반 비교 (Scrum · Kanban · Scrumban)",
   "mnemonic": "스크럼=시간 절단(Time-box), 칸반=흐름 제한(WIP)",
   "definition": [
@@ -22804,10 +22990,11 @@ const topics = [
    "Velocity",
    "Little's Law",
    "Scrumban"
-  ]
+  ],
+  "prevDomain": "SW"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "오픈 웨이트",
   "mnemonic": "오픈웨이트(가중치만 공개·데이터 비공개) vs 오픈소스AI(OSI 4대요소: 코드·데이터·가중치·무제한)",
   "definition": [
@@ -22869,10 +23056,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: OSI(Open Source Initiative)가 2024년 정의한 OSAID 기준에 따라 학습 데이터·학습 코드 없이 가중치(Weights)만 공개된 모델(Llama, Gemma, Mistral 등)은 엄밀히 '오픈웨이트(Open Weight)'로 분류",
    "실전 암기 팁: '가중치(Weight)만 공개 = 오픈웨이트(파인튜닝·온프레미스 구축 가능, 단 학습데이터 재현 및 라이선스 제약 확인 필수)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "Agentic AI",
   "mnemonic": "자추외조메\n지인실",
   "definition": [
@@ -22953,10 +23141,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 수동적 질의응답 챗봇을 넘어 스스로 하위 목표를 분해하고 외부 API·DB·브라우저를 호출해 과업을 완수하는 자율형 에이전트(Agentic Workflow)가 기업 AX의 핵심으로 부상",
    "실전 암기 팁: 구성 두음 [자·추·외·조·메 / 지·인·실](지각 Perception → 인지/추론 Brain → 실행 Action/Tools + 단기/장기 Memory)"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "JWT (Json Web Token)",
   "mnemonic": "헤내서",
   "definition": [
@@ -23009,10 +23198,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: MSA 및 API Gateway 환경에서 서버 세션 저장소 부하를 없애기 위해 짧은 수명의 Access Token(JWT)과 서버 측 폐기가 가능한 Refresh Token Rotation(RTR) 결합 운영 표준화",
    "실전 암기 팁: 두음 [헤·내·서](Header 알고리즘/타입 · Payload 클레임 데이터 · Signature 무결성 서명) 및 '탈취 시 만료 전까지 강제 폐기 불가 → 짧은 만료시간( Short TTL) + Refresh Token 필수'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "디지털 트랜스포메이션 DX",
   "mnemonic": "'Digitization(데이터 디지털화) → Digitalization(업무 프로세스 디지털화) → DX(비즈니스 모델 혁신) → AX(AI 자율화 혁신)'",
   "definition": [
@@ -23073,10 +23263,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 클라우드·데이터 기반의 DX(디지털 트랜스포메이션) 인프라 위에서 생성형 AI·에이전트를 결합해 의사결정과 업무 실행 자체를 자율화하는 AX(AI Transformation)로 진화",
    "실전 암기 팁: 'Digitization(데이터 디지털화) → Digitalization(업무 프로세스 디지털화) → DX(비즈니스 모델 혁신) → AX(AI 자율화 혁신)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "Rest API",
   "mnemonic": "포겟풋델(CRUD)\n아무캐인계선",
   "definition": [
@@ -23156,10 +23347,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 외부 공개 API는 직관적인 REST/JSON을 유지하고, 내부 마이크로서비스 간 초고속 통신은 HTTP/2 + Protobuf 기반 gRPC를, 모바일 맞춤형 데이터 조회는 GraphQL을 혼용하는 추세",
    "실전 암기 팁: CRUD 매핑 [포·겟·풋·델](POST 생성 · GET 조회 · PUT/PATCH 수정 · DELETE 삭제) + 6원칙 [클·무·캐·일·계·코]"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "SOAP",
   "mnemonic": "SOAP(프로토콜·XML·UDDI/WSDL·WS-Security) vs REST(아키텍처·HTTP·JSON·무상태)",
   "definition": [
@@ -23237,10 +23429,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 무거운 XML 파싱 오버헤드로 인해 일반 웹/모바일에서는 REST/JSON으로 대체되었으나, 엄격한 트랜잭션 보장(WS-AtomicTransaction)과 메시지 수준 암호화(WS-Security)가 필요한 금융·결제·B2B 레거시 연동에서는 여전히 사용",
    "실전 암기 팁: SOAP 메시지 3대 구조 'Envelope(봉투) > Header(보안/라우팅 메타정보) + Body(실제 요청/응답 본문 및 Fault 오류)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "API Gate",
   "mnemonic": "핵심 기능 '단일 진입점 라우팅 + 공통 관심사(인증/인가·로깅·속도제한 Rate Limiting·프로토콜 변환) 일괄 오프로딩'",
   "definition": [
@@ -23305,10 +23498,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 모바일·웹·IoT 등 클라이언트별로 최적화된 API 응답을 조합해 주는 BFF 패턴 및 LLM 호출 토큰/비용 제어와 프롬프트 가드레일을 수행하는 AI Gateway로 확장",
    "실전 암기 팁: 핵심 기능 '단일 진입점 라우팅 + 공통 관심사(인증/인가·로깅·속도제한 Rate Limiting·프로토콜 변환) 일괄 오프로딩'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "APIM",
   "mnemonic": "게이트웨이(인·권·제·변) + 개발자포털 + 수명주기/분석",
   "definition": [
@@ -23380,10 +23574,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 오픈 API 경제(마이데이터·B2B SaaS) 확산을 넘어 사내 API를 AI 에이전트(MCP 서버 등)가 안전하게 발견·호출할 수 있도록 카탈로그화하고 과금·할당량을 통제하는 AI-Ready APIM으로 진화",
    "실전 암기 팁: 4대 구성 'API Gateway(런타임 제어) + Developer Portal(문서/키 발급) + Analytics(모니터링/과금) + Lifecycle Manager(설계/버전)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "클라우드 네이티브",
   "mnemonic": "4대요소(M·C·D·C) / 사업유형(전환·구축·운영) / 성숙도(1~4단계)",
   "definition": [
@@ -23459,10 +23654,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 단순 리프트앤시프트(Lift & Shift, IaaS 이관)를 넘어 쿠버네티스·서버리스·서비스 메시 기반의 완전한 클라우드 네이티브 아키텍처 전환 및 성숙도 모델(Lv 0~5) 기반 단계적 고도화 추진",
    "실전 암기 팁: 4대 핵심 기둥 [MSA(아키텍처) + Container(패키징/인프라) + CI/CD(자동화 파이프라인) + DevOps(조직문화)]"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "멀티클라우드",
   "mnemonic": "종속탈피 · 재해복구 · Best-of-Breed / CMP · K8s · IaC",
   "definition": [
@@ -23536,10 +23732,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 특정 CSP 리전 전면 장애 및 AI GPU 품귀 현상에 대응하기 위해 복수의 퍼블릭 CSP(AWS·Azure·GCP·국산 CSP)를 단일 CMP와 K8s/IaC로 묶어 운영하는 멀티 클라우드 전략 필수화",
    "실전 암기 팁: 도입 목적 '벤더 종속(Lock-in) 방지 + 재해복구 고가용성(Failover) + 워크로드별 최적 서비스(Best-of-Breed) 선택' / 관리 핵심 'CMP + FinOps(비용 최적화)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "엣지컴퓨팅",
   "mnemonic": "초저지연 · 대역폭절감 · 프라이버시 / MEC · 포그 · 경량컨테이너 · 온디바이스AI",
   "definition": [
@@ -23613,10 +23810,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 5G/6G 기지국에 AI 연산 서버를 결합한 MEC와 단말 NPU 기반 온디바이스 AI가 결합되어, 실시간 추론은 엣지에서 수행하고 대규모 재학습만 중앙 클라우드에서 수행하는 계층형(Cloud-Edge-Endpoint) AI 구조 정착",
    "실전 암기 팁: 4대 도입 효과 '초저지연(Ultra-Low Latency) + 백본 대역폭 절감 + 데이터 프라이버시/보안 + 네트워크 단절 시 독립 생존성'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "서버리스 컴퓨팅",
   "mnemonic": "인프라추상화 · 이벤트기반 · Scale-to-Zero · 밀리초과금 / Cold Start 한계",
   "definition": [
@@ -23694,10 +23892,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 콜드 스타트 지연을 제거하기 위해 경량 WebAssembly(Wasm) 런타임 및 엣지 서버리스(Cloudflare Workers, Lambda@Edge)가 부상하며, AI 에이전트의 도구(Tool Calling) 실행 런타임으로 각광",
    "실전 암기 팁: 특징 '인프라 관리 제로 + 이벤트 기반 구동 + Scale-to-Zero 종량제 과금' ↔ 한계 '콜드 스타트 지연 + 무상태성(Stateless) + CSP 종속성'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "가상화",
   "mnemonic": "4대 원리 두음 [공·단·에·절](여러 개로 쪼개 쓰는 공유 · 여러 개를 하나로 묶는 단일화 · 하드웨어 변환 에뮬레이션 · 장애/보안 완벽 분리 절연)",
   "definition": [
@@ -23749,10 +23948,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 서버 가상화를 넘어 스토리지(SDS)·네트워크(SDN/NFV)·GPU(MIG 다중 인스턴스 GPU 가상화)까지 데이터센터 전 자원을 추상화하는 SDDC 및 AI 인프라 가상화로 발전",
    "실전 암기 팁: 4대 원리 두음 [공·단·에·절](여러 개로 쪼개 쓰는 공유 · 여러 개를 하나로 묶는 단일화 · 하드웨어 변환 에뮬레이션 · 장애/보안 완벽 분리 절연)"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "가상머신",
   "mnemonic": "스택 구조 '물리 H/W → Hypervisor → Guest OS → Bin/Lib → App (독립 커널로 보안 격리 우수, 무거움)'",
   "definition": [
@@ -23811,10 +24011,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: VM의 강력한 커널 보안 격리성과 컨테이너의 수백 밀리초 초고속 기동성을 결합한 경량 마이크로VM(AWS Firecracker, Kata Containers)이 서버리스 및 멀티테넌트 AI 샌드박스 표준으로 채택",
    "실전 암기 팁: 스택 구조 '물리 H/W → Hypervisor → Guest OS → Bin/Lib → App (독립 커널로 보안 격리 우수, 무거움)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "컨테이너",
   "mnemonic": "VM(하이퍼바이저·Guest OS) vs 컨테이너(OS커널 공유·Namespace/cgroup) + K8s HPA",
   "definition": [
@@ -23896,10 +24097,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 호스트 OS 커널을 공유하는 컨테이너의 특성상 커널 취약점 탈출(Container Escape) 위협이 존재하므로 Rootless 컨테이너, Seccomp/AppArmor 프로파일 및 eBPF 런타임 보안(Cilium Tetragon) 필수 적용",
    "실전 암기 팁: 커널 3대 원리 'Namespace(격리) + cgroups(자원 통제) + UnionFS(계층 이미지)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "쿠버네티스",
   "mnemonic": "VM(하이퍼바이저·Guest OS) vs 컨테이너(OS커널 공유·Namespace/cgroup) + K8s HPA",
   "definition": [
@@ -23981,10 +24183,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: GPU 클러스터 스케줄링(Kueue, Volcano) 및 선언적 배포(GitOps ArgoCD)와 결합하여 대규모 AI 학습·서빙 인프라의 표준 운영체제 역할을 수행",
    "실전 암기 팁: 'Control Plane(API Server·etcd·Scheduler·Controller) ↔ Worker Node(Kubelet·Kube-proxy·Pod)' + 'HPA(Pod 개수) · VPA(Pod 스펙) · CA(Node 대수)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "마이크로- 그리드",
   "mnemonic": "마이크로그리드(분산자립망) · AMI(양방향스마트미터) · 인터미턴트(무배터리 간헐연산·체크포인트)",
   "definition": [
@@ -24062,10 +24265,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 초거대 AI 데이터센터의 막대한 전력 소모(기가와트급) 문제를 해결하기 위해 신재생에너지·소형모듈원전(SMR)·ESS를 데이터센터 전용 마이크로 그리드로 묶는 온사이트(On-site) 전력 자립 모델 확산",
    "실전 암기 팁: 핵심 구성 '분산전원(태양광/풍력) + ESS(저장) + PCS(직류/교류 변환) + EMS(에너지관리 뇌) + PCC/STS(계통 연결 및 독립운전 전환점)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "AMI",
   "mnemonic": "한난완유",
   "definition": [
@@ -24141,10 +24345,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 단순 원격 검침을 넘어 딥러닝 기반 가구·공장별 전력 부하 예측 및 실시간 시간대별 차등요금제(ToU), 전기차 양방향 충방전(V2G) 제어 인프라로 고도화",
    "실전 암기 팁: 통신 계층 두음 [한·난·완·유](HAN → NAN → WAN → Utility/MDMS)"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "인터미턴트 컴퓨팅",
   "mnemonic": "마이크로그리드(분산자립망) · AMI(양방향스마트미터) · 인터미턴트(무배터리 간헐연산·체크포인트)",
   "definition": [
@@ -24218,10 +24423,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 배터리 교체가 불가능한 스마트팩토리 극한 환경 센서·우주/해양 IoT·체내 삽입형 의료기기에서 태양광·진동·열·RF 무선전력을 수확해 구동하는 무배터리(Battery-free) 지능형 엣지 AI(TinyML) 핵심 기술로 부상",
    "실전 암기 팁: '에너지 하베스팅(불안정한 간헐적 전원) + 비휘발성 메모리(NVM) 체크포인팅/태스크 분할 → 정전 후에도 처음부터 재시작 없이 이어 달리기!'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "SDM (Software Defined Manufacturing)",
   "mnemonic": "표연통지유자",
   "definition": [
@@ -24285,10 +24491,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 특정 벤더의 PLC 하드웨어에 종속된 고정 생산라인에서 벗어나, 가상화된 범용 엣지 서버 위에서 컨테이너화된 제어 로직(Virtual PLC)을 배포해 다품종 소량생산을 즉시 재구성하는 소프트웨어 정의 제조 혁신",
    "실전 암기 팁: 두음 [표·연·통·지·유·자](표준화·연결성·통합관제·지능화·유연생산·자율제어) 및 'SDSC(공급망) + SDF(스마트공장) + SDS(제조서비스)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "Daas",
   "mnemonic": "'온프레미스 직접 구축형 = VDI(CAPEX) vs 클라우드 구독 서비스형 = DaaS(OPEX, 탄력적 확장, 단말 무관 보안 접속)'",
   "definition": [
@@ -24344,10 +24551,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 공공·금융권의 획일적 물리 망분리가 N2SF·다층보안체계로 개편됨에 따라, 재택·모바일 근무 및 외부 협력사 개발환경에 보안 정책이 내장된 클라우드 기반 DaaS(CSAP DaaS 인증) 도입 급증",
    "실전 암기 팁: '온프레미스 직접 구축형 = VDI(CAPEX) vs 클라우드 구독 서비스형 = DaaS(OPEX, 탄력적 확장, 단말 무관 보안 접속)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "N2SF",
   "mnemonic": "일률적 망분리 탈피 → 데이터 중요도 3등급(기밀 C · 민감 S · 공개 O) → 등급별 차등 다계층 보안통제(MLS)",
   "definition": [
@@ -24423,10 +24631,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 국가정보원이 2025~2026년 본격 추진하는 국가·공공기관 망 보안 패러다임 전환으로, 수십 년간 유지된 '획일적 물리적 망분리'를 폐지하고 업무·데이터 중요도에 따라 생성형 AI·클라우드 활용을 허용하는 핵심 정책 토픽!",
    "실전 암기 팁: 등급 [C·S·O](기밀·민감·공개) + 핵심기술 [제로트러스트 + CDS(도메인 간 안전연계) + 오버레이망] + 절차 [준비→등급분류→위험식별→보안대책→적정성평가]"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "AI 네이티브 개발 플랫폼",
   "mnemonic": "명세→설계→코딩→테스트→배포 전주기 AI 에이전트 내재화",
   "definition": [
@@ -24503,10 +24712,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 기존 IDE에 단순 코드 자동완성 플러그인만 붙인 수준(AI-Assisted)을 넘어, 요구사항 명세(Spec)부터 아키텍처 설계·코드 생성·테스트·보안 검증·배포까지 AI 에이전트가 플랫폼 코어에서 수행하는 차세대 개발 플랫폼",
    "실전 암기 팁: 진화 '수작업 → 어시스턴트 → 네이티브 → 에이전틱' 및 핵심 요소 'SDD(스펙기반) + IDP(골든패스) + AI 가드레일'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "MAS 다중 에이전트 시스템",
   "mnemonic": "기사운미관점",
   "definition": [
@@ -24558,10 +24768,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 단일 거대 LLM에게 모든 과업을 맡길 때 발생하는 컨텍스트 오염과 추론 한계를 극복하기 위해, 기획자·코더·리뷰어·보안감사 등 전문화된 소형 에이전트(sLLM)들이 협업·토론하는 다중 에이전트(MAS) 아키텍처 확산",
    "실전 암기 팁: '단일 에이전트 한계(컨텍스트 초과·역할 혼선) 극복 → 역할 분담(Supervisor + Specialist Agents) + 표준 통신(MCP 도구연결 / A2A 에이전트간 협력)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "스테이블코인",
   "mnemonic": "'법정화폐 담보형(1:1 현금/국채 준비금) vs 암호자산 초과담보형(스마트컨트랙트) vs 알고리즘형(디페깅 위험)'",
   "definition": [
@@ -24617,10 +24828,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 법정화폐(미국 국채·현금) 1:1 담보형 스테이블코인이 글로벌 국경 간 결제 인프라로 급성장함에 따라 준비금 증명(PoR) 의무화 및 알고리즘형 스테이블코인(테라-루나 사태) 발행 금지 등 글로벌 규제 표준화",
    "실전 암기 팁: '법정화폐 담보형(1:1 현금/국채 준비금) vs 암호자산 초과담보형(스마트컨트랙트) vs 알고리즘형(디페깅 위험)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "CBDC",
   "mnemonic": "도매용(기관간) · 소매용(범용) / 단일원장 vs 2계층(하이브리드) / 프로그래머블 화폐",
   "definition": [
@@ -24696,10 +24908,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 한국은행의 '기관용 CBDC 및 예금 토큰(프로젝트 한강)' 실증처럼 중앙은행이 기관용 CBDC를 발행하고 시중은행이 이를 기반으로 스마트컨트랙트가 탑재된 예금 토큰을 발행하는 2계층(Two-Tier) 혼합형 아키텍처가 글로벌 표준 모델로 정착",
    "실전 암기 팁: '2계층(Two-Tier) 아키텍처 + 프로그래머블 머니(바우처/정책자금 조건부 지급) + 뱅크런 방지(보유한도 설정·무이자) + 프라이버시(영지식증명)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "대규모 AI 서비스",
   "mnemonic": "연산(GPU·NPU) · 메모리(HBM·CXL) · 네트워크(RoCEv2·InfiniBand) · 냉각/전력(액침·SMR)",
   "definition": [
@@ -24773,10 +24986,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 수만 장의 GPU가 동기화하며 초거대 모델을 학습할 때 단 하나의 패킷 손실이나 지연(Tail Latency)이 전체 클러스터를 멈추게 하므로, 무손실 네트워크(Lossless Network: InfiniBand / Ultra Ethernet RoCEv2)와 고밀도 액침냉각이 핵심 구축 기술로 자리잡음",
    "실전 암기 팁: '연산(GPU/NPU/KV Cache) + 네트워크(RDMA: InfiniBand/RoCEv2) + 스토리지(NVMe-oF/GPUDirect) + 설비(액침냉각/PUE 1.1 이하)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "산업제어시스템 퍼듀모델",
   "mnemonic": "센제감운(DMZ)업경",
   "definition": [
@@ -24829,10 +25043,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 스마트팩토리·디지털 트윈 도입으로 폐쇄망이던 OT 영역(L0~L2)과 IT/클라우드 영역(L4~L5)의 연결이 불가피해지면서, 퍼듀 모델 계층 간 경계 방어(L3.5 IDMZ)와 OT 제로트러스트(IEC 62443) 결합이 핵심 보안 이슈로 대두",
    "실전 암기 팁: 계층 두음 [센·제·감·운·(DMZ)·업·경](L0 센서 → L1 제어 PLC → L2 감시 SCADA → L3 운영 MES → L3.5 IDMZ → L4 업무 ERP → L5 경영 BI)"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "온톨로지",
   "mnemonic": "공속인관개\n요개형구유",
   "definition": [
@@ -24910,10 +25125,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 파편화된 기업 내부 DB 테이블들을 비즈니스 개념(객체·속성·관계·행동)으로 묶어 LLM 에이전트가 환각 없이 정확한 기업 문맥을 추론하고 의사결정을 실행하게 만드는 '엔터프라이즈 AI 온톨로지(예: 팔란티어 AIP)'로 재조명",
    "실전 암기 팁: 구성 두음 [공·속·인·관·개] + 기술스택 [RDF(트리플 표현) · RDFS(스키마) · OWL(논리제약/추론) · SPARQL(질의언어)]"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "스마트 팩토리",
   "mnemonic": "점모최제자",
   "definition": [
@@ -24987,10 +25203,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 단순 공장 자동화(Factory Automation)를 넘어 AI 비전 검사, 디지털 트윈 시뮬레이션, 자율주행 물류로봇(AMR), 피지컬 AI 휴머노이드가 스스로 공정을 최적화하는 '자율형 공장(Autonomous Factory)'으로 진화",
    "실전 암기 팁: 발전 단계 두음 [점·모·최·제·자](점검 → 모니터링 → 제어/최적화 → 자율운전)"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "디지털 트윈",
   "mnemonic": "모관모연자\nISO 23247",
   "definition": [
@@ -25068,10 +25285,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 물리 법칙을 학습한 월드 파운데이션 모델(예: NVIDIA Omniverse & Cosmos)과 결합하여 현실 공장을 짓기 전에 가상 공간에서 로봇과 생산라인을 완벽히 학습·검증(Sim-to-Real)하는 피지컬 AI의 핵심 테스트베드로 활용",
    "실전 암기 팁: 성숙도 5단계 두음 [모·관·모·연·자](모사 → 관제 → 모의 → 연합 → 자율) + ISO 23247 4계층"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "메타버스",
   "mnemonic": "증라미가",
   "definition": [
@@ -25128,10 +25346,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 생성형 3D AI(NeRF, 3D Gaussian Splatting)와 스마트 글래스/공간 컴퓨팅 기기가 결합되어 산업용 메타버스(원격 협동 정비·가상 수술 훈련·국방 모의훈련) 중심으로 실용화",
    "실전 암기 팁: 4분류 두음 [증·라·미·가](Augmented Reality 증강현실 · Lifelogging 라이프로깅 · Mirror Worlds 거울세계 · Virtual Worlds 가상세계)"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "IaC",
   "mnemonic": "'선언형(Terraform, 최종 상태 정의) + 멱등성(N번 실행해도 동일 결과) + 불변 인프라(수정 대신 폐기 후 재배포) + GitOps 버전관리'",
   "definition": [
@@ -25187,10 +25406,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 코드로 작성된 인프라 명세에 보안 정책 검증을 결합한 Policy as Code(OPA, Checkov) 및 AI가 클라우드 아키텍처 다이어그램으로부터 Terraform 코드를 자동 생성·검증하는 환경 확산",
    "실전 암기 팁: '선언형(Terraform, 최종 상태 정의) + 멱등성(N번 실행해도 동일 결과) + 불변 인프라(수정 대신 폐기 후 재배포) + GitOps 버전관리'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "스마트 글래스",
   "mnemonic": "'광학계(Micro-OLED/Waveguide) + 공간인식(VSLAM/시선추적) + 온디바이스 멀티모달 AI + 프라이버시/발열/배터리 극복'",
   "definition": [
@@ -25246,10 +25466,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 무거운 헤드셋(HMD)에서 일반 안경 형태의 경량 스마트 글래스에 카메라·마이크·온디바이스 멀티모달 AI 에이전트를 탑재하여 사용자의 시선과 음성을 실시간 인식·보조하는 차세대 AI 폼팩터로 급부상",
    "실전 암기 팁: '광학계(Micro-OLED/Waveguide) + 공간인식(VSLAM/시선추적) + 온디바이스 멀티모달 AI + 프라이버시/발열/배터리 극복'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "SDDC",
   "mnemonic": "'SDDC = SDC(컴퓨팅) + SDS(스토리지) + SDN(네트워크) + 자동화 오케스트레이션 (하드웨어 종속 탈피 및 정책 기반 즉시 배포)'",
   "definition": [
@@ -25305,10 +25526,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 데이터센터의 모든 물리 자원(서버·스토리지·네트워크·전력/냉각)을 소프트웨어 정책과 API로 추상화·자동 프로비저닝하며, AI 워크로드용 GPU 클러스터 오케스트레이션까지 통합",
    "실전 암기 팁: 'SDDC = SDC(컴퓨팅) + SDS(스토리지) + SDN(네트워크) + 자동화 오케스트레이션 (하드웨어 종속 탈피 및 정책 기반 즉시 배포)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "DCIM",
   "mnemonic": "'IT 자원(서버/랙 용량) + 설비 자산(전력/냉각/공간) 통합 관제 → PUE 개선 및 열점(Hot-spot)/전력 장애 예방'",
   "definition": [
@@ -25364,10 +25586,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: AI 데이터센터의 랙당 전력 밀도가 기존 5~10kW에서 50~100kW 이상으로 급증함에 따라, IT 장비 부하와 설비(항온항습·냉각수·UPS 전력)를 AI 및 3D 디지털 트윈으로 통합 제어하여 PUE를 낮추는 지능형 DCIM 필수화",
    "실전 암기 팁: 'IT 자원(서버/랙 용량) + 설비 자산(전력/냉각/공간) 통합 관제 → PUE 개선 및 열점(Hot-spot)/전력 장애 예방'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "마이크로 데이터센터",
   "mnemonic": "'단일 랙/모듈 내 [서버/스토리지 + UPS 전원 + 폐쇄형 냉각 공조 + 물리보안/소화설비 + 원격 DCIM] 올인원 통합'",
   "definition": [
@@ -25422,10 +25645,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 자율주행·스마트팩토리·유통 매장 등 데이터 발생 현장에 단일 랙 또는 소형 인클로저 안에 서버·스토리지·네트워크·UPS·자체 냉각장치를 일체형(All-in-One)으로 밀봉하여 수일 내 즉시 구축하는 엣지 마이크로 데이터센터 확산",
    "실전 암기 팁: '단일 랙/모듈 내 [서버/스토리지 + UPS 전원 + 폐쇄형 냉각 공조 + 물리보안/소화설비 + 원격 DCIM] 올인원 통합'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "지오패트리에이션",
   "mnemonic": "'지정학적 리스크(Geopolitics) + 본국 송환(Repatriation) = 지오패트리에이션(글로벌 클라우드 → 자국 소버린 클라우드/국산 CSP 이주)'",
   "definition": [
@@ -25481,10 +25705,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 가트너(Gartner)가 선정한 2026년 핵심 전략 기술 트렌드로, 지정학적 갈등·해외 클라우드 법적 관할권(미국 CLOUD Act 등)·국가 안보 리스크에 대응하여 글로벌 퍼블릭 클라우드에 있던 데이터와 AI 워크로드를 자국 내 데이터센터·소버린 클라우드로 재배치(이주)하는 전략",
    "실전 암기 팁: '지정학적 리스크(Geopolitics) + 본국 송환(Repatriation) = 지오패트리에이션(글로벌 클라우드 → 자국 소버린 클라우드/국산 CSP 이주)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "데이터주권",
   "mnemonic": "주·분·연 / IDS-RAM · DID · 커넥터",
   "definition": [
@@ -25562,10 +25787,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 데이터가 생성·수집된 국가의 국경을 넘어 해외 빅테크 서버로 이전될 때 발생하는 외국의 사법 관할권 침해를 막기 위해 데이터 현지화(국내 서버 저장 의무화) 및 암호화 키의 국내 독점 통제(BYOK/HYOK) 요구 강화",
    "실전 암기 팁: '데이터 현지화(물리적 국내 저장) + 법적 관할권 확보 + 암호키 독점 통제(HYOK: Hold Your Own Key)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "소버린ai",
   "mnemonic": "인데인 (인프라·데이터·인재/모델 자립)",
   "definition": [
@@ -25647,10 +25873,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 해외 빅테크 독점 프론티어 모델에 종속될 경우 국가 안보·역사관·고유 언어/문화 왜곡 및 API 차단 시 국가 행정/산업 마비 위험이 있어, 자국 인프라·자국 데이터·자국 인력으로 자체 AI 생태계를 구축하는 국가 전략",
    "실전 암기 팁: 4대 주권 요소 '자국 데이터(고유 언어/법률/문화) + 자국 인프라(소버린 클라우드/국산 NPU) + 자국 파운데이션 모델 + 자국 거버넌스'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "안면인식 결제서비스",
   "mnemonic": "검출·정렬·특징추출·매칭 / Liveness(위변조방지) + FIDO + 토큰화",
   "definition": [
@@ -25712,10 +25939,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 고해상도 사진·3D 실리콘 마스크·딥페이크 영상을 이용한 스푸핑 공격을 막기 위해 적외선(IR)·3D 깊이(ToF/구조광) 카메라와 AI 기반 PAD(Presentation Attack Detection, 라이브니스 탐지) 기술이 필수 탑재",
    "실전 암기 팁: '얼굴 검출/특징점 추출(CNN) + 위변조 생체 판별(PAD/Liveness) + 비가역 특징벡터 템플릿 분할 저장 + 결제 토큰화(Tokenization)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "SIL",
   "mnemonic": "'모표준 IEC 61508(SIL 1~4, 숫자 클수록 고위험·고안전 요구) → 파생 표준 ISO 26262 자동차(ASIL A~D, D가 최고 등급)'",
   "definition": [
@@ -25771,10 +25999,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 산업용 로봇·철도(EN 50128)·원자력·스마트팩토리 안전 제어기에서 IEC 61508 기반 SIL(Safety Integrity Level 1~4) 인증이 필수 요구되며, 자동차 분야는 이를 파생한 ISO 26262(ASIL A~D)를 적용",
    "실전 암기 팁: '모표준 IEC 61508(SIL 1~4, 숫자 클수록 고위험·고안전 요구) → 파생 표준 ISO 26262 자동차(ASIL A~D, D가 최고 등급)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "ISO26262 ASIL",
   "mnemonic": "구성요소 파트\n용기구\n시하소생\n지아가 반모",
   "definition": [
@@ -25848,10 +26077,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 자율주행 및 SDV(소프트웨어 정의 자동차) 확산에 따라 부품 고장(ISO 26262)뿐 아니라 센서 한계·AI 인식 오류 등 고장이 아닌 성능 한계로 인한 위험을 다루는 SOTIF(ISO 21448) 및 자동차 AI 안전 표준(ISO/PAS 8800)과 통합 적용",
    "실전 암기 팁: ASIL 산정 3요소 [심·노·통](Severity 심각도 · Exposure 노출빈도 · Controllability 운전자 통제가능성 → ASIL A < B < C < D)"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "ADAS",
   "mnemonic": "비지부조고완",
   "definition": [
@@ -25913,10 +26143,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: SAE J3016 기준 레벨 0(비자동화)·레벨 1(운전자 보조: 조향 또는 가감속 중 하나만 보조)·레벨 2(부분 자동화: 조향+가감속 동시 보조)가 ADAS에 해당하며, 전방주시 태만 방지를 위한 운전자 모니터링 시스템(DMS) 장착이 법적 의무화",
    "실전 암기 팁: SAE 6단계 두음 [비·지·부·조·고·완](Lv0 비자동 · Lv1 지원 · Lv2 부분자동 [여기까지 ADAS, 운전자 책임] / Lv3 조건부 · Lv4 고도 · Lv5 완전 [ADS, 시스템 책임])"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "ADS",
   "mnemonic": "ADAS(Lv 0~2: 운전자보조·운전자책임) vs ADS(Lv 3~5: 자율주행·시스템책임)",
   "definition": [
@@ -25982,10 +26213,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 규칙 기반(Rule-based) 인지-판단-제어 모듈 분리 구조에서 테슬라 FSD v12/v13 및 웨이모처럼 카메라/센서 입력부터 조향/가감속 제어까지 단일 파운데이션 모델로 처리하는 End-to-End 자율주행(VLA / 월드 모델)로 패러다임 급변",
    "실전 암기 팁: 핵심 키워드 'ODD(운행설계영역) + DDT(동적운전과업 시스템 수행) + TOR(제어권 전환 요청, Lv3) + MRC(최소위험상태 자력 도달, Lv4~5)'"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "앰비언트 컴퓨팅(Ambient Computing)",
   "definition": [
    {
@@ -26048,10 +26280,11 @@ const topics = [
    "자연스러운 상호작용",
    "AI"
   ],
-  "note": "노션 본문이 짧아 정의·목적·키워드 중심으로 정리(보완 권장)"
+  "note": "노션 본문이 짧아 정의·목적·키워드 중심으로 정리(보완 권장)",
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "하이퍼바이저(Hypervisor)",
   "definition": [
    {
@@ -26077,10 +26310,11 @@ const topics = [
    "VM",
    "자원 격리",
    "vCPU"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "슈퍼앱",
   "definition": [
    {
@@ -26138,10 +26372,11 @@ const topics = [
    "미니앱",
    "결제",
    "사용자 접점"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "공공기관 클라우드 컴퓨팅 서비스 이용",
   "definition": [
    {
@@ -26215,10 +26450,11 @@ const topics = [
    "가용성",
    "데이터 주권"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "기술수용모델(TAM)",
   "definition": [
    {
@@ -26285,10 +26521,11 @@ const topics = [
    "사용 의도",
    "UTAUT",
    "수용"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "디지털 역기능",
   "definition": [
    {
@@ -26320,10 +26557,11 @@ const topics = [
    "프라이버시",
    "중독",
    "AI 역기능"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "지능정보화기본법",
   "definition": [
    {
@@ -26349,10 +26587,11 @@ const topics = [
    "추진 체계",
    "정보보호",
    "신뢰"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "저장 방식 비교 (파일, DB, 블록체인)",
   "definition": [
    {
@@ -26394,10 +26633,11 @@ const topics = [
    "무결성",
    "분산 합의"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "웹 3.0",
   "definition": [
    {
@@ -26488,10 +26728,11 @@ const topics = [
    "데이터 주권",
    "토큰 이코노미"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "재해 재난 대비 데이터 센터 위치선정",
   "definition": [
    {
@@ -26645,10 +26886,11 @@ const topics = [
    "냉각",
    "접근성",
    "이중화"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "멀티모달(Multimodal) LLM",
   "definition": [
    {
@@ -26790,10 +27032,11 @@ const topics = [
    "융합",
    "VLM",
    "생성"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "데이터 3법과 마이데이터",
   "definition": [
    {
@@ -26850,10 +27093,11 @@ const topics = [
    "신용정보법",
    "동의 제도",
    "마이데이터"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "디지털서비스 전문 계약제도",
   "definition": [
    {
@@ -26968,10 +27212,11 @@ const topics = [
    "검사·대가",
    "공공 조달",
    "신속 도입"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "행동인터넷(IoB, Internet of Behavior)",
   "definition": [
    {
@@ -26997,10 +27242,11 @@ const topics = [
    "프라이버시",
    "윤리",
    "예측"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "클라우드 컴퓨팅 Service Model과 Deployment Model 비교",
   "definition": [
    {
@@ -27121,10 +27367,11 @@ const topics = [
    "SaaS",
    "퍼블릭",
    "하이브리드"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
-  "domain": "DS",
+  "domain": "디지털서비스",
   "topic": "Cloud Agnostic (클라우드 종속성 회피 설계)",
   "mnemonic": "표준(컨테이너·K8s·IaC·S3 호환)·이식성 / 대비: Lock-in·Egress",
   "definition": [
@@ -27224,7 +27471,8 @@ const topics = [
    "멀티클라우드",
    "Egress",
    "이식성"
-  ]
+  ],
+  "prevDomain": "DS"
  },
  {
   "domain": "AI",
@@ -27598,7 +27846,7 @@ const topics = [
   ]
  },
  {
-  "domain": "AI",
+  "domain": "통계",
   "topic": "아웃라이어",
   "mnemonic": "이상치(정상분포 이탈·유의미 패턴/이상탐지) vs 노이즈(측정오류·무작위 오차·제거대상)",
   "definition": [
@@ -27675,10 +27923,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 금융 사기 탐지(FDS)·설비 예지보전·사이버 침입 탐지에서 아웃라이어는 버려야 할 쓰레기가 아니라 '찾아내야 할 핵심 타깃 이벤트'이므로 비지도 이상탐지(Isolation Forest, Autoencoder)와 결합",
    "실전 암기 팁: 3대 유형 '전역(Global/Point) 이상치 · 맥락/조건부(Contextual: 시계열 계절성 이탈) 이상치 · 집단(Collective) 이상치'"
-  ]
+  ],
+  "prevDomain": "AI"
  },
  {
-  "domain": "AI",
+  "domain": "통계",
   "topic": "노이즈",
   "mnemonic": "이상치(정상분포 이탈·유의미 패턴/이상탐지) vs 노이즈(측정오류·무작위 오차·제거대상)",
   "definition": [
@@ -27750,7 +27999,8 @@ const topics = [
   "extra": [
    "최신 기술 동향: 대규모 웹 크롤링 데이터셋에서 잘못된 라벨이나 깨진 텍스트(Noise)가 모델 성능을 크게 떨어뜨리므로 Data-Centric AI 관점의 자동 노이즈 필터링(Confident Learning, Cleanlab) 기술 적용",
    "실전 암기 팁: '노이즈(무의미한 측정 오류/잡음 → 무조건 제거·스무딩) vs 아웃라이어(분포 이탈 극단값 → 도메인 규칙 확인 후 이상탐지 활용 또는 제거)'"
-  ]
+  ],
+  "prevDomain": "AI"
  },
  {
   "domain": "AI",
@@ -30880,7 +31130,7 @@ const topics = [
   ]
  },
  {
-  "domain": "AI",
+  "domain": "통계",
   "topic": "등분산성",
   "mnemonic": "등분산성(잔차분산 일정·이분산 시 WLS/변수변환) / 다중공선성(독립변수간 강한상관·VIF>=10·PCA/릿지)",
   "definition": [
@@ -30950,10 +31200,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 시계열 예측 및 금융/경제 리스크 회귀 모델링에서 독립변수 크기가 커질수록 오차 분산이 함께 커지는 이분산성이 발생하면 표준오차 추정이 왜곡되어 신뢰구간과 가설검정(t-검정/F-검정)을 믿을 수 없게 됨",
    "실전 암기 팁: 회귀 오차 4대 가정 두음 [선·독·등·정](선형성·독립성·등분산성·정규성) & '이분산성 진단(잔차 산점도 깔때기 모양, Breusch-Pagan 검정) → 해결(로그 변환, 가중최소제곱법 WLS)'"
-  ]
+  ],
+  "prevDomain": "AI"
  },
  {
-  "domain": "AI",
+  "domain": "통계",
   "topic": "다중공선성",
   "mnemonic": "등분산성(잔차분산 일정·이분산 시 WLS/변수변환) / 다중공선성(독립변수간 강한상관·VIF>=10·PCA/릿지)",
   "definition": [
@@ -31023,7 +31274,8 @@ const topics = [
   "extra": [
    "최신 기술 동향: 고차원 피처 엔지니어링 환경에서 파생변수들 간 강한 상관관계로 인해 회귀계수의 부호가 뒤집히거나 작은 데이터 변화에도 가중치가 요동치는 과적합 문제를 방지하기 위해 VIF 필터링과 L1/L2 정규화 페널티를 기본 적용",
    "실전 암기 팁: '진단: VIF = (1 / 1-R²) ≥ 10 (모형 전체 F-검정은 유의한데 개별 변수 t-검정은 비유의한 모순!) → 해결: 변수 제거 · PCA 차원축소 · Ridge/Lasso 정규화'"
-  ]
+  ],
+  "prevDomain": "AI"
  },
  {
   "domain": "AI",
@@ -32584,7 +32836,7 @@ const topics = [
   ]
  },
  {
-  "domain": "AI",
+  "domain": "통계",
   "topic": "자기회귀모형과 이동평균모형",
   "definition": [
    {
@@ -32654,7 +32906,8 @@ const topics = [
    "정상성",
    "자기상관"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "AI"
  },
  {
   "domain": "AI",
@@ -33532,7 +33785,7 @@ const topics = [
   "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
  },
  {
-  "domain": "AI",
+  "domain": "통계",
   "topic": "중심극한정리, t-검정, z-검정",
   "definition": [
    {
@@ -33560,7 +33813,8 @@ const topics = [
    "유의수준",
    "표본분포"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "AI"
  },
  {
   "domain": "AI",
@@ -34143,7 +34397,7 @@ const topics = [
   ]
  },
  {
-  "domain": "AI",
+  "domain": "통계",
   "topic": "베이즈 정리 (Bayes Theorem)",
   "definition": [
    {
@@ -34184,7 +34438,8 @@ const topics = [
    "나이브베이즈",
    "MLE/MAP"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "AI"
  },
  {
   "domain": "AI",
@@ -34308,7 +34563,7 @@ const topics = [
   ]
  },
  {
-  "domain": "AI",
+  "domain": "통계",
   "topic": "편향 감소와 분산 추정을 위한 잭나이프(Jackknife) 기법",
   "definition": [
    {
@@ -34355,7 +34610,8 @@ const topics = [
    "편향 추정",
    "표준오차",
    "신뢰구간"
-  ]
+  ],
+  "prevDomain": "AI"
  },
  {
   "domain": "AI",
@@ -34624,7 +34880,7 @@ const topics = [
   ]
  },
  {
-  "domain": "AI",
+  "domain": "통계",
   "topic": "가설검증",
   "definition": [
    {
@@ -34696,7 +34952,8 @@ const topics = [
    "p-value",
    "1종 오류"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "AI"
  },
  {
   "domain": "AI",
@@ -34855,7 +35112,7 @@ const topics = [
   "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
  },
  {
-  "domain": "AI",
+  "domain": "통계",
   "topic": "모집단의 특성을 추론하는 점추정과 구간추정 비교",
   "definition": [
    {
@@ -34883,7 +35140,8 @@ const topics = [
    "표준오차",
    "신뢰수준"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "AI"
  },
  {
   "domain": "AI",
@@ -35125,7 +35383,7 @@ const topics = [
   "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
  },
  {
-  "domain": "AI",
+  "domain": "통계",
   "topic": "정규 분포 특징",
   "definition": [
    {
@@ -35197,7 +35455,8 @@ const topics = [
    "표준화",
    "68-95-99.7"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "AI"
  },
  {
   "domain": "AI",
@@ -35304,7 +35563,7 @@ const topics = [
   ]
  },
  {
-  "domain": "AI",
+  "domain": "통계",
   "topic": "회귀분석 (다중 회귀 분석/ 로지스틱 회귀 분석)",
   "definition": [
    {
@@ -35338,7 +35597,8 @@ const topics = [
    "R²",
    "다중공선성"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "AI"
  },
  {
   "domain": "AI",
@@ -49011,7 +49271,7 @@ const topics = [
   ]
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "교착상태 (Deadlock) 발생 4대 필요충분조건과 해결방안",
   "mnemonic": "4대조건: 상·점·비·환 (상호배제·점유대기·비선점·환형대기) / 해결: 예·회·탐·복·무 (예방·회피·탐지·복구·무시)",
   "definition": [
@@ -49072,10 +49332,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 현대 범용 OS(Linux/Windows) 커널은 데드락 방지를 위한 상시 검사의 막대한 성능 저하를 피하기 위해 커널 차원에선 무시(타조 알고리즘)하되 잠금 순서를 문서화(Lockdep 검증기)하고, RDBMS와 분산 MSA에서는 **Wait-for Graph 주기적 탐지 + 희생자 자동 롤백** 및 **분산 락 TTL(만료시간)**로 해결함",
    "실전 암기 팁: 4대 조건 두음 [상·점·비·환](하나만 깨도 데드락 안 남! 실무 코딩에선 자원 번호순 잠금으로 '환형 대기' 타파!) + 5대 해법 [예·회·탐·복·무]"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "프로세스 스레싱 (Thrashing) 원인과 해결방안 (Working Set · PFF)",
   "mnemonic": "다중프로그래밍 정도(MPD) 임계치 초과 → 부재율(Page Fault) 폭증 → 스와핑 I/O만 수행 → CPU 이용률 급락 / 해결: 워킹셋(Δ) · 페이지부",
   "definition": [
@@ -49154,10 +49415,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 클라우드 컨테이너(Kubernetes Pod) 및 모바일 OS 환경에서는 디스크 스왑으로 인한 극심한 스레싱 지연이 발생하면 차라리 컨테이너를 재기동하는 것이 낫기 때문에, 스왑을 끄거나 RAM 내부에서 페이지를 고속 압축하는 **zram / zswap**을 쓰고 한계 초과 시 **OOM Killer(Out-Of-Memory Killer)**로 즉시 정리하는 방식을 채택",
    "실전 암기 팁: '원인: 물리 프레임 부족 → 페이지 폴트 급증 → 스왑 I/O 대기로 CPU 유휴 → OS가 CPU가 한가한 줄 착각해 프로세스를 더 투입하는 악순환! ↔ 해결: Working Set(워킹셋 크기만큼 프레임 보장) + PFF(부재율 상/하한선 직관적 프레임 가감)'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "GPU (Graphics Processing Unit) 병렬 아키텍처",
   "mnemonic": "GPU(수천개 CUDA/Tensor 코어·SIMT 병렬·범용 그래픽/AI·캐시계층) vs TPU(거대 2D 시스톨릭 어레이 Systolic Array·행렬곱 GE",
   "definition": [
@@ -49235,10 +49497,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 엔비디아 Blackwell 등 최신 AI GPU는 칩 2개를 초고속 인터커넥트로 묶어 단일 거대 GPU처럼 동작하게 하고, 트랜스포머 추론에 맞춘 **FP4/FP8 저정밀도 텐서 코어**와 **NVLink 스위치 패브릭(72개 GPU를 하나의 거대 메모리 공간으로 통합)**을 통해 수조 파라미터 실시간 추론을 가속함",
    "실전 암기 팁: 'CPU(소수 정예 박사님: 복잡 제어/분기·저지연 Latency 최적) vs GPU(수만 명의 일꾼: SIMT 대규모 행렬 병렬 연산·고처리량 Throughput 최적 + Tensor Core + HBM)'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "TPU (Tensor Processing Unit) 시스톨릭 어레이 구조",
   "mnemonic": "GPU(수천개 CUDA/Tensor 코어·SIMT 병렬·범용 그래픽/AI·캐시계층) vs TPU(거대 2D 시스톨릭 어레이 Systolic Array·행렬곱 GE",
   "definition": [
@@ -49316,10 +49579,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 구글 TPU는 딥러닝에 최적화된 **BF16(지수부 8비트를 FP32와 똑같이 유지해 오버플로/언더플로 없이 표현 범위를 보존하면서 가수부만 7비트로 줄여 연산기 면적과 전력을 대폭 절감!)** 포맷을 대중화시켰으며, 수천 개의 TPU 칩을 광회로 스위치(OCS) 기반 3D 토러스(Torus) 망으로 직결해 초거대 모델(Gemini)을 학습함",
    "실전 암기 팁: 'TPU 핵심 3요소: ① 시스톨릭 어레이(레지스터 안 거치고 인접 연산기 간 직접 데이터 전달 → 전력/대역폭 혁신!) ② BF16 데이터 포맷(넓은 동적 범위 + 하드웨어 경량화) ③ 3D Torus / OCS 광인터커넥트'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "인터럽트 (Interrupt) 종류와 처리 과정 (ISR)",
   "mnemonic": "내부(트랩: 예외/폴트·시스템콜 SVC) vs 외부(HW: 전원·타이머·I/O) / 처리: 요청→중단/보존(PCB)→판별(폴링/데이지체인/벡터)→ISR실행→복귀 ",
   "definition": [
@@ -49381,10 +49645,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 초당 수백만 패킷이 쏟아지는 100Gbps 고속 네트워크 카드(NIC)나 NVMe SSD에서는 패킷마다 하드웨어 인터럽트를 걸면 CPU가 인터럽트 처리만 하다가 죽어버리는 **인터럽트 폭풍(Interrupt Storm / Livelock)**이 발생하므로, 평시엔 인터럽트를 쓰다가 고부하 시 폴링으로 자동 전환하는 **NAPI(New API, Interrupt Coalescing / 하이브리드 폴링)**와 커널 우회(**DPDK / io_uring**)가 필수 적용됨!",
    "실전 암기 팁: 처리 순서 '현재 명령어 완료 → PC/PSW 스택 저장 → 인터럽트 벡터 참조해 ISR 점프 실행 → PC/PSW 복원 복귀' + 실무 고도화 '빠른 응답 Top-Half vs 무거운 후처리 Bottom-Half 분리 & 고속 I/O 인터럽트 폭풍 방지는 NAPI!'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "인터럽트 판별 기법 (폴링 · 데이지체인 · 벡터 방식)",
   "mnemonic": "내부(트랩: 예외/폴트·시스템콜 SVC) vs 외부(HW: 전원·타이머·I/O) / 처리: 요청→중단/보존(PCB)→판별(폴링/데이지체인/벡터)→ISR실행→복귀 ",
   "definition": [
@@ -49446,10 +49711,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 현대 PCIe 장치(NVMe, GPU, 고속 NIC)는 별도의 물리적 인터럽트 핀(Pin)조차 쓰지 않고, PCIe 데이터 버스 위 특정 메모리 주소에 쓰기 트랜잭션을 보내 수천 개의 독립된 인터럽트 벡터를 각 CPU 코어에 직접 꽂아주는 **MSI-X(Message Signaled Interrupts-Extended)** 방식을 표준으로 사용함!",
    "실전 암기 팁: 3대 방식 [폴·데·벡](SW 폴링: 하나씩 검문, 느림/저렴 · HW 데이지체인: 우선순위 일렬종대 `INTA` 바통터치 · HW 벡터: 장치 고유 번호표 즉시 전송해 벡터 테이블로 다이렉트 점프, 초고속 현대 표준!)"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "UPS (무정전 전원공급장치, Uninterruptible Power Supply) 구성요소와 동작 방식",
   "mnemonic": "구성: 정류기(AC→DC) · 축전지(Battery) · 인버터(DC→AC) · 절체스위치(STS) / 방식: 오프라인(Standby) · 라인인터랙티브 · 온라",
   "definition": [
@@ -49512,10 +49778,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 판교 데이터센터 화재(리튬이온 UPS 배터리 화재) 이후, 납축전지 대비 부피가 작고 수명이 긴 리튬이온 UPS를 도입할 때 **배터리 관리 시스템(BMS) 실시간 셀 감시, 내화 격벽 분리(디지털안전 3법), 오프가스(Off-gas) 조기 감지 및 리튬인산철(LFP) 배터리/플라이휠 UPS 전환**이 핵심 안전 요건으로 부각됨!",
    "실전 암기 팁: 4대 구성요소 [정·축·인·바](정류기 AC→DC · 축전지 DC저장 · 인버터 DC→AC · Static Bypass 고장 시 우회) & 핵심 원리 '온라인 이중변환(Double Conversion) = 절체시간 0ms 무순단 + 완벽한 전원 품질 정화!'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "경쟁조건 (Race Condition) 발생 원인과 임계영역 해결 조건",
   "mnemonic": "발생원인(커널수행중 인터럽트 · 선점형 커널문맥교환 · 멀티코어 공유메모리) / 임계영역 3대조건: 상·진·한 (상호배제 · 진행 · 한정대기)",
   "definition": [
@@ -49576,10 +49843,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 파일 권한이나 잔액을 먼저 검사(Check)한 뒤 실제 사용(Use)하는 짧은 찰나에 공격자가 심볼릭 링크를 바꿔치기하거나 동시 요청을 날리는 **TOCTOU(Time-of-Check to Time-of-Use) 레이스 컨디션 공격**이 OS 권한 상승 및 핀테크 중복 출금 해킹에 악용되어 원자적(Atomic) 트랜잭션/시스템 콜 설계가 필수화됨",
    "실전 암기 팁: 임계영역 해결 3대 조건 두음 [상·진·유](Mutual Exclusion 상호배제 · Progress 진행 · Bounded Waiting 유한대기) + 보안 확장 'TOCTOU(검사 시점과 사용 시점 틈새 공격 → 원자적 연산으로 방어)'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "은행가 알고리즘 (Banker's Algorithm, 다익스트라 교착상태 회피)",
   "mnemonic": "자료구조: Max · Allocation · Need(=Max-Alloc) · Available / 안전상태(Safe State: Need <= Work 만족하는",
   "definition": [
@@ -49641,10 +49909,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 일반 OS 프로세스는 실행 전에 자신이 평생 쓸 최대 자원량(Max)을 미리 알 수 없어 은행가 알고리즘을 그대로 못 쓰지만, **쿠버네티스(K8s) 클러스터의 Pod Resource Requests/Limits 기반 정원을 심사하는 Admission Controller 및 대규모 AI GPU 클러스터 스케줄러(Gang Scheduling)**에서 데드락 방지를 위한 현대판 은행가 알고리즘 원리가 그대로 활용됨!",
    "실전 암기 팁: 핵심 공식 '$\\text{Need}(\\text{더 필요한 것}) = \\text{Max}(\\text{최대 목표}) - \\text{Allocation}(\\text{이미 받은 것}) \\le \\text{Available}(\\text{은행 금고 잔고})$ 이면 대출 승인 후 원금+이자 반납($\\text{Work} = \\text{Work} + \\text{Allocation}$) 반복 시뮬레이션!'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "파이프라인 해저드 (Pipeline Hazard: 구조적 · 데이터 · 제어 해저드)",
   "mnemonic": "구조적(자원충돌 → 하버드아키텍처 L1 I/D 분리) · 데이터(RAW/WAR/WAW → 전방전달 Forwarding / 레지스터 재명명) · 제어(분기명령 → ",
   "definition": [
@@ -49706,10 +49975,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 제어 해저드를 줄이기 위해 분기 결과를 미리 예측해 명령어를 먼저 실행해 버리는 현대 CPU의 **투기적 실행(Speculative Execution)과 비순차 실행**이 캐시 부채널에 흔적을 남겨 커널 기밀 메모리를 유출하는 하드웨어 취약점(**Spectre & Meltdown**)으로 이어져 성능과 보안 간 설계 트레이드오프가 현대 컴퓨터구조의 핵심 이슈가 됨",
    "실전 암기 팁: 3대 해저드 [구·데·제](구조적: 메모리/연산기 충돌 → L1 명령어/데이터 캐시 분리 하버드 구조 / 데이터: RAW 진정의존성 → 포워딩, WAR·WAW 가짜의존성 → 레지스터 재명명 / 제어: if/점프 분기 → 분기예측 BTB & 지연분기)"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "선점형 스케줄링 (Preemptive Scheduling: RR · SRT · MLQ · MLFQ)",
   "mnemonic": "비선점(FCFS·SJF·HRN) vs 선점(RR·SRT·선점우선순위·MLQ·MLFQ) / 규정시간 할당량(Time Quantum) · 문맥교환 오버헤드 · 에이징",
   "definition": [
@@ -49771,10 +50041,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 현대 리눅스 커널은 고정 타임슬라이스 대신 각 프로세스가 실행된 가상 런타임(`vruntime`)을 레드-블랙 트리로 관리해 가장 적게 실행된 프로세스에게 CPU를 공평하게 주는 **CFS(Completely Fair Scheduler)**를 쓰다가, 최근 리눅스 6.6+ 커널부터는 지연시간(Latency)에 민감한 작업까지 정밀하게 배려하는 **EEVDF(Earliest Eligible Virtual Deadline First)** 스케줄러로 진화함!",
    "실전 암기 팁: '비선점 [F·S·H](FCFS 호위효과 · SJF 기아현상 · HRN 최고응답률 $\\frac{\\text{대기}+\\text{실행}}{\\text{실행}}$ 에이징 해결) vs 선점 [R·S·M](RR 타임슬라이스 · SRT 최소잔여시간 · MLFQ 다단계 피드백 큐 현대 범용 OS 기반)'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "고가용성 (HA, High Availability) 클러스터링",
   "mnemonic": "HA(소프트웨어 클러스터링·Active-Standby/Active·수초~수분 Failover 중단허용·합리적비용) vs FTS(하드웨어 물리이중화 Lock-ste",
   "definition": [
@@ -49852,10 +50123,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 온프레미스 2노드 HA 클러스터를 넘어, 클라우드 환경에서는 서로 독립된 전원·네트워크를 가진 다중 가용영역(**Multi-AZ**)에 걸쳐 쿠버네티스 Pod와 분산 DB(Raft 합의 기반 홀수 노드 3/5개 구성)를 Active-Active로 배치해 단일 데이터센터 화재 시에도 무중단 서비스를 보장함",
    "실전 암기 팁: '가용성 $= \\frac{\\text{MTBF}}{\\text{MTBF}+\\text{MTTR}}$' + HA 최대 난제 '스플릿 브레인(하트비트 단절로 양쪽 모두 Active 승격 → 데이터 파괴!) ↔ 해법: 홀수 과반수 Quorum 투표 + STONITH/Fencing 강제 차단'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "결함허용시스템 (FTS, Fault Tolerant System)",
   "mnemonic": "HA(소프트웨어 클러스터링·Active-Standby/Active·수초~수분 Failover 중단허용·합리적비용) vs FTS(하드웨어 물리이중화 Lock-ste",
   "definition": [
@@ -49933,10 +50205,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 특수 제작된 고가의 전용 FTS 서버 하드웨어(Stratus 등) 영역과 함께, 우주·자율주행 차량용 SoC 칩 내부에서 코어 2개를 묶어 매 클럭 결과를 비교하는 **Dual-Core Lock-Step(DCLS, ISO 26262 ASIL-D 달성 핵심 기술)** 형태로 임베디드 반도체에 광범위하게 내장됨",
    "실전 암기 팁: 'FTS 핵심 메커니즘 = 하드웨어 중복(CPU/메모리/버스 2중·3중화) + Lock-step 클럭 동기 연산 + TMR 다수결 보팅(Fault Masking) → 절체시간 0ms · 세션/데이터 유실 0%'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "뉴로모픽 컴퓨팅 (Neuromorphic Computing)과 폰노이만 한계 극복",
   "mnemonic": "폰노이만 병목(CPU-메모리 분리·메모리월·전력소모) → 극복: PIM(메모리내연산) → 뉴로모픽(뇌 모사 뉴런·시냅스 일체화 · SNN 스파이킹 신경망 · 비동",
   "definition": [
@@ -50015,10 +50288,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 챗GPT 등 초거대 AI가 수십 메가와트(MW)의 발전소급 전력을 삼키는 동안, 인간 뇌는 불과 **20W(전구 하나 수준)**의 전력만으로 고차원 인지와 학습을 수행한다는 점에서 착안하여, 상시 켜져 있어야 하는 올웨이즈온(Always-On) 온디바이스 센서·드론·자율주행 이벤트 카메라(DVS) 처리용 차세대 반도체로 연구·상용화 가속",
    "실전 암기 팁: '폰노이만 한계(메모리 월 병목 + 막대한 전력 소모) 극복 → 뉴로모픽 3요소: 인메모리 시냅스 코어 통합(구조) + 비동기 이벤트 스파이크 SNN & STDP(알고리즘) + 멤리스터 크로스바(소자)'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "운영체제 동기화 기법 (Mutex · Semaphore · Monitor · Spinlock · RCU)",
   "mnemonic": "HW원자명령(Test&Set·CAS) / 스핀락(바쁜대기 Busy-Waiting) vs 뮤텍스(1개 락·소유권·슬립대기) vs 세마포어(정수변수 S·P/V연산·자",
   "definition": [
@@ -50096,10 +50370,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 리눅스 커널 및 초고성능 인메모리 엔진에서는 다수의 코어가 락 변수의 캐시 라인을 서로 무효화시키는 **캐시 일관성 폭풍(Cache Line Bouncing)**을 막기 위해, 읽기 스레드는 아예 락이나 원자적 연산조차 없이 포인터만 읽고 쓰기 스레드는 복사본을 만들어 수정한 뒤 포인터만 교체하는 **RCU(Read-Copy-Update)** 및 Lock-free CAS 자료구조가 핵심으로 쓰임!",
    "실전 암기 팁: '스핀락(Busy-wait: 멀티코어 초단기 임계영역) · 뮤텍스(Sleep-wait: 1:1 상호배제, 소유권 있음) · 세마포어(카운팅 자원 관리 $P/V$, 소유권 없음) · 모니터(언어 내장 캡슐화 자동 락) · RCU(읽기 무잠금 포인터 교체)'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "메모리 단편화 (내부 · 외부 단편화)와 해결방안 (페이징 · 압축 · 버디 · 슬랩)",
   "mnemonic": "내부단편화(고정분할·할당크기>요구크기 남는내부공간 → 슬랩할당자) vs 외부단편화(가변분할·중간중간 쪼개진 빈공간 합은 충분하나 연속공간 부족 → 압축/통합·페이",
   "definition": [
@@ -50161,10 +50436,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 대규모 AI 모델 및 인메모리 DB 서버(수백 GB RAM)에서는 기본 4KB 페이지 단위로 관리하면 페이지 테이블 크기만 수 기가바이트로 비대화되고 TLB 미스가 폭증하므로, 2MB/1GB 단위의 **투명 대용량 페이지(THP: Transparent Huge Pages)**를 사용하여 TLB 적중률을 높이는 동시에 대용량 페이지로 인한 내부 단편화 트레이드오프를 동적으로 관리함",
    "실전 암기 팁: '내부 단편화(고정 분할/페이징: 방이 너무 커서 방 안에 남는 공간 → 세그멘테이션/슬랩 할당자로 해결) vs 외부 단편화(가변 분할/세그멘테이션: 방과 방 사이 자투리 빈터 → 페이징/압축 Compaction/버디 시스템으로 해결)'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "프로세스 메모리 4대 영역 (Code · Data · Heap · Stack)과 동작 메커니즘",
   "mnemonic": "정적할당(컴파일 시 결정: Code 명령어 Read-Only · Data 전역/정적변수 [초기화 Data + 미초기화 BSS]) vs 동적할당(런타임 결정: He",
   "definition": [
@@ -50239,10 +50515,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 해커가 스택 버퍼 오버플로를 일으켜 스택에 쉘코드를 심고 복귀 주소(Return Address)를 변조하는 고전적 메모리 공격을 원천 차단하기 위해, 현대 OS와 CPU는 **① Stack/Heap 영역에 실행 권한을 빼앗는 DEP(데이터 실행 방지 / NX-bit)**, **② 실행할 때마다 Code·Stack·Heap·라이브러리의 시작 주소를 무작위로 섞어버리는 ASLR(주소 공간 배치 난수화)**, **③ 복귀 주소 바로 앞에 비밀 감시값(Canary)을 심어 변조를 감지하는 Stack Canary** 3중 방어벽을 기본 적용함!",
    "실전 암기 팁: 4대 영역 [코·데·힙·스](Code 기계어 읽기전용 · Data/BSS 전역/정적변수 · Heap 동적할당 아래로 성장 · Stack 지역변수/복귀주소 위로 성장 — 마주 보며 유연한 공간 공유!) + 보안 [DEP 실행금지 · ASLR 주소난수화 · Canary 변조감지]"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "캐시 메모리 (Cache Memory) 사상·교체 기법 및 지역성 (Locality)",
   "mnemonic": "사상기법(직접 Direct · 완전연관 Associative · 집합연관 Set-Associative) / 교체(LRU·LFU·FIFO) / 쓰기(Write-Th",
   "definition": [
@@ -50305,10 +50582,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 멀티코어 프로세서에서는 각 코어마다 독립된 L1/L2 캐시를 가지므로 한 코어가 변수를 수정했을 때 타 코어의 캐시 값을 일치시키는 **MESI(Modified · Exclusive · Shared · Invalid) 캐시 일관성 프로토콜**이 작동하며, 서로 다른 변수가 우연히 같은 64바이트 캐시 라인에 묶여 코어 간 캐시 무효화 핑퐁이 일어나는 **거짓 공유(False Sharing)**를 막기 위한 캐시 라인 패딩(64바이트 정렬)이 고성능 병렬 프로그래밍의 핵심 기법으로 활용됨",
    "실전 암기 팁: '지역성 3총사(시간적·공간적·순차적) → 사상 3기법(Direct 1곳 고정 · Fully 아무데나 · N-Way Set-Associative 집합 내 자유배치 타협안!) + 쓰기 정책(Write-Through 동시기록 vs Write-Back 지연기록 Dirty bit)'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "운영체제 문맥교환 (Context Switching) 개념, 발생 시점 및 절차",
   "mnemonic": "문맥(CPU 레지스터·PC·SP·PSW + PCB + 커널스택) / 발생시점(인터럽트 · 시분할 타임슬라이스 만료 · I/O 대기 시스템콜 · 고우선순위 선점) ",
   "definition": [
@@ -50371,10 +50649,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 프로세스 간 문맥교환 시 가장 치명적인 비용은 레지스터 몇 개를 복사하는 직접 비용이 아니라 **가상메모리 주소 공간(페이지 테이블 CR3 레지스터)이 바뀌면서 TLB(주소변환 캐시)가 통째로 비워져(TLB Flush) 문맥교환 직후 수많은 TLB Miss와 캐시 미스가 발생하는 간접 비용**이므로, 현대 CPU는 TLB 항목마다 프로세스 식별자 태그(**ASID / PCID**)를 붙여 문맥교환 시에도 TLB를 비우지 않고 보존하며, 애플리케이션은 무거운 프로세스 대신 주소 공간을 공유하는 **스레드(Thread) 및 유저 레벨 경량 코루틴(Goroutine, Java Virtual Thread)**을 사용해 문맥교환 비용을 극소화함!",
    "실전 암기 팁: '발생 3시점(멀티태스킹 타임슬라이스 만료 · I/O 대기 블록 · 고우선순위 인터럽트 선점) + 핵심 저장소 PCB(PC/SP/레지스터/페이지테이블 포인터) + 숨은 최대 비용 = 페이지테이블 교체에 따른 TLB/캐시 Cold Miss(스레드 공유 및 ASID/PCID로 해결!)'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "병렬 컴퓨팅 (Parallel Computing)과 플린(Flynn)의 분류 및 메모리 구조",
   "mnemonic": "플린 분류(명령어×데이터 흐름): SISD · SIMD(벡터/GPU) · MISD(내고장성) · MIMD(멀티코어/분산클러스터) / 메모리: 공유메모리(SMP·N",
   "definition": [
@@ -50436,10 +50715,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 현대 하이퍼스케일 컴퓨팅은 단일 분류가 아니라 **계층적 하이브리드 병렬 구조 — 코어 내부는 AVX-512 벡터 명령어(SIMD), GPU 내부는 수천 스레드(SIMT), 다중 소켓 CPU 서버는 NUMA(공유메모리 MIMD), 서버 노드 간은 InfiniBand/RoCE 기반 클러스터(분산메모리 MIMD)** — 로 결합되며, AI 분산 학습에서도 **데이터 병렬화(DP/FSDP) + 텐서 병렬화(TP) + 파이프라인 병렬화(PP) 3D 병렬 컴퓨팅**이 표준으로 적용됨!",
    "실전 암기 팁: '플린 4분류(SISD 단일코어 · SIMD 벡터/GPU · MISD 결함허용 · MIMD 멀티코어/클러스터) + 메모리 분류(공유 UMA/NUMA vs 분산 MPP/Cluster) + 한계 수식: 암달의 법칙 $\\text{Speedup} = \\frac{1}{(1-P) + P/N}$ (직렬 구간 최소화가 핵심!)'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "HBM (고대역폭 메모리, High Bandwidth Memory)",
   "mnemonic": "원인: 메모리 월(연산속도 vs 메모리 대역폭/용량 격차) → 해결 3총사: HBM(초고대역폭 TSV D램적층) + HBF(초고용량 낸드플래시 HBM식 적층) +",
   "definition": [
@@ -50517,10 +50797,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 6세대인 **HBM4(2026년 양산)**부터는 I/O 통로가 기존 1024비트에서 **2048비트로 2배 확장**되고, 맨 아래층 버퍼 역할을 하던 **베이스 다이(Base Die)를 TSMC 등 선단 파운드리 로직 공정으로 제작해 고객사(엔비디아 등) 맞춤형 연산/컨트롤러 기능을 직접 내장하는 커스텀 HBM**으로 패러다임이 진화 중!",
    "실전 암기 팁: 'HBM 3대 핵심 기술: ① TSV(실리콘 관통 전극 수직 엘리베이터) ② Silicon Interposer(GPU 옆 2.5D 초밀착 연결) ③ 1024/2048-bit 초광폭 I/O 버스 → Memory Wall 대역폭 장벽 타파!'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "HBF (고대역폭 플래시, High Bandwidth Flash)",
   "mnemonic": "원인: 메모리 월(연산속도 vs 메모리 대역폭/용량 격차) → 해결 3총사: HBM(초고대역폭 TSV D램적층) + HBF(초고용량 낸드플래시 HBM식 적층) +",
   "definition": [
@@ -50598,10 +50879,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: 2025~2026년 AI 반도체 업계의 가장 뜨거운 차세대 메모리 혁신으로, AI 학습과 달리 **AI 추론(Inference) 시에는 거대 모델 가중치(Weights)가 수정되지 않고 '읽기 전용(Read-mostly)'으로 반복 호출된다는 점**에 착안하여, HBM과 동일한 패키지 인터포저 규격 위에 고성능 낸드 플래시 다이를 TSV로 병렬 적층해 HBM급 읽기 대역폭과 수 테라바이트(TB) 용량을 동시에 구현한 기술!",
    "실전 암기 팁: 'HBM = 대역폭 장벽 돌파(DRAM 적층, 초고속 읽기/쓰기, 용량 작고 비쌈 → KV Cache용) vs HBF = 용량 장벽 돌파(NAND 플래시 TSV 병렬 적층, HBM급 읽기 속도 + 10배 이상 TB급 대용량/비휘발성 → 거대 LLM 가중치 상주용!)'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "CXL 3.0 (Compute Express Link) 메모리 풀링·공유",
   "mnemonic": "원인: 메모리 월(연산속도 vs 메모리 대역폭/용량 격차) → 해결 3총사: HBM(초고대역폭 TSV D램적층) + HBF(초고용량 낸드플래시 HBM식 적층) +",
   "definition": [
@@ -50679,10 +50961,11 @@ const topics = [
   "extra": [
    "최신 기술 동향: CXL 1.1/2.0(단일 스위치 풀링)을 넘어 **CXL 3.0/3.1**에서는 PCIe 6.0 기반으로 대역폭이 2배(64GT/s)가 되고, **다계층 스위치 패브릭(Fabric, 최대 4,096개 포트 연결)**과 **피어 투 피어(Peer-to-Peer) 직접 통신**, 그리고 **여러 대의 호스트 서버가 동일한 물리 메모리 영역을 하드웨어 캐시 일관성(Back-Invalidation)을 유지하며 복사 없이 동시에 읽고 쓰는 진정한 메모리 공유(Memory Sharing)**가 완성됨!",
    "실전 암기 팁: '3대 프로토콜 [.io / .cache / .mem] + 3대 장치 [Type 1 NIC(.io+.cache) · Type 2 GPU(.io+.cache+.mem) · Type 3 메모리확장기(.io+.mem)] + CXL 3.0 혁신(PCIe 6.0 대역폭 2배 + 다계층 패브릭 4096노드 + 다중 호스트 하드웨어 캐시일관성 메모리 공유!)'"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "기아현상(Starvation)(발생조건, 해결방안, 교착상태와 비교)",
   "definition": [
    {
@@ -50787,10 +51070,11 @@ const topics = [
    "에이징",
    "공정성",
    "교착상태와 차이"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "오토 스케일링(Auto Scaling)",
   "definition": [
    {
@@ -50903,10 +51187,11 @@ const topics = [
    "예측 스케일링",
    "쿨다운",
    "비용 최적화"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "운영체제 메모리 관리 기법, 페이징, 세그멘테이션 (가상메모리)",
   "definition": [
    {
@@ -50973,10 +51258,11 @@ const topics = [
    "페이지 테이블",
    "가상주소",
    "스와핑"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "MMU와 TLB",
   "definition": [
    {
@@ -51002,10 +51288,11 @@ const topics = [
    "TLB",
    "캐시",
    "문맥교환"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "메모리 누수 (Memory Leak)",
   "definition": [
    {
@@ -51047,10 +51334,11 @@ const topics = [
    "OOM",
    "정적 분석"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "TPM(Trusted Platform Module)",
   "definition": [
    {
@@ -51084,10 +51372,11 @@ const topics = [
    "암호 연산",
    "BitLocker"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "뮤텍스, 세마포어, 모니터 3번",
   "definition": [
    {
@@ -51190,10 +51479,11 @@ const topics = [
    "세마포어",
    "모니터",
    "조건 변수"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "DAS, NAS, SAN",
   "definition": [
    {
@@ -51290,10 +51580,11 @@ const topics = [
    "SAN",
    "블록/파일",
    "광 채널"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "캐시 일관성(Cache Coherency)과 MESI 프로토콜",
   "definition": [
    {
@@ -51319,10 +51610,11 @@ const topics = [
    "디렉터리",
    "캐시 일관성",
    "상태 전이"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "멀티 GPU 기술",
   "definition": [
    {
@@ -51393,10 +51685,11 @@ const topics = [
    "데이터 병렬",
    "모델 병렬",
    "파이프라인 병렬"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "운영체제 스케줄링(목적, 주요 알고리즘)",
   "definition": [
    {
@@ -51517,10 +51810,11 @@ const topics = [
    "라운드로빈",
    "우선순위",
    "MLFQ"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "큐비트(Qubit) 6번",
   "definition": [
    {
@@ -51641,10 +51935,11 @@ const topics = [
    "결맞음",
    "양자 게이트",
    "오류율"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "우선 순위 역전 (Priority Inversion)",
   "definition": [
    {
@@ -51676,10 +51971,11 @@ const topics = [
    "실시간",
    "자원 공유",
    "블로킹"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
-  "domain": "CAOS",
+  "domain": "CA/OS",
   "topic": "가상 메모리(Virtual Memory)",
   "definition": [
    {
@@ -51795,7 +52091,8 @@ const topics = [
    "페이지 폴트",
    "주소공간",
    "보호"
-  ]
+  ],
+  "prevDomain": "CAOS"
  },
  {
   "domain": "경영·PM 문항형",

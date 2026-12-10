@@ -366,7 +366,7 @@
         <div id="home-view">
             <!-- 1. 메인 홈 화면 모드 전환 탭 -->
             <div class="mode-switcher three">
-                <button class="mode-tab active-study" id="tab-study-mode" onclick="switchHomeMode('STUDY')">🎴 플래시카드</button>
+                <button class="mode-tab active-study" id="tab-study-mode" onclick="switchHomeMode('STUDY')">🎴 암기카드</button>
                 <button class="mode-tab" id="tab-recall-mode" onclick="switchHomeMode('RECALL')">🔑 키워드 인출</button>
                 <button class="mode-tab" id="tab-test-mode" onclick="switchHomeMode('TEST')">📝 백지 테스트</button>
             </div>
@@ -796,6 +796,15 @@
                 const raw = localStorage.getItem(MASTERED_STORAGE_KEY);
                 if (raw) {
                     masteredSet = new Set(JSON.parse(raw));
+                    if (typeof topics !== 'undefined') {
+                        let moved = false;
+                        topics.forEach(t => {
+                            if (!t.prevDomain) return;
+                            const oldKey = `${t.prevDomain}::${t.topic}`;
+                            if (masteredSet.has(oldKey)) { masteredSet.delete(oldKey); masteredSet.add(getTopicKey(t)); moved = true; }
+                        });
+                        if (moved) localStorage.setItem(MASTERED_STORAGE_KEY, JSON.stringify([...masteredSet]));
+                    }
                 }
             } catch (e) {
                 masteredSet = new Set();
@@ -880,7 +889,7 @@
                 return;
             }
             
-            document.getElementById('total-badge').innerText = `총 ${topics.length}개 토픽`;
+            document.getElementById('total-badge').innerText = `암기카드 ${topics.filter(t => isCardDomain(t.domain)).length}개`;
 
             const domainCounts = {};
             const domainMasteredCounts = {};
@@ -894,8 +903,8 @@
             const grid = document.getElementById('domain-grid');
             grid.innerHTML = '';
 
-            Object.keys(domainCounts).forEach(domain => {
-                if (homeMode === 'RECALL' && RECALL_EXCLUDED_DOMAINS.includes(domain)) return;
+            Object.keys(domainCounts).sort((a, b) => { const ia = CARD_DOMAINS.indexOf(a), ib = CARD_DOMAINS.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); }).forEach(domain => {
+                if (homeMode !== 'TEST' && !isCardDomain(domain)) return;
                 const total = domainCounts[domain];
                 const done = domainMasteredCounts[domain] || 0;
                 const btn = document.createElement('div');
@@ -927,7 +936,7 @@
         }
 
         function startStudy(domain) {
-            const pool = domain === 'ALL' ? [...topics] : topics.filter(t => t.domain === domain);
+            const pool = domain === 'ALL' ? topics.filter(t => isCardDomain(t.domain)) : topics.filter(t => t.domain === domain);
 
             if (pool.length === 0) {
                 alert('해당 도메인에 토픽이 없습니다.');
@@ -2509,6 +2518,9 @@ ${purpose ? `- 목적·필요성: ${purpose}
         let recallStats = {};
         let recallSettings = { seconds: 60, size: 20, order: 'weak' };
         // 모의고사 도메인은 백지 테스트 전용: 키워드 인출에서 제외
+        const CARD_DOMAINS = ['IT경영', 'PM', 'SW공학', '디지털서비스', 'AI', '통계', '보안', 'DB', '네트워크', 'CA/OS'];
+        // 암기카드·키워드 인출은 10개 토픽 도메인만 (모의고사·문항형은 문제 단위라 제외)
+        const isCardDomain = d => CARD_DOMAINS.includes(d);
         const RECALL_EXCLUDED_DOMAINS = ['모의고사'];
         function openRecallCountPicker(domain, available) {
             closeRecallCountPicker();
@@ -2520,7 +2532,7 @@ ${purpose ? `- 목적·필요성: ${purpose}
             const btn = (n, label) => `<button onclick="startRecallMode('${domain.replace(/'/g, "\\'")}', null, ${n}); closeRecallCountPicker();" style="flex:1 1 30%;min-width:70px;padding:12px 6px;border-radius:10px;border:1px solid ${n === last ? '#34d399' : 'rgba(148,163,184,0.4)'};background:${n === last ? 'rgba(52,211,153,0.18)' : 'rgba(30,41,59,0.9)'};color:#e2e8f0;font-weight:800;font-size:0.95rem;cursor:pointer;">${label}</button>`;
             wrap.innerHTML = `<div style="width:100%;max-width:380px;background:#0f172a;border:1px solid rgba(52,211,153,0.45);border-radius:16px;padding:18px;color:#e2e8f0;">
                 <div style="font-weight:900;font-size:1.05rem;margin-bottom:4px;">몇 문제 풀까요?</div>
-                <div style="font-size:0.82rem;color:#94a3b8;margin-bottom:14px;">${domain === 'ALL' ? '전체(모의고사 제외)' : domain} · 풀 수 있는 토픽 ${available}개</div>
+                <div style="font-size:0.82rem;color:#94a3b8;margin-bottom:14px;">${domain === 'ALL' ? '전체 10개 도메인' : domain} · 풀 수 있는 토픽 ${available}개</div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">${presets.map(n => btn(n, n + '문제')).join('')}${btn(0, '전체 ' + available)}</div>
                 <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;">
                     <input id="recall-count-custom" type="number" min="1" max="${available}" placeholder="직접 입력" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(148,163,184,0.4);background:#1e293b;color:#e2e8f0;font-size:0.95rem;">
@@ -2546,6 +2558,15 @@ ${purpose ? `- 목적·필요성: ${purpose}
 
         function loadRecallStats() {
             try { recallStats = JSON.parse(localStorage.getItem(RECALL_STATS_KEY) || '{}') || {}; } catch (e) { recallStats = {}; }
+            if (typeof topics !== 'undefined') {
+                let moved = false;
+                topics.forEach(t => {
+                    if (!t.prevDomain) return;
+                    const oldKey = `${t.prevDomain}::${t.topic}`;
+                    if (recallStats[oldKey] && !recallStats[getTopicKey(t)]) { recallStats[getTopicKey(t)] = recallStats[oldKey]; delete recallStats[oldKey]; moved = true; }
+                });
+                if (moved) saveRecallStats();
+            }
             try { Object.assign(recallSettings, JSON.parse(localStorage.getItem(RECALL_SETTINGS_KEY) || '{}') || {}); } catch (e) {}
         }
         function saveRecallStats() {
@@ -2660,7 +2681,7 @@ ${purpose ? `- 목적·필요성: ${purpose}
         }
         function startRecallMode(domain, presetDeck, chosenSize) {
             loadRecallStats();
-            const pool = presetDeck || (domain === 'ALL' ? topics.filter(t => !RECALL_EXCLUDED_DOMAINS.includes(t.domain)) : topics.filter(t => t.domain === domain)).filter(t => getCardKeywords(t).length);
+            const pool = presetDeck || (domain === 'ALL' ? topics.filter(t => isCardDomain(t.domain)) : topics.filter(t => t.domain === domain)).filter(t => getCardKeywords(t).length);
             if (!pool.length) { alert('해당 도메인에 키워드가 있는 토픽이 없습니다.'); return; }
             if (!presetDeck && chosenSize === undefined) { openRecallCountPicker(domain, pool.length); return; }
             if (!presetDeck) {
