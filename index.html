@@ -266,6 +266,46 @@
         .tutor-send-btn { background: var(--accent-gradient); color: #ffffff; border: none; padding: 0 16px; height: 40px; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: opacity 0.15s; }
         .tutor-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
+        /* ===== v2 카드 ===== */
+        .v2-card { flex-direction: column; gap: 14px; }
+        .v2-sec { display: flex; flex-direction: column; gap: 6px; }
+        .v2-len { font-size: 0.7rem; color: #64748b; font-weight: 600; margin-left: 4px; }
+        .v2-ul { margin: 0; padding-left: 18px; color: #e2e8f0; font-size: 0.86rem; line-height: 1.55; }
+        .v2-fig { background: rgba(15,23,42,0.6); border: 1px dashed rgba(148,163,184,0.35); border-radius: 10px; padding: 12px 8px; overflow-x: auto; }
+        .v2-box { border: 1.5px solid #60a5fa; border-radius: 6px; padding: 6px 8px; text-align: center; background: rgba(30,58,138,0.25); min-width: 64px; }
+        .v2-box b { display: block; color: #f1f5f9; font-size: 0.8rem; line-height: 1.3; }
+        .v2-box small { display: block; color: #93c5fd; font-size: 0.68rem; margin-top: 2px; line-height: 1.3; }
+        .v2-box.center { border-color: #fbbf24; background: rgba(120,53,15,0.3); }
+        .v2-box.wide { width: 100%; box-sizing: border-box; }
+        .v2-arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #94a3b8; font-size: 0.95rem; padding: 0 3px; }
+        .v2-arrow span { font-size: 0.62rem; color: #fbbf24; white-space: nowrap; }
+        .v2-flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
+        .v2-cycle-back { text-align: center; color: #94a3b8; font-size: 0.72rem; margin-top: 6px; }
+        .v2-layer { display: flex; flex-direction: column; gap: 4px; }
+        .v2-hub { display: flex; align-items: center; justify-content: center; gap: 2px; }
+        .v2-col { display: flex; flex-direction: column; gap: 4px; }
+        .v2-cmp { display: flex; gap: 6px; align-items: stretch; }
+        .v2-cmp-side { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+        .v2-cmp-item { font-size: 0.74rem; color: #e2e8f0; border-bottom: 1px dotted rgba(148,163,184,0.3); padding: 2px 4px; }
+        .v2-vs { align-self: center; color: #fbbf24; font-weight: 900; font-size: 0.8rem; }
+        .v2-cap { font-size: 0.72rem; color: #94a3b8; text-align: center; }
+        .v2-figtype { font-size: 0.62rem; color: #475569; text-align: right; }
+        .v2-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+        .v2-table th { background: rgba(59,130,246,0.18); color: #bfdbfe; padding: 5px 4px; border: 1px solid rgba(148,163,184,0.25); }
+        .v2-table td { padding: 5px 6px; border: 1px solid rgba(148,163,184,0.2); color: #e2e8f0; vertical-align: middle; line-height: 1.4; }
+        .v2-table td.v2-g { text-align: center; font-weight: 800; color: #fbbf24; background: rgba(120,53,15,0.15); width: 16%; }
+        .v2-table td.v2-k { font-weight: 800; color: #f8fafc; width: 36%; }
+        .v2-ai-conv { display: flex; align-items: center; gap: 6px; }
+        .v2-ai-col { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+        .v2-ai-row { display: flex; gap: 4px; }
+        .v2-ai-row .v2-ai-item { flex: 1; }
+        .v2-ai-item { border: 1.5px solid #a78bfa; border-radius: 6px; padding: 5px 7px; background: rgba(76,29,149,0.25); }
+        .v2-ai-item b { display: block; color: #f5f3ff; font-size: 0.78rem; }
+        .v2-ai-item small { display: block; color: #c4b5fd; font-size: 0.68rem; line-height: 1.35; }
+        .v2-ai-arrow, .v2-ai-down { color: #a78bfa; font-weight: 900; text-align: center; }
+        .v2-ai-target { border: 2px solid #fbbf24; border-radius: 8px; padding: 8px; color: #fde68a; font-weight: 800; font-size: 0.8rem; text-align: center; max-width: 34%; }
+        .v2-ai-row + .v2-ai-down + .v2-ai-target { max-width: none; }
+        .v2-concl { margin-top: 6px; font-size: 0.8rem; color: #f8fafc; background: rgba(251,191,36,0.1); border-left: 3px solid #fbbf24; padding: 6px 8px; border-radius: 4px; }
         /* ===== 답안 카드(문항형) 신규 섹션: ② 목적·필요성 / ③ 구성요소 표 / ④ 적용·사례 / ⑤ 비교표·답안 한 줄 / ⚠ 보완 필요 ===== */
         .front-exam-pill { display: inline-flex; align-items: center; justify-content: center; gap: 4px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.55); color: #bae6fd; padding: 3px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em; }
         .bullet-section { display: none; flex-direction: column; width: 100%; max-width: 100%; min-width: 0; height: auto !important; max-height: none !important; overflow: visible !important; flex-shrink: 0 !important; }
@@ -443,6 +483,7 @@
                                 <div class="keywords-container" id="back-keywords"></div>
                             </div>
 
+                            <div class="v2-card" id="back-v2" style="display:none;"></div>
                             <!-- ⓪ 최상단: 1단락 핵심 정의 콜아웃 영역 -->
                             <div class="definition-wrapper" id="definition-wrapper">
                                 <div class="back-section-label">1단락 핵심 정의 (25~30자)</div>
@@ -561,6 +602,7 @@
                     <div class="keywords-container" id="test-ans-keywords"></div>
                 </div>
 
+                <div class="v2-card" id="test-ans-v2" style="display:none;"></div>
                 <div class="definition-wrapper" id="test-ans-def-wrapper" style="display:flex;">
                     <div class="back-section-label">1단락 핵심 정의 (25~30자)</div>
                     <div class="definition-callout" id="test-ans-definition"></div>
@@ -776,7 +818,7 @@
         </div>
     </div>
 
-    <script src="topics.js?v=20261211"></script>
+    <script src="topics.js?v=20261211b"></script>
     <script>
         let currentDeck = [];
         let currentIndex = 0;
@@ -1252,7 +1294,75 @@
             return true;
         }
 
+        /* ===== v2 카드: ①정의 ②목적·필요성 ③그림 ④구성요소 표 ⑤3단락(AI) ===== */
+        function v2FigureHtml(f) {
+            if (!f) return '';
+            const box = (n, cls = '') => {
+                const o = typeof n === 'string' ? { t: n } : (n || {});
+                return `<div class="v2-box ${cls}"><b>${safeInline(o.t || '')}</b>${o.s ? `<small>${safeInline(o.s)}</small>` : ''}</div>`;
+            };
+            const arrow = (label, dir = '→') => `<div class="v2-arrow">${label ? `<span>${safeInline(label)}</span>` : ''}${dir}</div>`;
+            let body = '';
+            if (f.type === 'flow' || f.type === 'cycle') {
+                const n = f.nodes || [];
+                body = `<div class="v2-flow">${n.map((x, i) => box(x) + (i < n.length - 1 ? arrow((f.labels || [])[i]) : '')).join('')}</div>`;
+                if (f.type === 'cycle') body += `<div class="v2-cycle-back">↻ ${safeInline(f.loop || '반복·환류')}</div>`;
+            } else if (f.type === 'layer') {
+                body = `<div class="v2-layer">${(f.nodes || []).map(x => box(x, 'wide')).join('')}</div>`;
+            } else if (f.type === 'hub') {
+                const col = (arr) => `<div class="v2-col">${(arr || []).map(x => box(x)).join('')}</div>`;
+                body = `<div class="v2-hub">${col(f.left)}${arrow(f.leftLabel, '⇄')}<div class="v2-col">${box(f.center, 'center')}</div>${arrow(f.rightLabel, '⇄')}${col(f.right)}</div>`;
+            } else if (f.type === 'compare') {
+                const side = (o) => `<div class="v2-cmp-side"><div class="v2-box center"><b>${safeInline(o.t)}</b></div>${(o.items || []).map(x => `<div class="v2-cmp-item">${safeInline(x)}</div>`).join('')}</div>`;
+                body = `<div class="v2-cmp">${side(f.left || {})}<div class="v2-vs">vs</div>${side(f.right || {})}</div>`;
+            }
+            const typeName = { flow: '흐름형', cycle: '순환형', layer: '계층형', hub: '허브형', compare: '비교형' }[f.type] || '';
+            return `<div class="v2-fig">${body}</div>${f.caption ? `<div class="v2-cap">${safeInline(f.caption)}</div>` : ''}<div class="v2-figtype">${typeName}</div>`;
+        }
+        function v2ComponentsHtml(rows) {
+            if (!Array.isArray(rows) || !rows.length) return '';
+            let html = '<table class="v2-table"><thead><tr><th>구분</th><th>구성요소</th><th>설명</th></tr></thead><tbody>';
+            for (let i = 0; i < rows.length; i++) {
+                const [g, k, d] = rows[i];
+                let span = 1;
+                if (i === 0 || rows[i - 1][0] !== g) { while (i + span < rows.length && rows[i + span][0] === g) span++; }
+                const gCell = (i === 0 || rows[i - 1][0] !== g) ? `<td class="v2-g" rowspan="${span}">${safeInline(g)}</td>` : '';
+                html += `<tr>${gCell}<td class="v2-k">${safeInline(k)}</td><td>${safeInline(d)}</td></tr>`;
+            }
+            return html + '</tbody></table>';
+        }
+        function v2Ai3Html(a) {
+            if (!a) return '';
+            const items = (a.items || []).map(x => `<div class="v2-ai-item"><b>${safeInline(x.k)}</b><small>${safeInline(x.d || '')}</small></div>`).join('');
+            const fig = a.type === 'consider'
+                ? `<div class="v2-ai-row">${items}</div><div class="v2-ai-down">↓</div><div class="v2-ai-target">${safeInline(a.target || '')}</div>`
+                : `<div class="v2-ai-conv"><div class="v2-ai-col">${items}</div><div class="v2-ai-arrow">⇒</div><div class="v2-ai-target">${safeInline(a.target || '')}</div></div>`;
+            return `${fig}${a.conclusion ? `<div class="v2-concl">✍️ ${safeInline(a.conclusion)}</div>` : ''}`;
+        }
+        function renderV2Html(card) {
+            const def = String(card.def || '');
+            const len = def.length; // 답안지 칸 기준(띄어쓰기 포함)
+            const sec = (label, inner) => inner ? `<div class="v2-sec"><div class="back-section-label">${label}</div>${inner}</div>` : '';
+            return [
+                sec(`① 정의 <span class="v2-len">${len}자</span>`, def ? `<div class="definition-callout">${safeInline(def)}</div>` : ''),
+                sec('② 목적·필요성 (간글)', (card.purpose2 || []).length ? `<ul class="v2-ul">${card.purpose2.map(x => `<li>${safeInline(x)}</li>`).join('')}</ul>` : ''),
+                sec('③ 구성도', v2FigureHtml(card.figure)),
+                sec(`④ 구성요소 <span class="v2-len">${(card.components || []).length}개</span>`, v2ComponentsHtml(card.components)),
+                sec('⑤ 3단락 · AI 연계', v2Ai3Html(card.ai3))
+            ].join('');
+        }
+
         function renderCardBody(card, ids) {
+            const v2Box = ids.v2 ? document.getElementById(ids.v2) : null;
+            const legacyIds = [ids.definitionWrapper, ids.purposeWrapper, ids.diagramWrapper, ids.legacyTableWrapper, ids.detailTables, ids.applyWrapper, ids.diffWrapper, ids.noteWrapper];
+            if (card.v2 && v2Box) {
+                legacyIds.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+                v2Box.innerHTML = renderV2Html(card);
+                v2Box.style.display = 'flex';
+                return;
+            }
+            if (v2Box) { v2Box.style.display = 'none'; v2Box.innerHTML = ''; }
+            const dtEl = document.getElementById(ids.detailTables); if (dtEl) dtEl.style.display = '';
             // ① 1단락 정의
             const defWrapper = document.getElementById(ids.definitionWrapper);
             const defBox = document.getElementById(ids.definition);
@@ -1363,7 +1473,8 @@
             diff: 'back-diff',
             answerLine: 'back-answer-line',
             noteWrapper: 'back-note-wrapper',
-            note: 'back-note'
+            note: 'back-note',
+            v2: 'back-v2'
         };
 
         const TEST_IDS = {
@@ -1384,7 +1495,8 @@
             diff: 'test-ans-diff',
             answerLine: 'test-ans-answer-line',
             noteWrapper: 'test-ans-note-wrapper',
-            note: 'test-ans-note'
+            note: 'test-ans-note',
+            v2: 'test-ans-v2'
         };
 
         function renderCard() {
@@ -1419,7 +1531,7 @@
             
             const kwContainer = document.getElementById('back-keywords');
             kwContainer.innerHTML = '';
-            if (card.keywords && card.keywords.length) {
+            if (!card.v2 && card.keywords && card.keywords.length) {
                 kwContainer.style.display = 'flex';
                 card.keywords.forEach(kw => {
                     const span = document.createElement('span');
