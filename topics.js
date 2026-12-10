@@ -23388,7 +23388,7 @@ const topics = [
   ]
  },
  {
-  "domain": "디지털서비스",
+  "domain": "AI",
   "topic": "오픈 웨이트",
   "mnemonic": "오픈웨이트(가중치만 공개·데이터 비공개) vs 오픈소스AI(OSI 4대요소: 코드·데이터·가중치·무제한)",
   "definition": [
@@ -23451,10 +23451,13 @@ const topics = [
    "최신 기술 동향: OSI(Open Source Initiative)가 2024년 정의한 OSAID 기준에 따라 학습 데이터·학습 코드 없이 가중치(Weights)만 공개된 모델(Llama, Gemma, Mistral 등)은 엄밀히 '오픈웨이트(Open Weight)'로 분류",
    "실전 암기 팁: '가중치(Weight)만 공개 = 오픈웨이트(파인튜닝·온프레미스 구축 가능, 단 학습데이터 재현 및 라이선스 제약 확인 필수)'"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::오픈 웨이트"
+  ]
  },
  {
-  "domain": "디지털서비스",
+  "domain": "AI",
   "topic": "Agentic AI",
   "mnemonic": "자추외조메\n지인실",
   "definition": [
@@ -23536,10 +23539,13 @@ const topics = [
    "최신 기술 동향: 수동적 질의응답 챗봇을 넘어 스스로 하위 목표를 분해하고 외부 API·DB·브라우저를 호출해 과업을 완수하는 자율형 에이전트(Agentic Workflow)가 기업 AX의 핵심으로 부상",
    "실전 암기 팁: 구성 두음 [자·추·외·조·메 / 지·인·실](지각 Perception → 인지/추론 Brain → 실행 Action/Tools + 단기/장기 Memory)"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::Agentic AI"
+  ]
  },
  {
-  "domain": "디지털서비스",
+  "domain": "보안",
   "topic": "JWT (Json Web Token)",
   "mnemonic": "헤내서",
   "definition": [
@@ -23593,10 +23599,13 @@ const topics = [
    "최신 기술 동향: MSA 및 API Gateway 환경에서 서버 세션 저장소 부하를 없애기 위해 짧은 수명의 Access Token(JWT)과 서버 측 폐기가 가능한 Refresh Token Rotation(RTR) 결합 운영 표준화",
    "실전 암기 팁: 두음 [헤·내·서](Header 알고리즘/타입 · Payload 클레임 데이터 · Signature 무결성 서명) 및 '탈취 시 만료 전까지 강제 폐기 불가 → 짧은 만료시간( Short TTL) + Refresh Token 필수'"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::JWT (Json Web Token)"
+  ]
  },
  {
-  "domain": "디지털서비스",
+  "domain": "IT경영",
   "topic": "디지털 트랜스포메이션 DX",
   "mnemonic": "'Digitization(데이터 디지털화) → Digitalization(업무 프로세스 디지털화) → DX(비즈니스 모델 혁신) → AX(AI 자율화 혁신)'",
   "definition": [
@@ -23658,7 +23667,10 @@ const topics = [
    "최신 기술 동향: 클라우드·데이터 기반의 DX(디지털 트랜스포메이션) 인프라 위에서 생성형 AI·에이전트를 결합해 의사결정과 업무 실행 자체를 자율화하는 AX(AI Transformation)로 진화",
    "실전 암기 팁: 'Digitization(데이터 디지털화) → Digitalization(업무 프로세스 디지털화) → DX(비즈니스 모델 혁신) → AX(AI 자율화 혁신)'"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::디지털 트랜스포메이션 DX"
+  ]
  },
  {
   "domain": "디지털서비스",
@@ -24949,7 +24961,7 @@ const topics = [
   "prevDomain": "DS"
  },
  {
-  "domain": "디지털서비스",
+  "domain": "보안",
   "topic": "N2SF",
   "mnemonic": "일률적 망분리 탈피 → 데이터 중요도 3등급(기밀 C · 민감 S · 공개 O) → 등급별 차등 다계층 보안통제(MLS)",
   "definition": [
@@ -25026,7 +25038,10 @@ const topics = [
    "최신 기술 동향: 국가정보원이 2025~2026년 본격 추진하는 국가·공공기관 망 보안 패러다임 전환으로, 수십 년간 유지된 '획일적 물리적 망분리'를 폐지하고 업무·데이터 중요도에 따라 생성형 AI·클라우드 활용을 허용하는 핵심 정책 토픽!",
    "실전 암기 팁: 등급 [C·S·O](기밀·민감·공개) + 핵심기술 [제로트러스트 + CDS(도메인 간 안전연계) + 오버레이망] + 절차 [준비→등급분류→위험식별→보안대책→적정성평가]"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::N2SF"
+  ]
  },
  {
   "domain": "디지털서비스",
@@ -25110,7 +25125,7 @@ const topics = [
   "prevDomain": "DS"
  },
  {
-  "domain": "디지털서비스",
+  "domain": "AI",
   "topic": "MAS 다중 에이전트 시스템",
   "mnemonic": "기사운미관점",
   "definition": [
@@ -25163,7 +25178,10 @@ const topics = [
    "최신 기술 동향: 단일 거대 LLM에게 모든 과업을 맡길 때 발생하는 컨텍스트 오염과 추론 한계를 극복하기 위해, 기획자·코더·리뷰어·보안감사 등 전문화된 소형 에이전트(sLLM)들이 협업·토론하는 다중 에이전트(MAS) 아키텍처 확산",
    "실전 암기 팁: '단일 에이전트 한계(컨텍스트 초과·역할 혼선) 극복 → 역할 분담(Supervisor + Specialist Agents) + 표준 통신(MCP 도구연결 / A2A 에이전트간 협력)'"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::MAS 다중 에이전트 시스템"
+  ]
  },
  {
   "domain": "디지털서비스",
@@ -25307,7 +25325,7 @@ const topics = [
  },
  {
   "domain": "디지털서비스",
-  "topic": "대규모 AI 서비스",
+  "topic": "AI 데이터센터 (AI 팩토리)",
   "mnemonic": "연산(GPU·NPU) · 메모리(HBM·CXL) · 네트워크(RoCEv2·InfiniBand) · 냉각/전력(액침·SMR)",
   "definition": [
    {
@@ -25381,7 +25399,10 @@ const topics = [
    "최신 기술 동향: 수만 장의 GPU가 동기화하며 초거대 모델을 학습할 때 단 하나의 패킷 손실이나 지연(Tail Latency)이 전체 클러스터를 멈추게 하므로, 무손실 네트워크(Lossless Network: InfiniBand / Ultra Ethernet RoCEv2)와 고밀도 액침냉각이 핵심 구축 기술로 자리잡음",
    "실전 암기 팁: '연산(GPU/NPU/KV Cache) + 네트워크(RDMA: InfiniBand/RoCEv2) + 스토리지(NVMe-oF/GPUDirect) + 설비(액침냉각/PUE 1.1 이하)'"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::대규모 AI 서비스"
+  ]
  },
  {
   "domain": "디지털서비스",
@@ -25442,7 +25463,7 @@ const topics = [
  },
  {
   "domain": "디지털서비스",
-  "topic": "온톨로지",
+  "topic": "시맨틱웹·온톨로지",
   "mnemonic": "공속인관개\n요개형구유",
   "definition": [
    {
@@ -25520,7 +25541,10 @@ const topics = [
    "최신 기술 동향: 파편화된 기업 내부 DB 테이블들을 비즈니스 개념(객체·속성·관계·행동)으로 묶어 LLM 에이전트가 환각 없이 정확한 기업 문맥을 추론하고 의사결정을 실행하게 만드는 '엔터프라이즈 AI 온톨로지(예: 팔란티어 AIP)'로 재조명",
    "실전 암기 팁: 구성 두음 [공·속·인·관·개] + 기술스택 [RDF(트리플 표현) · RDFS(스키마) · OWL(논리제약/추론) · SPARQL(질의언어)]"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::온톨로지"
+  ]
  },
  {
   "domain": "디지털서비스",
@@ -26104,7 +26128,7 @@ const topics = [
  },
  {
   "domain": "디지털서비스",
-  "topic": "데이터주권",
+  "topic": "소버린 클라우드",
   "mnemonic": "주·분·연 / IDS-RAM · DID · 커넥터",
   "definition": [
    {
@@ -26182,10 +26206,13 @@ const topics = [
    "최신 기술 동향: 데이터가 생성·수집된 국가의 국경을 넘어 해외 빅테크 서버로 이전될 때 발생하는 외국의 사법 관할권 침해를 막기 위해 데이터 현지화(국내 서버 저장 의무화) 및 암호화 키의 국내 독점 통제(BYOK/HYOK) 요구 강화",
    "실전 암기 팁: '데이터 현지화(물리적 국내 저장) + 법적 관할권 확보 + 암호키 독점 통제(HYOK: Hold Your Own Key)'"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::데이터주권"
+  ]
  },
  {
-  "domain": "디지털서비스",
+  "domain": "AI",
   "topic": "소버린ai",
   "mnemonic": "인데인 (인프라·데이터·인재/모델 자립)",
   "definition": [
@@ -26268,10 +26295,13 @@ const topics = [
    "최신 기술 동향: 해외 빅테크 독점 프론티어 모델에 종속될 경우 국가 안보·역사관·고유 언어/문화 왜곡 및 API 차단 시 국가 행정/산업 마비 위험이 있어, 자국 인프라·자국 데이터·자국 인력으로 자체 AI 생태계를 구축하는 국가 전략",
    "실전 암기 팁: 4대 주권 요소 '자국 데이터(고유 언어/법률/문화) + 자국 인프라(소버린 클라우드/국산 NPU) + 자국 파운데이션 모델 + 자국 거버넌스'"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::소버린ai"
+  ]
  },
  {
-  "domain": "디지털서비스",
+  "domain": "보안",
   "topic": "안면인식 결제서비스",
   "mnemonic": "검출·정렬·특징추출·매칭 / Liveness(위변조방지) + FIDO + 토큰화",
   "definition": [
@@ -26334,11 +26364,14 @@ const topics = [
    "최신 기술 동향: 고해상도 사진·3D 실리콘 마스크·딥페이크 영상을 이용한 스푸핑 공격을 막기 위해 적외선(IR)·3D 깊이(ToF/구조광) 카메라와 AI 기반 PAD(Presentation Attack Detection, 라이브니스 탐지) 기술이 필수 탑재",
    "실전 암기 팁: '얼굴 검출/특징점 추출(CNN) + 위변조 생체 판별(PAD/Liveness) + 비가역 특징벡터 템플릿 분할 저장 + 결제 토큰화(Tokenization)'"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::안면인식 결제서비스"
+  ]
  },
  {
   "domain": "디지털서비스",
-  "topic": "SIL",
+  "topic": "IEC 61508 (SIL)",
   "mnemonic": "'모표준 IEC 61508(SIL 1~4, 숫자 클수록 고위험·고안전 요구) → 파생 표준 ISO 26262 자동차(ASIL A~D, D가 최고 등급)'",
   "definition": [
    {
@@ -26394,7 +26427,10 @@ const topics = [
    "최신 기술 동향: 산업용 로봇·철도(EN 50128)·원자력·스마트팩토리 안전 제어기에서 IEC 61508 기반 SIL(Safety Integrity Level 1~4) 인증이 필수 요구되며, 자동차 분야는 이를 파생한 ISO 26262(ASIL A~D)를 적용",
    "실전 암기 팁: '모표준 IEC 61508(SIL 1~4, 숫자 클수록 고위험·고안전 요구) → 파생 표준 ISO 26262 자동차(ASIL A~D, D가 최고 등급)'"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::SIL"
+  ]
  },
  {
   "domain": "디지털서비스",
@@ -26708,7 +26744,7 @@ const topics = [
   "prevDomain": "DS"
  },
  {
-  "domain": "디지털서비스",
+  "domain": "IT경영",
   "topic": "슈퍼앱",
   "definition": [
    {
@@ -26767,11 +26803,14 @@ const topics = [
    "결제",
    "사용자 접점"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::슈퍼앱"
+  ]
  },
  {
   "domain": "디지털서비스",
-  "topic": "공공기관 클라우드 컴퓨팅 서비스 이용",
+  "topic": "CSAP (클라우드 보안인증)",
   "definition": [
    {
     "type": "p",
@@ -26845,10 +26884,13 @@ const topics = [
    "데이터 주권"
   ],
   "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::공공기관 클라우드 컴퓨팅 서비스 이용"
+  ]
  },
  {
-  "domain": "디지털서비스",
+  "domain": "IT경영",
   "topic": "기술수용모델(TAM)",
   "definition": [
    {
@@ -26916,10 +26958,13 @@ const topics = [
    "UTAUT",
    "수용"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::기술수용모델(TAM)"
+  ]
  },
  {
-  "domain": "디지털서비스",
+  "domain": "IT경영",
   "topic": "디지털 역기능",
   "definition": [
    {
@@ -26952,10 +26997,13 @@ const topics = [
    "중독",
    "AI 역기능"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::디지털 역기능"
+  ]
  },
  {
-  "domain": "디지털서비스",
+  "domain": "IT경영",
   "topic": "지능정보화기본법",
   "definition": [
    {
@@ -26982,7 +27030,10 @@ const topics = [
    "정보보호",
    "신뢰"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::지능정보화기본법"
+  ]
  },
  {
   "domain": "디지털서비스",
@@ -27126,7 +27177,7 @@ const topics = [
   "prevDomain": "DS"
  },
  {
-  "domain": "디지털서비스",
+  "domain": "IT경영",
   "topic": "재해 재난 대비 데이터 센터 위치선정",
   "definition": [
    {
@@ -27281,10 +27332,13 @@ const topics = [
    "접근성",
    "이중화"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::재해 재난 대비 데이터 센터 위치선정"
+  ]
  },
  {
-  "domain": "디지털서비스",
+  "domain": "AI",
   "topic": "멀티모달(Multimodal) LLM",
   "definition": [
    {
@@ -27427,10 +27481,13 @@ const topics = [
    "VLM",
    "생성"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::멀티모달(Multimodal) LLM"
+  ]
  },
  {
-  "domain": "디지털서비스",
+  "domain": "보안",
   "topic": "데이터 3법과 마이데이터",
   "definition": [
    {
@@ -27488,7 +27545,10 @@ const topics = [
    "동의 제도",
    "마이데이터"
   ],
-  "prevDomain": "DS"
+  "prevDomain": "DS",
+  "prevKeys": [
+   "디지털서비스::데이터 3법과 마이데이터"
+  ]
  },
  {
   "domain": "디지털서비스",

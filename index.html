@@ -818,7 +818,7 @@
         </div>
     </div>
 
-    <script src="topics.js?v=20261211b"></script>
+    <script src="topics.js?v=20261211c"></script>
     <script>
         let currentDeck = [];
         let currentIndex = 0;
@@ -841,9 +841,9 @@
                     if (typeof topics !== 'undefined') {
                         let moved = false;
                         topics.forEach(t => {
-                            if (!t.prevDomain) return;
-                            const oldKey = `${t.prevDomain}::${t.topic}`;
-                            if (masteredSet.has(oldKey)) { masteredSet.delete(oldKey); masteredSet.add(getTopicKey(t)); moved = true; }
+                            oldKeysOf(t).forEach(oldKey => {
+                                if (masteredSet.has(oldKey)) { masteredSet.delete(oldKey); masteredSet.add(getTopicKey(t)); moved = true; }
+                            });
                         });
                         if (moved) localStorage.setItem(MASTERED_STORAGE_KEY, JSON.stringify([...masteredSet]));
                     }
@@ -2668,14 +2668,25 @@ ${purpose ? `- 목적·필요성: ${purpose}
         let recallCurrent = null; // { card, kws:[{kw, score, status, override}], bonus:[{term, hit}], input }
         let recallSessionResults = [];
 
+        // 도메인 이동·토픽 이름 변경 전 저장 키들 (진도 이관용)
+        function oldKeysOf(t) {
+            const cur = getTopicKey(t);
+            const keys = new Set(t.prevKeys || []);
+            const doms = [t.domain, t.prevDomain].filter(Boolean);
+            const tops = [t.topic, t.prevTopic].filter(Boolean);
+            doms.forEach(d => tops.forEach(tp => keys.add(`${d}::${tp}`)));
+            keys.delete(cur);
+            return [...keys];
+        }
+
         function loadRecallStats() {
             try { recallStats = JSON.parse(localStorage.getItem(RECALL_STATS_KEY) || '{}') || {}; } catch (e) { recallStats = {}; }
             if (typeof topics !== 'undefined') {
                 let moved = false;
                 topics.forEach(t => {
-                    if (!t.prevDomain) return;
-                    const oldKey = `${t.prevDomain}::${t.topic}`;
-                    if (recallStats[oldKey] && !recallStats[getTopicKey(t)]) { recallStats[getTopicKey(t)] = recallStats[oldKey]; delete recallStats[oldKey]; moved = true; }
+                    oldKeysOf(t).forEach(oldKey => {
+                        if (recallStats[oldKey] && !recallStats[getTopicKey(t)]) { recallStats[getTopicKey(t)] = recallStats[oldKey]; delete recallStats[oldKey]; moved = true; }
+                    });
                 });
                 if (moved) saveRecallStats();
             }
