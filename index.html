@@ -818,7 +818,7 @@
         </div>
     </div>
 
-    <script src="topics.js?v=1796966746"></script>
+    <script src="topics.js?v=1796966962"></script>
     <script>
         let currentDeck = [];
         let currentIndex = 0;
@@ -2650,6 +2650,7 @@ ${purpose ? `- 목적·필요성: ${purpose}
                     <input id="recall-count-custom" type="number" min="1" max="${available}" placeholder="직접 입력" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(148,163,184,0.4);background:#1e293b;color:#e2e8f0;font-size:0.95rem;">
                     <button onclick="(function(){const v=parseInt(document.getElementById('recall-count-custom').value,10);if(!v||v<1){return;}startRecallMode('${domain.replace(/'/g, "\\'")}', null, Math.min(v, ${available}));closeRecallCountPicker();})()" style="padding:10px 14px;border-radius:10px;border:none;background:#10b981;color:#052e16;font-weight:900;cursor:pointer;">시작</button>
                 </div>
+                <button onclick="closeRecallCountPicker(); startCatchGame('${domain.replace(/'/g, "\\'")}')" style="width:100%;padding:12px;margin-bottom:8px;border-radius:10px;border:1px solid rgba(250,204,21,0.6);background:linear-gradient(135deg,rgba(250,204,21,0.2),rgba(244,114,182,0.2));color:#fde68a;font-weight:900;font-size:0.95rem;cursor:pointer;">🎮 키워드 캐치 게임 (10라운드)</button>
                 <button onclick="closeRecallCountPicker()" style="width:100%;padding:9px;border-radius:10px;border:1px solid rgba(148,163,184,0.3);background:transparent;color:#94a3b8;cursor:pointer;">취소</button>
             </div>`;
             wrap.addEventListener('click', e => { if (e.target === wrap) closeRecallCountPicker(); });
@@ -3192,6 +3193,214 @@ ${purpose ? `- 목적·필요성: ${purpose}
             initApp();
             setupSwipeGesture();
         };
+
+        /* =========================================================
+         * 🎮 키워드 캐치 게임
+         *  - 토픽이 제시되고 키워드 버블이 떨어짐
+         *  - 이 토픽의 핵심 키워드만 탭(+), 다른 토픽 키워드(함정)는 피하기
+         * ========================================================= */
+        const CATCH_BEST_KEY = 'itpe_catch_best_v1';
+        const CATCH_ROUNDS = 10;
+        let catchG = null;
+        function catchBest() { try { return JSON.parse(localStorage.getItem(CATCH_BEST_KEY) || '{}') || {}; } catch (e) { return {}; } }
+        function startCatchGame(domain) {
+            const pool = (domain === 'ALL' ? topics.filter(t => isCardDomain(t.domain)) : topics.filter(t => t.domain === domain)).filter(t => getCardKeywords(t).length >= 4);
+            if (pool.length < 3) { alert('게임할 토픽이 부족합니다.'); return; }
+            // 약한 토픽 우선 + 랜덤
+            loadRecallStats();
+            const deck = [...pool].sort(() => Math.random() - 0.5)
+                .sort((a, b) => ((getRecallStat(a) || { last: -1 }).last) - ((getRecallStat(b) || { last: -1 }).last))
+                .slice(0, CATCH_ROUNDS).sort(() => Math.random() - 0.5);
+            catchG = { domain, pool, deck, round: 0, score: 0, combo: 0, maxCombo: 0, lives: 5, results: [], timers: [], live: [] };
+            let ov = document.getElementById('catch-overlay');
+            if (ov) ov.remove();
+            ov = document.createElement('div');
+            ov.id = 'catch-overlay';
+            ov.style.cssText = 'position:fixed;inset:0;z-index:9998;background:radial-gradient(circle at 50% 0%,#1e1b4b 0%,#020617 70%);color:#e2e8f0;display:flex;flex-direction:column;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;';
+            ov.innerHTML = `
+              <style>
+                @keyframes catchFall { from { transform: translateY(-60px); } to { transform: translateY(var(--fall)); } }
+                @keyframes catchPop { to { transform: scale(1.5); opacity: 0; } }
+                @keyframes catchShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+                .catch-bubble { position:absolute; top:0; max-width:46%; padding:8px 12px; border-radius:999px; font-weight:800; font-size:0.86rem; line-height:1.25; text-align:center; word-break:keep-all; background:rgba(30,41,59,0.92); border:1.5px solid rgba(148,163,184,0.55); box-shadow:0 4px 14px rgba(0,0,0,0.35); cursor:pointer; animation: catchFall linear forwards; }
+                .catch-bubble.good { background:rgba(34,197,94,0.85); border-color:#86efac; color:#052e16; animation: catchPop .25s forwards; }
+                .catch-bubble.bad { background:rgba(239,68,68,0.85); border-color:#fca5a5; animation: catchPop .35s forwards; }
+                .catch-float { position:absolute; font-weight:900; font-size:1rem; pointer-events:none; transition: transform .6s, opacity .6s; }
+              </style>
+              <div style="display:flex;align-items:center;gap:8px;padding:12px 14px 6px;">
+                <button id="catch-quit" style="background:transparent;border:1px solid rgba(148,163,184,0.4);color:#94a3b8;border-radius:8px;padding:5px 9px;font-weight:800;cursor:pointer;">✕</button>
+                <div id="catch-round" style="font-size:0.8rem;color:#a5b4fc;font-weight:800;"></div>
+                <div id="catch-lives" style="margin-left:auto;font-size:1rem;"></div>
+                <div id="catch-score" style="font-weight:900;color:#fde68a;min-width:70px;text-align:right;"></div>
+              </div>
+              <div id="catch-topic-box" style="margin:4px 14px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(99,102,241,0.35),rgba(236,72,153,0.25));border:1px solid rgba(165,180,252,0.5);">
+                <div style="font-size:0.72rem;color:#c7d2fe;font-weight:800;">이 토픽의 키워드만 잡아라!</div>
+                <div id="catch-topic" style="font-size:1.08rem;font-weight:900;line-height:1.35;word-break:keep-all;"></div>
+                <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:#cbd5e1;margin-top:4px;"><span id="catch-progress"></span><span id="catch-combo" style="color:#f9a8d4;font-weight:900;"></span></div>
+              </div>
+              <div id="catch-field" style="position:relative;flex:1;min-height:0;overflow:hidden;"></div>
+              <div id="catch-panel" style="display:none;position:absolute;inset:0;background:rgba(2,6,23,0.88);align-items:center;justify-content:center;padding:18px;"></div>`;
+            document.body.appendChild(ov);
+            document.getElementById('catch-quit').onclick = endCatchGame;
+            catchShowIntro();
+        }
+        function catchClearTimers() { if (!catchG) return; catchG.timers.forEach(t => clearTimeout(t)); catchG.timers = []; }
+        function endCatchGame() { catchClearTimers(); catchG = null; const ov = document.getElementById('catch-overlay'); if (ov) ov.remove(); }
+        function catchHud() {
+            const g = catchG;
+            document.getElementById('catch-round').textContent = `라운드 ${Math.min(g.round + 1, g.deck.length)} / ${g.deck.length}`;
+            document.getElementById('catch-lives').textContent = '❤️'.repeat(g.lives) + '🖤'.repeat(Math.max(0, 5 - g.lives));
+            document.getElementById('catch-score').textContent = `${g.score}점`;
+            document.getElementById('catch-combo').textContent = g.combo >= 2 ? `🔥 ${g.combo} 콤보` : '';
+        }
+        function catchPanel(html) { const p = document.getElementById('catch-panel'); p.innerHTML = html; p.style.display = 'flex'; }
+        function catchShowIntro() {
+            const best = catchBest()[catchG.domain];
+            catchHud();
+            document.getElementById('catch-topic').textContent = catchG.domain === 'ALL' ? '전체 도메인' : catchG.domain;
+            catchPanel(`<div style="max-width:360px;text-align:center;">
+                <div style="font-size:2.2rem;">🎮</div><div style="font-size:1.25rem;font-weight:900;margin:4px 0 10px;">키워드 캐치</div>
+                <div style="font-size:0.88rem;color:#cbd5e1;line-height:1.7;text-align:left;background:rgba(30,41,59,0.8);border-radius:12px;padding:12px 14px;">
+                  • 위에 뜬 <b>토픽의 핵심 키워드</b>만 탭 → <b style="color:#86efac">+10점</b>, 연속이면 콤보 보너스<br>
+                  • <b>다른 토픽 키워드(함정)</b> 탭 → <b style="color:#fca5a5">-5점 & ❤️ 1개</b><br>
+                  • 핵심 키워드를 놓치면 콤보 끊김<br>• ❤️ 5개를 다 잃거나 ${catchG.deck.length}라운드 끝나면 종료</div>
+                <div style="font-size:0.8rem;color:#94a3b8;margin-top:10px;">${best ? `최고 기록 ${best}점` : '첫 도전'}</div>
+                <button id="catch-start" style="margin-top:14px;width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#facc15,#f472b6);color:#1e1b4b;font-weight:900;font-size:1.05rem;cursor:pointer;">시작!</button></div>`);
+            document.getElementById('catch-start').onclick = () => { document.getElementById('catch-panel').style.display = 'none'; catchStartRound(); };
+        }
+        function catchDecoys(card, n) {
+            const own = new Set((card.components || []).map(r => normKw(r[1])).concat((card.keywords || []).map(normKw)));
+            const others = catchG.pool.filter(t => t !== card);
+            const out = [], seen = new Set();
+            let guard = 0;
+            while (out.length < n && guard++ < 400) {
+                const t = others[Math.floor(Math.random() * others.length)];
+                const ks = (t.components ? t.components.map(r => r[1]) : (t.keywords || [])).filter(k => k && String(k).length <= 24);
+                if (!ks.length) continue;
+                const k = ks[Math.floor(Math.random() * ks.length)];
+                const nk = normKw(k);
+                if (!nk || own.has(nk) || seen.has(nk)) continue;
+                seen.add(nk); out.push({ kw: k, from: t.topic });
+            }
+            return out;
+        }
+        function catchStartRound() {
+            const g = catchG;
+            const card = g.deck[g.round];
+            const core = getCardKeywords(card);
+            const decoys = catchDecoys(card, Math.min(core.length + 2, 8));
+            const items = core.map(kw => ({ kw, good: true })).concat(decoys.map(d => ({ kw: d.kw, good: false, from: d.from }))).sort(() => Math.random() - 0.5);
+            g.cur = { card, core, caught: new Set(), missed: new Set(), wrong: [], left: items.length };
+            document.getElementById('catch-topic').textContent = card.topic;
+            catchHud();
+            catchProgress();
+            const speed = Math.max(0.6, 1 - g.round * 0.04); // 라운드가 갈수록 빨라짐
+            const gap = 900 * speed, fall = 5200 * speed;
+            items.forEach((it, i) => g.timers.push(setTimeout(() => catchSpawn(it, fall), 400 + i * gap)));
+        }
+        function catchProgress() { const c = catchG.cur; document.getElementById('catch-progress').textContent = `잡은 키워드 ${c.caught.size} / ${c.core.length}`; }
+        function catchSpawn(it, fall) {
+            if (!catchG) return;
+            const field = document.getElementById('catch-field');
+            const el = document.createElement('div');
+            el.className = 'catch-bubble';
+            el.textContent = it.kw;
+            const h = field.clientHeight;
+            el.style.setProperty('--fall', (h + 20) + 'px');
+            el.style.animationDuration = fall + 'ms';
+            field.appendChild(el);
+            const maxLeft = Math.max(4, field.clientWidth - el.offsetWidth - 4);
+            el.style.left = (4 + Math.random() * (maxLeft - 4)) + 'px';
+            let done = false;
+            const finish = () => { if (done) return; done = true; catchG && catchItemDone(); };
+            el.addEventListener('pointerdown', e => {
+                e.preventDefault();
+                if (done || !catchG) return;
+                const r = el.getBoundingClientRect(), fr = field.getBoundingClientRect();
+                const g = catchG;
+                if (it.good) {
+                    g.combo++; g.maxCombo = Math.max(g.maxCombo, g.combo);
+                    const pts = 10 + Math.min(g.combo - 1, 5) * 2;
+                    g.score += pts; g.cur.caught.add(it.kw);
+                    el.className = 'catch-bubble good';
+                    catchFloat(`+${pts}`, '#86efac', r.left - fr.left, r.top - fr.top);
+                    if (navigator.vibrate) navigator.vibrate(15);
+                } else {
+                    g.combo = 0; g.score = Math.max(0, g.score - 5); g.lives--; g.cur.wrong.push(it);
+                    el.className = 'catch-bubble bad';
+                    catchFloat('-5 💔', '#fca5a5', r.left - fr.left, r.top - fr.top);
+                    document.getElementById('catch-topic-box').style.animation = 'catchShake .3s';
+                    setTimeout(() => { const b = document.getElementById('catch-topic-box'); if (b) b.style.animation = ''; }, 320);
+                    if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
+                }
+                catchHud(); catchProgress();
+                setTimeout(() => el.remove(), 350);
+                finish();
+                if (catchG && catchG.lives <= 0) catchRoundEnd(true);
+            });
+            el.addEventListener('animationend', ev => {
+                if (ev.animationName !== 'catchFall' || done) return;
+                if (it.good && catchG) { catchG.cur.missed.add(it.kw); catchG.combo = 0; catchHud(); }
+                el.remove(); finish();
+            });
+        }
+        function catchFloat(text, color, x, y) {
+            const field = document.getElementById('catch-field');
+            const f = document.createElement('div');
+            f.className = 'catch-float'; f.textContent = text; f.style.color = color; f.style.left = x + 'px'; f.style.top = y + 'px';
+            field.appendChild(f);
+            requestAnimationFrame(() => { f.style.transform = 'translateY(-40px)'; f.style.opacity = '0'; });
+            setTimeout(() => f.remove(), 650);
+        }
+        function catchItemDone() {
+            const c = catchG.cur;
+            c.left--;
+            if (c.left <= 0) catchRoundEnd(false);
+        }
+        function catchRoundEnd(dead) {
+            const g = catchG;
+            if (!g || g.cur.ended) return;
+            g.cur.ended = true;
+            catchClearTimers();
+            document.getElementById('catch-field').innerHTML = '';
+            const c = g.cur;
+            const allCaught = c.caught.size === c.core.length && !c.wrong.length;
+            if (allCaught) g.score += 20;
+            g.results.push({ topic: c.card.topic, caught: c.caught.size, total: c.core.length });
+            catchHud();
+            const chip = (t, ok) => `<span style="display:inline-block;margin:3px;padding:5px 9px;border-radius:999px;font-size:0.8rem;font-weight:800;background:${ok ? 'rgba(34,197,94,0.2)' : 'rgba(239,68,68,0.18)'};border:1px solid ${ok ? '#86efac' : '#fca5a5'};">${ok ? '✓' : '✗'} ${t}</span>`;
+            const last = dead || g.round + 1 >= g.deck.length;
+            catchPanel(`<div style="width:100%;max-width:380px;">
+                <div style="font-size:0.78rem;color:#a5b4fc;font-weight:800;">라운드 ${g.round + 1} 결과 ${allCaught ? '· 🌟 퍼펙트 +20' : ''}</div>
+                <div style="font-size:1.05rem;font-weight:900;margin:2px 0 10px;word-break:keep-all;">${c.card.topic}</div>
+                <div style="margin-bottom:8px;">${c.core.map(k => chip(k, c.caught.has(k))).join('')}</div>
+                ${c.wrong.length ? `<div style="font-size:0.78rem;color:#fca5a5;margin:6px 0 4px;">잘못 잡은 함정</div>${c.wrong.map(w => `<div style="font-size:0.8rem;color:#cbd5e1;">✗ ${w.kw} <span style="color:#64748b">← ${w.from}</span></div>`).join('')}` : ''}
+                <button id="catch-next" style="margin-top:16px;width:100%;padding:13px;border-radius:12px;border:none;background:${dead ? '#ef4444' : 'linear-gradient(135deg,#facc15,#f472b6)'};color:#1e1b4b;font-weight:900;font-size:1rem;cursor:pointer;">${dead ? '💔 게임 오버 · 결과 보기' : last ? '최종 결과 보기' : '다음 라운드 →'}</button></div>`);
+            document.getElementById('catch-next').onclick = () => {
+                document.getElementById('catch-panel').style.display = 'none';
+                if (last) catchFinal(); else { g.round++; catchStartRound(); }
+            };
+        }
+        function catchFinal() {
+            const g = catchG;
+            const bests = catchBest();
+            const prev = bests[g.domain] || 0;
+            const isBest = g.score > prev;
+            if (isBest) { bests[g.domain] = g.score; try { localStorage.setItem(CATCH_BEST_KEY, JSON.stringify(bests)); } catch (e) {} }
+            const tot = g.results.reduce((a, r) => a + r.total, 0), got = g.results.reduce((a, r) => a + r.caught, 0);
+            const weak = g.results.filter(r => r.caught < r.total).sort((a, b) => a.caught / a.total - b.caught / b.total).slice(0, 5);
+            catchPanel(`<div style="width:100%;max-width:380px;text-align:center;">
+                <div style="font-size:2.4rem;">${isBest ? '🏆' : '🎯'}</div>
+                <div style="font-size:2rem;font-weight:900;color:#fde68a;">${g.score}점</div>
+                <div style="font-size:0.85rem;color:#cbd5e1;margin:4px 0 12px;">${isBest ? '최고 기록 갱신!' : `최고 기록 ${prev}점`} · 키워드 ${got}/${tot} · 최대 ${g.maxCombo}콤보</div>
+                ${weak.length ? `<div style="text-align:left;background:rgba(30,41,59,0.8);border-radius:12px;padding:10px 12px;font-size:0.82rem;"><div style="color:#fca5a5;font-weight:800;margin-bottom:4px;">다시 볼 토픽</div>${weak.map(r => `<div>• ${r.topic} <span style="color:#94a3b8">(${r.caught}/${r.total})</span></div>`).join('')}</div>` : ''}
+                <div style="display:flex;gap:8px;margin-top:14px;">
+                  <button id="catch-again" style="flex:1;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,#facc15,#f472b6);color:#1e1b4b;font-weight:900;cursor:pointer;">한 판 더</button>
+                  <button id="catch-exit" style="flex:1;padding:13px;border-radius:12px;border:1px solid rgba(148,163,184,0.4);background:transparent;color:#cbd5e1;font-weight:800;cursor:pointer;">나가기</button></div></div>`);
+            const d = g.domain;
+            document.getElementById('catch-again').onclick = () => startCatchGame(d);
+            document.getElementById('catch-exit').onclick = endCatchGame;
+        }
     </script>
 </body>
 </html>
