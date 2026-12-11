@@ -695,7 +695,7 @@
                     <div class="kw-chips" id="recall-kw-chips"></div>
                 </div>
                 <div id="recall-bonus-wrap">
-                    <div class="recall-section-label">답안에 쓰면 좋은 추가 키워드 (본문 강조어)</div>
+                    <div class="recall-section-label">추가 키워드 (나머지 구성요소 · 점수 미반영)</div>
                     <div class="kw-chips" id="recall-bonus-chips"></div>
                 </div>
                 <div class="recall-mnemonic" id="recall-mnemonic"></div>
@@ -818,7 +818,7 @@
         </div>
     </div>
 
-    <script src="topics.js?v=1796960397"></script>
+    <script src="topics.js?v=1796966746"></script>
     <script>
         let currentDeck = [];
         let currentIndex = 0;
@@ -2749,6 +2749,10 @@ ${purpose ? `- 목적·필요성: ${purpose}
             return 'miss';
         }
         function extractBonusTerms(card, kws) {
+            if (card.v2 && Array.isArray(card.components)) {
+                const core = new Set(kws);
+                return card.components.map(r => r[1]).filter(k => normKw(k).length > 0 && !core.has(k));
+            }
             const texts = [];
             const pushItems = items => {
                 if (!items) return;
@@ -2772,8 +2776,26 @@ ${purpose ? `- 목적·필요성: ${purpose}
             });
             return out.slice(0, 10);
         }
+        // v2 카드: 구성요소 10~12개 중 구분별 대표를 우선해 핵심 6개만 채점, 나머지는 보너스
+        const RECALL_CORE_SIZE = 6;
+        function v2CoreRows(card) {
+            const rows = (card.components || []).filter(r => r && normKw(r[1]).length > 0);
+            // 표 앞쪽(유형·구성·절차)이 핵심이고 관련·비교·한계·사례 등 부가 행은 뒤로 미룸
+            const SIDE = /관련|비교|한계|단점|위험|과제|쟁점|주의|사례|제안|창시|유래|발간|주관|근거|효과|장점|확장|진화|발전/;
+            const core = [];
+            rows.forEach(r => { if (core.length < RECALL_CORE_SIZE && !SIDE.test(r[0])) core.push(r); });
+            rows.forEach(r => { if (core.length < RECALL_CORE_SIZE && !core.includes(r)) core.push(r); });
+            return rows.filter(r => core.includes(r)); // 카드 표 순서 유지
+        }
         function getCardKeywords(card) {
+            if (card.v2 && Array.isArray(card.components) && card.components.length) return v2CoreRows(card).map(r => r[1]);
             return Array.isArray(card.keywords) ? card.keywords.filter(k => normKw(k).length > 0) : [];
+        }
+        function getRecallHint(card) {
+            if (card.mnemonic) return card.mnemonic;
+            if (!card.v2 || !Array.isArray(card.components)) return '';
+            const firstChar = kw => (String(kw).replace(/^[\s(\[]+/, '')[0] || '?');
+            return v2CoreRows(card).map(r => `${r[0]} ${firstChar(r[1])}…`).join(' · ');
         }
 
         /* ---------- 통계 ---------- */
@@ -2864,8 +2886,9 @@ ${purpose ? `- 목적·필요성: ${purpose}
             hint.style.display = 'none';
             hint.textContent = '';
             const hintBtn = document.getElementById('recall-hint-btn');
-            hintBtn.disabled = !card.mnemonic;
-            hintBtn.textContent = card.mnemonic ? '💡 두음 힌트' : '💡 두음 없음';
+            const hintText = getRecallHint(card);
+            hintBtn.disabled = !hintText;
+            hintBtn.textContent = card.mnemonic ? '💡 두음 힌트' : (hintText ? '💡 첫 글자 힌트' : '💡 힌트 없음');
             const st = getRecallStat(card);
             document.getElementById('recall-best').textContent = st ? `지난번 ${st.last}% · 최고 ${st.best}% (${st.n}회)` : '첫 도전';
             const input = document.getElementById('recall-input');
@@ -2876,10 +2899,11 @@ ${purpose ? `- 목적·필요성: ${purpose}
         }
         function showRecallHint() {
             const card = recallCurrent && recallCurrent.card;
-            if (!card || !card.mnemonic) return;
+            const hintText = card && getRecallHint(card);
+            if (!hintText) return;
             recallHintUsed = true;
             const hint = document.getElementById('recall-hint');
-            hint.textContent = `💡 ${card.mnemonic}`;
+            hint.textContent = `💡 ${hintText}`;
             hint.style.display = 'block';
         }
         function handleRecallInput() {
