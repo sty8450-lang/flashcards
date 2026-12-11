@@ -74079,6 +74079,9 @@ const topics = [
    "SFU·MCU",
    "VP8·VP9·AV1·Opus",
    "W3C·IETF"
+  ],
+  "prevKeys": [
+   "네트워크::WebRTC"
   ]
  },
  {
@@ -130748,6 +130751,9 @@ const topics = [
    "불필요 포트 차단",
    "IDS·IPS 탐지",
    "ASM"
+  ],
+  "prevKeys": [
+   "네트워크::네트워크 스캐닝(Network Scanning)"
   ]
  },
  {
@@ -154446,7 +154452,7 @@ const topics = [
  },
  {
   "domain": "네트워크",
-  "topic": "서브네팅 (Subnetting)과 VLSM",
+  "topic": "서브네팅과 VLSM",
   "mnemonic": "서브네팅(호스트비트 1로 빌림·네트워크 분할·브로드캐스트 축소·VLSM) vs 슈퍼네팅(네트워크비트 0으로 축소·경로요약 Route Aggregation·라우팅테",
   "definition": [
    {
@@ -154510,20 +154516,142 @@ const topics = [
   "answerLine": "서브네팅은 마스크를 확장해 네트워크를 분할하는 기법으로, VLSM을 적용하면 호스트 규모별로 IP를 효율 배분할 수 있다.",
   "keywords": [
    "서브넷 마스크",
-   "VLSM",
-   "네트워크/호스트 비트",
-   "브로드캐스트 도메인 분할",
-   "IP 낭비 감소",
-   "2^n 계산"
+   "CIDR 표기",
+   "서브넷 ID·브로드캐스트",
+   "호스트 수",
+   "서브넷 수",
+   "블록 크기",
+   "가변 길이 마스크",
+   "큰 서브넷 우선",
+   "P2P 링크 /30·/31",
+   "주소 절약",
+   "브로드캐스트 도메인 축소",
+   "슈퍼네팅"
   ],
   "extra": [
    "최신 기술 동향: 클라우드 VPC(AWS/Azure) 설계 시 가용영역(AZ) 및 퍼블릭/프라이빗/DB 티어별 CIDR 블록 서브네팅 설계가 클라우드 아키텍트의 필수 역량으로 요구됨",
    "실전 암기 팁: '서브네팅 = 호스트 비트를 1로 빌려 네트워크 분할(브로드캐스트 축소·VLSM) vs 슈퍼네팅 = 네트워크 비트를 0으로 줄여 경로 병합(라우팅 테이블 축소)'"
+  ],
+  "def": "하나의 네트워크를 서브넷 마스크로 분할하고 가변 길이로 할당하는 기법",
+  "purpose2": [
+   "클래스풀 할당은 IP 주소 낭비와 브로드캐스트 증가",
+   "가변 분할로 주소 효율과 관리 단위 최적화"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "필요 호스트 수",
+     "s": "서브넷별 요구"
+    },
+    {
+     "t": "큰 서브넷부터 정렬",
+     "s": "내림차순"
+    },
+    {
+     "t": "프리픽스 결정",
+     "s": "2^h−2 ≥ 호스트"
+    },
+    {
+     "t": "주소 할당",
+     "s": "네트워크·브로드캐스트"
+    },
+    {
+     "t": "라우팅 반영",
+     "s": "요약 고려"
+    }
+   ],
+   "caption": "VLSM 설계 절차"
+  },
+  "components": [
+   [
+    "개념",
+    "서브넷 마스크",
+    "네트워크·호스트 구분"
+   ],
+   [
+    "개념",
+    "CIDR 표기",
+    "/24 등 프리픽스"
+   ],
+   [
+    "개념",
+    "서브넷 ID·브로드캐스트",
+    "첫·끝 주소"
+   ],
+   [
+    "계산",
+    "호스트 수",
+    "2^h − 2"
+   ],
+   [
+    "계산",
+    "서브넷 수",
+    "2^n"
+   ],
+   [
+    "계산",
+    "블록 크기",
+    "256 − 마스크 값"
+   ],
+   [
+    "VLSM",
+    "가변 길이 마스크",
+    "요구별 할당"
+   ],
+   [
+    "VLSM",
+    "큰 서브넷 우선",
+    "단편화 방지"
+   ],
+   [
+    "VLSM",
+    "P2P 링크 /30·/31",
+    "낭비 최소"
+   ],
+   [
+    "효과",
+    "주소 절약",
+    "효율 할당"
+   ],
+   [
+    "효과",
+    "브로드캐스트 도메인 축소",
+    "성능·보안"
+   ],
+   [
+    "관련",
+    "슈퍼네팅",
+    "경로 요약"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "IPAM 자동화",
+     "d": "사용률 예측"
+    },
+    {
+     "k": "IPv6 전환",
+     "d": "대규모 주소"
+    },
+    {
+     "k": "인텐트 기반 설계",
+     "d": "자동 서브넷"
+    }
+   ],
+   "target": "AI 주소 관리",
+   "conclusion": "AI 기반 IPAM으로 서브넷 사용률을 예측해 자동 할당·재설계해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::서브네팅 (Subnetting)과 VLSM"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "슈퍼네팅 (Supernetting / CIDR 경로 요약)",
+  "topic": "슈퍼네팅 (CIDR 경로 요약)",
   "mnemonic": "서브네팅(호스트비트 1로 빌림·네트워크 분할·브로드캐스트 축소·VLSM) vs 슈퍼네팅(네트워크비트 0으로 축소·경로요약 Route Aggregation·라우팅테",
   "definition": [
    {
@@ -154587,20 +154715,138 @@ const topics = [
   "answerLine": "슈퍼네팅은 마스크를 축소해 연속 네트워크를 하나의 프리픽스로 요약해 라우팅 테이블을 축소하는 기법이다.",
   "keywords": [
    "CIDR",
-   "경로 요약(Route Aggregation)",
-   "라우팅 테이블 축소",
-   "프리픽스 길이 감소",
+   "경로 요약(Summarization)",
+   "프리픽스 길이",
    "연속 주소 블록",
-   "BGP"
+   "경계 정렬",
+   "라우팅 테이블 축소",
+   "업데이트 감소",
+   "장애 영향 국소화",
+   "블랙홀 라우팅",
+   "비최적 경로",
+   "최장 일치(LPM)",
+   "서브네팅"
   ],
   "extra": [
    "최신 기술 동향: 글로벌 인터넷 백본 BGP 라우팅 테이블이 100만 개 이상의 경로로 비대화됨에 따라 ISP 간 경로 요약(Aggregation) 및 RPKI 경로 보안 검증 필수화",
    "실전 암기 팁: '공통 상위 비트(Prefix)만 남기고 마스크 길이를 축소(/24 × 4개 → /22 1개)하여 백본 라우터 메모리 및 탐색 시간 절감'"
+  ],
+  "def": "연속된 여러 네트워크를 하나의 상위 프리픽스로 요약하는 기법",
+  "purpose2": [
+   "라우팅 테이블 증가로 라우터 메모리·처리 부담",
+   "경로 요약으로 테이블 축소와 수렴 안정화"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "연속 네트워크 나열",
+     "s": "예: /24 × 4"
+    },
+    {
+     "t": "2진수 변환",
+     "s": "공통 비트 확인"
+    },
+    {
+     "t": "공통 프리픽스 결정",
+     "s": "/22"
+    },
+    {
+     "t": "요약 경로 광고",
+     "s": "단일 엔트리"
+    }
+   ],
+   "caption": "경로 요약 절차"
+  },
+  "components": [
+   [
+    "개념",
+    "CIDR",
+    "클래스 없는 주소"
+   ],
+   [
+    "개념",
+    "경로 요약(Summarization)",
+    "집약"
+   ],
+   [
+    "개념",
+    "프리픽스 길이",
+    "공통 비트"
+   ],
+   [
+    "조건",
+    "연속 주소 블록",
+    "2의 거듭제곱"
+   ],
+   [
+    "조건",
+    "경계 정렬",
+    "시작 주소 배수"
+   ],
+   [
+    "효과",
+    "라우팅 테이블 축소",
+    "메모리 절감"
+   ],
+   [
+    "효과",
+    "업데이트 감소",
+    "안정성"
+   ],
+   [
+    "효과",
+    "장애 영향 국소화",
+    "플래핑 억제"
+   ],
+   [
+    "위험",
+    "블랙홀 라우팅",
+    "미존재 대역"
+   ],
+   [
+    "위험",
+    "비최적 경로",
+    "정보 손실"
+   ],
+   [
+    "라우팅",
+    "최장 일치(LPM)",
+    "세부 경로 우선"
+   ],
+   [
+    "관련",
+    "서브네팅",
+    "분할"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "요약 자동 설계",
+     "d": "IPAM 연계"
+    },
+    {
+     "k": "BGP 이상 탐지",
+     "d": "하이재킹"
+    },
+    {
+     "k": "테이블 성장 예측",
+     "d": "용량 계획"
+    }
+   ],
+   "target": "AI 라우팅 최적화",
+   "conclusion": "AI로 라우팅 테이블 성장과 요약 효과를 분석해 경로 정책을 자동 최적화해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::슈퍼네팅 (Supernetting / CIDR 경로 요약)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "6G 이동통신 주요 기술요소와 비전 (IMT-2030)",
+  "topic": "6G 이동통신 (IMT-2030)",
   "mnemonic": "1Tbps · 0.1ms · 10^7연결 / Sub-THz · AI-Native(AI-RAN) · 비지상망(NTN/위성) · 센싱통신결합(ISAC) · RIS",
   "definition": [
    {
@@ -154667,22 +154913,153 @@ const topics = [
   "differentiation": "5G(지상 2D 커버리지·최대 20Gbps·지연 1ms·사후 AI 보조) vs 6G IMT-2030(지상+위성 3D 공간 커버리지·최대 1Tbps·지연 0.1ms·설계부터 AI-Native 내장)",
   "answerLine": "6G(IMT-2030)는 위성·AI·테라헤르츠를 융합해 초공간·초지능·초신뢰를 제공하는 차세대 이동통신 비전이다.",
   "keywords": [
-   "ITU-R IMT-2030",
-   "Sub-THz",
-   "어퍼미드밴드",
-   "NTN(비지상망/저궤도위성)",
-   "ISAC(통신·센싱 융합)",
-   "RIS(지능형반사표면)",
-   "AI-Native"
+   "최대 전송률",
+   "지연",
+   "연결 밀도",
+   "테라헤르츠(THz)",
+   "RIS",
+   "초대규모 MIMO",
+   "ISAC",
+   "NTN",
+   "AI 네이티브 RAN",
+   "NOMA·OTFS",
+   "2030 상용화",
+   "PQC·물리계층 보안"
   ],
   "extra": [
    "최신 기술 동향: ITU-R의 IMT-2030(6G) 6대 시나리오(기존 eMBB·URLLC·mMTC 고도화 + **유비쿼터스 연결 · AI와 통신 융합 · 센싱과 통신 통합 ISAC** 3대 신규 시나리오)가 국제 표준화 핵심 축으로 확정",
    "실전 암기 팁: 6G 핵심 기술 두음 [테·리·위·에·센](Sub-THz 초광대역 · RIS 지능형표면 · NTN 저궤도위성 통합 · AI-RAN 내재화 · ISAC 통신센싱 융합)"
+  ],
+  "def": "초고속·초저지연·초공간·AI 네이티브를 지향하는 차세대 이동통신",
+  "purpose2": [
+   "5G로는 홀로그램·초공간 연결·센싱 요구 충족 한계",
+   "통신·센싱·AI 융합으로 지능형 초연결 사회 구현"
+  ],
+  "figure": {
+   "type": "hub",
+   "center": {
+    "t": "6G (IMT-2030)",
+    "s": "AI 네이티브"
+   },
+   "left": [
+    {
+     "t": "몰입형 통신",
+     "s": "eMBB 진화"
+    },
+    {
+     "t": "초고신뢰 저지연",
+     "s": "URLLC 진화"
+    },
+    {
+     "t": "대규모 통신",
+     "s": "mMTC 진화"
+    }
+   ],
+   "right": [
+    {
+     "t": "AI·통신 융합",
+     "s": "AI 서비스"
+    },
+    {
+     "t": "통합 센싱·통신",
+     "s": "ISAC"
+    },
+    {
+     "t": "유비쿼터스 연결",
+     "s": "비지상망"
+    }
+   ],
+   "caption": "IMT-2030 6대 사용 시나리오"
+  },
+  "components": [
+   [
+    "목표",
+    "최대 전송률",
+    "1Tbps"
+   ],
+   [
+    "목표",
+    "지연",
+    "0.1ms 수준"
+   ],
+   [
+    "목표",
+    "연결 밀도",
+    "10⁷/km²"
+   ],
+   [
+    "기술",
+    "테라헤르츠(THz)",
+    "광대역"
+   ],
+   [
+    "기술",
+    "RIS",
+    "지능형 반사 표면"
+   ],
+   [
+    "기술",
+    "초대규모 MIMO",
+    "빔포밍"
+   ],
+   [
+    "기술",
+    "ISAC",
+    "통신+센싱"
+   ],
+   [
+    "기술",
+    "NTN",
+    "위성·비지상망"
+   ],
+   [
+    "기술",
+    "AI 네이티브 RAN",
+    "AI-RAN"
+   ],
+   [
+    "기술",
+    "NOMA·OTFS",
+    "신규 다중접속"
+   ],
+   [
+    "일정",
+    "2030 상용화",
+    "3GPP Rel-21"
+   ],
+   [
+    "보안",
+    "PQC·물리계층 보안",
+    "신뢰성"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "AI 네이티브 무선",
+     "d": "학습형 PHY"
+    },
+    {
+     "k": "네트워크 디지털 트윈",
+     "d": "시뮬레이션"
+    },
+    {
+     "k": "분산 AI 지원",
+     "d": "엣지 학습"
+    }
+   ],
+   "target": "AI 네이티브 6G",
+   "conclusion": "6G는 망 설계부터 AI를 내재화해 자율 운영과 AI 서비스 전달망으로 구축해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::6G 이동통신 주요 기술요소와 비전 (IMT-2030)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "TCP 3-Way Handshake (연결 설정 절차)",
+  "topic": "TCP 3-Way Handshake",
   "mnemonic": "3-Way 연결(SYN → SYN+ACK → ACK / SYN Flooding 공격) / 4-Way 해제(FIN → ACK(Close_Wait) → FIN(Las",
   "definition": [
    {
@@ -154752,18 +155129,136 @@ const topics = [
    "SYN",
    "SYN+ACK",
    "ACK",
-   "ISN(초기순서번호)",
+   "LISTEN",
+   "SYN_SENT·SYN_RCVD",
+   "ESTABLISHED",
+   "ISN",
+   "MSS·윈도우 협상",
+   "SACK·윈도우 스케일",
    "SYN Flooding",
-   "SYN Cookie"
+   "SYN Cookie",
+   "TCP Fast Open"
   ],
   "extra": [
    "최신 기술 동향: TCP 3-Way(1 RTT) + TLS 핸드셰이크(1~2 RTT)의 연결 설정 지연을 제거하기 위해 UDP 위에서 전송 연결과 TLS 1.3 암호화를 단일 핸드셰이크(1-RTT, 재접속 시 0-RTT)로 끝내는 **HTTP/3(QUIC)** 도입이 웹 표준으로 확산",
    "실전 암기 팁: 상태 전이 'Client(CLOSED → SYN_SENT → ESTABLISHED) ↔ Server(LISTEN → SYN_RCVD → ESTABLISHED)'"
+  ],
+  "def": "SYN·SYN+ACK·ACK 교환으로 양방향 연결과 순서번호를 동기화하는 절차",
+  "purpose2": [
+   "신뢰성 있는 전송을 위해 양측 송수신 준비 확인 필요",
+   "초기 순서번호 동기화로 순서·중복 제어 기반 확보"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "Client SYN",
+     "s": "seq=x"
+    },
+    {
+     "t": "Server SYN+ACK",
+     "s": "seq=y, ack=x+1"
+    },
+    {
+     "t": "Client ACK",
+     "s": "ack=y+1"
+    },
+    {
+     "t": "ESTABLISHED",
+     "s": "데이터 전송"
+    }
+   ],
+   "caption": "3-Way Handshake"
+  },
+  "components": [
+   [
+    "절차",
+    "SYN",
+    "연결 요청"
+   ],
+   [
+    "절차",
+    "SYN+ACK",
+    "요청 수락·응답"
+   ],
+   [
+    "절차",
+    "ACK",
+    "연결 확정"
+   ],
+   [
+    "상태",
+    "LISTEN",
+    "서버 대기"
+   ],
+   [
+    "상태",
+    "SYN_SENT·SYN_RCVD",
+    "협상 중"
+   ],
+   [
+    "상태",
+    "ESTABLISHED",
+    "연결 완료"
+   ],
+   [
+    "요소",
+    "ISN",
+    "초기 순서번호 무작위"
+   ],
+   [
+    "요소",
+    "MSS·윈도우 협상",
+    "옵션"
+   ],
+   [
+    "요소",
+    "SACK·윈도우 스케일",
+    "확장 옵션"
+   ],
+   [
+    "보안",
+    "SYN Flooding",
+    "반개방 연결 고갈"
+   ],
+   [
+    "보안",
+    "SYN Cookie",
+    "상태 미저장 방어"
+   ],
+   [
+    "최적화",
+    "TCP Fast Open",
+    "0-RTT 데이터"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "SYN 이상 탐지",
+     "d": "DDoS 방어"
+    },
+    {
+     "k": "QUIC 전환",
+     "d": "1-RTT·0-RTT"
+    },
+    {
+     "k": "연결 풀 최적화",
+     "d": "추론 API"
+    }
+   ],
+   "target": "AI 연결 보안",
+   "conclusion": "AI로 비정상 SYN 패턴을 탐지하고 QUIC 등 저지연 연결로 AI 서비스 응답을 개선해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::TCP 3-Way Handshake (연결 설정 절차)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "TCP 4-Way Handshake (연결 종료와 TIME_WAIT)",
+  "topic": "TCP 4-Way Handshake (TIME_WAIT)",
   "mnemonic": "3-Way 연결(SYN → SYN+ACK → ACK / SYN Flooding 공격) / 4-Way 해제(FIN → ACK(Close_Wait) → FIN(Las",
   "definition": [
    {
@@ -154830,21 +155325,143 @@ const topics = [
   "differentiation": "연결 수립은 SYN+ACK를 한 패킷에 합쳐 3-Way로 끝나지만, 연결 종료는 서버의 잔여 데이터 전송(Half-Close)을 보장하기 위해 ACK와 FIN이 분리되어 4-Way로 동작",
   "answerLine": "4-Way Handshake는 FIN-ACK을 양방향으로 교환해 연결을 종료하며, TIME_WAIT로 잔여 패킷을 처리한다.",
   "keywords": [
-   "FIN",
+   "FIN(능동 종료)",
    "ACK",
-   "Half-Close",
+   "FIN(수동 측)",
+   "ACK",
+   "FIN_WAIT_1·2",
    "CLOSE_WAIT",
-   "TIME_WAIT(2MSL)",
-   "RST"
+   "LAST_ACK",
+   "TIME_WAIT",
+   "마지막 ACK 재전송",
+   "지연 패킷 소멸",
+   "TIME_WAIT 누적",
+   "CLOSE_WAIT 누적"
   ],
   "extra": [
    "최신 기술 동향: 대규모 MSA API 서버나 리버스 프록시(Nginx)에서 초당 수만 건의 단기 연결 종료 시 `TIME_WAIT` 소켓이 고갈되어 신규 연결이 막히는 현상을 커널 파라미터(`tcp_tw_reuse`)와 Connection Pooling(Keep-Alive)으로 해결",
    "실전 암기 팁: 'CLOSE_WAIT 누적 = 서버 애플리케이션이 `close()`를 안 부른 코드 버그! / TIME_WAIT 누적 = 먼저 끊은 쪽(Active Closer)의 2MSL 정상 대기(Keep-Alive 및 `tw_reuse`로 최적화)'"
+  ],
+  "def": "FIN·ACK를 양방향으로 교환해 TCP 연결을 정상 종료하는 절차",
+  "purpose2": [
+   "양방향 독립 종료로 잔여 데이터 유실 방지 필요",
+   "TIME_WAIT로 지연 패킷·마지막 ACK 유실 대응"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "Client FIN",
+     "s": "FIN_WAIT_1"
+    },
+    {
+     "t": "Server ACK",
+     "s": "CLOSE_WAIT"
+    },
+    {
+     "t": "Server FIN",
+     "s": "LAST_ACK"
+    },
+    {
+     "t": "Client ACK",
+     "s": "TIME_WAIT(2MSL)"
+    },
+    {
+     "t": "CLOSED",
+     "s": "종료"
+    }
+   ],
+   "caption": "4-Way Handshake"
+  },
+  "components": [
+   [
+    "절차",
+    "FIN(능동 종료)",
+    "종료 요청"
+   ],
+   [
+    "절차",
+    "ACK",
+    "수신 확인"
+   ],
+   [
+    "절차",
+    "FIN(수동 측)",
+    "잔여 전송 후"
+   ],
+   [
+    "절차",
+    "ACK",
+    "최종 확인"
+   ],
+   [
+    "상태",
+    "FIN_WAIT_1·2",
+    "능동 측 대기"
+   ],
+   [
+    "상태",
+    "CLOSE_WAIT",
+    "애플리케이션 close 대기"
+   ],
+   [
+    "상태",
+    "LAST_ACK",
+    "최종 ACK 대기"
+   ],
+   [
+    "상태",
+    "TIME_WAIT",
+    "2MSL 대기"
+   ],
+   [
+    "TIME_WAIT 목적",
+    "마지막 ACK 재전송",
+    "유실 대비"
+   ],
+   [
+    "TIME_WAIT 목적",
+    "지연 패킷 소멸",
+    "새 연결 혼동 방지"
+   ],
+   [
+    "문제",
+    "TIME_WAIT 누적",
+    "포트 고갈"
+   ],
+   [
+    "문제",
+    "CLOSE_WAIT 누적",
+    "close 누락 버그"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "소켓 상태 감시",
+     "d": "AIOps"
+    },
+    {
+     "k": "연결 재사용",
+     "d": "Keep-Alive·풀"
+    },
+    {
+     "k": "자원 누수 탐지",
+     "d": "CLOSE_WAIT"
+    }
+   ],
+   "target": "AI 연결 운영",
+   "conclusion": "AI로 소켓 상태 분포를 감시해 TIME_WAIT·CLOSE_WAIT 누적을 조기 탐지해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::TCP 4-Way Handshake (연결 종료와 TIME_WAIT)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "오버레이 네트워크 (Overlay Network, VXLAN)",
+  "topic": "오버레이 네트워크 (VXLAN)",
   "mnemonic": "언더레이(물리적 스위치/라우터·IP/BGP/OSPF 전송기반) vs 오버레이(논리적 가상망·VXLAN/GRE/IPsec 터널링 캡슐화·유연성)",
   "definition": [
    {
@@ -154895,21 +155512,135 @@ const topics = [
   "differentiation": "기존 VLAN(12비트 ID로 최대 4,096개 제한 및 STP 루프 차단으로 링크 절반 유휴) vs VXLAN 오버레이(24비트 VNI로 1,600만 개 확장 및 L3 ECMP 전 링크 활성 활용)",
   "answerLine": "오버레이는 물리망 위에 캡슐화 터널을 구성해 유연한 가상 네트워크와 멀티테넌시를 제공하는 기술이다.",
   "keywords": [
-   "캡슐화(Encapsulation)",
-   "VXLAN(VNI 1,600만개)",
+   "VXLAN",
+   "GENEVE",
+   "NVGRE",
+   "VNI",
    "VTEP",
-   "가상 네트워크",
-   "SD-WAN",
-   "GENEVE"
+   "컨트롤 플레인",
+   "멀티테넌시",
+   "VM·컨테이너 이동성",
+   "언더레이 독립",
+   "MTU 오버헤드",
+   "가시성 저하",
+   "언더레이 네트워크"
   ],
   "extra": [
    "최신 기술 동향: 초기 멀티캐스트 기반 VXLAN의 플러딩 부하를 해결하기 위해 컨트롤 플레인에 BGP를 결합한 **MP-BGP EVPN + VXLAN**이 현대 클라우드 데이터센터 패브릭의 글로벌 표준으로 정착",
    "실전 암기 팁: '기존 12비트 VLAN(4,096개 한계·STP 병목) 극복 → L2 in UDP 캡슐화 VXLAN(24비트 VNI 1,600만 개·VTEP 터널링·MTU 1550+ 점보프레임 주의)'"
+  ],
+  "def": "물리망 위에 터널링으로 구성한 논리 가상 네트워크",
+  "purpose2": [
+   "VLAN 4,094개 한계와 L2 확장 제약으로 멀티테넌트 곤란",
+   "L3 위 L2 터널링으로 대규모 가상 네트워크 구현"
+  ],
+  "figure": {
+   "type": "layer",
+   "nodes": [
+    {
+     "t": "Outer Ethernet·IP·UDP",
+     "s": "언더레이 전송"
+    },
+    {
+     "t": "VXLAN 헤더",
+     "s": "VNI 24비트"
+    },
+    {
+     "t": "Inner Ethernet 프레임",
+     "s": "테넌트 L2"
+    }
+   ],
+   "caption": "VXLAN 캡슐화 구조"
+  },
+  "components": [
+   [
+    "기술",
+    "VXLAN",
+    "L2 over UDP"
+   ],
+   [
+    "기술",
+    "GENEVE",
+    "확장 헤더"
+   ],
+   [
+    "기술",
+    "NVGRE",
+    "GRE 기반"
+   ],
+   [
+    "요소",
+    "VNI",
+    "1,600만 세그먼트"
+   ],
+   [
+    "요소",
+    "VTEP",
+    "캡슐화 종단"
+   ],
+   [
+    "요소",
+    "컨트롤 플레인",
+    "BGP EVPN"
+   ],
+   [
+    "특징",
+    "멀티테넌시",
+    "격리"
+   ],
+   [
+    "특징",
+    "VM·컨테이너 이동성",
+    "L2 확장"
+   ],
+   [
+    "특징",
+    "언더레이 독립",
+    "IP 연결만 필요"
+   ],
+   [
+    "과제",
+    "MTU 오버헤드",
+    "50바이트"
+   ],
+   [
+    "과제",
+    "가시성 저하",
+    "터널 내부"
+   ],
+   [
+    "관련",
+    "언더레이 네트워크",
+    "물리 기반"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "GPU 테넌트 격리",
+     "d": "VNI 분리"
+    },
+    {
+     "k": "eBPF 가시성",
+     "d": "터널 관측"
+    },
+    {
+     "k": "SDN 자동화",
+     "d": "인텐트 기반"
+    }
+   ],
+   "target": "AI 클러스터 오버레이",
+   "conclusion": "AI 클러스터는 테넌트 격리 오버레이와 RDMA 성능을 함께 고려해 설계해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::오버레이 네트워크 (Overlay Network, VXLAN)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "언더레이 네트워크 (Underlay Network, Spine-Leaf)",
+  "topic": "언더레이 네트워크 (Spine-Leaf)",
   "mnemonic": "언더레이(물리적 스위치/라우터·IP/BGP/OSPF 전송기반) vs 오버레이(논리적 가상망·VXLAN/GRE/IPsec 터널링 캡슐화·유연성)",
   "definition": [
    {
@@ -154960,21 +155691,135 @@ const topics = [
   "differentiation": "전통 3계층 트리(Access-Aggregation-Core: 남북 트래픽 중심·STP 포트 차단·홉 수 가변) vs Spine-Leaf 언더레이(동서 트래픽 최적·모든 서버 간 정확히 2홉 균일 지연·ECMP 전 대역폭 활용)",
   "answerLine": "언더레이는 오버레이를 수용하는 물리 전달망으로, Spine-Leaf 구조로 균등 지연과 확장성을 제공한다.",
   "keywords": [
-   "물리 네트워크",
-   "Spine-Leaf",
+   "Spine",
+   "Leaf",
+   "풀 메시 연결",
+   "균일 홉 수",
    "ECMP",
-   "IP 라우팅(BGP/OSPF)",
-   "L3 패브릭",
-   "고대역폭·저지연"
+   "수평 확장",
+   "eBGP·OSPF",
+   "BFD",
+   "3계층 구조",
+   "동서(East-West)",
+   "오버서브스크립션",
+   "오버레이 네트워크"
   ],
   "extra": [
    "최신 기술 동향: 대규모 AI GPU 클러스터(수만 개 GPU의 All-Reduce 동기화 통신)에서도 모든 GPU 노드 간 홉 수와 지연시간을 동일하게 보장하기 위해 다계층 **Rail-Optimized Spine-Leaf 언더레이 패브릭**이 필수 아키텍처로 채택됨",
    "실전 암기 팁: '언더레이(물리적 L3 Spine-Leaf 바닥 도로망, ECMP 부하분산) + 오버레이(논리적 VXLAN 가상 터널, 멀티테넌트 격리) = 현대 클라우드 데이터센터 네트워크'"
+  ],
+  "def": "오버레이를 실어 나르는 물리 IP 네트워크로 주로 Spine-Leaf 구조",
+  "purpose2": [
+   "3계층 구조는 동서 트래픽 증가에 병목·지연 발생",
+   "균일 홉의 Clos 구조로 확장성과 대역폭 확보"
+  ],
+  "figure": {
+   "type": "layer",
+   "nodes": [
+    {
+     "t": "Spine 스위치",
+     "s": "상위 백본"
+    },
+    {
+     "t": "Leaf 스위치",
+     "s": "ToR·서버 연결"
+    },
+    {
+     "t": "서버·스토리지",
+     "s": "엔드포인트"
+    }
+   ],
+   "caption": "Spine-Leaf 구조"
+  },
+  "components": [
+   [
+    "구조",
+    "Spine",
+    "Leaf 간 연결"
+   ],
+   [
+    "구조",
+    "Leaf",
+    "서버 접속"
+   ],
+   [
+    "구조",
+    "풀 메시 연결",
+    "모든 Leaf-Spine"
+   ],
+   [
+    "특징",
+    "균일 홉 수",
+    "2홉 지연"
+   ],
+   [
+    "특징",
+    "ECMP",
+    "다중 경로 분산"
+   ],
+   [
+    "특징",
+    "수평 확장",
+    "Spine 추가"
+   ],
+   [
+    "라우팅",
+    "eBGP·OSPF",
+    "L3 언더레이"
+   ],
+   [
+    "라우팅",
+    "BFD",
+    "빠른 장애 감지"
+   ],
+   [
+    "비교",
+    "3계층 구조",
+    "코어·분배·접근"
+   ],
+   [
+    "트래픽",
+    "동서(East-West)",
+    "서버 간"
+   ],
+   [
+    "설계",
+    "오버서브스크립션",
+    "대역폭 비율"
+   ],
+   [
+    "관련",
+    "오버레이 네트워크",
+    "VXLAN"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "RoCE·무손실",
+     "d": "PFC·ECN"
+    },
+    {
+     "k": "레일 최적화",
+     "d": "GPU 집단통신"
+    },
+    {
+     "k": "AI 패브릭 관측",
+     "d": "혼잡 예측"
+    }
+   ],
+   "target": "AI 패브릭",
+   "conclusion": "AI 학습 클러스터는 무손실 Spine-Leaf 패브릭과 RoCE·혼잡 제어로 GPU 통신을 최적화해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::언더레이 네트워크 (Underlay Network, Spine-Leaf)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "CDN (Content Delivery Network) 트래픽 최적화 기술",
+  "topic": "CDN 트래픽 최적화",
   "mnemonic": "캐싱(Push/Pull·Tiered) + 라우팅(GSLB·Anycast) + 전송최적화(HTTP/3 QUIC·TCP 가속·압축·동적가속 DSA) + 보안(Edge",
   "definition": [
    {
@@ -155025,22 +155870,143 @@ const topics = [
   "differentiation": "정적 콘텐츠 캐싱(이미지/JS/동영상 로컬 저장 응답) vs 동적 가속(DSA: TCP 커넥션 재사용·중간 최적 경로 라우팅·압축으로 실시간 API/결제 응답 가속)",
   "answerLine": "CDN은 엣지 캐싱과 라우팅 최적화로 지연과 원본 부하를 줄이는 콘텐츠 전송 네트워크다.",
   "keywords": [
-   "Edge PoP",
-   "GSLB / Anycast",
-   "Origin Shield(계층형 캐싱)",
-   "Request Coalescing",
-   "DSA(동적 가속)",
-   "HTTP/3 QUIC",
-   "Edge Computing(Workers)"
+   "오리진 서버",
+   "엣지 서버(PoP)",
+   "요청 라우팅",
+   "캐싱 정책",
+   "캐시 무효화",
+   "동적 콘텐츠 가속",
+   "압축·이미지 최적화",
+   "HTTP/3·TLS 종단",
+   "DDoS 방어·WAF",
+   "캐시 적중률",
+   "엣지 컴퓨팅",
+   "로드 밸런싱"
   ],
   "extra": [
    "최신 기술 동향: 단순 미디어 파일 전송(CDN)을 넘어, 전 세계 엣지 PoP 노드에 서버리스 런타임과 경량 AI 모델(sLLM)을 배치해 사용자 가장 가까운 곳에서 보안(WAAP/DDoS 차단)과 AI 추론을 즉시 처리하는 **Edge Cloud 플랫폼**으로 진화",
    "실전 암기 팁: '사용자 ──(GSLB/Anycast 최단 연결)──> Edge PoP 캐시 서버 ──(Cache Miss 시 Origin Shield 경유)──> Origin 원본 서버 (대역폭 절감 + 초저지연 + DDoS 흡수)'"
+  ],
+  "def": "콘텐츠를 사용자 가까운 엣지 서버에 캐싱해 전송을 가속하는 네트워크",
+  "purpose2": [
+   "원 서버 집중 시 지연·대역폭 비용·장애 위험 증가",
+   "분산 캐싱으로 응답 속도와 가용성 향상"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "사용자 요청",
+     "s": "URL"
+    },
+    {
+     "t": "DNS·Anycast",
+     "s": "최근접 엣지 선택"
+    },
+    {
+     "t": "엣지 캐시 확인",
+     "s": "HIT·MISS"
+    },
+    {
+     "t": "오리진 조회",
+     "s": "MISS 시"
+    },
+    {
+     "t": "콘텐츠 전달",
+     "s": "캐시 저장"
+    }
+   ],
+   "caption": "CDN 요청 처리"
+  },
+  "components": [
+   [
+    "구성",
+    "오리진 서버",
+    "원본"
+   ],
+   [
+    "구성",
+    "엣지 서버(PoP)",
+    "캐싱 거점"
+   ],
+   [
+    "구성",
+    "요청 라우팅",
+    "GSLB·Anycast"
+   ],
+   [
+    "기술",
+    "캐싱 정책",
+    "TTL·Cache-Control"
+   ],
+   [
+    "기술",
+    "캐시 무효화",
+    "Purge"
+   ],
+   [
+    "기술",
+    "동적 콘텐츠 가속",
+    "경로 최적화"
+   ],
+   [
+    "기술",
+    "압축·이미지 최적화",
+    "전송량 감소"
+   ],
+   [
+    "기술",
+    "HTTP/3·TLS 종단",
+    "프로토콜 최적"
+   ],
+   [
+    "보안",
+    "DDoS 방어·WAF",
+    "엣지 보안"
+   ],
+   [
+    "지표",
+    "캐시 적중률",
+    "효율"
+   ],
+   [
+    "확장",
+    "엣지 컴퓨팅",
+    "서버리스 함수"
+   ],
+   [
+    "관련",
+    "로드 밸런싱",
+    "분산"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "엣지 AI 추론",
+     "d": "저지연 서비스"
+    },
+    {
+     "k": "AI 캐시 예측",
+     "d": "선제 캐싱"
+    },
+    {
+     "k": "봇·DDoS AI 탐지",
+     "d": "엣지 보안"
+    }
+   ],
+   "target": "AI 엣지 CDN",
+   "conclusion": "CDN 엣지에 AI 추론을 배치하고 AI로 캐시·라우팅을 최적화해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::CDN (Content Delivery Network) 트래픽 최적화 기술"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "5G 네트워크 슬라이싱 (5G Network Slicing)",
+  "topic": "5G 네트워크 슬라이싱",
   "mnemonic": "단일 물리망 → 다수 독립 가상망(E2E: RAN+Transport+Core) / eMBB·URLLC·mMTC 맞춤형 SLA / SDN·NFV·MANO",
   "definition": [
    {
@@ -155091,22 +156057,143 @@ const topics = [
   "differentiation": "과거 전용선(슬라이스마다 물리 망 별도 구축·막대한 CAPEX) vs Best-Effort 단일 공유망(품질 보장 불가) vs 네트워크 슬라이싱(단일 물리망 위 SDN/NFV로 독립된 종단 간 SLA 보장 가상망 다중 생성)",
   "answerLine": "네트워크 슬라이싱은 SDN·NFV로 물리망을 논리 분할해 서비스별 QoS와 격리를 보장하는 기술이다.",
   "keywords": [
-   "End-to-End 가상망",
-   "eMBB / URLLC / mMTC",
-   "NFV / SDN",
-   "CUPS(제어·사용자평면 분리)",
+   "eMBB",
+   "URLLC",
+   "mMTC",
+   "NFV",
+   "SDN",
+   "MEC",
    "S-NSSAI",
+   "NSSF",
+   "NSMF·NSSMF",
    "SLA 보장",
-   "격리성(Isolation)"
+   "RAN·전송·코어",
+   "5G 특화망"
   ],
   "extra": [
    "최신 기술 동향: 컨테이너 기반 클라우드 네이티브 네트워크 기능(**CNF: Cloud-Native Network Function**)과 AI 기반 트래픽 예측 오케스트레이터(NSMF)를 통해 수 분 내에 슬라이스를 자동 생성·확장·폐기하는 동적 라이프사이클 관리(LCM) 상용화",
    "실전 암기 팁: '기반 기술(SDN + NFV/CNF + MEC) + 전 구간 E2E 분리(RAN + 전송망 + 코어망) → 3대 맞춤형 슬라이스(eMBB 초고속 · URLLC 초저지연 · mMTC 초연결)'"
+  ],
+  "def": "하나의 물리망을 서비스별 독립 논리망으로 분할해 제공하는 기술",
+  "purpose2": [
+   "서비스별 상이한 속도·지연·연결 요구를 단일망으로 충족 곤란",
+   "논리 분할로 서비스별 맞춤 품질과 격리 보장"
+  ],
+  "figure": {
+   "type": "hub",
+   "center": {
+    "t": "5G 물리 인프라",
+    "s": "NFV·SDN"
+   },
+   "left": [
+    {
+     "t": "eMBB 슬라이스",
+     "s": "초고속"
+    }
+   ],
+   "right": [
+    {
+     "t": "URLLC 슬라이스",
+     "s": "초저지연"
+    },
+    {
+     "t": "mMTC 슬라이스",
+     "s": "대규모 연결"
+    }
+   ],
+   "caption": "슬라이스 유형",
+   "leftLabel": "분할",
+   "rightLabel": "분할"
+  },
+  "components": [
+   [
+    "유형",
+    "eMBB",
+    "초고속 대용량"
+   ],
+   [
+    "유형",
+    "URLLC",
+    "초저지연 고신뢰"
+   ],
+   [
+    "유형",
+    "mMTC",
+    "대규모 IoT"
+   ],
+   [
+    "기반",
+    "NFV",
+    "기능 가상화"
+   ],
+   [
+    "기반",
+    "SDN",
+    "제어 분리"
+   ],
+   [
+    "기반",
+    "MEC",
+    "엣지 컴퓨팅"
+   ],
+   [
+    "식별",
+    "S-NSSAI",
+    "슬라이스 식별자"
+   ],
+   [
+    "식별",
+    "NSSF",
+    "슬라이스 선택"
+   ],
+   [
+    "관리",
+    "NSMF·NSSMF",
+    "생애주기 관리"
+   ],
+   [
+    "관리",
+    "SLA 보장",
+    "품질 감시"
+   ],
+   [
+    "구성 범위",
+    "RAN·전송·코어",
+    "E2E 슬라이스"
+   ],
+   [
+    "관련",
+    "5G 특화망",
+    "이음5G"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "수요 예측",
+     "d": "자원 동적 할당"
+    },
+    {
+     "k": "SLA 이상 탐지",
+     "d": "자율 복구"
+    },
+    {
+     "k": "AI 전용 슬라이스",
+     "d": "추론 트래픽"
+    }
+   ],
+   "target": "AI 슬라이싱",
+   "conclusion": "AI로 슬라이스 수요를 예측해 자원을 동적 할당하고 SLA를 자율 보장해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::5G 네트워크 슬라이싱 (5G Network Slicing)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "Wi-Fi 7 (IEEE 802.11be, EHT: Extremely High Throughput)",
+  "topic": "Wi-Fi 7 (IEEE 802.11be)",
   "mnemonic": "46Gbps · 320MHz 대역폭 · 4096-QAM · MLO(다중링크동시전송) · Multi-RU Puncturing",
   "definition": [
    {
@@ -155157,22 +156244,145 @@ const topics = [
   "differentiation": "Wi-Fi 6/6E(IEEE 802.11ax · 최대 9.6Gbps · 160MHz 채널 · 1024-QAM · 단일 대역 연결) vs Wi-Fi 7(IEEE 802.11be EHT · 최대 46Gbps · 320MHz 초광대역 · 4096-QAM · MLO 다중링크 동시연결)",
   "answerLine": "Wi-Fi 7은 320MHz·4096-QAM·MLO로 최대 46Gbps와 저지연을 제공하는 차세대 무선랜 표준이다.",
   "keywords": [
-   "IEEE 802.11be(EHT)",
-   "46Gbps",
-   "320MHz",
+   "320MHz 채널",
    "4096-QAM",
-   "MLO(다중링크동작)",
-   "Preamble Puncturing",
-   "Multi-RU"
+   "MLO",
+   "Multi-RU",
+   "프리앰블 펑처링",
+   "16×16 MU-MIMO",
+   "최대 46Gbps",
+   "저지연",
+   "Wi-Fi 6(802.11ax)",
+   "Wi-Fi Alliance",
+   "6GHz 주파수 정책",
+   "WPA3"
   ],
   "extra": [
    "최신 기술 동향: 유선 10Gbps 이더넷을 넘어서는 최대 46Gbps 처리량과 결정론적 초저지연을 제공하여 스마트팩토리 유선 제어망 대체 및 공간 컴퓨팅(스마트 글래스/XR) 무선 백홀로 보급 확대",
    "실전 암기 팁: 4대 핵심 기술 두음 [삼·사·엠·펑](320MHz 대역폭 · 4096-QAM 변조 · MLO 다중링크 동시운용 · Preamble Puncturing 간섭 대역 회피 활용)"
+  ],
+  "def": "320MHz 대역폭·MLO·4096-QAM으로 초고속·저지연을 제공하는 무선랜 표준",
+  "purpose2": [
+   "XR·8K·클라우드 게임에 기존 Wi-Fi 지연·속도 한계",
+   "다중 링크와 광대역으로 유선급 성능 제공"
+  ],
+  "figure": {
+   "type": "hub",
+   "center": {
+    "t": "Wi-Fi 7 (802.11be)",
+    "s": "최대 46Gbps"
+   },
+   "left": [
+    {
+     "t": "320MHz 채널",
+     "s": "6GHz 대역"
+    },
+    {
+     "t": "4096-QAM",
+     "s": "12비트/심벌"
+    }
+   ],
+   "right": [
+    {
+     "t": "MLO",
+     "s": "다중 링크 동시"
+    },
+    {
+     "t": "Multi-RU·펑처링",
+     "s": "자원 효율"
+    }
+   ],
+   "caption": "Wi-Fi 7 핵심 기술"
+  },
+  "components": [
+   [
+    "기술",
+    "320MHz 채널",
+    "대역폭 2배"
+   ],
+   [
+    "기술",
+    "4096-QAM",
+    "전송률 20%↑"
+   ],
+   [
+    "기술",
+    "MLO",
+    "2.4·5·6GHz 동시"
+   ],
+   [
+    "기술",
+    "Multi-RU",
+    "자원 묶음 할당"
+   ],
+   [
+    "기술",
+    "프리앰블 펑처링",
+    "간섭 채널 회피"
+   ],
+   [
+    "기술",
+    "16×16 MU-MIMO",
+    "공간 스트림"
+   ],
+   [
+    "성능",
+    "최대 46Gbps",
+    "이론치"
+   ],
+   [
+    "성능",
+    "저지연",
+    "MLO 다중 경로"
+   ],
+   [
+    "비교",
+    "Wi-Fi 6(802.11ax)",
+    "OFDMA·TWT"
+   ],
+   [
+    "인증",
+    "Wi-Fi Alliance",
+    "2024"
+   ],
+   [
+    "과제",
+    "6GHz 주파수 정책",
+    "국가별"
+   ],
+   [
+    "보안",
+    "WPA3",
+    "필수"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "AI 채널 최적화",
+     "d": "간섭 회피"
+    },
+    {
+     "k": "MLO 링크 선택",
+     "d": "지연 최소"
+    },
+    {
+     "k": "Wi-Fi 센싱",
+     "d": "재실 감지"
+    }
+   ],
+   "target": "AI 무선랜",
+   "conclusion": "AI 기반 채널·MLO 링크 선택으로 Wi-Fi 7 성능을 최적화하고 XR 서비스를 지원해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::Wi-Fi 7 (IEEE 802.11be, EHT: Extremely High Throughput)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "MQTT (Message Queuing Telemetry Transport)",
+  "topic": "MQTT",
   "mnemonic": "MQTT(TCP·브로커 Pub/Sub·QoS 0/1/2·팩토리수집) vs CoAP(UDP·RESTful Req/Res·초저전력 센서제어) vs XMPP(TCP·X",
   "definition": [
    {
@@ -155223,21 +156433,139 @@ const topics = [
   "differentiation": "MQTT(TCP 기반 · 중앙 브로커 Pub/Sub · 고정 헤더 2바이트 초경량 · 3단계 QoS 0/1/2 보장) vs CoAP(UDP 기반 · 브로커 없는 1:1 RESTful 요청/응답 · 고정 헤더 4바이트 · Constrained 기기 최적)",
   "answerLine": "MQTT는 브로커 중심 pub/sub와 QoS 0~2로 저전력 IoT 환경의 경량 메시징을 제공하는 프로토콜이다.",
   "keywords": [
-   "Pub/Sub",
-   "브로커(Broker)",
-   "토픽(Topic)",
-   "QoS 0·1·2",
-   "TCP 기반",
-   "경량 헤더"
+   "브로커",
+   "Publisher",
+   "Subscriber",
+   "토픽",
+   "QoS 0",
+   "QoS 1",
+   "QoS 2",
+   "Retained 메시지",
+   "Last Will",
+   "Keep Alive",
+   "TCP·TLS(8883)",
+   "CoAP"
   ],
   "extra": [
    "최신 기술 동향: 커넥티드 카(차량 원격관제) 및 클라우드 IoT 코어에서 불안정한 무선망 연결 끊김을 극복하기 위해 UDP/QUIC 기반의 **MQTT over QUIC** 및 대규모 클러스터링 브로커(EMQX)가 표준 메시징 백본으로 활용됨",
    "실전 암기 팁: 'TCP 위 중앙 브로커 Pub/Sub(발행자-구독자 공간·시간·동기화 비결합!) + 2바이트 초경량 헤더 + QoS 0/1/2 차등 신뢰성 + LWT(유언 메시지)'"
+  ],
+  "def": "브로커 기반 발행·구독 방식의 경량 IoT 메시징 프로토콜",
+  "purpose2": [
+   "제한된 디바이스·불안정 네트워크에서 HTTP는 무거움",
+   "경량 헤더·QoS로 신뢰성 있는 IoT 통신"
+  ],
+  "figure": {
+   "type": "hub",
+   "center": {
+    "t": "브로커",
+    "s": "토픽 라우팅"
+   },
+   "left": [
+    {
+     "t": "Publisher",
+     "s": "센서 발행"
+    }
+   ],
+   "right": [
+    {
+     "t": "Subscriber",
+     "s": "앱·서버 구독"
+    }
+   ],
+   "caption": "MQTT 발행·구독",
+   "leftLabel": "PUBLISH",
+   "rightLabel": "전달"
+  },
+  "components": [
+   [
+    "구성",
+    "브로커",
+    "메시지 중계"
+   ],
+   [
+    "구성",
+    "Publisher",
+    "발행"
+   ],
+   [
+    "구성",
+    "Subscriber",
+    "구독"
+   ],
+   [
+    "구성",
+    "토픽",
+    "계층 주소"
+   ],
+   [
+    "QoS",
+    "QoS 0",
+    "최대 1회"
+   ],
+   [
+    "QoS",
+    "QoS 1",
+    "최소 1회"
+   ],
+   [
+    "QoS",
+    "QoS 2",
+    "정확히 1회"
+   ],
+   [
+    "기능",
+    "Retained 메시지",
+    "최근 값 유지"
+   ],
+   [
+    "기능",
+    "Last Will",
+    "비정상 종료 알림"
+   ],
+   [
+    "기능",
+    "Keep Alive",
+    "연결 확인"
+   ],
+   [
+    "전송",
+    "TCP·TLS(8883)",
+    "보안"
+   ],
+   [
+    "비교",
+    "CoAP",
+    "UDP·REST"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "엣지 AI 연계",
+     "d": "실시간 추론"
+    },
+    {
+     "k": "MQTT 5.0",
+     "d": "공유 구독"
+    },
+    {
+     "k": "브로커 보안",
+     "d": "인증·ACL"
+    }
+   ],
+   "target": "AIoT 메시징",
+   "conclusion": "MQTT로 수집한 IoT 데이터를 엣지 AI와 연계하고 브로커 인증을 강화해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::MQTT (Message Queuing Telemetry Transport)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "CoAP (Constrained Application Protocol)",
+  "topic": "CoAP",
   "mnemonic": "MQTT(TCP·브로커 Pub/Sub·QoS 0/1/2·팩토리수집) vs CoAP(UDP·RESTful Req/Res·초저전력 센서제어) vs XMPP(TCP·X",
   "definition": [
    {
@@ -155288,21 +156616,139 @@ const topics = [
   "differentiation": "HTTP(무거운 TCP 핸드셰이크 및 텍스트 헤더 수백 바이트 → 초저전력 8비트 마이크로컨트롤러 구동 불가) vs CoAP(IETF RFC 7252 · UDP 기반 4바이트 바이너리 헤더로 경량화한 사물인터넷 전용 웹 전이 프로토콜)",
   "answerLine": "CoAP는 UDP 기반 요청·응답(REST) 모델과 Observe 기능으로 제약 단말 통신을 지원하는 경량 프로토콜이다.",
   "keywords": [
+   "CON",
+   "NON",
+   "ACK",
+   "RST",
+   "REST 모델",
    "UDP 기반",
-   "RESTful(GET/POST)",
-   "DTLS",
+   "4바이트 헤더",
    "Observe",
-   "CON/NON 메시지",
-   "제약 장치"
+   "블록 전송",
+   "리소스 탐색",
+   "DTLS·OSCORE",
+   "MQTT"
   ],
   "extra": [
    "최신 기술 동향: UDP 기반 CoAP의 보안을 위해 DTLS뿐 아니라 페이로드 객체 자체를 경량 CBOR(이진 JSON)로 암호화하는 **OSCORE(Object Security for Constrained RESTful Environments)** 및 Thread/Matter 스마트홈 표준 프로토콜과 결합",
    "실전 암기 팁: 'IoT용 미니 HTTP! UDP 기반(4바이트 헤더) + REST 메서드(GET/POST/PUT/DELETE) + 신뢰성 보완(CON/NON/ACK/RST) + 보안(DTLS) + 푸시 확장(Observe)'"
+  ],
+  "def": "제약 디바이스를 위한 UDP 기반 경량 REST 프로토콜",
+  "purpose2": [
+   "저전력·저사양 기기에 HTTP·TCP는 오버헤드 과다",
+   "경량 REST로 웹 연동과 저전력 통신 동시 지원"
+  ],
+  "figure": {
+   "type": "layer",
+   "nodes": [
+    {
+     "t": "Application",
+     "s": "REST 자원"
+    },
+    {
+     "t": "Request/Response",
+     "s": "GET·POST·PUT·DELETE"
+    },
+    {
+     "t": "Messages",
+     "s": "CON·NON·ACK·RST"
+    },
+    {
+     "t": "UDP·DTLS",
+     "s": "전송·보안"
+    }
+   ],
+   "caption": "CoAP 계층 구조"
+  },
+  "components": [
+   [
+    "메시지",
+    "CON",
+    "확인형"
+   ],
+   [
+    "메시지",
+    "NON",
+    "비확인형"
+   ],
+   [
+    "메시지",
+    "ACK",
+    "응답"
+   ],
+   [
+    "메시지",
+    "RST",
+    "재설정"
+   ],
+   [
+    "특징",
+    "REST 모델",
+    "HTTP 매핑"
+   ],
+   [
+    "특징",
+    "UDP 기반",
+    "경량"
+   ],
+   [
+    "특징",
+    "4바이트 헤더",
+    "저오버헤드"
+   ],
+   [
+    "특징",
+    "Observe",
+    "변경 구독"
+   ],
+   [
+    "특징",
+    "블록 전송",
+    "대용량 분할"
+   ],
+   [
+    "특징",
+    "리소스 탐색",
+    ".well-known/core"
+   ],
+   [
+    "보안",
+    "DTLS·OSCORE",
+    "암호화"
+   ],
+   [
+    "비교",
+    "MQTT",
+    "TCP·발행구독"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "온디바이스 AI",
+     "d": "TinyML"
+    },
+    {
+     "k": "Observe 이벤트",
+     "d": "AI 트리거"
+    },
+    {
+     "k": "경량 보안",
+     "d": "OSCORE"
+    }
+   ],
+   "target": "저전력 AIoT",
+   "conclusion": "CoAP 기반 저전력 기기의 데이터를 엣지 AI로 처리해 배터리와 대역폭을 절약해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::CoAP (Constrained Application Protocol)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "소프트웨어 정의 네트워크 (SDN, Software-Defined Networking)",
+  "topic": "SDN (소프트웨어 정의 네트워크)",
   "mnemonic": "제어평면(Control Plane: 두뇌)과 데이터평면(Data Plane: 패킷전달) 분리 / 응용·제어·인프라 3계층 / Northbound(REST)·Sou",
   "definition": [
    {
@@ -155365,22 +156811,143 @@ const topics = [
   "differentiation": "전통 레거시 네트워크(개별 스위치/라우터 장비마다 제어부 Control Plane와 전달부 Data Plane가 수직 일체화 및 벤더 종속 CLI 수동 설정) vs SDN(제어부를 중앙 소프트웨어 컨트롤러로 완벽 분리하고 하위 스위치는 단순 패킷 포워딩만 수행)",
   "answerLine": "SDN은 컨트롤러가 제어 평면을 담당하고 스위치는 전달만 수행해 네트워크를 프로그래밍 가능하게 만드는 기술이다.",
   "keywords": [
-   "Control/Data Plane 분리",
-   "SDN Controller",
+   "애플리케이션",
+   "컨트롤",
+   "인프라",
+   "Northbound API",
+   "Southbound API",
+   "East-West API",
    "OpenFlow",
-   "Flow Table",
-   "Northbound / Southbound API",
-   "P4(데이터평면 프로그래밍)",
-   "IBN"
+   "P4",
+   "중앙 집중 제어",
+   "프로그래머빌리티",
+   "NFV",
+   "SD-WAN·IBN"
   ],
   "extra": [
    "최신 기술 동향: 고정된 헤더만 매칭하던 OpenFlow의 한계를 넘어 스위치 데이터 플레인의 패킷 처리 파이프라인 자체를 프로그래밍 언어로 정의하는 **P4(Programming Protocol-independent Packet Processors)**와 관리자가 자연어/비즈니스 의도(Intent)만 입력하면 AI가 알아서 망을 설정·검증하는 **IBN(Intent-Based Networking)**으로 진화",
    "실전 암기 팁: '3계층(App ↔ Control ↔ Data Plane) + 양방향 API(북향 REST / 남향 OpenFlow·P4) + SDN(제어/전달 분리 경로 제어) vs NFV(전용 장비 SW 가상화)'"
+  ],
+  "def": "제어 평면과 데이터 평면을 분리해 소프트웨어로 망을 중앙 제어하는 구조",
+  "purpose2": [
+   "장비별 개별 설정으로 망 변경이 느리고 복잡",
+   "중앙 컨트롤러와 프로그래밍으로 자동화·유연성 확보"
+  ],
+  "figure": {
+   "type": "layer",
+   "nodes": [
+    {
+     "t": "애플리케이션 계층",
+     "s": "라우팅·보안 앱"
+    },
+    {
+     "t": "Northbound API",
+     "s": "REST"
+    },
+    {
+     "t": "컨트롤 계층",
+     "s": "SDN 컨트롤러"
+    },
+    {
+     "t": "Southbound API",
+     "s": "OpenFlow·NETCONF"
+    },
+    {
+     "t": "인프라 계층",
+     "s": "스위치(데이터 평면)"
+    }
+   ],
+   "caption": "SDN 3계층 구조"
+  },
+  "components": [
+   [
+    "계층",
+    "애플리케이션",
+    "네트워크 서비스"
+   ],
+   [
+    "계층",
+    "컨트롤",
+    "중앙 제어"
+   ],
+   [
+    "계층",
+    "인프라",
+    "패킷 전달"
+   ],
+   [
+    "인터페이스",
+    "Northbound API",
+    "앱↔컨트롤러"
+   ],
+   [
+    "인터페이스",
+    "Southbound API",
+    "컨트롤러↔장비"
+   ],
+   [
+    "인터페이스",
+    "East-West API",
+    "컨트롤러 간"
+   ],
+   [
+    "프로토콜",
+    "OpenFlow",
+    "플로우 테이블"
+   ],
+   [
+    "프로토콜",
+    "P4",
+    "데이터 평면 프로그래밍"
+   ],
+   [
+    "특징",
+    "중앙 집중 제어",
+    "전역 가시성"
+   ],
+   [
+    "특징",
+    "프로그래머빌리티",
+    "자동화"
+   ],
+   [
+    "관련",
+    "NFV",
+    "기능 가상화"
+   ],
+   [
+    "확장",
+    "SD-WAN·IBN",
+    "진화"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "트래픽 예측",
+     "d": "선제 경로 변경"
+    },
+    {
+     "k": "AI 이상 탐지",
+     "d": "보안 정책 자동"
+    },
+    {
+     "k": "인텐트 기반",
+     "d": "IBN 진화"
+    }
+   ],
+   "target": "AI-SDN",
+   "conclusion": "SDN 컨트롤러에 AI를 결합해 트래픽 예측 기반 자율 라우팅을 구현해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::소프트웨어 정의 네트워크 (SDN, Software-Defined Networking)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "소켓 (Socket) 통신의 개념, 동작 절차 및 종류 (TCP · UDP · WebSocket)",
+  "topic": "소켓 통신 (TCP·UDP·WebSocket)",
   "mnemonic": "5-Tuple(프로토콜·출발지IP/Port·목적지IP/Port) / Stream(TCP) · Datagram(UDP) · Raw · WebSocket(양방향 전이",
   "definition": [
    {
@@ -155447,22 +157014,143 @@ const topics = [
   "differentiation": "스트림 소켓(TCP: 연결지향·신뢰성/순서 보장·바이트 스트림) vs 데이터그램 소켓(UDP: 비연결·초저지연·메시지 경계 유지) vs WebSocket(HTTP 80/443 포트 호환 영구 양방향 전이중 통신)",
   "answerLine": "소켓은 IP·포트로 식별되는 통신 종단점으로, TCP·UDP·WebSocket 등 전송 방식에 따라 절차가 달라진다.",
   "keywords": [
-   "5-Tuple",
-   "File Descriptor",
-   "SOCK_STREAM(TCP)",
-   "SOCK_DGRAM(UDP)",
-   "Raw Socket",
+   "소켓",
+   "소켓 API",
+   "스트림 소켓(TCP)",
+   "데이터그램 소켓(UDP)",
+   "Raw 소켓",
    "WebSocket",
-   "Non-blocking I/O(epoll/IOCP)"
+   "socket·bind·listen·accept",
+   "socket·connect",
+   "블로킹·논블로킹",
+   "I/O 멀티플렉싱",
+   "HTTP Upgrade",
+   "TLS 소켓"
   ],
   "extra": [
    "최신 기술 동향: 스레드 1개당 소켓 1개를 블로킹 대기시키면 수만 동시 접속 시(C10K/C10M 문제) 문맥교환 오버헤드로 서버가 다운되므로, 현대 고성능 서버(Nginx, Netty, Node.js, Go)는 모두 **논블로킹 소켓 + 이벤트 루프 멀티플렉싱(`epoll` / Linux `io_uring`)** 구조로 동작함",
    "실전 암기 팁: '소켓 식별자 5-Tuple(프로토콜·SrcIP·SrcPort·DstIP·DstPort) + TCP 서버 호출 순서 [소·바·리·억·센·클](socket→bind→listen→accept→send/recv→close)'"
+  ],
+  "def": "IP·포트로 식별되는 종단점을 통해 프로세스 간 통신하는 인터페이스",
+  "purpose2": [
+   "네트워크 프로그램은 전송 계층 접근 추상화가 필요",
+   "표준 API로 다양한 통신 방식 구현"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "socket()",
+     "s": "생성"
+    },
+    {
+     "t": "bind()·listen()",
+     "s": "서버 대기"
+    },
+    {
+     "t": "connect()·accept()",
+     "s": "연결"
+    },
+    {
+     "t": "send()·recv()",
+     "s": "데이터 교환"
+    },
+    {
+     "t": "close()",
+     "s": "종료"
+    }
+   ],
+   "caption": "TCP 소켓 동작"
+  },
+  "components": [
+   [
+    "개념",
+    "소켓",
+    "IP+포트+프로토콜"
+   ],
+   [
+    "개념",
+    "소켓 API",
+    "버클리 소켓"
+   ],
+   [
+    "종류",
+    "스트림 소켓(TCP)",
+    "연결·신뢰"
+   ],
+   [
+    "종류",
+    "데이터그램 소켓(UDP)",
+    "비연결·고속"
+   ],
+   [
+    "종류",
+    "Raw 소켓",
+    "헤더 직접 제어"
+   ],
+   [
+    "종류",
+    "WebSocket",
+    "양방향 웹 통신"
+   ],
+   [
+    "서버",
+    "socket·bind·listen·accept",
+    "수락 절차"
+   ],
+   [
+    "클라이언트",
+    "socket·connect",
+    "요청"
+   ],
+   [
+    "I/O 모델",
+    "블로킹·논블로킹",
+    "동작 방식"
+   ],
+   [
+    "I/O 모델",
+    "I/O 멀티플렉싱",
+    "select·epoll"
+   ],
+   [
+    "WebSocket",
+    "HTTP Upgrade",
+    "핸드셰이크"
+   ],
+   [
+    "보안",
+    "TLS 소켓",
+    "암호화"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "LLM 스트리밍",
+     "d": "WebSocket·SSE"
+    },
+    {
+     "k": "비동기 I/O",
+     "d": "대규모 동시 접속"
+    },
+    {
+     "k": "음성 AI",
+     "d": "실시간 양방향"
+    }
+   ],
+   "target": "AI 실시간 통신",
+   "conclusion": "LLM 스트리밍 응답은 WebSocket·SSE로 제공하고 연결 확장성을 설계해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::소켓 (Socket) 통신의 개념, 동작 절차 및 종류 (TCP · UDP · WebSocket)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "OSI 2계층 (데이터링크 계층) 링크 오류제어",
+  "topic": "데이터링크 계층 오류제어",
   "mnemonic": "2계층(데이터링크: 프레임 단위 · 인접 노드 Hop-by-Hop · 물리회선 비트오류 CRC) vs 4계층(전송: 세그먼트 단위 · 종단간 End-to-End ",
   "definition": [
    {
@@ -155513,21 +157201,145 @@ const topics = [
   "differentiation": "OSI 2계층 데이터링크 오류제어(인접 노드 간 Hop-by-Hop · 물리 매체 비트 에러 검출 CRC 및 프레임 단위 즉각 복구) vs 4계층 전송계층 오류제어(송수신 단말 종단 간 End-to-End · 라우터 버퍼 오버플로 패킷 유실 및 순서 뒤바뀜 세그먼트 복구)",
   "answerLine": "데이터링크 계층 오류제어는 CRC 검출과 ARQ·FEC로 인접 노드 간 프레임 오류를 복구하는 기법이다.",
   "keywords": [
-   "Hop-by-Hop",
-   "프레임(Frame)",
-   "CRC(FCS)",
-   "ARQ",
-   "HDLC",
-   "링크 신뢰성"
+   "패리티 검사",
+   "CRC",
+   "체크섬",
+   "해밍 코드",
+   "FEC",
+   "Stop-and-Wait",
+   "Go-Back-N",
+   "Selective Repeat",
+   "ACK·NAK",
+   "타임아웃",
+   "순서번호",
+   "HDLC·PPP"
   ],
   "extra": [
    "최신 기술 동향: 유선 광케이블(광이더넷) 구간은 물리적 비트 오류율(BER)이 극히 낮아져 L2 재전송을 최소화하고 CRC 불량 프레임 즉시 폐기 위주로 고속화한 반면, 전파 간섭이 심한 무선 구간(5G/Wi-Fi 7)에서는 L2 MAC 계층의 **HARQ(하이브리드 ARQ)**가 여전히 핵심 역할을 수행함",
    "실전 암기 팁: '2계층 = Hop-by-Hop(인접 노드 간) · 단위 Frame · 트레일러 CRC(FCS) 하드웨어 검사 vs 4계층 = End-to-End(종단 간) · 단위 Segment · 헤더 Checksum/ACK 소프트웨어 보증'"
+  ],
+  "def": "인접 노드 간 프레임 오류를 검출하고 재전송으로 복구하는 제어",
+  "purpose2": [
+   "물리 매체 잡음으로 비트 오류 발생",
+   "검출·정정·재전송으로 링크 신뢰성 확보"
+  ],
+  "figure": {
+   "type": "hub",
+   "center": {
+    "t": "데이터링크 오류제어",
+    "s": "프레임 신뢰성"
+   },
+   "left": [
+    {
+     "t": "오류 검출",
+     "s": "패리티·CRC·체크섬"
+    },
+    {
+     "t": "오류 정정",
+     "s": "해밍 코드·FEC"
+    }
+   ],
+   "right": [
+    {
+     "t": "ARQ",
+     "s": "Stop&Wait·GBN·SR"
+    },
+    {
+     "t": "흐름 제어",
+     "s": "슬라이딩 윈도우"
+    }
+   ],
+   "caption": "링크 오류제어 기법"
+  },
+  "components": [
+   [
+    "검출",
+    "패리티 검사",
+    "단일 비트"
+   ],
+   [
+    "검출",
+    "CRC",
+    "다항식 나눗셈"
+   ],
+   [
+    "검출",
+    "체크섬",
+    "합산"
+   ],
+   [
+    "정정",
+    "해밍 코드",
+    "단일 비트 정정"
+   ],
+   [
+    "정정",
+    "FEC",
+    "전진 오류 수정"
+   ],
+   [
+    "ARQ",
+    "Stop-and-Wait",
+    "1프레임 확인"
+   ],
+   [
+    "ARQ",
+    "Go-Back-N",
+    "오류 이후 전부"
+   ],
+   [
+    "ARQ",
+    "Selective Repeat",
+    "오류만 재전송"
+   ],
+   [
+    "요소",
+    "ACK·NAK",
+    "확인 응답"
+   ],
+   [
+    "요소",
+    "타임아웃",
+    "재전송 타이머"
+   ],
+   [
+    "요소",
+    "순서번호",
+    "중복 검출"
+   ],
+   [
+    "프로토콜",
+    "HDLC·PPP",
+    "링크 제어"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "링크 품질 예측",
+     "d": "채널 학습"
+    },
+    {
+     "k": "적응형 HARQ",
+     "d": "재전송 최적"
+    },
+    {
+     "k": "AI 디코더",
+     "d": "오류 정정"
+    }
+   ],
+   "target": "AI 링크 제어",
+   "conclusion": "무선 링크 품질을 AI로 예측해 FEC·ARQ 방식을 적응적으로 선택해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::OSI 2계층 (데이터링크 계층) 링크 오류제어"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "OSI 4계층 (전송 계층) 종단 간 오류제어",
+  "topic": "전송 계층 종단 간 오류제어",
   "mnemonic": "2계층(데이터링크: 프레임 단위 · 인접 노드 Hop-by-Hop · 물리회선 비트오류 CRC) vs 4계층(전송: 세그먼트 단위 · 종단간 End-to-End ",
   "definition": [
    {
@@ -155578,21 +157390,143 @@ const topics = [
   "differentiation": "2계층이 각 도로 구간(링크)의 노면 파손을 감시한다면, 4계층은 출발지 집에서 목적지 집까지 택배 상자(세그먼트)가 하나도 빠짐없이 순서대로 도착했는지 최종 확인하는 종단 간(End-to-End) 보증 체계",
   "answerLine": "전송 계층 오류제어는 순서번호·ACK·타이머 재전송으로 종단 간 신뢰성을 보장하는 기법이다.",
   "keywords": [
-   "End-to-End",
-   "세그먼트(Segment)",
-   "Checksum",
-   "TCP 재전송",
-   "순서번호·ACK",
-   "혼잡 손실 복구"
+   "체크섬",
+   "순서번호",
+   "확인응답(ACK)",
+   "타임아웃 재전송",
+   "빠른 재전송",
+   "SACK",
+   "재정렬 버퍼",
+   "RTT 측정",
+   "RTO 계산",
+   "흐름 제어",
+   "혼잡 제어",
+   "데이터링크 오류제어"
   ],
   "extra": [
    "최신 기술 동향: 대용량 AI 데이터센터(RoCEv2) 및 고대역폭 망에서 단일 패킷 유실 시 그 뒤의 정상 패킷까지 모두 재전송하는 Go-Back-N 방식의 대역폭 낭비를 막기 위해, 구멍 난 세그먼트 번호만 콕 집어 알려주는 **TCP SACK(Selective Acknowledgment)** 및 **QUIC 패킷 번호 기반 정밀 손실 복구**가 기본 적용됨",
    "실전 암기 팁: '4계층이 잡는 4대 오류: 세그먼트 유실(혼잡 드롭) · 세그먼트 손상(Checksum) · 순서 역전(시퀀스 번호 재조립) · 중복 수신(시퀀스 번호 폐기) → Fast Retransmit & SACK으로 고속 복구'"
+  ],
+  "def": "송·수신 호스트 간 세그먼트 손실·손상·순서 오류를 복구하는 제어",
+  "purpose2": [
+   "중간 경로 혼잡·손실로 종단 간 데이터 신뢰성 저하",
+   "확인응답·재전송·순서 제어로 신뢰 전송 보장"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "세그먼트 전송",
+     "s": "순서번호"
+    },
+    {
+     "t": "체크섬 검사",
+     "s": "손상 검출"
+    },
+    {
+     "t": "ACK 수신",
+     "s": "누적 확인"
+    },
+    {
+     "t": "손실 감지",
+     "s": "타임아웃·3 Dup ACK"
+    },
+    {
+     "t": "재전송",
+     "s": "RTO·빠른 재전송"
+    }
+   ],
+   "caption": "TCP 오류제어"
+  },
+  "components": [
+   [
+    "검출",
+    "체크섬",
+    "헤더·데이터"
+   ],
+   [
+    "검출",
+    "순서번호",
+    "순서·중복"
+   ],
+   [
+    "검출",
+    "확인응답(ACK)",
+    "누적 ACK"
+   ],
+   [
+    "복구",
+    "타임아웃 재전송",
+    "RTO"
+   ],
+   [
+    "복구",
+    "빠른 재전송",
+    "3 Duplicate ACK"
+   ],
+   [
+    "복구",
+    "SACK",
+    "선택 확인"
+   ],
+   [
+    "복구",
+    "재정렬 버퍼",
+    "순서 복원"
+   ],
+   [
+    "타이머",
+    "RTT 측정",
+    "SRTT"
+   ],
+   [
+    "타이머",
+    "RTO 계산",
+    "Jacobson·Karn"
+   ],
+   [
+    "연계",
+    "흐름 제어",
+    "수신 윈도우"
+   ],
+   [
+    "연계",
+    "혼잡 제어",
+    "혼잡 윈도우"
+   ],
+   [
+    "비교",
+    "데이터링크 오류제어",
+    "홉 단위"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "RTO 학습",
+     "d": "타이머 최적"
+    },
+    {
+     "k": "QUIC 손실 복구",
+     "d": "패킷 번호"
+    },
+    {
+     "k": "AI 혼잡 제어",
+     "d": "강화학습"
+    }
+   ],
+   "target": "AI 전송 최적화",
+   "conclusion": "AI로 RTT·손실을 예측해 재전송 타이머와 혼잡 제어를 적응적으로 조정해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::OSI 4계층 (전송 계층) 종단 간 오류제어"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "트래픽 폴리싱 (Traffic Policing, 토큰 버킷)",
+  "topic": "트래픽 폴리싱 (토큰 버킷)",
   "mnemonic": "폴리싱(토큰버킷·초과트래픽 즉시 Drop/Remark·버퍼없음·지연없음·수신단Ingress) vs 쉐이핑(리키버킷·버퍼큐 대기 평탄화·지연발생·손실최소화·송신단E",
   "definition": [
    {
@@ -155643,21 +157577,143 @@ const topics = [
   "differentiation": "트래픽 폴리싱(토큰 버킷 기반 · 큐 버퍼 없음 · 초과분 즉시 Drop/Remark · 지연시간 증가 없음 · 톱니바퀴 출력) vs 트래픽 쉐이핑(리키 버킷 기반 · 큐 버퍼에 저장 후 평탄화 방출 · 패킷 손실 적으나 큐잉 지연 발생)",
   "answerLine": "폴리싱은 토큰 버킷으로 약정 속도를 초과한 패킷을 즉시 폐기·재마킹하는 트래픽 제어 기법이다.",
   "keywords": [
-   "Token Bucket",
-   "CIR / CBS",
-   "초과 트래픽 폐기·마킹",
-   "Ingress 적용",
-   "버퍼 미사용",
-   "DSCP 리마킹"
+   "토큰 버킷",
+   "단일 속도 3색",
+   "2속도 3색",
+   "CIR",
+   "CBS·EBS",
+   "PIR",
+   "적합(Green)",
+   "초과(Yellow)",
+   "위반(Red)",
+   "버퍼 없음",
+   "TCP 재전송 유발",
+   "트래픽 쉐이핑"
   ],
   "extra": [
    "최신 기술 동향: 멀티테넌트 클라우드 환경 및 LLM API 서버에서 특정 테넌트의 과도한 토큰/트래픽 독점(Noisy Neighbor)을 막기 위해 분산 토큰 버킷 기반 API Rate Limiting & Traffic Policing이 필수 적용됨",
    "실전 암기 팁: '폴리싱(Policing = 경찰 단속!) → 토큰 버킷(일시 버스트 허용) + 대기 큐 없음(지연 제로) + 초과 패킷 칼같이 즉시 폐기(Drop) 또는 등급 강등(Remark)'"
+  ],
+  "def": "약정 속도를 초과한 트래픽을 폐기하거나 표시하는 트래픽 제어",
+  "purpose2": [
+   "과다 트래픽이 망 자원을 독점해 다른 서비스 품질 저하",
+   "속도 계약 준수 강제로 공정성과 SLA 보장"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "토큰 생성",
+     "s": "CIR 속도"
+    },
+    {
+     "t": "버킷 저장",
+     "s": "최대 CBS"
+    },
+    {
+     "t": "패킷 도착",
+     "s": "토큰 확인"
+    },
+    {
+     "t": "적합",
+     "s": "전송"
+    },
+    {
+     "t": "초과",
+     "s": "폐기·마킹"
+    }
+   ],
+   "caption": "토큰 버킷 폴리싱"
+  },
+  "components": [
+   [
+    "알고리즘",
+    "토큰 버킷",
+    "버스트 허용"
+   ],
+   [
+    "알고리즘",
+    "단일 속도 3색",
+    "srTCM"
+   ],
+   [
+    "알고리즘",
+    "2속도 3색",
+    "trTCM"
+   ],
+   [
+    "파라미터",
+    "CIR",
+    "약정 속도"
+   ],
+   [
+    "파라미터",
+    "CBS·EBS",
+    "버스트 크기"
+   ],
+   [
+    "파라미터",
+    "PIR",
+    "최대 속도"
+   ],
+   [
+    "동작",
+    "적합(Green)",
+    "전송"
+   ],
+   [
+    "동작",
+    "초과(Yellow)",
+    "DSCP 재마킹"
+   ],
+   [
+    "동작",
+    "위반(Red)",
+    "폐기"
+   ],
+   [
+    "특징",
+    "버퍼 없음",
+    "지연 없음"
+   ],
+   [
+    "특징",
+    "TCP 재전송 유발",
+    "톱니 패턴"
+   ],
+   [
+    "비교",
+    "트래픽 쉐이핑",
+    "버퍼 지연"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "AI 트래픽 분류",
+     "d": "앱 식별"
+    },
+    {
+     "k": "동적 CIR",
+     "d": "수요 기반"
+    },
+    {
+     "k": "DDoS 완화",
+     "d": "이상 트래픽 제한"
+    }
+   ],
+   "target": "AI 트래픽 제어",
+   "conclusion": "AI로 트래픽 패턴을 분류해 서비스별 폴리싱 정책을 동적으로 적용해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::트래픽 폴리싱 (Traffic Policing, 토큰 버킷)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "트래픽 쉐이핑 (Traffic Shaping, 리키 버킷)",
+  "topic": "트래픽 쉐이핑 (리키 버킷)",
   "mnemonic": "폴리싱(토큰버킷·초과트래픽 즉시 Drop/Remark·버퍼없음·지연없음·수신단Ingress) vs 쉐이핑(리키버킷·버퍼큐 대기 평탄화·지연발생·손실최소화·송신단E",
   "definition": [
    {
@@ -155708,21 +157764,139 @@ const topics = [
   "differentiation": "폴리싱이 규정 속도 위반 차량을 즉시 적발·차단하는 단속 경찰이라면, 쉐이핑은 톨게이트 진입 램프 신호등처럼 몰려드는 차량을 대기열에 세워 일정한 간격으로 도로에 내보내는 흐름 성형기",
   "answerLine": "쉐이핑은 리키 버킷 큐로 버스트를 지연시켜 전송률을 평탄화하는 트래픽 제어 기법이다.",
   "keywords": [
-   "Leaky Bucket",
-   "버퍼링(큐잉)",
-   "일정 출력률",
-   "Egress 적용",
-   "지연 증가",
-   "버스트 평활화"
+   "리키 버킷",
+   "토큰 버킷 쉐이핑",
+   "출력 속도",
+   "버퍼 크기",
+   "버퍼링",
+   "패킷 손실 감소",
+   "트래픽 평활화",
+   "출력 인터페이스",
+   "WAN 속도 정합",
+   "트래픽 폴리싱",
+   "큐잉",
+   "QoS 모델"
   ],
   "extra": [
    "최신 기술 동향: 생성형 AI 데이터센터에서 대규모 체크포인트 저장이나 학습 그라디언트 동기화 트래픽이 순간적으로 폭주(Incast Burst)하여 실시간 추론 패킷을 밀어내는 현상을 막기 위해, 학습 트래픽에 쉐이핑을 걸어 상한 속도를 평탄화하는 기법 적용",
    "실전 암기 팁: '쉐이핑(Shaping = 예쁘게 모양 성형!) → 리키 버킷(밑 빠진 독) + 대기 버퍼 큐 보유(초과분 잠시 저장 후 일정 속도로 평탄 방출) + 패킷 손실 최소화(단, 버퍼 대기 지연 발생)'"
+  ],
+  "def": "초과 트래픽을 버퍼에 저장해 일정 속도로 평활화하는 트래픽 제어",
+  "purpose2": [
+   "버스트 트래픽은 하류 망의 혼잡·손실 유발",
+   "버퍼링으로 출력 속도를 균일하게 조정"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "버스트 입력",
+     "s": "가변 속도"
+    },
+    {
+     "t": "버킷(큐) 저장",
+     "s": "버퍼"
+    },
+    {
+     "t": "고정 속도 출력",
+     "s": "누출"
+    },
+    {
+     "t": "오버플로",
+     "s": "폐기"
+    }
+   ],
+   "caption": "리키 버킷 쉐이핑"
+  },
+  "components": [
+   [
+    "알고리즘",
+    "리키 버킷",
+    "고정 출력"
+   ],
+   [
+    "알고리즘",
+    "토큰 버킷 쉐이핑",
+    "버스트 일부 허용"
+   ],
+   [
+    "파라미터",
+    "출력 속도",
+    "CIR"
+   ],
+   [
+    "파라미터",
+    "버퍼 크기",
+    "큐 길이"
+   ],
+   [
+    "특징",
+    "버퍼링",
+    "지연 발생"
+   ],
+   [
+    "특징",
+    "패킷 손실 감소",
+    "재전송 감소"
+   ],
+   [
+    "특징",
+    "트래픽 평활화",
+    "균일 흐름"
+   ],
+   [
+    "적용",
+    "출력 인터페이스",
+    "송신 측"
+   ],
+   [
+    "적용",
+    "WAN 속도 정합",
+    "계약 준수"
+   ],
+   [
+    "비교",
+    "트래픽 폴리싱",
+    "즉시 폐기"
+   ],
+   [
+    "관련",
+    "큐잉",
+    "WFQ·CBWFQ"
+   ],
+   [
+    "관련",
+    "QoS 모델",
+    "DiffServ"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "지연 민감 분류",
+     "d": "실시간 트래픽"
+    },
+    {
+     "k": "적응형 버퍼",
+     "d": "큐 길이 조정"
+    },
+    {
+     "k": "AI 학습 트래픽",
+     "d": "대용량 평활"
+    }
+   ],
+   "target": "AI 쉐이핑",
+   "conclusion": "AI로 애플리케이션별 지연 민감도를 판단해 쉐이핑 우선순위를 자동 조정해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::트래픽 쉐이핑 (Traffic Shaping, 리키 버킷)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "저궤도 위성통신 (LEO, Low Earth Orbit Satellite Communication)",
+  "topic": "저궤도 위성통신 (LEO)",
   "mnemonic": "고도 300~1,500km · 왕복지연 20~40ms · 위성간 레이저링크(ISL) · 위상배열안테나 · 도플러 천이/빈번한 핸드오버 · 6G NTN/D2D",
   "definition": [
    {
@@ -155773,22 +157947,141 @@ const topics = [
   "differentiation": "정지궤도 위성 GEO(고도 35,786km · 위성 3대로 전 지구 커버 · 왕복 지연 500~600ms로 실시간 통신/자율주행 불가) vs 저궤도 위성 LEO(고도 300~1,500km · 수천 기 메가 컨스텔레이션 군집 · 왕복 지연 20~40ms로 지상 광케이블급 저지연 달성)",
   "answerLine": "LEO 위성통신은 500~1,200km 군집 위성으로 저지연 광대역과 글로벌 커버리지를 제공하는 기술이다.",
   "keywords": [
-   "LEO(300~1,500km)",
-   "초저지연(20~40ms)",
-   "군집위성(Starlink/OneWeb)",
-   "ISL(위성간 레이저링크)",
+   "LEO",
+   "MEO",
+   "GEO",
+   "저지연",
+   "광역 커버리지",
+   "군집 위성",
+   "ISL",
    "위상배열 안테나",
-   "도플러 효과 보정",
-   "3GPP NTN / D2D"
+   "핸드오버",
+   "3GPP NTN",
+   "스타링크·원웹",
+   "우주 쓰레기·주파수"
   ],
   "extra": [
    "최신 기술 동향: 별도 위성 안테나 접시 없이 일반 스마트폰으로 음영지역(해상·사막·산간·재난으로 지상 기지국 파괴 시)에서 문자·음성·데이터를 바로 주고받는 **Direct-to-Cell(위성-스마트폰 직접 통신, 3GPP Rel-17/18 NTN 표준)** 상용화 및 국방 전술 스타링크(Starshield) 활용 급증",
    "실전 암기 팁: '고도 300~1,500km 근접 비행 → 왕복 지연 20~40ms 초저지연 & 경로손실 감소 ↔ 대가: 좁은 커버리지(수천 기 군집위성 Constellation 필수) + 빠른 공전속도(초고속 핸드오버·도플러 보정·ISL 레이저 링크 필수)'"
+  ],
+  "def": "고도 수백~2,000km 위성군으로 저지연 광역 통신을 제공하는 기술",
+  "purpose2": [
+   "정지궤도 위성은 지연이 크고 지상망은 음영 지역 존재",
+   "저궤도 군집 위성으로 전 지구 저지연 연결"
+  ],
+  "figure": {
+   "type": "hub",
+   "center": {
+    "t": "LEO 위성군",
+    "s": "군집·위성 간 링크"
+   },
+   "left": [
+    {
+     "t": "사용자 단말",
+     "s": "위상배열 안테나"
+    }
+   ],
+   "right": [
+    {
+     "t": "지상 게이트웨이",
+     "s": "코어망 연결"
+    },
+    {
+     "t": "운영 센터",
+     "s": "궤도·자원 관리"
+    }
+   ],
+   "caption": "저궤도 위성통신 구성"
+  },
+  "components": [
+   [
+    "궤도",
+    "LEO",
+    "500~2,000km"
+   ],
+   [
+    "궤도",
+    "MEO",
+    "중궤도"
+   ],
+   [
+    "궤도",
+    "GEO",
+    "36,000km"
+   ],
+   [
+    "특징",
+    "저지연",
+    "20~40ms"
+   ],
+   [
+    "특징",
+    "광역 커버리지",
+    "음영 해소"
+   ],
+   [
+    "특징",
+    "군집 위성",
+    "수천 기"
+   ],
+   [
+    "기술",
+    "ISL",
+    "위성 간 레이저 링크"
+   ],
+   [
+    "기술",
+    "위상배열 안테나",
+    "빔 추적"
+   ],
+   [
+    "기술",
+    "핸드오버",
+    "빠른 위성 이동"
+   ],
+   [
+    "표준",
+    "3GPP NTN",
+    "5G 연계"
+   ],
+   [
+    "사례",
+    "스타링크·원웹",
+    "상용 서비스"
+   ],
+   [
+    "과제",
+    "우주 쓰레기·주파수",
+    "규제"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "AI 빔 관리",
+     "d": "자원 할당"
+    },
+    {
+     "k": "궤도 예측 라우팅",
+     "d": "ISL 최적"
+    },
+    {
+     "k": "6G NTN 통합",
+     "d": "SATIN"
+    }
+   ],
+   "target": "AI 위성망",
+   "conclusion": "AI로 위성 빔·핸드오버·경로를 최적화하고 지상망과 통합 운영해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::저궤도 위성통신 (LEO, Low Earth Orbit Satellite Communication)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "네트워크 프로토콜의 개념, 3대 요소 (구문·의미·타이밍) 및 주요 기능",
+  "topic": "네트워크 프로토콜 (3대 요소·기능)",
   "mnemonic": "3요소: 구문(Syntax: 형식·부호) · 의미(Semantics: 제어·오류처리) · 타이밍(Timing: 속도·순서) / 기능: 단편화·캡슐화·오류/흐름/혼",
   "definition": [
    {
@@ -155855,21 +158148,135 @@ const topics = [
   "differentiation": "단순 물리적 연결만으로는 이기종 컴퓨터 간 데이터 해석이 불가능하므로 '무엇을(Syntax), 어떻게 제어하며(Semantics), 언제/얼마나 빠르게(Timing)' 주고받을지 정의한 통신 규약 체계",
   "answerLine": "프로토콜은 구문(형식)·의미(해석)·타이밍(순서)의 3요소로 통신 규칙을 정의한 약속이다.",
   "keywords": [
-   "Syntax(구문)",
-   "Semantics(의미)",
-   "Timing(타이밍)",
-   "단편화와 재조립(MTU)",
-   "캡슐화(PDU = SDU + PCI)",
-   "오류·흐름·혼잡 제어"
+   "구문(Syntax)",
+   "의미(Semantics)",
+   "타이밍(Timing)",
+   "단편화·재조립",
+   "캡슐화",
+   "연결 제어",
+   "흐름 제어",
+   "오류 제어",
+   "순서 제어",
+   "주소 지정",
+   "다중화"
   ],
   "extra": [
    "최신 기술 동향: 클라우드 네이티브 및 AI 시대에 맞춰 기존 TCP/HTTP/1.1의 HOLB(Head-of-Line Blocking) 병목을 타파한 **HTTP/3(QUIC)**, 마이크로서비스 간 이진 RPC 표준인 **gRPC(Protobuf)**, AI 모델과 도구 간 문맥 교환 표준인 **MCP(Model Context Protocol)**로 프로토콜 생태계가 진화 중",
    "실전 암기 팁: 3대 요소 두음 [구·의·타](Syntax 구문 · Semantics 의미 · Timing 타이밍) + 7대 기능 [단·캡·연·오·흐·혼·다]"
+  ],
+  "def": "통신 개체 간 데이터 교환 형식과 절차를 정한 규약",
+  "purpose2": [
+   "이기종 시스템 간 공통 규칙 없이는 통신 불가",
+   "표준 규약으로 상호운용성과 신뢰성 확보"
+  ],
+  "figure": {
+   "type": "hub",
+   "center": {
+    "t": "네트워크 프로토콜",
+    "s": "통신 규약"
+   },
+   "left": [
+    {
+     "t": "구문(Syntax)",
+     "s": "데이터 형식·부호화"
+    }
+   ],
+   "right": [
+    {
+     "t": "의미(Semantics)",
+     "s": "제어 정보 해석"
+    },
+    {
+     "t": "타이밍(Timing)",
+     "s": "속도·순서 조절"
+    }
+   ],
+   "caption": "프로토콜 3대 요소"
+  },
+  "components": [
+   [
+    "요소",
+    "구문(Syntax)",
+    "형식·구조"
+   ],
+   [
+    "요소",
+    "의미(Semantics)",
+    "제어·오류 처리"
+   ],
+   [
+    "요소",
+    "타이밍(Timing)",
+    "속도 맞춤·순서"
+   ],
+   [
+    "기능",
+    "단편화·재조립",
+    "분할 전송"
+   ],
+   [
+    "기능",
+    "캡슐화",
+    "헤더 추가"
+   ],
+   [
+    "기능",
+    "연결 제어",
+    "설정·해제"
+   ],
+   [
+    "기능",
+    "흐름 제어",
+    "속도 조절"
+   ],
+   [
+    "기능",
+    "오류 제어",
+    "검출·복구"
+   ],
+   [
+    "기능",
+    "순서 제어",
+    "순서 보장"
+   ],
+   [
+    "기능",
+    "주소 지정",
+    "송수신 식별"
+   ],
+   [
+    "기능",
+    "다중화",
+    "채널 공유"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "시맨틱 통신",
+     "d": "의미 전달"
+    },
+    {
+     "k": "에이전트 프로토콜",
+     "d": "MCP·A2A"
+    },
+    {
+     "k": "AI 프로토콜 분석",
+     "d": "이상 탐지"
+    }
+   ],
+   "target": "AI 프로토콜",
+   "conclusion": "AI가 직접 통신 규약을 학습·최적화하는 시맨틱 통신과 에이전트 간 프로토콜을 고려해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::네트워크 프로토콜의 개념, 3대 요소 (구문·의미·타이밍) 및 주요 기능"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "RIP (Routing Information Protocol, 거리 벡터)",
+  "topic": "RIP (거리 벡터 라우팅)",
   "mnemonic": "IGP(AS내부: RIP·OSPF) vs EGP(AS간: BGP) / RIP(거리벡터·벨만포드·홉수 15제한·30초주기 전체교환) vs OSPF(링크상태·다익스트",
   "definition": [
    {
@@ -155920,21 +158327,143 @@ const topics = [
   "differentiation": "RIP(거리 벡터 Distance Vector · 벨만-포드 알고리즘 · 오직 Hop Count만 고려해 저속 직결 경로를 고속 우회 경로보다 선호하는 한계 · 최대 15홉 · 느린 수렴 및 카운트 투 인피니티 문제) vs OSPF(링크 상태 Link State · 다익스트라 SPF · 대역폭 Cost 반영 · 계층적 Area 대규모 망 · 빠른 수렴)",
   "answerLine": "RIP은 벨만-포드 거리벡터와 최대 홉 15로 경로를 계산하는 소규모 망용 라우팅 프로토콜이다.",
   "keywords": [
-   "Distance Vector",
-   "벨만-포드",
-   "15홉 제한",
-   "30초 주기 갱신",
-   "Count-to-Infinity",
-   "스플릿 호라이즌"
+   "거리 벡터",
+   "메트릭 홉 수",
+   "30초 업데이트",
+   "RIPv1",
+   "RIPv2",
+   "RIPng",
+   "무한 계수",
+   "느린 수렴",
+   "Split Horizon",
+   "Poison Reverse",
+   "Hold-down 타이머",
+   "OSPF"
   ],
   "extra": [
    "최신 기술 동향: 현대 중대규모 엔터프라이즈 및 데이터센터 망에서는 OSPF·IS-IS·BGP로 대체되었으나, 거리 벡터 라우팅의 핵심 문제인 **라우팅 루프(Count-to-Infinity)와 5대 방어 기법**은 기술사 시험의 변함없는 단골 출제 포인트!",
    "실전 암기 팁: 'RIP = 거리 벡터(소문으로 길 찾기: 이웃과 전체 테이블 주기적 교환) + 벨만-포드(Hop Count만 계산, 최대 15홉) + 루프 방지(스플릿 호라이즌 · 포이즌 리버스 · 트리거드 업데이트)'"
+  ],
+  "def": "홉 수를 거리로 사용하는 거리 벡터 방식의 내부 라우팅 프로토콜",
+  "purpose2": [
+   "소규모 망에서 간단한 동적 라우팅 필요",
+   "인접 라우터 간 주기적 교환으로 경로 자동 학습"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "라우팅 테이블 초기화",
+     "s": "직접 연결"
+    },
+    {
+     "t": "30초 주기 광고",
+     "s": "이웃 전달"
+    },
+    {
+     "t": "벨만-포드 갱신",
+     "s": "홉 수+1"
+    },
+    {
+     "t": "최단 홉 경로",
+     "s": "선택"
+    },
+    {
+     "t": "수렴",
+     "s": "타이머 관리"
+    }
+   ],
+   "caption": "RIP 동작"
+  },
+  "components": [
+   [
+    "특징",
+    "거리 벡터",
+    "벨만-포드"
+   ],
+   [
+    "특징",
+    "메트릭 홉 수",
+    "최대 15"
+   ],
+   [
+    "특징",
+    "30초 업데이트",
+    "전체 테이블"
+   ],
+   [
+    "버전",
+    "RIPv1",
+    "클래스풀·브로드캐스트"
+   ],
+   [
+    "버전",
+    "RIPv2",
+    "VLSM·멀티캐스트·인증"
+   ],
+   [
+    "버전",
+    "RIPng",
+    "IPv6"
+   ],
+   [
+    "문제",
+    "무한 계수",
+    "Count to Infinity"
+   ],
+   [
+    "문제",
+    "느린 수렴",
+    "대규모 부적합"
+   ],
+   [
+    "해결",
+    "Split Horizon",
+    "역방향 광고 금지"
+   ],
+   [
+    "해결",
+    "Poison Reverse",
+    "16 광고"
+   ],
+   [
+    "해결",
+    "Hold-down 타이머",
+    "안정화"
+   ],
+   [
+    "비교",
+    "OSPF",
+    "링크 상태"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "지연 기반 메트릭",
+     "d": "AI 예측"
+    },
+    {
+     "k": "수렴 이상 탐지",
+     "d": "루프 감지"
+    },
+    {
+     "k": "SD-WAN 대체",
+     "d": "정책 라우팅"
+    }
+   ],
+   "target": "AI 라우팅",
+   "conclusion": "AI로 경로 품질을 예측해 단순 홉 수 대신 지연·혼잡 기반 경로를 선택해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::RIP (Routing Information Protocol, 거리 벡터)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "OSPF (Open Shortest Path First, 링크 상태)",
+  "topic": "OSPF (링크 상태 라우팅)",
   "mnemonic": "IGP(AS내부: RIP·OSPF) vs EGP(AS간: BGP) / RIP(거리벡터·벨만포드·홉수 15제한·30초주기 전체교환) vs OSPF(링크상태·다익스트",
   "definition": [
    {
@@ -155985,21 +158514,143 @@ const topics = [
   "differentiation": "이웃에게 들은 소문(거리 벡터)만 믿는 RIP와 달리, OSPF는 망 전체의 지도(LSDB 링크 상태 데이터베이스)를 모든 라우터가 동일하게 공유한 뒤 스스로 최단 경로 트리(SPF Tree)를 그리는 링크 상태 라우팅 표준",
   "answerLine": "OSPF는 LSA 교환과 다익스트라 SPF로 최단경로를 계산하는 링크상태 기반 내부 라우팅 프로토콜이다.",
   "keywords": [
-   "Link State",
-   "다익스트라 SPF",
+   "링크 상태",
+   "메트릭 Cost",
+   "이벤트 기반 갱신",
+   "Area 0(백본)",
+   "ABR·ASBR",
+   "DR·BDR",
    "LSA",
-   "Area 0(Backbone)",
-   "DR/BDR",
-   "빠른 수렴"
+   "LSDB",
+   "SPF 트리",
+   "VLSM·인증",
+   "ECMP",
+   "RIP"
   ],
   "extra": [
    "최신 기술 동향: 데이터센터 Spine-Leaf 언더레이 망에서 다중 경로 부하분산(**ECMP: Equal-Cost Multi-Path**)을 지원하고, SDN 컨트롤러와 결합한 **SRv6(Segment Routing) / OSPF-TE(트래픽 엔지니어링)**의 기반 토폴로지 수집 프로토콜로 활용",
    "실전 암기 팁: 패킷 5단계 [헬·디·요·업·확](Hello 인접맺기 → DBD 요약교환 → LSR 상세요청 → LSU LSA전송 → LSAck 확인) + 대규모 최적화 2총사 'DR/BDR 선출(교환 횟수 $O(N)$ 축소) + Area 계층 분할(Area 0 백본 중심 LSA 범위 격리)'"
+  ],
+  "def": "링크 상태 정보로 다익스트라 최단 경로를 계산하는 내부 라우팅 프로토콜",
+  "purpose2": [
+   "대규모 망에서 거리 벡터는 수렴 느리고 루프 발생",
+   "전체 토폴로지 기반 계산으로 빠른 수렴과 확장성"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "Hello 교환",
+     "s": "이웃 형성"
+    },
+    {
+     "t": "LSA 플러딩",
+     "s": "링크 상태 전파"
+    },
+    {
+     "t": "LSDB 동기화",
+     "s": "토폴로지"
+    },
+    {
+     "t": "SPF 계산",
+     "s": "다익스트라"
+    },
+    {
+     "t": "라우팅 테이블",
+     "s": "최적 경로"
+    }
+   ],
+   "caption": "OSPF 동작"
+  },
+  "components": [
+   [
+    "특징",
+    "링크 상태",
+    "전체 토폴로지"
+   ],
+   [
+    "특징",
+    "메트릭 Cost",
+    "대역폭 기반"
+   ],
+   [
+    "특징",
+    "이벤트 기반 갱신",
+    "변경 시 LSA"
+   ],
+   [
+    "구조",
+    "Area 0(백본)",
+    "계층 구조"
+   ],
+   [
+    "구조",
+    "ABR·ASBR",
+    "영역·외부 경계"
+   ],
+   [
+    "구조",
+    "DR·BDR",
+    "멀티액세스 대표"
+   ],
+   [
+    "요소",
+    "LSA",
+    "링크 상태 광고"
+   ],
+   [
+    "요소",
+    "LSDB",
+    "상태 DB"
+   ],
+   [
+    "요소",
+    "SPF 트리",
+    "최단 경로"
+   ],
+   [
+    "기능",
+    "VLSM·인증",
+    "클래스리스"
+   ],
+   [
+    "기능",
+    "ECMP",
+    "부하 분산"
+   ],
+   [
+    "비교",
+    "RIP",
+    "거리 벡터"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "동적 Cost 조정",
+     "d": "트래픽 엔지니어링"
+    },
+    {
+     "k": "LSA 이상 탐지",
+     "d": "장애 예측"
+    },
+    {
+     "k": "네트워크 디지털 트윈",
+     "d": "변경 검증"
+    }
+   ],
+   "target": "AI 라우팅 최적화",
+   "conclusion": "OSPF Cost를 트래픽 예측 AI로 동적 조정해 혼잡을 사전에 회피해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::OSPF (Open Shortest Path First, 링크 상태)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "전진오류수정 (FEC, Forward Error Correction)",
+  "topic": "FEC (전진오류수정)",
   "mnemonic": "FEC(송신측 잉여비트 해밍/리드솔로몬/LDPC/폴라 → 수신측 자가복구·역방향채널 불필요) vs ARQ(CRC 검출 후 재전송: Stop&Wait · Go-Ba",
   "definition": [
    {
@@ -156050,21 +158701,137 @@ const topics = [
   "differentiation": "FEC(순방향/전진 오류수정: 송신 시 잉여 복구 비트 함께 전송 · 역방향 재전송 채널 불필요 · 지연시간 일정 · 상시 대역폭 오버헤드 발생) vs ARQ(역방향 재전송 요구: CRC 검출 후 NAK/Timeout 시 재전송 · 평시 대역폭 효율 높으나 오류 시 왕복 지연 급증)",
   "answerLine": "FEC는 패리티·부호화로 수신측이 재전송 없이 오류를 정정하는 기법으로, 지연에 민감한 링크에 쓰인다.",
   "keywords": [
-   "전진오류수정",
-   "재전송 없음",
+   "중복 비트 부가",
+   "부호율",
    "해밍 코드",
-   "리드솔로몬",
-   "LDPC / Polar",
-   "실시간·단방향 적합"
+   "리드-솔로몬",
+   "BCH",
+   "LDPC",
+   "비터비 복호",
+   "터보 부호",
+   "폴라 부호",
+   "재전송 불필요",
+   "대역폭 오버헤드",
+   "ARQ"
   ],
   "extra": [
    "최신 기술 동향: 5G/6G 무선 통신에서는 데이터 채널에 **LDPC 코드**, 제어 채널에 **Polar 코드**를 표준 FEC로 사용하며, 실시간 화상회의(WebRTC)나 QUIC 스트리밍에서도 패킷 손실 시 재전송 지연을 없애기 위해 패킷 레벨 FEC(XOR/Reed-Solomon 복구 패킷)를 동적으로 결합함",
    "실전 암기 팁: 'FEC = 재전송 없이 수신측 자력 수정(잉여 패리티 비트 포함, 단방향/실시간/위성/멀티캐스트 최적, 대역폭 오버헤드 감수) + 대표 코드(해밍·리드솔로몬·터보·5G LDPC/Polar)'"
+  ],
+  "def": "수신 측이 재전송 없이 중복 부호로 오류를 직접 정정하는 기법",
+  "purpose2": [
+   "재전송이 어려운 실시간·장거리·방송 환경 존재",
+   "중복 정보 부가로 수신 측 자체 정정"
+  ],
+  "figure": {
+   "type": "compare",
+   "left": {
+    "t": "블록 부호",
+    "items": [
+     "블록 단위 부호화",
+     "해밍·RS·BCH·LDPC",
+     "독립 블록 처리"
+    ]
+   },
+   "right": {
+    "t": "길쌈(Convolutional) 부호",
+    "items": [
+     "이전 비트 의존 부호화",
+     "비터비 복호",
+     "터보·폴라 부호"
+    ]
+   },
+   "caption": "블록 부호 vs 길쌈 부호"
+  },
+  "components": [
+   [
+    "원리",
+    "중복 비트 부가",
+    "정정 능력"
+   ],
+   [
+    "원리",
+    "부호율",
+    "k/n"
+   ],
+   [
+    "블록 부호",
+    "해밍 코드",
+    "단일 비트 정정"
+   ],
+   [
+    "블록 부호",
+    "리드-솔로몬",
+    "버스트 오류"
+   ],
+   [
+    "블록 부호",
+    "BCH",
+    "다중 비트"
+   ],
+   [
+    "블록 부호",
+    "LDPC",
+    "5G 데이터 채널"
+   ],
+   [
+    "길쌈 부호",
+    "비터비 복호",
+    "최우 복호"
+   ],
+   [
+    "길쌈 부호",
+    "터보 부호",
+    "LTE"
+   ],
+   [
+    "길쌈 부호",
+    "폴라 부호",
+    "5G 제어 채널"
+   ],
+   [
+    "특징",
+    "재전송 불필요",
+    "역채널 없음"
+   ],
+   [
+    "특징",
+    "대역폭 오버헤드",
+    "중복 비트"
+   ],
+   [
+    "비교",
+    "ARQ",
+    "재전송"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "신경망 디코더",
+     "d": "복호 성능"
+    },
+    {
+     "k": "학습형 부호 설계",
+     "d": "채널 적응"
+    },
+    {
+     "k": "적응형 부호율",
+     "d": "AMC"
+    }
+   ],
+   "target": "AI 채널 부호",
+   "conclusion": "딥러닝 디코더와 학습형 부호로 6G 채널에 최적화된 FEC를 설계해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::전진오류수정 (FEC, Forward Error Correction)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "자동재전송요구 (ARQ)와 하이브리드 ARQ (HARQ)",
+  "topic": "ARQ와 HARQ",
   "mnemonic": "FEC(송신측 잉여비트 해밍/리드솔로몬/LDPC/폴라 → 수신측 자가복구·역방향채널 불필요) vs ARQ(CRC 검출 후 재전송: Stop&Wait · Go-Ba",
   "definition": [
    {
@@ -156118,18 +158885,140 @@ const topics = [
    "Stop-and-Wait",
    "Go-Back-N",
    "Selective Repeat",
-   "ACK/NAK",
-   "H-ARQ",
-   "Chase Combining / IR"
+   "Adaptive ARQ",
+   "Type I",
+   "Chase Combining",
+   "Incremental Redundancy",
+   "소프트 결합",
+   "다중 HARQ 프로세스",
+   "LTE·5G MAC",
+   "FEC",
+   "TCP 재전송"
   ],
   "extra": [
    "최신 기술 동향: LTE/5G/6G 및 Wi-Fi 차세대 무선망에서 에러가 난 패킷을 그냥 버리는 일반 ARQ와 달리, 이전에 받은 오류 패킷의 에너지/비트 정보를 버퍼에 남겨두고 재전송된 패킷과 합쳐 신호대잡음비(SNR)를 극대화하는 **HARQ with Soft Combining**이 핵심 물리/MAC 기술로 작동",
    "실전 암기 팁: 'ARQ 3형제(Stop-and-Wait 1개씩 · Go-Back-N 에러 이후 통째 재전송 · Selective Repeat 에러 난 것만 선별 재전송) + 진화형 HARQ = FEC + ARQ + Soft Combining(Chase 결합 vs IR 증분 패리티)'"
+  ],
+  "def": "오류 프레임을 재전송(ARQ)하거나 FEC와 결합(HARQ)해 복구하는 기법",
+  "purpose2": [
+   "FEC만으로는 강한 오류, ARQ만으로는 지연 문제",
+   "검출·재전송과 정정 결합으로 효율적 신뢰 전송"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "FEC 부호화 전송",
+     "s": "1차 전송"
+    },
+    {
+     "t": "수신 복호",
+     "s": "오류 검사"
+    },
+    {
+     "t": "NACK",
+     "s": "재전송 요청"
+    },
+    {
+     "t": "추가 패리티 전송",
+     "s": "IR·CC"
+    },
+    {
+     "t": "소프트 결합",
+     "s": "복호 성공"
+    }
+   ],
+   "caption": "HARQ 동작"
+  },
+  "components": [
+   [
+    "ARQ",
+    "Stop-and-Wait",
+    "단순·저효율"
+   ],
+   [
+    "ARQ",
+    "Go-Back-N",
+    "이후 전부 재전송"
+   ],
+   [
+    "ARQ",
+    "Selective Repeat",
+    "오류만 재전송"
+   ],
+   [
+    "ARQ",
+    "Adaptive ARQ",
+    "프레임 길이 조정"
+   ],
+   [
+    "HARQ",
+    "Type I",
+    "FEC+ARQ"
+   ],
+   [
+    "HARQ",
+    "Chase Combining",
+    "동일 재전송 결합"
+   ],
+   [
+    "HARQ",
+    "Incremental Redundancy",
+    "추가 패리티"
+   ],
+   [
+    "요소",
+    "소프트 결합",
+    "이전 수신 활용"
+   ],
+   [
+    "요소",
+    "다중 HARQ 프로세스",
+    "병렬 처리"
+   ],
+   [
+    "적용",
+    "LTE·5G MAC",
+    "무선 신뢰성"
+   ],
+   [
+    "비교",
+    "FEC",
+    "재전송 없음"
+   ],
+   [
+    "관련",
+    "TCP 재전송",
+    "전송 계층"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "재전송 예측",
+     "d": "선제 전송"
+    },
+    {
+     "k": "적응형 IR",
+     "d": "채널 학습"
+    },
+    {
+     "k": "URLLC 지원",
+     "d": "지연 최소"
+    }
+   ],
+   "target": "AI HARQ",
+   "conclusion": "AI로 재전송 필요성과 부호율을 예측해 HARQ 지연과 자원 낭비를 줄여야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::자동재전송요구 (ARQ)와 하이브리드 ARQ (HARQ)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "TCP 흐름제어 · 슬라이딩 윈도우 · Silly Window Syndrome (SWS)",
+  "topic": "TCP 흐름제어 (슬라이딩 윈도우·SWS)",
   "mnemonic": "RWND(수신윈도우 통보) · 슬라이딩윈도우(연속전송 후 포인터 이동) / SWS(1바이트씩 찔끔 송수신 → 헤더 40B 배보다 배꼽) / 해결: 송신측 Nagl",
   "definition": [
    {
@@ -156180,22 +159069,139 @@ const topics = [
   "differentiation": "흐름제어(Flow Control: 송신자-수신자 양 끝단 간 처리 속도 및 수신 버퍼 크기 rwnd 차이 조절) vs 혼잡제어(Congestion Control: 중간 네트워크 라우터 망 전체의 트래픽 과부하 cwnd 조절)",
   "answerLine": "TCP 흐름제어는 수신 윈도우(슬라이딩 윈도우)로 전송량을 조절하고, SWS 회피로 소량 전송 병목을 막는다.",
   "keywords": [
-   "Flow Control",
-   "RWND(수신윈도우)",
-   "Sliding Window",
-   "Zero Window & Persist Timer",
-   "Silly Window Syndrome(SWS)",
-   "Nagle 알고리즘",
-   "Clark의 해결책"
+   "슬라이딩 윈도우",
+   "수신 윈도우(rwnd)",
+   "Zero Window Probe",
+   "윈도우 스케일",
+   "원인",
+   "송신 측 원인",
+   "수신 측 원인",
+   "네이글 알고리즘",
+   "Clark 해법",
+   "지연 ACK",
+   "혼잡 제어",
+   "Stop-and-Wait"
   ],
   "extra": [
    "최신 기술 동향: 실시간 온라인 게임이나 고빈도 주식 거래, 원격 제어에서는 작은 패킷을 모아서 보내려는 Nagle 알고리즘이 오히려 수십 ms의 입력 지연(Latency)을 유발하므로 소켓 옵션 **`TCP_NODELAY`를 켜서 Nagle 알고리즘을 명시적으로 비활성화**하는 실무 튜닝이 필수적임!",
    "실전 암기 팁: '실제 송신량 = $\\min(\\text{흐름제어 } rwnd, \\text{혼잡제어 } cwnd)$' + SWS 해법 '송신측 찔끔 전송 방지 = Nagle 알고리즘(모아서 보내기, 저지연 게임에선 `TCP_NODELAY`로 해제!) / 수신측 찔끔 창 열기 방지 = Clark 해결법(절반/MSS 비울 때까지 `rwnd=0` 유지!)'"
+  ],
+  "def": "수신 측 처리 능력에 맞춰 송신량을 조절하는 TCP 제어",
+  "purpose2": [
+   "송신 속도가 수신 버퍼를 초과하면 손실 발생",
+   "윈도우 기반 조절로 효율과 수신 보호 동시 확보"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "수신 윈도우(rwnd) 광고",
+     "s": "버퍼 여유"
+    },
+    {
+     "t": "윈도우 내 연속 전송",
+     "s": "ACK 없이"
+    },
+    {
+     "t": "ACK 수신",
+     "s": "윈도우 이동"
+    },
+    {
+     "t": "rwnd=0",
+     "s": "Zero Window Probe"
+    }
+   ],
+   "caption": "슬라이딩 윈도우"
+  },
+  "components": [
+   [
+    "기법",
+    "슬라이딩 윈도우",
+    "연속 전송"
+   ],
+   [
+    "기법",
+    "수신 윈도우(rwnd)",
+    "버퍼 여유 광고"
+   ],
+   [
+    "기법",
+    "Zero Window Probe",
+    "교착 방지"
+   ],
+   [
+    "기법",
+    "윈도우 스케일",
+    "64KB 초과"
+   ],
+   [
+    "SWS",
+    "원인",
+    "작은 세그먼트 반복"
+   ],
+   [
+    "SWS",
+    "송신 측 원인",
+    "작은 데이터 즉시 전송"
+   ],
+   [
+    "SWS",
+    "수신 측 원인",
+    "작은 윈도우 광고"
+   ],
+   [
+    "해결",
+    "네이글 알고리즘",
+    "송신 측 묶음"
+   ],
+   [
+    "해결",
+    "Clark 해법",
+    "수신 측 윈도우 지연"
+   ],
+   [
+    "해결",
+    "지연 ACK",
+    "ACK 묶음"
+   ],
+   [
+    "비교",
+    "혼잡 제어",
+    "네트워크 보호"
+   ],
+   [
+    "관련",
+    "Stop-and-Wait",
+    "단순 흐름 제어"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "대용량 윈도우",
+     "d": "BDP 반영"
+    },
+    {
+     "k": "RDMA 전송",
+     "d": "커널 우회"
+    },
+    {
+     "k": "자동 버퍼 튜닝",
+     "d": "AI 최적화"
+    }
+   ],
+   "target": "AI 흐름 최적화",
+   "conclusion": "AI 학습 데이터 대용량 전송은 윈도우 스케일·RDMA로 흐름 제어 병목을 제거해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::TCP 흐름제어 · 슬라이딩 윈도우 · Silly Window Syndrome (SWS)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "AI-RAN (인공지능 무선접속망) 개념, 3대 영역 및 기존 RAN과의 차이점",
+  "topic": "AI-RAN (인공지능 무선접속망)",
   "mnemonic": "AI-for-RAN(주파수·빔·에너지 최적화) + AI-and-RAN(기지국 GPU 멀티테넌시 공유) + AI-on-RAN(엣지 AI 서비스) / 기존 전용 하드",
   "definition": [
    {
@@ -156246,22 +159252,135 @@ const topics = [
   "differentiation": "기존 RAN(벤더 종속 하드웨어 장비 · 통신 신호처리만 수행 · 주간 피크 대비 설비가 심야에 유휴 상태로 방치되어 가동률 30% 미만 및 투자비 회수 한계) vs AI-RAN(범용 GPU/가속기 기반 기지국 · 통신과 AI 워크로드 단일 인프라 공유로 자원 가동률 및 수익성 극대화)",
   "answerLine": "AI-RAN은 AI-for-RAN·AI-on-RAN·AI-and-RAN의 3영역으로 무선접속망을 지능화·수익화하는 기술이다.",
   "keywords": [
-   "AI-RAN Alliance",
    "AI-for-RAN",
    "AI-and-RAN",
    "AI-on-RAN",
-   "Open RAN(vRAN) 진화",
-   "기지국 GPU 공유",
-   "6G AI-Native"
+   "GPU 가속 vRAN",
+   "RIC",
+   "xApp·rApp",
+   "AI 네이티브 PHY",
+   "AI-RAN Alliance",
+   "기존 RAN",
+   "스펙트럼 효율·에너지 절감",
+   "Open RAN"
   ],
   "extra": [
    "최신 기술 동향: MWC 2024~2026 모바일 네트워크 분야 최고 핵심 기술로, 이동통신 기지국(RAN)을 단순 전파 중계소에서 전국에 촘촘히 깔린 **분산형 엣지 AI 데이터센터(AI Grid)**로 탈바꿈시키는 차세대 6G 아키텍처!",
    "실전 암기 팁: 3대 축 [For · And · On](AI-for-RAN: AI로 무선망 품질 개선 · AI-and-RAN: 통신+AI 기지국 GPU 자원 공유 · AI-on-RAN: 기지국 위 초저지연 AI 서비스 수익화)"
+  ],
+  "def": "AI로 무선접속망을 최적화하고 RAN 인프라에서 AI 서비스도 실행하는 망",
+  "purpose2": [
+   "복잡해진 무선망을 규칙 기반으로 최적 운영하기 곤란",
+   "GPU 공용 인프라로 망 효율과 AI 수익 동시 창출"
+  ],
+  "figure": {
+   "type": "hub",
+   "center": {
+    "t": "AI-RAN",
+    "s": "GPU 가속 공용 인프라"
+   },
+   "left": [
+    {
+     "t": "AI-for-RAN",
+     "s": "AI로 RAN 성능 향상"
+    }
+   ],
+   "right": [
+    {
+     "t": "AI-and-RAN",
+     "s": "인프라 공유"
+    },
+    {
+     "t": "AI-on-RAN",
+     "s": "RAN 위 AI 서비스"
+    }
+   ],
+   "caption": "AI-RAN 3대 영역"
+  },
+  "components": [
+   [
+    "영역",
+    "AI-for-RAN",
+    "빔·스케줄링 최적화"
+   ],
+   [
+    "영역",
+    "AI-and-RAN",
+    "RAN·AI 워크로드 공존"
+   ],
+   [
+    "영역",
+    "AI-on-RAN",
+    "엣지 AI 서비스"
+   ],
+   [
+    "기술",
+    "GPU 가속 vRAN",
+    "가상화 기지국"
+   ],
+   [
+    "기술",
+    "RIC",
+    "지능형 제어기"
+   ],
+   [
+    "기술",
+    "xApp·rApp",
+    "AI 앱"
+   ],
+   [
+    "기술",
+    "AI 네이티브 PHY",
+    "채널 추정"
+   ],
+   [
+    "단체",
+    "AI-RAN Alliance",
+    "2024 출범"
+   ],
+   [
+    "비교",
+    "기존 RAN",
+    "전용 HW·규칙 기반"
+   ],
+   [
+    "효과",
+    "스펙트럼 효율·에너지 절감",
+    "운영 효율"
+   ],
+   [
+    "연계",
+    "Open RAN",
+    "개방형 구조"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "엣지 AI 수익화",
+     "d": "추론 서비스"
+    },
+    {
+     "k": "에너지 절감",
+     "d": "트래픽 기반 슬립"
+    },
+    {
+     "k": "6G 진화",
+     "d": "AI 네이티브"
+    }
+   ],
+   "target": "6G AI 네이티브",
+   "conclusion": "AI-RAN을 6G AI 네이티브 망의 기반으로 삼아 통신사 엣지 AI 사업과 연계해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::AI-RAN (인공지능 무선접속망) 개념, 3대 영역 및 기존 RAN과의 차이점"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "네트워크 QoS 제공 모델 (IntServ · DiffServ)과 AI 트래픽 제어",
+  "topic": "QoS 모델 (IntServ·DiffServ)",
   "mnemonic": "지표(대역폭·지연·지터·손실률) / IntServ(흐름별 RSVP 자원예약·확장성한계) vs DiffServ(클래스별 DSCP 마킹·PHB 홉별처리·대규모백본) ",
   "definition": [
    {
@@ -156328,22 +159447,137 @@ const topics = [
   "differentiation": "IntServ(단말 간 경로 사전 예약 RSVP · 흐름별 완벽한 품질 보장 · 백본 라우터 상태 저장 부하로 대규모 확장 불가) vs DiffServ(패킷 IP 헤더 DSCP 6비트 등급 마킹 · 홉별 차등 행동 PHB 처리 · 상태 저장 없어 대규모 인터넷/데이터센터 표준)",
   "answerLine": "QoS는 IntServ(자원예약)·DiffServ(등급화)로 차등 보장하며, 최근 AI 기반 트래픽 예측·제어로 발전하고 있다.",
   "keywords": [
-   "대역폭·지연·지터·손실",
-   "IntServ(RSVP)",
-   "DiffServ(DSCP/PHB)",
-   "PQ / WFQ / CBWFQ",
-   "Elephant vs Mice Flow",
-   "Tail Latency",
-   "ECN / RoCEv2"
+   "Best Effort",
+   "IntServ",
+   "DiffServ",
+   "RSVP",
+   "보장형·부하제어형",
+   "DSCP",
+   "PHB",
+   "경계·코어 라우터",
+   "분류·마킹",
+   "큐잉",
+   "폴리싱·쉐이핑",
+   "지연·지터·손실·대역폭"
   ],
   "extra": [
    "최신 기술 동향: 생성형 AI 확산으로 동일 네트워크 안에 **'대역폭을 싹쓸이하는 코끼리 플로우(Elephant Flow: 대규모 AI 분산 학습/백업 트래픽)'**와 **'초저지연이 생명인 생쥐 플로우(Mice Flow: 실시간 AI 추론/음성/제어 트래픽)'**가 공존하게 되면서, AI 트래픽 특화 DiffServ QoS 및 무손실 제어(PFC + ECN)가 필수 설계 요소로 부각",
    "실전 암기 팁: 'IntServ(사전 경로예약 RSVP, 소규모 전용) vs DiffServ(DSCP 등급 마킹 PHB, 대규모 표준)' + 큐잉 진화 'FIFO → PQ(고우선순위 독점/하위 기아현상!) → WFQ(가중치 공평 분배) → LLQ(엄격 우선순위 PQ에 대역폭 상한을 씌워 기아현상 해결한 WFQ 결합형!)'"
+  ],
+  "def": "흐름별 자원 예약(IntServ) 또는 클래스별 차등(DiffServ)으로 품질을 보장하는 모델",
+  "purpose2": [
+   "최선형(Best Effort)만으로는 실시간 서비스 품질 보장 불가",
+   "서비스별 차등 처리로 지연·손실 요구 충족"
+  ],
+  "figure": {
+   "type": "compare",
+   "left": {
+    "t": "IntServ",
+    "items": [
+     "흐름(Flow) 단위 예약",
+     "RSVP 시그널링",
+     "확장성 낮음"
+    ]
+   },
+   "right": {
+    "t": "DiffServ",
+    "items": [
+     "클래스 단위 차등",
+     "DSCP 마킹·PHB",
+     "확장성 높음"
+    ]
+   },
+   "caption": "IntServ vs DiffServ"
+  },
+  "components": [
+   [
+    "모델",
+    "Best Effort",
+    "보장 없음"
+   ],
+   [
+    "모델",
+    "IntServ",
+    "흐름별 자원 예약"
+   ],
+   [
+    "모델",
+    "DiffServ",
+    "클래스별 차등"
+   ],
+   [
+    "IntServ",
+    "RSVP",
+    "자원 예약"
+   ],
+   [
+    "IntServ",
+    "보장형·부하제어형",
+    "서비스 등급"
+   ],
+   [
+    "DiffServ",
+    "DSCP",
+    "6비트 마킹"
+   ],
+   [
+    "DiffServ",
+    "PHB",
+    "EF·AF·BE"
+   ],
+   [
+    "DiffServ",
+    "경계·코어 라우터",
+    "분류·전달"
+   ],
+   [
+    "도구",
+    "분류·마킹",
+    "트래픽 식별"
+   ],
+   [
+    "도구",
+    "큐잉",
+    "WFQ·LLQ"
+   ],
+   [
+    "도구",
+    "폴리싱·쉐이핑",
+    "속도 제어"
+   ],
+   [
+    "지표",
+    "지연·지터·손실·대역폭",
+    "QoS 파라미터"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "AI 트래픽 분류",
+     "d": "학습·추론 구분"
+    },
+    {
+     "k": "자율 QoS",
+     "d": "정책 자동 조정"
+    },
+    {
+     "k": "혼잡 예측",
+     "d": "선제 제어"
+    }
+   ],
+   "target": "AI 트래픽 QoS",
+   "conclusion": "AI 학습·추론 트래픽을 별도 클래스로 분류하고 AI로 QoS 정책을 자율 조정해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::네트워크 QoS 제공 모델 (IntServ · DiffServ)과 AI 트래픽 제어"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "SCTP(Stream Control Transmission Protocol)(메신호스)",
+  "topic": "SCTP",
   "definition": [
    {
     "type": "p",
@@ -156500,16 +159734,135 @@ const topics = [
   ],
   "answerLine": "SCTP는 메시지 지향·다중 스트림·멀티호밍·4-way 쿠키 핸드셰이크로 신뢰성과 보안성을 강화한 전송 프로토콜이다.",
   "keywords": [
-   "다중 스트림",
-   "멀티호밍",
-   "쿠키 핸드셰이크",
    "메시지 지향",
-   "SIGTRAN"
+   "멀티스트리밍",
+   "멀티호밍",
+   "신뢰 전송",
+   "4-Way Handshake",
+   "쿠키 메커니즘",
+   "Association",
+   "Chunk",
+   "Heartbeat",
+   "SIGTRAN",
+   "LTE·5G 시그널링",
+   "메·신·호·스"
+  ],
+  "def": "멀티스트리밍·멀티호밍을 지원하는 메시지 지향 신뢰 전송 프로토콜",
+  "purpose2": [
+   "TCP는 HOL 블로킹과 단일 경로 한계",
+   "다중 스트림·경로로 신호 전송 신뢰성 향상"
+  ],
+  "figure": {
+   "type": "compare",
+   "left": {
+    "t": "TCP",
+    "items": [
+     "바이트 스트림",
+     "단일 스트림·HOL 블로킹",
+     "단일 경로",
+     "3-Way Handshake"
+    ]
+   },
+   "right": {
+    "t": "SCTP",
+    "items": [
+     "메시지 지향",
+     "멀티스트리밍",
+     "멀티호밍",
+     "4-Way Handshake·쿠키"
+    ]
+   },
+   "caption": "TCP vs SCTP"
+  },
+  "components": [
+   [
+    "특징",
+    "메시지 지향",
+    "경계 보존"
+   ],
+   [
+    "특징",
+    "멀티스트리밍",
+    "HOL 블로킹 해소"
+   ],
+   [
+    "특징",
+    "멀티호밍",
+    "다중 IP 경로"
+   ],
+   [
+    "특징",
+    "신뢰 전송",
+    "순서·재전송"
+   ],
+   [
+    "연결",
+    "4-Way Handshake",
+    "INIT·COOKIE"
+   ],
+   [
+    "연결",
+    "쿠키 메커니즘",
+    "SYN Flooding 방어"
+   ],
+   [
+    "구조",
+    "Association",
+    "연결 단위"
+   ],
+   [
+    "구조",
+    "Chunk",
+    "데이터·제어 단위"
+   ],
+   [
+    "구조",
+    "Heartbeat",
+    "경로 감시"
+   ],
+   [
+    "용도",
+    "SIGTRAN",
+    "신호망 IP 전송"
+   ],
+   [
+    "용도",
+    "LTE·5G 시그널링",
+    "S1·NGAP"
+   ],
+   [
+    "두음",
+    "메·신·호·스",
+    "메시지·신뢰·멀티호밍·스트림"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "경로 장애 예측",
+     "d": "멀티호밍 전환"
+    },
+    {
+     "k": "시그널링 이상 탐지",
+     "d": "보안"
+    },
+    {
+     "k": "QUIC 비교",
+     "d": "차세대 전송"
+    }
+   ],
+   "target": "AI 신호망",
+   "conclusion": "5G·6G 시그널링을 SCTP로 안정 전달하고 AI로 경로 장애를 예측해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::SCTP(Stream Control Transmission Protocol)(메신호스)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "AIoT(개념, 취약점, 보안기술)",
+  "topic": "AIoT (개념·취약점·보안기술)",
   "definition": [
    {
     "type": "p",
@@ -156597,16 +159950,133 @@ const topics = [
   "differentiation": "개념 · IoT의 센싱·연결·구동과 AI의 분석·추론을 결합해 현실 환경의 판단과 제어를 지능화하는 시스템.",
   "answerLine": "AIoT는 엣지 AI로 IoT 데이터를 지능 처리하는 융합 기술로, 경량 보안·펌웨어 검증·제로트러스트가 요구된다.",
   "keywords": [
+   "IoT 디바이스",
    "엣지 AI",
-   "경량 보안",
-   "펌웨어",
-   "제로트러스트",
-   "OTA"
+   "클라우드 AI",
+   "기본 비밀번호",
+   "펌웨어 미갱신",
+   "모델 탈취·적대적 공격",
+   "데이터 유출",
+   "디바이스 인증·PUF",
+   "보안 부팅·OTA",
+   "연합학습",
+   "IoT 보안인증"
+  ],
+  "def": "IoT 기기에 AI를 결합해 데이터를 지능적으로 처리하는 융합 기술",
+  "purpose2": [
+   "IoT 데이터 폭증으로 클라우드 전송·분석 한계",
+   "엣지 지능화로 실시간 판단과 자율 동작 구현"
+  ],
+  "figure": {
+   "type": "layer",
+   "nodes": [
+    {
+     "t": "디바이스",
+     "s": "센서·TinyML"
+    },
+    {
+     "t": "엣지",
+     "s": "게이트웨이 추론"
+    },
+    {
+     "t": "네트워크",
+     "s": "5G·LPWAN"
+    },
+    {
+     "t": "클라우드",
+     "s": "학습·관리"
+    },
+    {
+     "t": "서비스",
+     "s": "스마트 공장·도시"
+    }
+   ],
+   "caption": "AIoT 계층 구조"
+  },
+  "components": [
+   [
+    "구성",
+    "IoT 디바이스",
+    "센서·액추에이터"
+   ],
+   [
+    "구성",
+    "엣지 AI",
+    "현장 추론"
+   ],
+   [
+    "구성",
+    "클라우드 AI",
+    "모델 학습"
+   ],
+   [
+    "취약점",
+    "기본 비밀번호",
+    "인증 취약"
+   ],
+   [
+    "취약점",
+    "펌웨어 미갱신",
+    "패치 부재"
+   ],
+   [
+    "취약점",
+    "모델 탈취·적대적 공격",
+    "AI 위협"
+   ],
+   [
+    "취약점",
+    "데이터 유출",
+    "프라이버시"
+   ],
+   [
+    "보안",
+    "디바이스 인증·PUF",
+    "신원 보장"
+   ],
+   [
+    "보안",
+    "보안 부팅·OTA",
+    "무결성"
+   ],
+   [
+    "보안",
+    "연합학습",
+    "데이터 보호"
+   ],
+   [
+    "보안",
+    "IoT 보안인증",
+    "KISA 인증"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "AI 이상 탐지",
+     "d": "기기 행위"
+    },
+    {
+     "k": "모델 보호",
+     "d": "암호화·TEE"
+    },
+    {
+     "k": "연합학습",
+     "d": "분산 학습"
+    }
+   ],
+   "target": "AIoT 보안 고도화",
+   "conclusion": "AIoT는 기기·모델·데이터 전 계층 보안과 AI 기반 이상 탐지를 함께 적용해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::AIoT(개념, 취약점, 보안기술)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "5세대 이동통신(5G) 특화망",
+  "topic": "5G 특화망 (이음5G)",
   "definition": [
    {
     "type": "p",
@@ -156657,11 +160127,134 @@ const topics = [
   ],
   "answerLine": "5G 특화망은 특정 구역에 전용 5G를 구축해 초저지연·고신뢰·보안 요구를 충족하는 산업용 네트워크다.",
   "keywords": [
-   "특화망",
-   "초저지연",
-   "네트워크 슬라이싱",
-   "자가망",
-   "산업"
+   "이음5G",
+   "로컬 5G",
+   "4.7GHz",
+   "28GHz",
+   "기간통신사업자 등록",
+   "자가망 구축",
+   "맞춤형 품질",
+   "데이터 보안",
+   "독립 운영",
+   "스마트 팩토리",
+   "스마트 병원·항만",
+   "공용 5G"
+  ],
+  "def": "특정 지역·건물에 한정해 기업 등이 구축하는 맞춤형 5G 망",
+  "purpose2": [
+   "공용망은 기업 요구에 맞는 보안·품질·제어 제공 곤란",
+   "전용 주파수 기반 맞춤 망으로 산업 디지털 전환 지원"
+  ],
+  "figure": {
+   "type": "hub",
+   "center": {
+    "t": "5G 특화망 (이음5G)",
+    "s": "전용 주파수"
+   },
+   "left": [
+    {
+     "t": "단말·장비",
+     "s": "공장 설비"
+    }
+   ],
+   "right": [
+    {
+     "t": "5G 코어(UPF)",
+     "s": "로컬 처리"
+    },
+    {
+     "t": "MEC",
+     "s": "현장 엣지"
+    }
+   ],
+   "caption": "5G 특화망 구성",
+   "leftLabel": "무선",
+   "rightLabel": "처리"
+  },
+  "components": [
+   [
+    "정의",
+    "이음5G",
+    "국내 명칭"
+   ],
+   [
+    "정의",
+    "로컬 5G",
+    "일본 명칭"
+   ],
+   [
+    "주파수",
+    "4.7GHz",
+    "100MHz"
+   ],
+   [
+    "주파수",
+    "28GHz",
+    "600MHz"
+   ],
+   [
+    "구축",
+    "기간통신사업자 등록",
+    "기업·지자체"
+   ],
+   [
+    "구축",
+    "자가망 구축",
+    "직접 운영"
+   ],
+   [
+    "특징",
+    "맞춤형 품질",
+    "URLLC"
+   ],
+   [
+    "특징",
+    "데이터 보안",
+    "현장 처리"
+   ],
+   [
+    "특징",
+    "독립 운영",
+    "제어권"
+   ],
+   [
+    "활용",
+    "스마트 팩토리",
+    "무선 설비"
+   ],
+   [
+    "활용",
+    "스마트 병원·항만",
+    "산업 현장"
+   ],
+   [
+    "비교",
+    "공용 5G",
+    "통신사 망"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "엣지 AI 비전",
+     "d": "품질 검사"
+    },
+    {
+     "k": "AMR·로봇 제어",
+     "d": "저지연"
+    },
+    {
+     "k": "디지털 트윈",
+     "d": "현장 데이터"
+    }
+   ],
+   "target": "AI 특화망",
+   "conclusion": "5G 특화망과 엣지 AI를 결합해 공장·병원의 실시간 AI 자동화를 구현해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::5세대 이동통신(5G) 특화망"
   ]
  },
  {
@@ -156774,14 +160367,128 @@ const topics = [
   "keywords": [
    "Active-Active",
    "Active-Standby",
-   "SPOF",
-   "GSLB",
-   "가용성"
-  ]
+   "N+1",
+   "하트비트",
+   "VIP·VRRP",
+   "L4 스위치·로드밸런서",
+   "공유 스토리지·복제",
+   "세션 클러스터링",
+   "Split-Brain",
+   "Fencing·쿼럼",
+   "RTO·RPO",
+   "고가용성 클러스터"
+  ],
+  "def": "장애 시 서비스 연속성을 위해 서버를 중복 구성하는 방안",
+  "purpose2": [
+   "단일 서버 장애가 전체 서비스 중단으로 이어짐",
+   "중복 구성과 자동 전환으로 가용성 확보"
+  ],
+  "figure": {
+   "type": "compare",
+   "left": {
+    "t": "Active-Active",
+    "items": [
+     "모든 서버 동시 처리",
+     "부하 분산·자원 효율",
+     "세션·데이터 동기화 복잡"
+    ]
+   },
+   "right": {
+    "t": "Active-Standby",
+    "items": [
+     "대기 서버 장애 시 전환",
+     "구성 단순",
+     "대기 자원 유휴"
+    ]
+   },
+   "caption": "Active-Active vs Active-Standby"
+  },
+  "components": [
+   [
+    "방식",
+    "Active-Active",
+    "동시 처리"
+   ],
+   [
+    "방식",
+    "Active-Standby",
+    "Hot·Warm·Cold"
+   ],
+   [
+    "방식",
+    "N+1",
+    "예비 1대"
+   ],
+   [
+    "요소",
+    "하트비트",
+    "장애 감지"
+   ],
+   [
+    "요소",
+    "VIP·VRRP",
+    "가상 IP 전환"
+   ],
+   [
+    "요소",
+    "L4 스위치·로드밸런서",
+    "부하 분산"
+   ],
+   [
+    "요소",
+    "공유 스토리지·복제",
+    "데이터 일관"
+   ],
+   [
+    "요소",
+    "세션 클러스터링",
+    "상태 유지"
+   ],
+   [
+    "문제",
+    "Split-Brain",
+    "양쪽 Active"
+   ],
+   [
+    "문제",
+    "Fencing·쿼럼",
+    "방지 기법"
+   ],
+   [
+    "지표",
+    "RTO·RPO",
+    "복구 목표"
+   ],
+   [
+    "관련",
+    "고가용성 클러스터",
+    "HA"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "GPU 노드 장애 대응",
+     "d": "자동 재배치"
+    },
+    {
+     "k": "장애 예측",
+     "d": "AIOps"
+    },
+    {
+     "k": "멀티 리전",
+     "d": "추론 연속성"
+    }
+   ],
+   "target": "AI 서비스 이중화",
+   "conclusion": "AI 추론 서버는 GPU 노드 이중화와 모델 상태 복제로 무중단 추론을 보장해야 함"
+  },
+  "v2": true
  },
  {
   "domain": "네트워크",
-  "topic": "IBN(Intent-Based Networking)",
+  "topic": "IBN (의도 기반 네트워킹)",
   "definition": [
    {
     "type": "p",
@@ -156866,97 +160573,140 @@ const topics = [
   "differentiation": "개념 · 운영자의 의도를 정책·설정으로 실현하고, 실제 동작이 의도에 맞는지 지속적으로 확인·보정하는 방식.",
   "answerLine": "IBN은 의도 번역-자동 구성-상태 검증-교정의 폐루프로 네트워크를 자율 운영하는 관리 방식이다.",
   "keywords": [
-   "의도",
-   "자동화",
-   "폐루프",
-   "검증",
+   "의도 변환",
+   "정책 검증",
+   "자동 구성",
+   "상태 인식",
+   "보증·교정",
+   "SDN",
+   "텔레메트리",
+   "ML 분석",
+   "디지털 트윈",
+   "선언형 운영",
+   "폐루프 자동화",
    "SDN"
+  ],
+  "def": "사용자 의도를 입력하면 정책 변환·자동 구성·검증을 수행하는 지능형 네트워크",
+  "purpose2": [
+   "장비별 명령 기반 운영은 복잡하고 오류 발생",
+   "의도 중심 자동화로 운영 민첩성과 정확성 향상"
+  ],
+  "figure": {
+   "type": "cycle",
+   "nodes": [
+    {
+     "t": "의도 입력",
+     "s": "비즈니스 목표"
+    },
+    {
+     "t": "변환·검증",
+     "s": "정책 생성"
+    },
+    {
+     "t": "자동 구성",
+     "s": "SDN 배포"
+    },
+    {
+     "t": "상태 인식",
+     "s": "텔레메트리"
+    },
+    {
+     "t": "보증·조치",
+     "s": "자동 교정"
+    }
+   ],
+   "loop": "지속 보증",
+   "caption": "IBN 폐루프"
+  },
+  "components": [
+   [
+    "단계",
+    "의도 변환",
+    "자연어→정책"
+   ],
+   [
+    "단계",
+    "정책 검증",
+    "사전 시뮬레이션"
+   ],
+   [
+    "단계",
+    "자동 구성",
+    "오케스트레이션"
+   ],
+   [
+    "단계",
+    "상태 인식",
+    "실시간 수집"
+   ],
+   [
+    "단계",
+    "보증·교정",
+    "자율 복구"
+   ],
+   [
+    "기반",
+    "SDN",
+    "중앙 제어"
+   ],
+   [
+    "기반",
+    "텔레메트리",
+    "스트리밍 수집"
+   ],
+   [
+    "기반",
+    "ML 분석",
+    "이상 탐지"
+   ],
+   [
+    "기반",
+    "디지털 트윈",
+    "검증"
+   ],
+   [
+    "특징",
+    "선언형 운영",
+    "무엇을 지정"
+   ],
+   [
+    "특징",
+    "폐루프 자동화",
+    "자율 운영"
+   ],
+   [
+    "비교",
+    "SDN",
+    "명령형 프로그래밍"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "LLM 의도 해석",
+     "d": "자연어 정책"
+    },
+    {
+     "k": "네트워크 디지털 트윈",
+     "d": "변경 검증"
+    },
+    {
+     "k": "자율 네트워크",
+     "d": "Level 4·5"
+    }
+   ],
+   "target": "LLM 기반 IBN",
+   "conclusion": "LLM으로 자연어 의도를 정책으로 변환하되 디지털 트윈으로 사전 검증해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::IBN(Intent-Based Networking)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "네트워크 스캐닝(Network Scanning)",
-  "definition": [
-   {
-    "type": "p",
-    "text": "대상 네트워크의 호스트·포트·서비스를 탐색해 정보를 수집하는 정찰 활동"
-   }
-  ],
-  "purposeLabel": "목적·필요성",
-  "purpose": [
-   {
-    "type": "li",
-    "text": "공격 전 **취약점·자산 식별** 단계"
-   },
-   {
-    "type": "li",
-    "text": "방어자 관점의 **자산 가시성** 확보"
-   }
-  ],
-  "diagram": "                                [ Scan Type ]\n                                      │\n     ┌──────────────┬─────────────────┼──────────────────┬──────────────┐\n     ▼              ▼                 ▼                  ▼              ▼\n [ Sweeps ]   [ Open scan ]    [ Half-open ]       [ Stealth ]       [ Etc. ]\n     │              │                 │                  │              │\n     ├─ ICMP ECHO   ├─ TCP connect    ├─ SYN flag        ├─ FIN flag    ├─ FTP bounce\n     ├─ NON-ECHO    └─ Reverse ident  └─ IP ID header    ├─ NULL flag   └─ Spoof\n     ├─ TCP sweep                        \"dump scan\"     ├─ XMAS flag\n     └─ UDP sweep                                        ├─ ACK flag\n                                                         └─ TCP fragment",
-  "compareTables": [
-   {
-    "head": [
-     "스캐닝 기법",
-     "동작 원리 및 메커니즘",
-     "기술적 특징 및 판정 기준"
-    ],
-    "rows": [
-     [
-      "ICMP echo request",
-      "• ICMP ECHO request 패킷을 목적 시스템에 전송하여, 응답으로 ICMP ECHO reply 패킷이 도달하였는지를 체크 • 목적 IP의 생존 여부를 판정",
-      "• 활성 호스트 식별의 가장 기본 방식 • 현대 방화벽/OS에서 ICMP를 차단할 경우 탐지 제한"
-     ],
-     [
-      "TCP connect() 스캔",
-      "• 가장 기본적인 형태로, 목적 시스템에 완전한 연결(3-Way Handshake)을 시도",
-      "• Open: SYN/ACK 수신 후 최종 ACK 전송 • 목적 시스템의 커널 및 애플리케이션에 접속 로그가 명확히 기록되며 방화벽 필터링이 용이"
-     ],
-     [
-      "TCP SYN 스캔 (half-open scanning)",
-      "• SYN 패킷 전송 후, 목적 시스템에서 SYN/ACK 패킷이 오면 즉각 RST 패킷을 보내 연결을 맺지 않음",
-      "• Open: SYN/ACK 수신 후 즉시 세션 강제 리셋(RST) • 3-Way Handshake가 완결되지 않아 응용 계층 로그에 잡힐 확률이 극히 적음"
-     ],
-     [
-      "SYN/ACK 스캔",
-      "• 의도적으로 SYN 절차를 생략하고 SYN/ACK 패킷을 먼저 대상 포트로 기습 전송",
-      "• Close port: 보내어진 패킷을 오류로 판단하여 RESET(RST) 응답 • Open port: 비정상 시퀀스로 판단하여 무반응 (Drop)"
-     ],
-     [
-      "FIN scan",
-      "• RFC 793 규약의 허점을 악용하여 세션 종료 제어 플래그인 FIN 패킷을 단독 전송 후 시스템 반응 확인",
-      "• Close port: 보내어진 패킷을 오류로 판단하여 RESET 대답 • Open port: 패킷을 무시하여 무반응 유지"
-     ],
-     [
-      "XMAS scan",
-      "• URG, ACK, PSH, RST, SYN, FIN 플래그를 모두 세팅한 비정상 패킷을 전송 (참고: NULL 스캔은 모든 플래그를 OFF)",
-      "• 크리스마스 트리의 모든 전구가 켜진 것과 같은 형태 • 정상 패킷 필터링 방화벽의 룰셋을 우회하기 위해 설계"
-     ],
-     [
-      "UDP 포트스캔",
-      "• 0byte의 빈 UDP 패킷을 대상 포트로 전송",
-      "• Close port: ICMP port unreachable 메시지 반환 • Open port: 정상 수신되어 무반응 • 비연결형 프로토콜 특성상 패킷 유실과 구분이 어려워 신뢰성이 적음"
-     ],
-     [
-      "운영체제 스캔 (OS Fingerprinting)",
-      "• TCP 스택을 구현할 때 OS별로 수치(TTL, TCP Window Size, Options 등)가 조금씩 다르게 구현된 점을 악용 • 특정 TCP 패킷을 보내고 반환되는 응답 패턴을 관찰하여 대상의 OS를 판별",
-      "• Nmap의 방대한 OS 지문 데이터베이스와 대조 • 원격 시스템의 커널 버전 및 패치 상태까지 정확도 높게 추정"
-     ]
-    ]
-   }
-  ],
-  "answerLine": "네트워크 스캐닝은 호스트·포트·서비스를 탐지해 공격 표면을 파악하는 정찰 기법으로, 자산관리·모의해킹에 활용된다.",
-  "keywords": [
-   "포트 스캔",
-   "호스트 탐지",
-   "서비스 식별",
-   "정찰",
-   "자산관리"
-  ]
- },
- {
-  "domain": "네트워크",
-  "topic": "무선 통신 프로토콜 - CSMA/CA · CDMA · TDMA",
+  "topic": "무선 다중접속 (CSMA/CA·CDMA·TDMA)",
   "definition": [
    {
     "type": "p",
@@ -156976,16 +160726,137 @@ const topics = [
   ],
   "answerLine": "CSMA/CA는 충돌 회피, TDMA는 시간 분할, CDMA는 코드 분할로 무선 매체를 공유하는 다중접속 기법이다.",
   "keywords": [
-   "CSMA/CA",
-   "TDMA",
-   "CDMA",
-   "충돌 회피",
-   "다중접속"
+   "캐리어 감지",
+   "IFS·백오프",
+   "RTS/CTS",
+   "ACK",
+   "시간 슬롯",
+   "동기화",
+   "확산 코드",
+   "전력 제어",
+   "FDMA·OFDMA",
+   "CSMA/CD",
+   "Wi-Fi",
+   "2G·3G"
+  ],
+  "def": "무선 매체를 여러 단말이 공유하기 위한 접근·다중화 방식",
+  "purpose2": [
+   "공유 무선 매체에서 동시 전송 시 충돌·간섭 발생",
+   "충돌 회피·자원 분할로 효율적 매체 공유"
+  ],
+  "figure": {
+   "type": "hub",
+   "center": {
+    "t": "무선 다중 접속",
+    "s": "매체 공유"
+   },
+   "left": [
+    {
+     "t": "CSMA/CA",
+     "s": "경쟁·충돌 회피"
+    }
+   ],
+   "right": [
+    {
+     "t": "TDMA",
+     "s": "시간 분할"
+    },
+    {
+     "t": "CDMA",
+     "s": "코드 분할"
+    }
+   ],
+   "caption": "무선 매체 접근 방식"
+  },
+  "components": [
+   [
+    "CSMA/CA",
+    "캐리어 감지",
+    "채널 사용 확인"
+   ],
+   [
+    "CSMA/CA",
+    "IFS·백오프",
+    "충돌 회피 대기"
+   ],
+   [
+    "CSMA/CA",
+    "RTS/CTS",
+    "숨은 노드 해결"
+   ],
+   [
+    "CSMA/CA",
+    "ACK",
+    "전송 확인"
+   ],
+   [
+    "TDMA",
+    "시간 슬롯",
+    "순차 할당"
+   ],
+   [
+    "TDMA",
+    "동기화",
+    "가드 타임"
+   ],
+   [
+    "CDMA",
+    "확산 코드",
+    "직교 코드"
+   ],
+   [
+    "CDMA",
+    "전력 제어",
+    "원근 문제"
+   ],
+   [
+    "비교",
+    "FDMA·OFDMA",
+    "주파수 분할"
+   ],
+   [
+    "비교",
+    "CSMA/CD",
+    "유선 충돌 검출"
+   ],
+   [
+    "적용",
+    "Wi-Fi",
+    "CSMA/CA"
+   ],
+   [
+    "적용",
+    "2G·3G",
+    "TDMA·CDMA"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "강화학습 백오프",
+     "d": "충돌 감소"
+    },
+    {
+     "k": "AI 스펙트럼 공유",
+     "d": "동적 할당"
+    },
+    {
+     "k": "NOMA 진화",
+     "d": "6G 다중접속"
+    }
+   ],
+   "target": "AI 매체 접근",
+   "conclusion": "AI로 채널 경쟁과 백오프를 학습해 고밀도 무선 환경의 충돌을 줄여야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::무선 통신 프로토콜 - CSMA/CA · CDMA · TDMA"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "WFQ(Weighted Fair Queuing)",
+  "topic": "WFQ (가중 공정 큐잉)",
   "definition": [
    {
     "type": "p",
@@ -157050,16 +160921,135 @@ const topics = [
   "differentiation": "개념 · 흐름 또는 큐별 가중치를 고려해 혼잡 시 전송 기회와 대역폭을 나누는 스케줄링 방식.",
   "answerLine": "WFQ는 흐름별 가중치로 서비스량을 배분해 클래스 간 공정한 대역폭과 지연을 보장하는 큐잉 기법이다.",
   "keywords": [
+   "흐름별 큐",
    "가중치",
-   "공정 큐잉",
-   "QoS",
-   "대역폭",
-   "지연"
+   "가상 종료 시간",
+   "GPS 근사",
+   "작은 흐름 우대",
+   "자동 분류",
+   "CBWFQ",
+   "LLQ",
+   "FIFO",
+   "PQ",
+   "CQ·RR",
+   "DiffServ"
+  ],
+  "def": "흐름별 가중치에 비례해 대역폭을 공정 분배하는 큐잉 기법",
+  "purpose2": [
+   "FIFO는 대용량 흐름이 대역폭을 독점",
+   "가중 공정 분배로 흐름 간 공정성과 차등 보장"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "패킷 분류",
+     "s": "흐름별 큐"
+    },
+    {
+     "t": "가중치 부여",
+     "s": "IP 우선순위"
+    },
+    {
+     "t": "가상 종료 시간 계산",
+     "s": "Finish Time"
+    },
+    {
+     "t": "최소값 우선 전송",
+     "s": "스케줄러"
+    }
+   ],
+   "caption": "WFQ 동작"
+  },
+  "components": [
+   [
+    "원리",
+    "흐름별 큐",
+    "공정성"
+   ],
+   [
+    "원리",
+    "가중치",
+    "대역폭 비율"
+   ],
+   [
+    "원리",
+    "가상 종료 시간",
+    "전송 순서"
+   ],
+   [
+    "원리",
+    "GPS 근사",
+    "이상적 공정 분배"
+   ],
+   [
+    "특징",
+    "작은 흐름 우대",
+    "대화형 보호"
+   ],
+   [
+    "특징",
+    "자동 분류",
+    "설정 단순"
+   ],
+   [
+    "확장",
+    "CBWFQ",
+    "클래스 기반"
+   ],
+   [
+    "확장",
+    "LLQ",
+    "우선 큐+CBWFQ"
+   ],
+   [
+    "비교",
+    "FIFO",
+    "선착순"
+   ],
+   [
+    "비교",
+    "PQ",
+    "엄격 우선순위"
+   ],
+   [
+    "비교",
+    "CQ·RR",
+    "순환 분배"
+   ],
+   [
+    "관련",
+    "DiffServ",
+    "PHB 구현"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "동적 가중치",
+     "d": "수요 기반"
+    },
+    {
+     "k": "추론 트래픽 우선",
+     "d": "지연 보장"
+    },
+    {
+     "k": "큐 혼잡 예측",
+     "d": "선제 조정"
+    }
+   ],
+   "target": "AI 큐잉",
+   "conclusion": "AI로 흐름 가중치를 동적 조정해 AI 추론 지연 민감 트래픽을 보호해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::WFQ(Weighted Fair Queuing)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "HDLC(High-level Data Link Control)",
+  "topic": "HDLC",
   "definition": [
    {
     "type": "p",
@@ -157188,16 +161178,143 @@ const topics = [
   ],
   "answerLine": "HDLC는 플래그·주소·제어·FCS 프레임 구조와 3가지 모드로 오류·흐름 제어를 제공하는 비트 지향 프로토콜이다.",
   "keywords": [
-   "비트 지향",
-   "플래그",
-   "FCS",
-   "NRM/ABM",
-   "투명 전송"
+   "I-프레임",
+   "S-프레임",
+   "U-프레임",
+   "NRM",
+   "ABM",
+   "ARM",
+   "비트 스터핑",
+   "CRC(FCS)",
+   "슬라이딩 윈도우",
+   "Go-Back-N·SR",
+   "PPP·LAPB·LAPD",
+   "프레임 릴레이"
+  ],
+  "def": "비트 지향 동기식 데이터링크 제어 프로토콜",
+  "purpose2": [
+   "점대점·다중점 링크의 신뢰 전송 표준 필요",
+   "프레임 구조와 오류·흐름 제어로 링크 신뢰성 확보"
+  ],
+  "figure": {
+   "type": "layer",
+   "nodes": [
+    {
+     "t": "플래그(01111110)",
+     "s": "프레임 경계"
+    },
+    {
+     "t": "주소",
+     "s": "단말 식별"
+    },
+    {
+     "t": "제어",
+     "s": "I·S·U 프레임"
+    },
+    {
+     "t": "정보",
+     "s": "데이터"
+    },
+    {
+     "t": "FCS",
+     "s": "CRC 오류 검출"
+    },
+    {
+     "t": "플래그",
+     "s": "종료"
+    }
+   ],
+   "caption": "HDLC 프레임 구조"
+  },
+  "components": [
+   [
+    "프레임",
+    "I-프레임",
+    "정보 전송"
+   ],
+   [
+    "프레임",
+    "S-프레임",
+    "흐름·오류 제어"
+   ],
+   [
+    "프레임",
+    "U-프레임",
+    "링크 관리"
+   ],
+   [
+    "모드",
+    "NRM",
+    "정규 응답"
+   ],
+   [
+    "모드",
+    "ABM",
+    "비동기 평형"
+   ],
+   [
+    "모드",
+    "ARM",
+    "비동기 응답"
+   ],
+   [
+    "기법",
+    "비트 스터핑",
+    "5개 1 뒤 0 삽입"
+   ],
+   [
+    "기법",
+    "CRC(FCS)",
+    "오류 검출"
+   ],
+   [
+    "기법",
+    "슬라이딩 윈도우",
+    "흐름 제어"
+   ],
+   [
+    "기법",
+    "Go-Back-N·SR",
+    "ARQ"
+   ],
+   [
+    "파생",
+    "PPP·LAPB·LAPD",
+    "후속 프로토콜"
+   ],
+   [
+    "관련",
+    "프레임 릴레이",
+    "LAPF"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "레거시 전환",
+     "d": "IP 마이그레이션"
+    },
+    {
+     "k": "통합 관제",
+     "d": "AIOps"
+    },
+    {
+     "k": "산업 통신",
+     "d": "안정 운영"
+    }
+   ],
+   "target": "레거시 링크 전환",
+   "conclusion": "HDLC 기반 레거시 링크를 IP·이더넷으로 전환하며 AI 관제로 통합 감시해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::HDLC(High-level Data Link Control)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "TCP (혼잡제어)",
+  "topic": "TCP 혼잡제어",
   "definition": [
    {
     "type": "p",
@@ -157262,17 +161379,140 @@ const topics = [
   "differentiation": "처음에 한개씩 혼잡 윈도우의 디폴트 사이즈인 1 MSS로 패킷",
   "answerLine": "TCP 혼잡제어는 슬로우 스타트-혼잡 회피-빠른 재전송/회복과 AIMD로 송신량을 조절해 혼잡을 완화한다.",
   "keywords": [
-   "슬로우 스타트",
+   "Slow Start",
    "혼잡 회피",
-   "AIMD",
    "빠른 재전송",
-   "CUBIC"
+   "빠른 회복",
+   "cwnd",
+   "ssthresh",
+   "AIMD",
+   "Tahoe·Reno·NewReno",
+   "CUBIC",
+   "BBR",
+   "ECN",
+   "흐름 제어"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "def": "네트워크 혼잡 상태를 추정해 송신량을 조절하는 TCP 제어",
+  "purpose2": [
+   "과다 송신은 라우터 버퍼 넘침과 혼잡 붕괴 유발",
+   "혼잡 윈도우 조절로 망 보호와 공정성 확보"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "Slow Start",
+     "s": "cwnd 지수 증가"
+    },
+    {
+     "t": "임계치 도달",
+     "s": "ssthresh"
+    },
+    {
+     "t": "혼잡 회피",
+     "s": "선형 증가(AIMD)"
+    },
+    {
+     "t": "3 Dup ACK",
+     "s": "빠른 재전송·회복"
+    },
+    {
+     "t": "타임아웃",
+     "s": "cwnd=1 재시작"
+    }
+   ],
+   "caption": "TCP Reno 혼잡제어"
+  },
+  "components": [
+   [
+    "기법",
+    "Slow Start",
+    "지수 증가"
+   ],
+   [
+    "기법",
+    "혼잡 회피",
+    "선형 증가"
+   ],
+   [
+    "기법",
+    "빠른 재전송",
+    "3 Dup ACK"
+   ],
+   [
+    "기법",
+    "빠른 회복",
+    "cwnd 절반"
+   ],
+   [
+    "변수",
+    "cwnd",
+    "혼잡 윈도우"
+   ],
+   [
+    "변수",
+    "ssthresh",
+    "임계치"
+   ],
+   [
+    "원리",
+    "AIMD",
+    "가산 증가·승산 감소"
+   ],
+   [
+    "알고리즘",
+    "Tahoe·Reno·NewReno",
+    "손실 기반"
+   ],
+   [
+    "알고리즘",
+    "CUBIC",
+    "리눅스 기본"
+   ],
+   [
+    "알고리즘",
+    "BBR",
+    "대역폭·RTT 모델"
+   ],
+   [
+    "보조",
+    "ECN",
+    "명시적 혼잡 알림"
+   ],
+   [
+    "비교",
+    "흐름 제어",
+    "수신 측 보호"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "강화학습 CC",
+     "d": "Aurora·Orca"
+    },
+    {
+     "k": "데이터센터 CC",
+     "d": "DCQCN·HPCC"
+    },
+    {
+     "k": "L4S",
+     "d": "초저지연"
+    }
+   ],
+   "target": "AI 혼잡 제어",
+   "conclusion": "강화학습 기반 혼잡 제어로 AI 데이터센터·무선망의 처리량과 지연을 최적화해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::TCP (혼잡제어)"
+  ]
  },
  {
   "domain": "네트워크",
-  "topic": "프레임 릴레이(Frame Relay)",
+  "topic": "프레임 릴레이",
   "definition": [
    {
     "type": "p",
@@ -157305,15 +161545,138 @@ const topics = [
   "keywords": [
    "PVC",
    "SVC",
-   "가상회선",
-   "WAN",
-   "CIR"
+   "DLCI",
+   "CIR",
+   "Bc·Be",
+   "DE 비트",
+   "FECN·BECN",
+   "오류 검출만",
+   "가변 길이 프레임",
+   "LAPF",
+   "X.25",
+   "MPLS·SD-WAN"
   ],
-  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)"
+  "note": "노션 본문이 드라이브 PDF뿐이라 기출 해설 PDF에서 요약 (표·그림 일부 생략)",
+  "def": "가상 회선 기반으로 프레임을 고속 중계하는 패킷 교환 WAN 기술",
+  "purpose2": [
+   "X.25는 홉별 오류제어로 오버헤드와 지연 과다",
+   "오류제어 단순화로 고속·저비용 WAN 제공"
+  ],
+  "figure": {
+   "type": "hub",
+   "center": {
+    "t": "프레임 릴레이 망",
+    "s": "가상 회선"
+   },
+   "left": [
+    {
+     "t": "DTE(라우터)",
+     "s": "사용자"
+    }
+   ],
+   "right": [
+    {
+     "t": "DCE(FR 스위치)",
+     "s": "망"
+    },
+    {
+     "t": "DLCI",
+     "s": "가상 회선 식별"
+    }
+   ],
+   "caption": "프레임 릴레이 구조",
+   "leftLabel": "UNI",
+   "rightLabel": "중계"
+  },
+  "components": [
+   [
+    "회선",
+    "PVC",
+    "영구 가상 회선"
+   ],
+   [
+    "회선",
+    "SVC",
+    "교환 가상 회선"
+   ],
+   [
+    "회선",
+    "DLCI",
+    "회선 식별자"
+   ],
+   [
+    "QoS",
+    "CIR",
+    "약정 정보 속도"
+   ],
+   [
+    "QoS",
+    "Bc·Be",
+    "약정·초과 버스트"
+   ],
+   [
+    "QoS",
+    "DE 비트",
+    "폐기 우선"
+   ],
+   [
+    "혼잡",
+    "FECN·BECN",
+    "혼잡 통지"
+   ],
+   [
+    "특징",
+    "오류 검출만",
+    "정정은 종단"
+   ],
+   [
+    "특징",
+    "가변 길이 프레임",
+    "효율"
+   ],
+   [
+    "특징",
+    "LAPF",
+    "링크 프로토콜"
+   ],
+   [
+    "비교",
+    "X.25",
+    "홉별 오류 제어"
+   ],
+   [
+    "진화",
+    "MPLS·SD-WAN",
+    "대체 기술"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "SD-WAN 전환",
+     "d": "인터넷 회선"
+    },
+    {
+     "k": "AI 경로 선택",
+     "d": "품질 기반"
+    },
+    {
+     "k": "통합 관제",
+     "d": "가시성"
+    }
+   ],
+   "target": "WAN 현대화",
+   "conclusion": "레거시 프레임 릴레이를 SD-WAN으로 전환하고 AI 기반 경로 선택을 적용해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::프레임 릴레이(Frame Relay)"
+  ]
  },
  {
   "domain": "네트워크",
-  "topic": "IGP(Interior Gateway Protocol)와 EGP(Exterior Gateway Protocol)",
+  "topic": "IGP와 EGP",
   "definition": [
    {
     "type": "p",
@@ -157434,16 +161797,133 @@ const topics = [
   ],
   "answerLine": "IGP(RIP·OSPF·IS-IS)는 AS 내부 최단경로를, EGP(BGP)는 AS 간 정책 기반 경로를 교환한다.",
   "keywords": [
-   "AS",
-   "BGP",
+   "RIP",
    "OSPF",
+   "IS-IS",
+   "EIGRP",
+   "BGP-4",
+   "eBGP·iBGP",
+   "AS_PATH",
+   "경로 속성",
    "정책 라우팅",
-   "경로 교환"
+   "AS(자율 시스템)",
+   "ASN",
+   "RPKI·BGPsec"
+  ],
+  "def": "AS 내부 라우팅(IGP)과 AS 간 라우팅(EGP)을 담당하는 프로토콜 분류",
+  "purpose2": [
+   "인터넷 규모 라우팅은 단일 프로토콜로 처리 불가",
+   "AS 내부 최적화와 AS 간 정책 라우팅 분리"
+  ],
+  "figure": {
+   "type": "compare",
+   "left": {
+    "t": "IGP",
+    "items": [
+     "AS 내부 라우팅",
+     "RIP·OSPF·IS-IS·EIGRP",
+     "최단 경로·빠른 수렴"
+    ]
+   },
+   "right": {
+    "t": "EGP",
+    "items": [
+     "AS 간 라우팅",
+     "BGP-4",
+     "정책 기반 경로 선택"
+    ]
+   },
+   "caption": "IGP vs EGP"
+  },
+  "components": [
+   [
+    "IGP",
+    "RIP",
+    "거리 벡터"
+   ],
+   [
+    "IGP",
+    "OSPF",
+    "링크 상태"
+   ],
+   [
+    "IGP",
+    "IS-IS",
+    "링크 상태·ISP"
+   ],
+   [
+    "IGP",
+    "EIGRP",
+    "하이브리드"
+   ],
+   [
+    "EGP",
+    "BGP-4",
+    "경로 벡터"
+   ],
+   [
+    "EGP",
+    "eBGP·iBGP",
+    "AS 외부·내부"
+   ],
+   [
+    "BGP",
+    "AS_PATH",
+    "루프 방지"
+   ],
+   [
+    "BGP",
+    "경로 속성",
+    "Local Pref·MED"
+   ],
+   [
+    "BGP",
+    "정책 라우팅",
+    "비즈니스 관계"
+   ],
+   [
+    "개념",
+    "AS(자율 시스템)",
+    "관리 도메인"
+   ],
+   [
+    "개념",
+    "ASN",
+    "AS 번호"
+   ],
+   [
+    "보안",
+    "RPKI·BGPsec",
+    "하이재킹 방지"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "BGP 이상 탐지",
+     "d": "하이재킹"
+    },
+    {
+     "k": "트래픽 엔지니어링",
+     "d": "AI 최적화"
+    },
+    {
+     "k": "RPKI 검증",
+     "d": "경로 신뢰"
+    }
+   ],
+   "target": "AI 인터넷 라우팅",
+   "conclusion": "AI로 BGP 이상 경로·하이재킹을 실시간 탐지하고 RPKI를 확대 적용해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::IGP(Interior Gateway Protocol)와 EGP(Exterior Gateway Protocol)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "NaaS(Network as a Service)",
+  "topic": "NaaS",
   "definition": [
    {
     "type": "p",
@@ -157512,16 +161992,135 @@ const topics = [
   "differentiation": "개념 · 네트워크 연결·보안 등의 기능을 필요에 따라 신청·변경하며 이용하는 서비스 모델.",
   "answerLine": "NaaS는 연결·보안·라우팅 기능을 구독형 클라우드 서비스로 제공해 신속한 네트워크 구성과 과금을 가능하게 한다.",
   "keywords": [
-   "구독",
-   "클라우드",
-   "SDN",
-   "과금",
-   "민첩성"
+   "구독형 과금",
+   "온디맨드",
+   "탄력적 확장",
+   "API 기반",
+   "SD-WAN",
+   "SASE",
+   "클라우드 연결",
+   "Wi-Fi·LAN as a Service",
+   "SDN·NFV",
+   "MEF LSO",
+   "벤더 종속",
+   "SLA 보장"
+  ],
+  "def": "네트워크 인프라·기능을 구독형 클라우드 서비스로 제공하는 모델",
+  "purpose2": [
+   "자체 망 구축·운영은 초기 투자와 전문 인력 부담",
+   "구독형 망으로 민첩성과 비용 효율 확보"
+  ],
+  "figure": {
+   "type": "layer",
+   "nodes": [
+    {
+     "t": "서비스 포털·API",
+     "s": "셀프서비스"
+    },
+    {
+     "t": "오케스트레이션",
+     "s": "자동 프로비저닝"
+    },
+    {
+     "t": "네트워크 기능",
+     "s": "SD-WAN·SASE·방화벽"
+    },
+    {
+     "t": "인프라",
+     "s": "클라우드·엣지 PoP"
+    }
+   ],
+   "caption": "NaaS 구성"
+  },
+  "components": [
+   [
+    "특징",
+    "구독형 과금",
+    "OPEX"
+   ],
+   [
+    "특징",
+    "온디맨드",
+    "즉시 프로비저닝"
+   ],
+   [
+    "특징",
+    "탄력적 확장",
+    "대역폭 조정"
+   ],
+   [
+    "특징",
+    "API 기반",
+    "자동화"
+   ],
+   [
+    "서비스",
+    "SD-WAN",
+    "WAN 연결"
+   ],
+   [
+    "서비스",
+    "SASE",
+    "보안+네트워크"
+   ],
+   [
+    "서비스",
+    "클라우드 연결",
+    "멀티클라우드"
+   ],
+   [
+    "서비스",
+    "Wi-Fi·LAN as a Service",
+    "구내망"
+   ],
+   [
+    "기반",
+    "SDN·NFV",
+    "가상화"
+   ],
+   [
+    "기반",
+    "MEF LSO",
+    "표준 API"
+   ],
+   [
+    "과제",
+    "벤더 종속",
+    "이식성"
+   ],
+   [
+    "과제",
+    "SLA 보장",
+    "품질 책임"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "GPU 클러스터 연결",
+     "d": "온디맨드 대역폭"
+    },
+    {
+     "k": "자율 운영",
+     "d": "AI SLA 관리"
+    },
+    {
+     "k": "SASE 통합",
+     "d": "제로트러스트"
+    }
+   ],
+   "target": "AI NaaS",
+   "conclusion": "AI 워크로드 연결을 NaaS로 온디맨드 제공하고 AI로 SLA를 자율 관리해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::NaaS(Network as a Service)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "비직교 다중접속(NOMA, Non-Orthogonal Multiple Access)",
+  "topic": "NOMA (비직교 다중접속)",
   "definition": [
    {
     "type": "p",
@@ -157601,16 +162200,135 @@ const topics = [
   ],
   "answerLine": "NOMA는 전력 도메인 중첩과 SIC 수신으로 동일 자원에 다중 사용자를 수용해 스펙트럼 효율을 높이는 기술이다.",
   "keywords": [
-   "전력 도메인",
+   "중첩 부호화",
    "SIC",
+   "전력 차등",
+   "전력 영역 NOMA",
+   "코드 영역 NOMA",
+   "OMA",
    "스펙트럼 효율",
-   "다중접속",
-   "5G/6G"
+   "대규모 연결",
+   "공정성",
+   "SIC 복잡도",
+   "오류 전파",
+   "6G 후보"
+  ],
+  "def": "같은 시간·주파수 자원에 전력·코드 차이로 다수 사용자를 중첩 전송하는 기술",
+  "purpose2": [
+   "직교 다중접속은 사용자 수가 자원 수에 제한",
+   "자원 중첩으로 스펙트럼 효율과 연결 수 증대"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "중첩 부호화",
+     "s": "전력 차등 할당"
+    },
+    {
+     "t": "동일 자원 전송",
+     "s": "중첩 신호"
+    },
+    {
+     "t": "SIC 수신",
+     "s": "강한 신호 먼저 복호"
+    },
+    {
+     "t": "간섭 제거",
+     "s": "약한 신호 복호"
+    }
+   ],
+   "caption": "전력 영역 NOMA"
+  },
+  "components": [
+   [
+    "원리",
+    "중첩 부호화",
+    "송신 측"
+   ],
+   [
+    "원리",
+    "SIC",
+    "순차 간섭 제거"
+   ],
+   [
+    "원리",
+    "전력 차등",
+    "원거리 사용자 고전력"
+   ],
+   [
+    "유형",
+    "전력 영역 NOMA",
+    "PD-NOMA"
+   ],
+   [
+    "유형",
+    "코드 영역 NOMA",
+    "SCMA·MUSA"
+   ],
+   [
+    "비교",
+    "OMA",
+    "OFDMA·TDMA"
+   ],
+   [
+    "장점",
+    "스펙트럼 효율",
+    "용량 증가"
+   ],
+   [
+    "장점",
+    "대규모 연결",
+    "mMTC"
+   ],
+   [
+    "장점",
+    "공정성",
+    "셀 경계 사용자"
+   ],
+   [
+    "과제",
+    "SIC 복잡도",
+    "수신기 부담"
+   ],
+   [
+    "과제",
+    "오류 전파",
+    "복호 실패"
+   ],
+   [
+    "적용",
+    "6G 후보",
+    "대규모 IoT"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "사용자 짝짓기",
+     "d": "AI 최적화"
+    },
+    {
+     "k": "딥러닝 SIC",
+     "d": "복호 성능"
+    },
+    {
+     "k": "RIS 결합",
+     "d": "6G"
+    }
+   ],
+   "target": "AI NOMA",
+   "conclusion": "딥러닝 기반 사용자 짝짓기·전력 할당과 SIC 수신기로 NOMA 성능을 높여야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::비직교 다중접속(NOMA, Non-Orthogonal Multiple Access)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "3계층 프로토콜 (ICMP와 IGMP)",
+  "topic": "ICMP와 IGMP",
   "definition": [
    {
     "type": "p",
@@ -157724,16 +162442,133 @@ const topics = [
   ],
   "answerLine": "ICMP는 오류·진단 메시지로 IP를 보조하고, IGMP는 멀티캐스트 그룹 가입·탈퇴를 관리하는 3계층 제어 프로토콜이다.",
   "keywords": [
-   "ICMP",
-   "IGMP",
-   "오류 보고",
-   "멀티캐스트",
-   "진단"
+   "Echo Request·Reply",
+   "Destination Unreachable",
+   "Time Exceeded",
+   "Redirect",
+   "traceroute",
+   "Membership Query",
+   "Membership Report",
+   "Leave Group",
+   "IGMPv3",
+   "IGMP Snooping",
+   "ICMP Flooding·Smurf",
+   "ICMPv6·MLD"
+  ],
+  "def": "IP 오류·제어 메시지(ICMP)와 멀티캐스트 그룹 관리(IGMP)를 담당하는 프로토콜",
+  "purpose2": [
+   "IP는 비신뢰성으로 오류 보고·진단 수단 부재",
+   "제어 메시지와 그룹 관리로 IP 기능 보완"
+  ],
+  "figure": {
+   "type": "compare",
+   "left": {
+    "t": "ICMP",
+    "items": [
+     "오류 보고·진단",
+     "Echo·Unreachable·Time Exceeded",
+     "ping·traceroute"
+    ]
+   },
+   "right": {
+    "t": "IGMP",
+    "items": [
+     "멀티캐스트 그룹 관리",
+     "Query·Report·Leave",
+     "호스트↔라우터"
+    ]
+   },
+   "caption": "ICMP vs IGMP"
+  },
+  "components": [
+   [
+    "ICMP",
+    "Echo Request·Reply",
+    "ping"
+   ],
+   [
+    "ICMP",
+    "Destination Unreachable",
+    "도달 불가"
+   ],
+   [
+    "ICMP",
+    "Time Exceeded",
+    "TTL 만료"
+   ],
+   [
+    "ICMP",
+    "Redirect",
+    "경로 변경"
+   ],
+   [
+    "ICMP",
+    "traceroute",
+    "TTL 증가 추적"
+   ],
+   [
+    "IGMP",
+    "Membership Query",
+    "가입 확인"
+   ],
+   [
+    "IGMP",
+    "Membership Report",
+    "가입 응답"
+   ],
+   [
+    "IGMP",
+    "Leave Group",
+    "탈퇴"
+   ],
+   [
+    "IGMP",
+    "IGMPv3",
+    "소스 지정"
+   ],
+   [
+    "최적화",
+    "IGMP Snooping",
+    "스위치 멀티캐스트"
+   ],
+   [
+    "보안",
+    "ICMP Flooding·Smurf",
+    "DoS 공격"
+   ],
+   [
+    "IPv6",
+    "ICMPv6·MLD",
+    "대체"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "AI 경로 진단",
+     "d": "traceroute 분석"
+    },
+    {
+     "k": "ICMP 이상 탐지",
+     "d": "DoS 탐지"
+    },
+    {
+     "k": "멀티캐스트 최적",
+     "d": "IPTV·스트리밍"
+    }
+   ],
+   "target": "AI 망 진단",
+   "conclusion": "ICMP 기반 측정 데이터를 AI로 분석해 장애 위치를 자동 추정해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::3계층 프로토콜 (ICMP와 IGMP)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "OSI 7 Layer(기능, 프로토콜, 데이터, 장비)",
+  "topic": "OSI 7계층",
   "definition": [
    {
     "type": "p",
@@ -157759,16 +162594,147 @@ const topics = [
   ],
   "answerLine": "OSI 7계층은 물리~응용까지 계층별 기능·프로토콜·데이터 단위·장비를 정의한 네트워크 참조 모델이다.",
   "keywords": [
+   "응용 계층",
+   "표현 계층",
+   "세션 계층",
+   "전송 계층",
+   "네트워크 계층",
+   "데이터링크 계층",
    "물리 계층",
-   "데이터링크",
-   "네트워크",
-   "전송",
-   "세션/표현/응용"
+   "세그먼트·패킷·프레임·비트",
+   "L2 스위치·L3 라우터",
+   "L4·L7 스위치",
+   "캡슐화",
+   "TCP/IP 4계층"
+  ],
+  "def": "네트워크 통신 기능을 7개 계층으로 표준화한 ISO 참조 모델",
+  "purpose2": [
+   "이기종 시스템 간 통신 구조 표준이 필요",
+   "계층 분리로 모듈화·상호운용성 확보"
+  ],
+  "figure": {
+   "type": "layer",
+   "nodes": [
+    {
+     "t": "7 응용",
+     "s": "HTTP·DNS·데이터"
+    },
+    {
+     "t": "6 표현",
+     "s": "암호·압축·TLS"
+    },
+    {
+     "t": "5 세션",
+     "s": "대화 제어"
+    },
+    {
+     "t": "4 전송",
+     "s": "TCP·UDP·세그먼트"
+    },
+    {
+     "t": "3 네트워크",
+     "s": "IP·패킷·라우터"
+    },
+    {
+     "t": "2 데이터링크",
+     "s": "이더넷·프레임·스위치"
+    },
+    {
+     "t": "1 물리",
+     "s": "비트·허브·리피터"
+    }
+   ],
+   "caption": "OSI 7계층"
+  },
+  "components": [
+   [
+    "상위",
+    "응용 계층",
+    "사용자 서비스"
+   ],
+   [
+    "상위",
+    "표현 계층",
+    "형식 변환·암호"
+   ],
+   [
+    "상위",
+    "세션 계층",
+    "동기·대화"
+   ],
+   [
+    "하위",
+    "전송 계층",
+    "종단 간 신뢰"
+   ],
+   [
+    "하위",
+    "네트워크 계층",
+    "라우팅·주소"
+   ],
+   [
+    "하위",
+    "데이터링크 계층",
+    "프레임·MAC"
+   ],
+   [
+    "하위",
+    "물리 계층",
+    "비트 전송"
+   ],
+   [
+    "PDU",
+    "세그먼트·패킷·프레임·비트",
+    "계층별 단위"
+   ],
+   [
+    "장비",
+    "L2 스위치·L3 라우터",
+    "계층 장비"
+   ],
+   [
+    "장비",
+    "L4·L7 스위치",
+    "부하 분산"
+   ],
+   [
+    "원리",
+    "캡슐화",
+    "헤더 추가"
+   ],
+   [
+    "비교",
+    "TCP/IP 4계층",
+    "실무 모델"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "크로스 레이어 분석",
+     "d": "원인 추적"
+    },
+    {
+     "k": "L7 AI 보안",
+     "d": "애플리케이션 공격"
+    },
+    {
+     "k": "시맨틱 통신",
+     "d": "의미 계층"
+    }
+   ],
+   "target": "AI 계층 관측",
+   "conclusion": "계층별 텔레메트리를 AI로 상관 분석해 장애 원인 계층을 자동 식별해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::OSI 7 Layer(기능, 프로토콜, 데이터, 장비)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "SATIN (Satellite-Aerial-Terrestrial Integrated Network)",
+  "topic": "SATIN (위성·공중·지상 통합망)",
   "definition": [
    {
     "type": "p",
@@ -157829,16 +162795,131 @@ const topics = [
   ],
   "answerLine": "SATIN은 위성-항공-지상을 연계해 어디서나 연결되는 3차원 통합 네트워크를 구현하는 6G 핵심 개념이다.",
   "keywords": [
-   "위성",
-   "HAPS",
-   "지상망",
-   "3차원 커버리지",
-   "6G"
+   "위성(Space)",
+   "공중(Aerial)",
+   "지상(Terrestrial)",
+   "NTN",
+   "ISL",
+   "통합 핸드오버",
+   "SDN 오케스트레이션",
+   "AI 자원 관리",
+   "재난 통신",
+   "UAM·자율운항",
+   "해양·극지",
+   "6G 비전"
+  ],
+  "def": "위성·공중·지상망을 통합해 끊김 없는 3차원 연결을 제공하는 네트워크",
+  "purpose2": [
+   "지상망만으로는 해양·산간·상공 커버리지 한계",
+   "다계층 통합으로 전 공간 연결과 재난 대응력 확보"
+  ],
+  "figure": {
+   "type": "layer",
+   "nodes": [
+    {
+     "t": "우주 계층",
+     "s": "LEO·MEO·GEO 위성"
+    },
+    {
+     "t": "공중 계층",
+     "s": "HAPS·UAV·UAM"
+    },
+    {
+     "t": "지상 계층",
+     "s": "5G·6G 기지국"
+    }
+   ],
+   "caption": "SATIN 3계층"
+  },
+  "components": [
+   [
+    "계층",
+    "위성(Space)",
+    "광역 커버"
+   ],
+   [
+    "계층",
+    "공중(Aerial)",
+    "HAPS·드론"
+   ],
+   [
+    "계층",
+    "지상(Terrestrial)",
+    "고용량"
+   ],
+   [
+    "기술",
+    "NTN",
+    "3GPP 비지상망"
+   ],
+   [
+    "기술",
+    "ISL",
+    "위성 간 링크"
+   ],
+   [
+    "기술",
+    "통합 핸드오버",
+    "계층 간 이동"
+   ],
+   [
+    "기술",
+    "SDN 오케스트레이션",
+    "통합 제어"
+   ],
+   [
+    "기술",
+    "AI 자원 관리",
+    "동적 할당"
+   ],
+   [
+    "활용",
+    "재난 통신",
+    "지상망 붕괴 대응"
+   ],
+   [
+    "활용",
+    "UAM·자율운항",
+    "공중 이동체"
+   ],
+   [
+    "활용",
+    "해양·극지",
+    "음영 해소"
+   ],
+   [
+    "연계",
+    "6G 비전",
+    "유비쿼터스 연결"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "계층 선택 AI",
+     "d": "최적 경로"
+    },
+    {
+     "k": "궤도·비행 예측",
+     "d": "핸드오버"
+    },
+    {
+     "k": "재난 자율 복구",
+     "d": "임시망 구성"
+    }
+   ],
+   "target": "AI 통합망 운영",
+   "conclusion": "AI로 위성·공중·지상 자원을 통합 최적화해 6G 공간 초연결을 구현해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::SATIN (Satellite-Aerial-Terrestrial Integrated Network)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "DNS(Domain Name System)",
+  "topic": "DNS",
   "definition": [
    {
     "type": "p",
@@ -157980,117 +163061,139 @@ const topics = [
   ],
   "answerLine": "DNS는 루트-최상위-권한 서버의 계층 구조로 도메인을 IP로 변환하며, DNSSEC로 무결성을 보장한다.",
   "keywords": [
-   "이름 해석",
-   "계층 구조",
-   "레코드",
+   "루트 서버",
+   "TLD 서버",
+   "권한 서버",
+   "재귀 리졸버",
+   "재귀 질의",
+   "반복 질의",
+   "A·AAAA",
+   "CNAME·MX·NS",
+   "TXT·PTR",
+   "캐싱·TTL",
    "DNSSEC",
-   "TTL"
+   "DoH·DoT"
+  ],
+  "def": "도메인 이름을 IP 주소로 변환하는 계층적 분산 데이터베이스 시스템",
+  "purpose2": [
+   "사람이 IP 주소를 기억·관리하기 곤란",
+   "계층적 분산 구조로 확장성 있는 이름 해석"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "클라이언트",
+     "s": "스텁 리졸버"
+    },
+    {
+     "t": "재귀 DNS",
+     "s": "캐시 확인"
+    },
+    {
+     "t": "루트 DNS",
+     "s": "TLD 안내"
+    },
+    {
+     "t": "TLD DNS",
+     "s": "권한 서버 안내"
+    },
+    {
+     "t": "권한 DNS",
+     "s": "IP 응답"
+    }
+   ],
+   "caption": "DNS 반복 질의"
+  },
+  "components": [
+   [
+    "구조",
+    "루트 서버",
+    "최상위"
+   ],
+   [
+    "구조",
+    "TLD 서버",
+    ".com·.kr"
+   ],
+   [
+    "구조",
+    "권한 서버",
+    "도메인 정보"
+   ],
+   [
+    "구조",
+    "재귀 리졸버",
+    "대리 질의"
+   ],
+   [
+    "질의",
+    "재귀 질의",
+    "클라이언트↔리졸버"
+   ],
+   [
+    "질의",
+    "반복 질의",
+    "리졸버↔서버"
+   ],
+   [
+    "레코드",
+    "A·AAAA",
+    "IPv4·IPv6"
+   ],
+   [
+    "레코드",
+    "CNAME·MX·NS",
+    "별칭·메일·네임서버"
+   ],
+   [
+    "레코드",
+    "TXT·PTR",
+    "부가·역방향"
+   ],
+   [
+    "기능",
+    "캐싱·TTL",
+    "성능"
+   ],
+   [
+    "보안",
+    "DNSSEC",
+    "위변조 방지"
+   ],
+   [
+    "보안",
+    "DoH·DoT",
+    "질의 암호화"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "DGA 탐지",
+     "d": "악성 도메인"
+    },
+    {
+     "k": "DNS 터널링 탐지",
+     "d": "유출 차단"
+    },
+    {
+     "k": "GSLB 최적화",
+     "d": "AI 트래픽 분배"
+    }
+   ],
+   "target": "AI DNS 보안",
+   "conclusion": "AI로 DGA·터널링 도메인을 탐지하고 DNS 기반 위협 인텔리전스를 활용해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::DNS(Domain Name System)"
   ]
  },
  {
   "domain": "네트워크",
-  "topic": "WebRTC",
-  "definition": [
-   {
-    "type": "p",
-    "text": "플러그인 없이 브라우저 간 실시간 음성·영상·데이터 통신을 제공하는 표준"
-   }
-  ],
-  "purposeLabel": "목적·필요성",
-  "purpose": [
-   {
-    "type": "li",
-    "text": "별도 앱·플러그인 없는 **실시간 통신** 필요"
-   },
-   {
-    "type": "li",
-    "text": "NAT 환경에서 **P2P 연결** 확보"
-   }
-  ],
-  "diagram": "[ 응용 계층 ]    getUserMedia()        RTCPeerConnection           RTCDataChannel\n                       │                       │                          │\n                 ┌─────┴───────────────────────┼──────────────────────────┴─────┐\n                 │                  WebRTC C++ API                              │\n                 ├─────────────────────────────┬────────────────────────────────┤\n[ 미디어/데이터 ]│  Audio/Video Engine (VP8/9, │  SCTP (다중 스트림, 메시지 청크) │\n                 │         H.264, Opus)        │                                │\n                 ├─────────────────────────────┴────────────────────────────────┤\n[ 보안 계층 ]    │  SRTP (Secure RTP / RTCP)   │  DTLS (Datagram TLS / 세션 암호) │\n                 ├─────────────────────────────┴────────────────────────────────┤\n[ 전송/제어 ]    │  ICE (연결 수립) / STUN (공인IP 확인) / TURN (릴레이 중계)   │\n                 ├──────────────────────────────────────────────────────────────┤\n[ 하부 전송 ]    │                    UDP (User Datagram Protocol)              │\n                 └──────────────────────────────────────────────────────────────┘",
-  "compareTables": [
-   {
-    "head": [
-     "구성요소",
-     "표준 RFC",
-     "동작 원리 및 역할"
-    ],
-    "rows": [
-     [
-      "SDP (Session Description Protocol)",
-      "RFC 4566",
-      "해상도, 코덱(H.264, Opus), 대역폭, 암호화 키 파라미터를 담아 상호 Offer / Answer 형태로 교환"
-     ],
-     [
-      "STUN (Session Traversal Utilities for NAT)",
-      "RFC 5389",
-      "클라이언트가 STUN 서버로 패킷을 보내 NAT 게이트웨이가 매핑한 자신의 공인 IP 및 포트(Server Reflexive Candidate)를 알아냄"
-     ],
-     [
-      "TURN (Traversal Using Relays around NAT)",
-      "RFC 5766",
-      "대칭형 NAT(Symmetric NAT) 또는 엄격한 기업 방화벽으로 P2P 연결이 원천 불가능할 때, 중계 서버를 거쳐 미디어 트래픽을 릴레이(우회)"
-     ],
-     [
-      "ICE Candidate 수집 우선순위",
-      "RFC 5245",
-      "1순위 Host(로컬 IP) \\rightarrow 2순위 Srflx(STUN 확인 공인 IP) \\rightarrow 3순위 Relay(TURN 릴레이) 순으로 연결성 검사(STUN Binding Request)를 수행하여 최적 경로 확정"
-     ]
-    ]
-   },
-   {
-    "head": [
-     "비교 항목",
-     "Mesh (P2P Full-Mesh)",
-     "MCU (Multipoint Control Unit)",
-     "SFU (Selective Forwarding Unit)"
-    ],
-    "rows": [
-     [
-      "동작 방식",
-      "중앙 서버 없이 모든 참여자 간 1:1 풀메시 P2P 연결",
-      "중앙 서버가 모든 영상을 디코딩 \\rightarrow 단일 화면 믹싱(합성) \\rightarrow 재인코딩 후 전송",
-      "중앙 서버가 영상을 변환하지 않고, 필요한 수신자에게 트래픽을 그대로 복제·포워딩"
-     ],
-     [
-      "네트워크 링크 수",
-      "\\frac\\{N(N-1)\\}\\{2\\} 개 (급격히 증가)",
-      "클라이언트당 업 1개 / 다운 1개",
-      "클라이언트당 업 1개 / 다운 (N-1)개"
-     ],
-     [
-      "클라이언트 부하",
-      "매우 높음 (업/다운로드 대역폭 및 CPU 폭증)",
-      "매우 낮음 (단일 스트림만 수신/재생)",
-      "중간 (다중 스트림 수신에 따른 다운로드 대역폭 필요)"
-     ],
-     [
-      "서버 부하/비용",
-      "없음 (시그널링 서버만 필요)",
-      "매우 높음 (실시간 영상 트랜스코딩으로 고가 GPU/CPU 필수)",
-      "낮음 (단순 패킷 라우팅 위주로 서버 비용 경제적)"
-     ],
-     [
-      "확장성 및 적용",
-      "3\\~4인 이하 소규모 1:1 통화",
-      "레거시 하드웨어 화상회의실, 저사양 단말 환경",
-      "대규모 다자간 회의(Zoom, Google Meet, Webex)의 표준"
-     ]
-    ]
-   }
-  ],
-  "answerLine": "WebRTC는 getUserMedia·RTCPeerConnection·ICE/STUN/TURN으로 브라우저 간 실시간 미디어·데이터 통신을 제공한다.",
-  "keywords": [
-   "RTCPeerConnection",
-   "ICE",
-   "STUN/TURN",
-   "SRTP",
-   "시그널링"
-  ]
- },
- {
-  "domain": "네트워크",
-  "topic": "개방형 무선 접속망 Open RAN(Open Radio Access Network)",
+  "topic": "Open RAN (개방형 무선 접속망)",
   "definition": [
    {
     "type": "p",
@@ -158186,11 +163289,134 @@ const topics = [
   "differentiation": "개념 · 개방형 인터페이스를 통해 서로 다른 공급자의 무선 접속망 장비와 소프트웨어의 연동을 지향하는 접근.",
   "answerLine": "Open RAN은 RU·DU·CU 분리와 개방형 인터페이스(O-RAN)로 다중 벤더·SW 기반 무선망을 구현하는 구조다.",
   "keywords": [
-   "O-RAN",
-   "RU/DU/CU",
+   "O-RU",
+   "O-DU",
+   "O-CU",
    "RIC",
-   "개방형 인터페이스",
-   "다중 벤더"
+   "Open Fronthaul",
+   "E2",
+   "A1·O1",
+   "개방성",
+   "가상화",
+   "지능화",
+   "멀티벤더 통합",
+   "O-RAN Alliance"
+  ],
+  "def": "기지국을 표준 개방 인터페이스로 분리해 멀티벤더 구성이 가능한 무선망",
+  "purpose2": [
+   "단일 벤더 폐쇄형 RAN은 비용·종속·혁신 한계",
+   "개방·가상화·지능화로 공급망 다변화와 비용 절감"
+  ],
+  "figure": {
+   "type": "layer",
+   "nodes": [
+    {
+     "t": "SMO·Non-RT RIC",
+     "s": "rApp·정책"
+    },
+    {
+     "t": "Near-RT RIC",
+     "s": "xApp·실시간 제어"
+    },
+    {
+     "t": "O-CU",
+     "s": "중앙 유닛"
+    },
+    {
+     "t": "O-DU",
+     "s": "분산 유닛"
+    },
+    {
+     "t": "O-RU",
+     "s": "무선 유닛"
+    }
+   ],
+   "caption": "O-RAN 구조"
+  },
+  "components": [
+   [
+    "구성",
+    "O-RU",
+    "무선 처리"
+   ],
+   [
+    "구성",
+    "O-DU",
+    "실시간 기저대역"
+   ],
+   [
+    "구성",
+    "O-CU",
+    "비실시간 상위"
+   ],
+   [
+    "구성",
+    "RIC",
+    "지능형 제어"
+   ],
+   [
+    "인터페이스",
+    "Open Fronthaul",
+    "7.2x 분할"
+   ],
+   [
+    "인터페이스",
+    "E2",
+    "RIC↔CU·DU"
+   ],
+   [
+    "인터페이스",
+    "A1·O1",
+    "정책·관리"
+   ],
+   [
+    "원칙",
+    "개방성",
+    "표준 인터페이스"
+   ],
+   [
+    "원칙",
+    "가상화",
+    "vRAN·클라우드"
+   ],
+   [
+    "원칙",
+    "지능화",
+    "AI·xApp"
+   ],
+   [
+    "과제",
+    "멀티벤더 통합",
+    "상호운용 검증"
+   ],
+   [
+    "단체",
+    "O-RAN Alliance",
+    "표준화"
+   ]
+  ],
+  "ai3": {
+   "type": "converge",
+   "items": [
+    {
+     "k": "AI xApp",
+     "d": "자원 최적화"
+    },
+    {
+     "k": "에너지 절감 rApp",
+     "d": "셀 슬립"
+    },
+    {
+     "k": "AI-RAN 연계",
+     "d": "GPU 공용"
+    }
+   ],
+   "target": "AI 개방형 RAN",
+   "conclusion": "RIC xApp·rApp으로 AI 기반 무선 최적화를 구현하고 AI-RAN과 연계해야 함"
+  },
+  "v2": true,
+  "prevKeys": [
+   "네트워크::개방형 무선 접속망 Open RAN(Open Radio Access Network)"
   ]
  },
  {
