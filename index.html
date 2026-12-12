@@ -433,6 +433,7 @@
                     <input id="topic-search" type="search" placeholder="🔎 토픽 검색 (이름·키워드)" autocomplete="off" oninput="renderTopicSearch()" style="width:100%; box-sizing:border-box; padding:12px 38px 12px 14px; border-radius:12px; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-primary); font-size:0.95rem;">
                     <button id="topic-search-clear" onclick="clearTopicSearch()" style="display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%); background:transparent; border:none; color:var(--text-secondary); font-size:1.1rem; cursor:pointer;">✕</button>
                 </div>
+                <div id="level-filter" style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;"></div>
                 <div id="topic-search-results" style="display:none; flex-direction:column; gap:6px;"></div>
             </div>
 
@@ -466,6 +467,7 @@
                     <div class="card-face card-front">
                         <div style="text-align: center; padding-top: 4px;">
                             <span class="front-domain-pill" id="front-domain">도메인</span>
+                            <div id="front-level" style="margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;"></div>
                         </div>
                         <div class="front-center-area">
                             <div class="front-exam-pill" id="front-exam" style="display:none;">1교시 1</div>
@@ -818,7 +820,7 @@
         </div>
     </div>
 
-    <script src="topics.js?v=1797114979"></script>
+    <script src="topics.js?v=1797119522"></script>
     <script>
         let currentDeck = [];
         let currentIndex = 0;
@@ -912,6 +914,7 @@
             }
             const sw = document.getElementById('topic-search-wrap');
             if (sw) sw.style.display = homeMode === 'STUDY' ? 'flex' : 'none';
+            renderLevelFilter();
             initApp();
         }
 
@@ -938,6 +941,7 @@
             const domainCounts = {};
             const domainMasteredCounts = {};
             topics.forEach(t => {
+                if (homeMode === 'STUDY' && isCardDomain(t.domain) && !passLevelFilter(t)) return;
                 domainCounts[t.domain] = (domainCounts[t.domain] || 0) + 1;
                 if (isMastered(t)) {
                     domainMasteredCounts[t.domain] = (domainMasteredCounts[t.domain] || 0) + 1;
@@ -980,7 +984,7 @@
         }
 
         function startStudy(domain) {
-            const pool = domain === 'ALL' ? topics.filter(t => isCardDomain(t.domain)) : topics.filter(t => t.domain === domain);
+            const pool = (domain === 'ALL' ? topics.filter(t => isCardDomain(t.domain)) : topics.filter(t => t.domain === domain)).filter(passLevelFilter);
 
             if (pool.length === 0) {
                 alert('해당 도메인에 토픽이 없습니다.');
@@ -1001,6 +1005,36 @@
             renderCard();
         }
 
+        const LV_STYLE = { '기본': ['#e2e8f0', 'rgba(148,163,184,0.18)', 'rgba(148,163,184,0.5)'], '중급': ['#93c5fd', 'rgba(59,130,246,0.18)', 'rgba(96,165,250,0.55)'], '심화': ['#fca5a5', 'rgba(239,68,68,0.16)', 'rgba(248,113,113,0.55)'] };
+        function levelBadgeHtml(card, big) {
+            if (!card.lv) return '';
+            const [c, bg, bd] = LV_STYLE[card.lv] || LV_STYLE['기본'];
+            const fs = big ? '0.78rem' : '0.68rem', pd = big ? '3px 10px' : '1px 7px';
+            const src = card.lvSrc === '추정' ? ' <span style="opacity:0.65; font-weight:700;">(추정)</span>' : '';
+            let h = `<span title="${card.lvSrc === '추정' ? '한장 도메인에 없는 토픽 · Claude 추정' : '한장 도메인 v3.5 범례 기준'}" style="display:inline-block; font-size:${fs}; font-weight:900; color:${c}; background:${bg}; border:1px solid ${bd}; padding:${pd}; border-radius:999px;">${card.lv}${src}</span>`;
+            if (card.fire) h += ` <span title="한장 도메인 🔥 출제예상" style="display:inline-block; font-size:${fs}; font-weight:900; color:#fdba74; background:rgba(249,115,22,0.16); border:1px solid rgba(251,146,60,0.55); padding:${pd}; border-radius:999px;">🔥 출제예상</span>`;
+            return h;
+        }
+        let studyLevelFilter = 'ALL';
+        try { studyLevelFilter = localStorage.getItem('itpe_study_lv') || 'ALL'; } catch (e) {}
+        function passLevelFilter(t) {
+            if (studyLevelFilter === 'ALL') return true;
+            if (studyLevelFilter === 'FIRE') return !!t.fire;
+            return t.lv === studyLevelFilter;
+        }
+        function setStudyLevelFilter(v) {
+            studyLevelFilter = v;
+            try { localStorage.setItem('itpe_study_lv', v); } catch (e) {}
+            renderLevelFilter();
+            initApp();
+        }
+        function renderLevelFilter() {
+            const box = document.getElementById('level-filter');
+            if (!box) return;
+            const opts = [['ALL', '전체'], ['기본', '기본'], ['중급', '중급'], ['심화', '심화'], ['FIRE', '🔥 출제예상']];
+            const cnt = v => topics.filter(t => isCardDomain(t.domain) && (v === 'ALL' || (v === 'FIRE' ? t.fire : t.lv === v))).length;
+            box.innerHTML = '<span style="font-size:0.76rem; color:var(--text-secondary); font-weight:800;">난이도</span>' + opts.map(([v, l]) => `<button onclick="setStudyLevelFilter('${v}')" style="padding:5px 9px; border-radius:999px; font-size:0.76rem; font-weight:800; cursor:pointer; border:1px solid ${studyLevelFilter === v ? 'var(--accent)' : 'var(--border-color)'}; background:${studyLevelFilter === v ? 'rgba(56,189,248,0.18)' : 'transparent'}; color:${studyLevelFilter === v ? 'var(--accent)' : 'var(--text-secondary)'};">${l} ${cnt(v)}</button>`).join('');
+        }
         function openStudyDeck(deck, idx) {
             if (!deck.length) return;
             currentDeck = [...deck];
@@ -1043,6 +1077,7 @@
                     const kwHit = !nameHit && (t.components || []).map(r => r[1]).find(k => normKw(k).includes(q));
                     return `<div onclick="openStudyDeck(topicSearchHits, ${i})" style="cursor:pointer; background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:10px 12px;">
                         <div style="font-weight:800; font-size:0.92rem; line-height:1.35; word-break:keep-all;">${esc(t.topic)} ${isMastered(t) ? '<span style="color:#4ade80; font-size:0.75rem;">✓이해</span>' : ''}</div>
+                        <div style="margin-top:3px;">${levelBadgeHtml(t, false)}</div>
                         <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:2px;">${esc(t.domain)}${kwHit ? ` · 키워드 "${esc(kwHit)}"` : ''}</div></div>`;
                 }).join('');
         }
@@ -1560,6 +1595,8 @@
 
             document.getElementById('front-domain').innerText = card.domain;
             document.getElementById('front-title').innerText = card.topic;
+            const lvEl = document.getElementById('front-level');
+            if (lvEl) lvEl.innerHTML = levelBadgeHtml(card, true);
 
             const examEl = document.getElementById('front-exam');
             if (examEl) {
@@ -3244,7 +3281,7 @@ ${purpose ? `- 목적·필요성: ${purpose}
         }
 
         window.onload = () => {
-            initApp();
+            renderLevelFilter(); initApp();
             setupSwipeGesture();
         };
 

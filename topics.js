@@ -9245,7 +9245,9 @@ const topics = [
    "target": "AI와 ESG",
    "conclusion": "AI 전력 소비를 환경 지표로 관리하고 AI 거버넌스를 지배구조 영역에 포함해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -9438,7 +9440,9 @@ const topics = [
    "target": "AI 중심 ISP",
    "conclusion": "ISP 단계에서 AI 적용 과제와 데이터·GPU 인프라 계획을 함께 수립해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -9630,7 +9634,9 @@ const topics = [
    "target": "AI 시대 EA",
    "conclusion": "EA에 AI 플랫폼·모델·데이터 흐름을 반영해 전사 AI 확산의 청사진으로 활용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -9826,7 +9832,9 @@ const topics = [
    "target": "AI 사업 ISMP",
    "conclusion": "AI 사업은 데이터 확보·성능 목표·검증 기준을 ISMP 단계에서 명확히 정의해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -10003,7 +10011,9 @@ const topics = [
    "target": "AI 기반 BI",
    "conclusion": "LLM 자연어 질의를 도입하되 시맨틱 레이어로 지표 정의를 통일해 오답을 방지해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -10186,7 +10196,9 @@ const topics = [
    "target": "AX 성과 관리",
    "conclusion": "AI 역량·데이터 자산을 학습·성장 관점에 반영해 AI 투자와 재무 성과의 인과를 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -10358,7 +10370,9 @@ const topics = [
    "target": "AI 포함 IT 성과 관리",
    "conclusion": "IT-BSC에 AI 과제 성과와 AI 역량 지표를 반영해 IT·AI 투자 가치를 입증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -10540,7 +10554,9 @@ const topics = [
    "target": "AI 투자 성과 입증",
    "conclusion": "AI ROI는 도입 전후 기준선 비교와 추론 비용을 포함해 측정해야 신뢰성을 확보함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -10724,7 +10740,9 @@ const topics = [
    "target": "AI 가치전달체계",
    "conclusion": "AI로 개인 단위 가치를 선택·제공하고 AI 에이전트를 새 전달 채널로 설계해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -10895,7 +10913,9 @@ const topics = [
    "target": "성과 중심 AX",
    "conclusion": "PoC 반복을 넘어 업무 재설계와 성과 측정으로 AI 가치를 전사에 확산해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -11071,7 +11091,9 @@ const topics = [
    "target": "AI 증강 디자인싱킹",
    "conclusion": "생성형 AI로 시제품 제작 속도를 높이되 공감 단계는 실제 사용자와 직접 수행해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -11269,7 +11291,9 @@ const topics = [
    "target": "공공 AI 서비스 수준",
    "conclusion": "공공 AI 서비스에 응답 정확도·체감 지표를 SLA에 반영해 성과 중심으로 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -11475,7 +11499,9 @@ const topics = [
    "target": "AI 서비스 수준 협약",
    "conclusion": "AI 서비스는 가용성 외에 정확도·응답 품질 지표를 SLA에 포함해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -11675,7 +11701,9 @@ const topics = [
    "target": "지능형 ITSM",
    "conclusion": "AI가 티켓 분류·조치를 자동화하고 사람은 예외·개선에 집중하는 ITSM으로 전환해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -11861,7 +11889,9 @@ const topics = [
    "target": "지능형 장애 대응",
    "conclusion": "AIOps로 탐지·분류·1차 복구를 자동화해 MTTR을 단축해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -12046,7 +12076,9 @@ const topics = [
    "target": "AI 기반 근본 원인 분석",
    "conclusion": "AI 로그 분석으로 근본 원인 도출 시간을 줄이고 선제적 문제 관리를 강화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -12234,7 +12266,10 @@ const topics = [
    "target": "AI 지원 OKR",
    "conclusion": "AI로 KR 측정과 정렬 점검을 자동화하되 도전적 목표 설정은 구성원이 주도해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "IT경영",
@@ -12422,7 +12457,9 @@ const topics = [
    "target": "AI 성과 측정",
    "conclusion": "AI 과제는 모델 성능과 업무 성과 KPI를 함께 정의해 실제 가치를 측정해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -12603,7 +12640,9 @@ const topics = [
    "target": "AI 포함 업무연속성",
    "conclusion": "AI 의존 업무가 늘어 모델·추론 인프라 장애까지 BCM 범위에 포함해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -12803,7 +12842,9 @@ const topics = [
    "target": "AI 의존 업무 BCP",
    "conclusion": "AI 서비스 중단 시 수작업 대체 절차를 BCP에 포함해 업무 연속성을 보장해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -12996,7 +13037,9 @@ const topics = [
    "target": "AI 의존성 반영 BIA",
    "conclusion": "AI 서비스 의존 업무의 중단 영향을 BIA에 반영해 복구 우선순위를 재설정해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -13174,7 +13217,9 @@ const topics = [
    "target": "자동화된 재해 복구",
    "conclusion": "DR 전환을 자동화하고 랜섬웨어 대비 불변 백업 복구 절차를 DRP에 포함해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -13354,7 +13399,10 @@ const topics = [
    "target": "클라우드 기반 DRS",
    "conclusion": "클라우드 DR로 비용을 낮추고 AI 모델·벡터DB까지 복제 대상에 포함해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "IT경영",
@@ -13534,7 +13582,10 @@ const topics = [
    "target": "클라우드 AI DR",
    "conclusion": "GPU 자원 확보가 어려운 만큼 AI 워크로드는 멀티리전 예약과 IaC 기반 자동 복구를 준비해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "IT경영",
@@ -13734,7 +13785,9 @@ const topics = [
    "target": "회복력 있는 AI 공급망",
    "conclusion": "AI 수요 예측과 디지털 트윈으로 공급망 차질을 사전 감지해 회복력을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -13913,7 +13966,9 @@ const topics = [
    "target": "IT에서 AI 거버넌스로",
    "conclusion": "IT 거버넌스 체계를 확장해 AI 의사결정 책임·위험·가치를 이사회 수준에서 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -14090,7 +14145,9 @@ const topics = [
    "target": "AI 거버넌스 원칙",
    "conclusion": "ISO 38507을 활용해 이사회가 AI 활용을 평가·지시·모니터링하는 체계를 갖춰야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -14269,7 +14326,9 @@ const topics = [
    "target": "AI 기반 전략 경영",
    "conclusion": "AI 시뮬레이션과 생성형 BI로 전략 수립·성과 관리의 속도와 정확성을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -14476,7 +14535,9 @@ const topics = [
    "target": "AI 반영 환경 분석",
    "conclusion": "AI 기술 변화와 AI 규제를 PESTEL의 핵심 요인으로 상시 모니터링해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -14665,7 +14726,9 @@ const topics = [
    "target": "AI 기반 3C 분석",
    "conclusion": "AI로 고객·경쟁 데이터를 실시간 분석해 KSF를 지속 갱신해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -14850,7 +14913,9 @@ const topics = [
    "target": "AI 관점 SWOT",
    "conclusion": "AI를 기회와 위협 양면으로 분석해 SO·WT 전략에 AI 대응을 포함해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -15034,7 +15099,9 @@ const topics = [
    "target": "신뢰 기반 AI 마케팅",
    "conclusion": "AI 활용 수준과 성능을 객관적 근거로 공시해 AI 워싱 위험을 차단해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -15216,7 +15283,9 @@ const topics = [
    "target": "AI 기반 제품 개발",
    "conclusion": "생성형 설계와 디지털 트윈을 PLM에 결합해 개발 기간과 시험 비용을 줄여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -15404,7 +15473,9 @@ const topics = [
    "target": "AI 인프라 재난 대비",
    "conclusion": "대규모 AI 데이터센터와 AI 서비스도 재난관리 대상에 포함해 이중화 의무를 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -15588,7 +15659,9 @@ const topics = [
    "target": "AI 아키텍트 역할",
    "conclusion": "AI 시스템 확산으로 모델·데이터·에이전트를 통합 설계하는 AI 아키텍트 역할이 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -15788,7 +15861,9 @@ const topics = [
    "target": "AI와 지식재산 쟁점",
    "conclusion": "AI 학습·생성물의 권리 귀속이 불명확하므로 데이터 출처와 인간 기여를 기록해 분쟁에 대비해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "PM",
@@ -16009,7 +16084,9 @@ const topics = [
    "target": "데이터 기반 지능형 프로젝트 관리",
    "conclusion": "ISO 21500 프로세스에 AI를 결합해 예측형 관리로 전환하고 테일러링으로 조직에 맞게 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "PM",
@@ -16193,7 +16270,9 @@ const topics = [
    "target": "AI WBS 자동 생성",
    "conclusion": "과거 프로젝트 데이터를 학습한 AI로 WBS 초안·산정치를 생성하고 PM이 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "PM",
@@ -16402,7 +16481,9 @@ const topics = [
    "target": "예측형 EVM",
    "conclusion": "AI로 CPI·SPI 추세를 학습해 EAC를 조기 예측하고 선제 조치해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "PM",
@@ -16592,7 +16673,9 @@ const topics = [
    "target": "AI 위험관리",
    "conclusion": "AI로 위험 신호를 조기 탐지하되 AI 도입 자체의 위험도 등록부에 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "PM",
@@ -16772,7 +16855,9 @@ const topics = [
    "target": "AI 위험 시뮬레이션",
    "conclusion": "과거 데이터 기반 AI 분포 추정으로 몬테카를로 입력 품질을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "PM",
@@ -16948,7 +17033,9 @@ const topics = [
    "target": "AI 위험 등급화",
    "conclusion": "AI가 유사 사례로 등급을 제안하고 전문가가 조정해 주관 편향을 줄여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "PM",
@@ -17141,7 +17228,9 @@ const topics = [
    "target": "AI 품질 예방",
    "conclusion": "AI 테스트·결함 예측으로 평가비용을 줄이고 예방비용 효율을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "PM",
@@ -17321,7 +17410,9 @@ const topics = [
    "target": "AI 시대 동기부여",
    "conclusion": "AI로 반복 업무를 줄이고 자율·성장 기회를 확대해 내재적 동기를 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "PM",
@@ -17505,7 +17596,9 @@ const topics = [
    "target": "AI 조달",
    "conclusion": "AI로 제안서 평가·계약 위험을 분석하되 AI 서비스 조달 기준도 마련해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -17692,7 +17785,9 @@ const topics = [
    "target": "데이터 기반 운영성과",
    "conclusion": "운영 데이터를 자동 수집해 성과를 측정하고 노후 시스템의 AI 전환 여부를 판단해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -17924,7 +18019,9 @@ const topics = [
    "target": "지표 기반 디지털 정부 개선",
    "conclusion": "국제 지수에 AI 활용·국민 체감도를 반영해 성과 중심으로 디지털 정부를 평가해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "PM",
@@ -18076,7 +18173,9 @@ const topics = [
    "경영·PM::프로젝트 관리 (IT 프로젝트 관리, 프로그램 관리, 포트폴리오 관리)",
    "PM::프로젝트유형",
    "경영·PM::프로젝트유형"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -18341,7 +18440,9 @@ const topics = [
    "target": "AI 데이터 시장",
    "conclusion": "AI 학습 데이터 거래 시 출처·라이선스·개인정보 처리 조건을 명확히 해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -18495,7 +18596,9 @@ const topics = [
    "target": "AI 표준화 전략",
    "conclusion": "AI 국제 표준 제정에 적극 참여해 국내 기술의 표준 반영과 시장 경쟁력을 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -18723,7 +18826,9 @@ const topics = [
    "target": "AI 환경경영",
    "conclusion": "AI 학습·추론의 탄소 배출을 ISO 14064 방식으로 산정해 환경경영체계에 포함해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -18884,7 +18989,9 @@ const topics = [
    "target": "AI 가속 현대화",
    "conclusion": "AI 코드 변환과 테스트 자동화로 차세대 위험을 줄이고 점진적 전환을 검토해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -19068,7 +19175,9 @@ const topics = [
    "target": "에이전트 중심 업무 혁신",
    "conclusion": "AI 에이전트가 처리하고 사람이 예외·승인을 맡는 구조로 재설계하되 성과를 정량 측정해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -19230,7 +19339,9 @@ const topics = [
    "target": "무중단 AI 서비스",
    "conclusion": "핵심 AI 서비스는 리전별 추론 배포와 카오스 훈련으로 무중단성을 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -19376,7 +19487,9 @@ const topics = [
    "target": "AI 스마트 생산",
    "conclusion": "POP 실시간 데이터를 AI 예지 정비·품질 예측에 활용해 생산 효율을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -19523,7 +19636,9 @@ const topics = [
    "target": "AI 투자 타당성",
    "conclusion": "AI 투자는 불확실성이 커 실물옵션 관점의 단계적 투자와 추론 비용 포함 TCO 평가가 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -19683,7 +19798,9 @@ const topics = [
    "target": "디지털 과세 대응",
    "conclusion": "AI 서비스의 국경 간 거래 확대에 대비해 국제 조세 동향을 모니터링해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -19842,7 +19959,9 @@ const topics = [
    "target": "자율 시대 대비",
    "conclusion": "AI 에이전트 확산에 대비해 신원·컨텍스트·통제 기술을 우선 준비해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -20076,7 +20195,9 @@ const topics = [
    "target": "AI 시대 반도체 전략",
    "conclusion": "AI 수요 급증에 맞춰 HBM·NPU 경쟁력과 공급망 자립을 함께 강화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -20248,7 +20369,9 @@ const topics = [
    "target": "피지컬 AI 기반 무인 공장",
    "conclusion": "피지컬 AI로 자율성을 높이되 OT 보안과 고용 전환 대책을 함께 마련해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -20420,7 +20543,9 @@ const topics = [
    "target": "AI 가치사슬 재설계",
    "conclusion": "가치사슬 활동별로 AI 적용 기회를 식별해 원가와 차별화 우위를 동시에 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -20581,7 +20706,9 @@ const topics = [
    "target": "AI 투자 의사결정",
    "conclusion": "AI 과제 선정에 AHP로 가치·위험·실현 가능성을 정량 비교해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -20753,7 +20880,9 @@ const topics = [
    "target": "XLA 기반 성과형 아웃소싱",
    "conclusion": "AI로 서비스 수준을 실시간 관리해 비용 절감과 경험 품질(XLA)을 동시에 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -20913,7 +21042,9 @@ const topics = [
    "target": "AI 활용 논리 구조화",
    "conclusion": "LLM 분석 결과도 MECE 관점으로 중복·누락을 점검해 품질을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "PM",
@@ -21126,7 +21257,9 @@ const topics = [
    "target": "AI PMO",
    "conclusion": "AI로 산출물 검토·진척 분석을 자동화해 PMO 관리 범위와 품질을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -21291,7 +21424,9 @@ const topics = [
    "target": "AI 화이트 레이블",
    "conclusion": "범용 AI를 화이트 레이블로 도입하되 자사 데이터와 도메인 특화로 차별화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -21482,7 +21617,9 @@ const topics = [
    "target": "AI 기반 디지털 정부",
    "conclusion": "행정 전반에 AI를 적용하되 데이터 연계와 신뢰 체계를 기반으로 단계적으로 확산해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -21694,7 +21831,9 @@ const topics = [
    "target": "AI 위험 통합 관리",
    "conclusion": "ISO 31000 기반 ERM에 ISO 23894 AI 위험관리를 통합해 일관되게 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "PM",
@@ -21844,7 +21983,9 @@ const topics = [
    "target": "AI 협업 팀",
    "conclusion": "인간-AI 협업 팀에서도 역할·규범을 명확히 해 격동기를 단축해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -22001,7 +22142,9 @@ const topics = [
    "target": "AI 리터러시 확산",
    "conclusion": "생성형 AI 결과를 비판적으로 검증하는 AI 리터러시를 전 국민 디지털 교육에 포함해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "PM",
@@ -22225,7 +22368,9 @@ const topics = [
    "target": "AI 범위 통제",
    "conclusion": "AI로 요구 변경을 추적·영향 분석하고 AI 생성 코드의 과잉 구현도 점검해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -22464,7 +22609,9 @@ const topics = [
    "target": "AI 마케팅",
    "conclusion": "AI 초개인화로 세분화가 개인 단위로 정밀해지되 다크패턴과 프라이버시를 경계해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "PM",
@@ -22703,7 +22850,9 @@ const topics = [
    "target": "AI 일정 관리",
    "conclusion": "AI로 버퍼 소진을 예측해 지연 법칙의 영향을 사전에 차단해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "PM",
@@ -22895,7 +23044,9 @@ const topics = [
    "target": "AI 스크럼",
    "conclusion": "AI 에이전트를 팀원처럼 활용하되 DoD로 AI 산출물 품질을 통제해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "PM",
@@ -23104,7 +23255,9 @@ const topics = [
    "target": "AI 네이티브 애자일",
    "conclusion": "AI 코딩·테스트 자동화로 반복 주기를 단축하되 품질 게이트를 강화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "PM",
@@ -23313,7 +23466,9 @@ const topics = [
    "target": "AI 흐름 관리",
    "conclusion": "AI로 흐름 지표를 분석해 WIP 한도와 병목을 동적으로 조정해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "PM",
@@ -23552,7 +23707,9 @@ const topics = [
    "target": "AI 추정",
    "conclusion": "AI가 유사 스토리 실적으로 포인트를 제안하고 팀 합의로 보정해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -23798,7 +23955,9 @@ const topics = [
    "target": "AI 증강 전략 수립",
    "conclusion": "생성형 AI로 분석 속도를 높이되 사실 검증과 최종 전략 판단은 경영진이 수행해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -23994,7 +24153,9 @@ const topics = [
    "target": "AI 증강 SW 공학",
    "conclusion": "AI가 SDLC 전반을 지원하므로 공학적 원리로 AI 생성물의 품질을 통제해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -24179,7 +24340,9 @@ const topics = [
    "target": "검증 중심 개발",
    "conclusion": "V-모델의 단계별 검증을 AI 테스트 생성과 추적성 자동화로 강화할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -24378,7 +24541,9 @@ const topics = [
    "target": "AI 시스템 품질 평가",
    "conclusion": "SQuaRE를 ISO 25059 AI 품질 모델로 확장해 AI 시스템의 품질을 일관되게 평가해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -24582,7 +24747,9 @@ const topics = [
    "target": "원리 기반 설계",
    "conclusion": "AI가 생성한 코드도 설계 원리 준수 여부를 검사해 구조 품질을 유지해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -24783,7 +24950,9 @@ const topics = [
    "target": "AI로 SW 특성 극복",
    "conclusion": "AI 기반 코드 이해·시각화로 SW의 비가시성과 복잡성 관리를 지원해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -24984,7 +25153,9 @@ const topics = [
    "target": "측정 가능한 SW 품질",
    "conclusion": "ISO 25010 품질 특성을 CI 품질 게이트로 자동 측정해 좋은 SW 조건을 지속 확인해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -25159,7 +25330,9 @@ const topics = [
    "target": "상황에 맞는 방법론",
    "conclusion": "AI 사업은 불확실성이 커 폭포수 단독보다 PoC·애자일을 결합한 하이브리드가 적합함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -25356,7 +25529,9 @@ const topics = [
    "target": "사업 맞춤 프로세스",
    "conclusion": "AI 사업은 데이터 구축·모델 검증 단계를 추가하는 테일러링으로 방법론을 최적화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -25565,7 +25740,9 @@ const topics = [
    "target": "AI 기반 요구공학",
    "conclusion": "AI로 요구 도출·검증을 지원하되 AI 시스템의 데이터·성능 요구를 명확히 정의해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -25761,7 +25938,9 @@ const topics = [
    "target": "검증 가능한 명세",
    "conclusion": "AI로 SRS의 모호성·누락을 검사하고 테스트 케이스로 연결해 명세 품질을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -25951,7 +26130,10 @@ const topics = [
    "target": "자동화된 추적성",
    "conclusion": "AI로 요구-설계-코드-테스트 연결을 자동 생성해 추적성 관리 부담을 줄여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "SW공학",
@@ -26130,7 +26312,9 @@ const topics = [
    "target": "품질 중심 아키텍처",
    "conclusion": "AI 시스템도 품질 속성 기반 절차로 설계하고 ADR로 결정을 기록해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -26326,7 +26510,9 @@ const topics = [
    "target": "AI 시스템 아키텍처",
    "conclusion": "AI 시스템도 파이프-필터·브로커·이벤트 기반 등 검증된 스타일을 조합해 설계해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -26517,7 +26703,9 @@ const topics = [
    "target": "조기 아키텍처 검증",
    "conclusion": "AI 시스템의 정확도·지연·비용 트레이드오프도 ATAM 계열 기법으로 조기 평가해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -26714,7 +26902,9 @@ const topics = [
    "target": "경제성 기반 AI 설계",
    "conclusion": "AI 시스템은 GPU·토큰 비용을 포함한 CBAM 분석으로 모델·아키텍처 선택의 ROI를 판단해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -26906,7 +27096,9 @@ const topics = [
    "target": "패턴 기반 AI 설계",
    "conclusion": "GoF 패턴을 AI 통합에 응용하고 에이전트 설계 패턴도 공통 어휘로 활용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -27102,7 +27294,9 @@ const topics = [
    "target": "서비스 기반 AI 통합",
    "conclusion": "SOA의 서비스 재사용 원리는 AI 에이전트가 기업 서비스를 도구로 호출하는 기반이 됨"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -27299,7 +27493,9 @@ const topics = [
    "target": "AI 네이티브 MSA",
    "conclusion": "AI 기능을 독립 서비스로 분리해 모델 교체·확장을 쉽게 하고 분산 관측성을 갖춰야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -27490,7 +27686,9 @@ const topics = [
    "target": "신뢰성 있는 분산 처리",
    "conclusion": "AI 에이전트의 다단계 작업도 SAGA처럼 보상 가능한 단계로 설계해 실패를 안전하게 처리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -27659,7 +27857,9 @@ const topics = [
    "target": "회복력 있는 AI 서비스",
    "conclusion": "외부 LLM API 장애에 대비해 서킷브레이커와 대체 모델 폴백을 설계해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -27842,7 +28042,9 @@ const topics = [
    "target": "객체지향 기반 AI 시스템",
    "conclusion": "객체지향 원리로 AI 에이전트·도구를 캡슐화하면 재사용과 확장이 쉬운 구조가 됨"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -28035,7 +28237,9 @@ const topics = [
    "target": "변경에 강한 AI 설계",
    "conclusion": "DIP로 LLM 공급자를 추상화하고 SRP로 에이전트 역할을 분리해 변경에 강한 구조를 만들어야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -28235,7 +28439,9 @@ const topics = [
    "target": "견고한 객체 설계",
    "conclusion": "AI 호출 로직을 캡슐화한 클래스로 감싸 재사용성과 안전한 상태 관리를 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -28431,7 +28637,9 @@ const topics = [
    "target": "견고한 인터페이스 설계",
    "conclusion": "AI 기능의 모델·프롬프트 세부를 인터페이스 뒤에 숨겨 교체와 보안을 함께 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -28639,7 +28847,9 @@ const topics = [
    "target": "AI 시스템 안전 분석",
    "conclusion": "AI 포함 시스템은 STPA·SOTIF로 상호작용 위험까지 분석해야 안전을 확보할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -28832,7 +29042,9 @@ const topics = [
    "target": "AI 포함 시스템 FTA",
    "conclusion": "AI 인지 오류를 기본 사건으로 포함한 FTA로 AI 시스템 사고 원인을 구조적으로 분석해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -29033,7 +29245,9 @@ const topics = [
    "target": "AI 고장 모드 관리",
    "conclusion": "AI의 환각·오분류를 고장 모드로 정의해 FMEA로 위험 우선순위를 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -29235,7 +29449,9 @@ const topics = [
    "target": "AI·제어 시스템 위험 분석",
    "conclusion": "가이드워드를 AI 출력에 적용해 과도·누락·반대 행동 등 AI 이탈 위험을 분석할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -29434,7 +29650,9 @@ const topics = [
    "target": "AI 자율 시스템 안전",
    "conclusion": "AI를 제어기로 보고 STPA로 불안전 제어 행동을 분석해야 자율 시스템 위험을 찾을 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -29627,7 +29845,9 @@ const topics = [
    "target": "실시간 지능형 시스템",
    "conclusion": "EDA로 이벤트 발생 즉시 AI가 판단하는 실시간 지능형 서비스를 구현할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -29808,7 +30028,9 @@ const topics = [
    "target": "AI 로우코드",
    "conclusion": "생성형 AI와 로우코드가 결합해 개발이 민주화되므로 보안·거버넌스 통제가 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -29998,7 +30220,9 @@ const topics = [
    "target": "누구나 만드는 AI 앱",
    "conclusion": "노코드는 AI와 결합해 확산되므로 섀도 IT와 데이터 유출을 거버넌스로 통제해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -30192,7 +30416,10 @@ const topics = [
    "target": "바이브 공학 전환",
    "conclusion": "바이브 코딩은 테스트·리뷰·보안 검사를 결합한 바이브 공학으로 전환해야 실무 적용 가능함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "SW공학",
@@ -30389,7 +30616,9 @@ const topics = [
    "target": "AI 시대 테스트",
    "conclusion": "AI로 테스트를 자동화하는 동시에 AI 시스템 자체의 검증 기법을 함께 갖춰야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -30574,7 +30803,9 @@ const topics = [
    "target": "표준 기반 테스트",
    "conclusion": "29119 프로세스에 AI 테스트 지침(TR 11)을 결합해 AI 시스템 테스트를 체계화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -30769,7 +31000,9 @@ const topics = [
    "target": "명세 기반 자동 테스트",
    "conclusion": "AI로 명세에서 블랙박스 TC를 자동 생성하고 AI 모델도 블랙박스 관점으로 평가해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -30966,7 +31199,9 @@ const topics = [
    "target": "구조 커버리지 자동화",
    "conclusion": "AI로 미커버 경로의 테스트를 생성해 화이트박스 커버리지를 높일 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -31149,7 +31384,9 @@ const topics = [
    "target": "AI 통합 품질",
    "conclusion": "AI 컴포넌트는 응답을 스텁·목으로 대체해 결정적 통합 테스트를 수행해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -31334,7 +31571,9 @@ const topics = [
    "target": "기반 계층 신뢰성",
    "conclusion": "AI 시스템은 데이터·모델 서빙 하위 계층부터 상향식으로 검증해 기반 신뢰성을 확보할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -31520,7 +31759,9 @@ const topics = [
    "target": "흐름 중심 조기 검증",
    "conclusion": "에이전트 시스템은 오케스트레이터를 먼저 하향식으로 검증하고 도구는 스텁으로 대체할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -31711,7 +31952,9 @@ const topics = [
    "target": "회복력 있는 AI 서비스",
    "conclusion": "외부 LLM 장애·지연을 카오스 실험으로 주입해 AI 서비스의 폴백과 회복력을 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -31900,7 +32143,9 @@ const topics = [
    "target": "오라클 없는 AI 검증",
    "conclusion": "메타모픽 테스트로 정답이 없는 AI 출력의 일관성과 강건성을 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -32103,7 +32348,9 @@ const topics = [
    "target": "지속 품질 유지",
    "conclusion": "AI 모델·프롬프트 변경도 평가셋 기반 회귀 테스트로 성능 저하를 막아야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -32289,7 +32536,9 @@ const topics = [
    "target": "테스트 주도 AI 코딩",
    "conclusion": "AI 코딩 시대엔 테스트를 먼저 정의하고 AI가 통과 코드를 만들게 하는 TDD가 품질 통제 수단이 됨"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -32461,7 +32710,9 @@ const topics = [
    "target": "자연어 명세 기반 개발",
    "conclusion": "BDD의 자연어 시나리오는 AI가 이해·구현하기 좋은 명세로 스펙 주도 AI 개발과 잘 결합됨"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -32656,7 +32907,9 @@ const topics = [
    "target": "AI 증강 DevOps",
    "conclusion": "DevOps에 AI 코딩·AIOps를 결합하되 DORA 지표로 실제 개선 효과를 측정해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -32852,7 +33105,9 @@ const topics = [
    "target": "AI 보안 내재화",
    "conclusion": "AI 생성 코드와 모델 공급망까지 DevSecOps 파이프라인에서 자동 점검해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -33026,7 +33281,9 @@ const topics = [
    "target": "AI 강화 정적 분석",
    "conclusion": "AI로 SAST 오탐을 줄이고 수정안을 제시해 개발자의 보안 조치 부담을 낮춰야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -33199,7 +33456,9 @@ const topics = [
    "target": "AI 서비스 동적 보안 점검",
    "conclusion": "LLM 애플리케이션은 DAST에 프롬프트 인젝션 시나리오를 추가해 점검해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -33404,7 +33663,9 @@ const topics = [
    "target": "AI 증강 유지보수",
    "conclusion": "AI로 결함 수정·코드 이해를 지원하고 AI 모델의 재학습도 유지보수 유형으로 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -33605,7 +33866,9 @@ const topics = [
    "target": "AI 자산 포함 형상관리",
    "conclusion": "모델·프롬프트·데이터셋도 형상 항목으로 관리해야 AI 시스템의 재현성과 추적성이 확보됨"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -33806,7 +34069,9 @@ const topics = [
    "target": "통제된 AI 변경",
    "conclusion": "AI 모델·평가셋도 기준선을 정해 승인 없는 변경을 통제해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -33994,7 +34259,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "IT경영::기술부채"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -34202,7 +34469,10 @@ const topics = [
    "target": "자동화된 코드 품질 관리",
    "conclusion": "AI로 코드 스멜을 탐지·개선해 기술부채 누적을 조기에 막아야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "SW공학",
@@ -34400,7 +34670,10 @@ const topics = [
    "target": "AI 가속 코드 개선",
    "conclusion": "AI 리팩토링은 테스트 안전망을 먼저 확보하고 작은 단위로 적용해야 동작 보존을 보장할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "SW공학",
@@ -34588,7 +34861,9 @@ const topics = [
    "target": "AI 기반 레거시 현대화",
    "conclusion": "생성형 AI가 역공학·재공학 비용을 크게 낮춰 레거시 현대화를 가속하고 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -34778,7 +35053,9 @@ const topics = [
    "target": "AI 역공학",
    "conclusion": "LLM으로 레거시 코드의 업무 규칙과 설계를 자동 복원해 현대화의 첫 단계를 단축할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -34970,7 +35247,9 @@ const topics = [
    "target": "AI 기반 재공학",
    "conclusion": "AI 코드 변환과 백투백 테스트를 결합해 재공학의 기능 보존을 검증하며 전환해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -35175,7 +35454,9 @@ const topics = [
    "target": "안전한 AI 모델 배포",
    "conclusion": "AI 모델 교체도 섀도·카나리 배포로 실트래픽 성능을 검증한 뒤 무중단 전환해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -35367,7 +35648,9 @@ const topics = [
    "target": "모듈화된 AI 시스템",
    "conclusion": "AI 기능도 모델·프롬프트·도구를 모듈로 분리해 교체와 테스트를 쉽게 해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -35571,7 +35854,9 @@ const topics = [
    "target": "느슨한 결합의 AI 통합",
    "conclusion": "LLM 공급자와 낮은 결합을 유지하도록 인터페이스로 추상화해야 모델 교체가 쉬움"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -35778,7 +36063,9 @@ const topics = [
    "target": "책임이 명확한 설계",
    "conclusion": "AI 에이전트·도구도 단일 책임으로 응집도를 높여야 행동 예측과 유지보수가 쉬움"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -35979,7 +36266,9 @@ const topics = [
    "target": "AI 네이티브 UX",
    "conclusion": "AI 서비스는 대화형·에이전트 UX와 AI 한계 고지를 고려한 새로운 경험 설계가 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -36170,7 +36459,10 @@ const topics = [
    "target": "예방 중심 품질",
    "conclusion": "AI 개발에도 데이터·모델 단계 QA 활동을 정의해 결함을 사전에 예방해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "SW공학",
@@ -36344,7 +36636,9 @@ const topics = [
    "target": "자동화된 품질 통제",
    "conclusion": "AI 코드 검사와 출력 판정 자동화로 QC 범위를 넓히고 결함 제거 속도를 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -36540,7 +36834,9 @@ const topics = [
    "target": "효율적 정형 검토",
    "conclusion": "AI가 사전 검토로 결함 후보를 제시하면 인스펙션 회의를 핵심 논의에 집중시킬 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -36738,7 +37034,9 @@ const topics = [
    "target": "AI SW 품질 인증",
    "conclusion": "AI 제품은 GS 인증에 AI 신뢰성 인증을 함께 적용해 공공 도입의 신뢰를 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -36935,7 +37233,9 @@ const topics = [
    "target": "AI 개발 프로세스 성숙도",
    "conclusion": "SP 인증 영역에 MLOps·데이터 관리를 포함해 AI 개발 조직의 프로세스 역량을 평가해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -37137,7 +37437,9 @@ const topics = [
    "target": "AI 시대 비용 산정",
    "conclusion": "AI 개발 생산성 변화와 데이터·GPU 비용을 반영한 새로운 대가 기준이 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -37342,7 +37644,9 @@ const topics = [
    "target": "AI 시대 OSS 컴플라이언스",
    "conclusion": "AI 생성 코드에 OSS가 섞일 수 있어 SCA 점검과 AI 모델 라이선스 확인이 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -37567,7 +37871,9 @@ const topics = [
    "target": "AI 보조 모델링",
    "conclusion": "텍스트 기반 UML과 AI 생성으로 설계 문서를 코드와 함께 최신 상태로 유지해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -37752,7 +38058,9 @@ const topics = [
    "target": "관심사 분리형 AI 통합",
    "conclusion": "AOP로 LLM 호출의 로깅·보안·비용 추적을 핵심 로직과 분리해 관리할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -37937,7 +38245,9 @@ const topics = [
    "target": "테스트 품질 검증",
    "conclusion": "AI가 생성한 테스트도 뮤테이션 점수로 실제 결함 검출력을 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -38167,7 +38477,9 @@ const topics = [
    "target": "AI 기반 제품군 개발",
    "conclusion": "제품계열 공학에 AI 가변성 분석을 적용해 다품종 SW를 효율적으로 생산할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -38314,7 +38626,9 @@ const topics = [
    "target": "AI 통합 파이프라인",
    "conclusion": "CI/CD에 AI 코드 리뷰와 모델 평가 게이트를 추가해 AI 기능도 안전하게 지속 배포해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -38458,7 +38772,9 @@ const topics = [
    "target": "AI 운영 대가",
    "conclusion": "AI 서비스 운영 대가에는 모델 재학습과 추론 인프라 비용을 별도 반영해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -38678,7 +38994,9 @@ const topics = [
    "target": "지능형 장애 관리",
    "conclusion": "AIOps로 장애를 사전 예측하고 자동 복구해 국가 시스템의 연속성을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -38894,7 +39212,9 @@ const topics = [
    "target": "측정 가능한 성능 목표",
    "conclusion": "AI 서비스는 TTFT·토큰 처리량 등 새 지표를 포함해 성능 요구사항을 정량화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -39038,7 +39358,9 @@ const topics = [
    "target": "지능형 상주 감리",
    "conclusion": "AI 진척 감시·위험 예측을 상주 감리에 활용하면 점검 범위와 적시성을 높일 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -39247,7 +39569,9 @@ const topics = [
    "target": "객관적 AI 제품 선정",
    "conclusion": "공공 AI 도입 시 업무 평가셋과 추론 성능 지표로 BMT를 수행해 공정하게 선정해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -39458,7 +39782,9 @@ const topics = [
    "target": "가상화된 임베디드 검증",
    "conclusion": "디지털 트윈과 AI 시나리오 생성으로 HIL 이전 단계 검증을 강화해 SDV 개발을 가속해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -39659,7 +39985,9 @@ const topics = [
    "target": "교체 가능한 AI 컴포넌트",
    "conclusion": "DI로 LLM 클라이언트를 주입하면 모델 교체와 AI 기능 테스트가 쉬워짐"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -39808,7 +40136,9 @@ const topics = [
    "target": "AI 사업 감리",
    "conclusion": "AI 사업은 데이터 품질·모델 성능·윤리 점검을 감리 관점에 포함해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -40016,7 +40346,9 @@ const topics = [
    "target": "AI 사업 기술 평가",
    "conclusion": "AI 사업 제안 평가에 데이터 확보·모델 성능·신뢰성 항목을 반영해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -40209,7 +40541,9 @@ const topics = [
    "target": "위험 통제형 AI 배포",
    "conclusion": "새 LLM·프롬프트는 카나리로 일부 트래픽에서 품질 지표를 확인한 뒤 확대해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -40404,7 +40738,9 @@ const topics = [
    "target": "충분한 테스트 확보",
    "conclusion": "AI로 미실행 경로의 테스트를 보완해 커버리지 목표를 효율적으로 달성할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -40635,7 +40971,9 @@ const topics = [
    "target": "AI 도입 검증",
    "conclusion": "AI PoC는 업무 KPI 기반 성공 기준과 확산 계획을 미리 정해야 PoC에서 멈추지 않음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -40786,7 +41124,9 @@ const topics = [
    "target": "공공 AI 사업 영향",
    "conclusion": "공공 AI 사업도 민간 AI 서비스와의 중복 여부를 영향평가로 사전 검토해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -40981,7 +41321,9 @@ const topics = [
    "target": "AI 시대 SW 법제",
    "conclusion": "SW 진흥법과 AI 기본법을 연계해 공공 AI 사업 제도와 안전 기준을 정비해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -41317,7 +41659,9 @@ const topics = [
    "target": "라이선스 변화 대응",
    "conclusion": "OSS·AI 모델 라이선스 변경을 SBOM으로 상시 추적하고 대체재를 확보해 종속 위험을 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -41481,7 +41825,9 @@ const topics = [
    "target": "데이터 기반 AI 개선",
    "conclusion": "AI 모델·프롬프트 변경도 A/B 테스트로 실제 효과를 검증한 뒤 배포해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -41735,7 +42081,9 @@ const topics = [
    "target": "AI 시대 운영 감리",
    "conclusion": "AI 서비스 운영 감리는 모델 드리프트와 재학습 관리까지 점검 범위를 넓혀야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -41886,7 +42234,9 @@ const topics = [
    "target": "오픈소스 기반 AI 경쟁력",
    "conclusion": "오픈소스 AI 생태계를 활용하되 라이선스·보안 공급망 관리 체계를 갖춰야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -42070,7 +42420,9 @@ const topics = [
    "target": "상호작용 가시화",
    "conclusion": "AI 에이전트의 도구 호출 흐름도 순차 다이어그램으로 명세해 검증·디버깅에 활용할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -42274,7 +42626,9 @@ const topics = [
    "target": "AI 품질 특성 확장",
    "conclusion": "AI 시스템은 25010에 견고성·설명가능성 등을 추가한 ISO 25059 기준으로 평가해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -42424,7 +42778,9 @@ const topics = [
    "target": "클라우드 AI 사업 감리",
    "conclusion": "클라우드 AI 사업 감리는 GPU 비용과 데이터 유출 위험을 핵심 점검 항목으로 삼아야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -42632,7 +42988,9 @@ const topics = [
    "target": "AI 인프라 규모 산정",
    "conclusion": "AI 시스템은 기존 CPU 중심 지침에 GPU·추론 부하 산정 기준을 추가해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -42871,7 +43229,9 @@ const topics = [
    "target": "복잡도 통제",
    "conclusion": "AI 생성 코드도 순환 복잡도 기준으로 검사해 과도한 복잡도를 사전에 차단해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -43003,7 +43363,9 @@ const topics = [
   ],
   "prevKeys": [
    "SW공학::소프트웨어 규모산정"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -43130,7 +43492,9 @@ const topics = [
    "구현·통합·검증·확인",
    "운영·유지보수·폐기",
    "ISO 15504·15288"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -43257,7 +43621,9 @@ const topics = [
    "과도한 기대·문서 부족",
    "Figma·목업 도구",
    "PoC·파일럿"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -43383,7 +43749,9 @@ const topics = [
    "기간·비용 증가",
    "보헴(Boehm, 1988)",
    "반복적·애자일"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -43509,7 +43877,9 @@ const topics = [
    "RUP",
    "애자일",
    "RAD"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -43636,7 +44006,9 @@ const topics = [
    "신속 개발",
    "대규모·고성능 부적합",
    "로우코드·노코드"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -43767,7 +44139,9 @@ const topics = [
    "MS SDL·OWASP SAMM",
    "SW 개발보안 가이드",
    "DevSecOps"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -43890,7 +44264,9 @@ const topics = [
    "이해 용이",
    "데이터·기능 분리",
    "정보공학·객체지향"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -44013,7 +44389,9 @@ const topics = [
    "I-CASE",
    "데이터 통합·일관성",
    "제임스 마틴(James Martin)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -44140,7 +44518,9 @@ const topics = [
    "컴포넌트 품질·호환",
    "SOA·MSA",
    "Product Line"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -44267,7 +44647,9 @@ const topics = [
    "형상·프로젝트 관리",
    "UML",
    "CBD·애자일 UP"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -44393,7 +44775,9 @@ const topics = [
    "재사용성·일관성",
    "DDD",
    "제품계열"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -44524,7 +44908,9 @@ const topics = [
    "MDD·MDE",
    "이식성·생산성",
    "도구 종속·복잡도"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -44649,7 +45035,9 @@ const topics = [
    "인력 비용",
    "XP(익스트림 프로그래밍)",
    "TDD·코드 리뷰"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -44784,7 +45172,9 @@ const topics = [
    "프로토타이핑",
    "페르소나·고객여정지도",
    "이해관계자·요구 특성"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -44914,7 +45304,9 @@ const topics = [
    "Gold Plating",
    "요구 관리 도구·RTM",
    "과업변경심의위원회"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -45039,7 +45431,9 @@ const topics = [
    "C4 모델",
    "ISO/IEC/IEEE 42010",
    "평가·감리 기준"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -45170,7 +45564,9 @@ const topics = [
    "IEEE 1471 계승",
    "42010:2022",
    "4+1 뷰·SAD"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -45297,7 +45693,9 @@ const topics = [
    "테스트 용이성",
    "기술 교체 용이",
    "SOLID·DDD"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -45432,7 +45830,9 @@ const topics = [
    "클래스·컴포넌트·배치 다이어그램",
    "필립 크루첸(Kruchten)",
    "RUP·ISO 42010"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -45560,7 +45960,9 @@ const topics = [
    "단일 품질 속성",
    "ATAM",
    "SEI"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -45687,7 +46089,9 @@ const topics = [
    "위험 테마",
    "SAAM",
    "CBAM"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -45814,7 +46218,9 @@ const topics = [
    "결정 근거 공유",
    "마이클 나이가드(Nygard)",
    "SAD·평가 기법"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -45942,7 +46348,9 @@ const topics = [
    "경량·빠른 수행",
    "ADR + ATAM",
    "SEI"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -46064,7 +46472,9 @@ const topics = [
    "사이드카리스(Ambient)",
    "API Gateway",
    "자원·운영 복잡도"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -46189,7 +46599,9 @@ const topics = [
    "조회 성능·모델 단순화",
    "복잡도·동기화 지연",
    "Polyglot Persistence·EDA"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -46324,7 +46736,9 @@ const topics = [
    "운영 복잡도",
    "CQRS·CDC",
    "MSA"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -46449,7 +46863,9 @@ const topics = [
    "이벤트 스토밍",
    "MSA 서비스 경계",
    "에릭 에반스(2003)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -46580,7 +46996,9 @@ const topics = [
    "싱글톤 남용",
    "DI 컨테이너",
    "OCP·DIP"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -46711,7 +47129,9 @@ const topics = [
    "프록시",
    "퍼사드",
    "OCP"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -46842,7 +47262,9 @@ const topics = [
    "메멘토(Memento)",
    "인터프리터",
    "OCP·느슨한 결합"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -46964,7 +47386,9 @@ const topics = [
    "실체화(Realization)",
    "다중성(Multiplicity)",
    "코드·DB 설계"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -47089,7 +47513,9 @@ const topics = [
    "요구 정의",
    "테스트 설계",
    "RUP"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -47221,7 +47647,9 @@ const topics = [
    "히스토리 상태",
    "상태 전이 테스트",
    "상태 패턴·FSM"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -47348,7 +47776,9 @@ const topics = [
    "반응형·모바일",
    "KRDS",
    "행정안전부"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -47476,7 +47906,9 @@ const topics = [
    "도움말·문서",
    "심각도 등급(0~4)",
    "제이콥 닐슨"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -47604,7 +48036,9 @@ const topics = [
    "소프트웨어 진흥법",
    "SW 안전진단 가이드",
    "IEC 61508·ISO 26262"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -47729,7 +48163,9 @@ const topics = [
    "SCA 도구",
    "라이선스 정책·승인 절차",
    "OSPO·SBOM"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -47859,7 +48295,9 @@ const topics = [
    "재사용·중복 제거",
    "지식 공유·품질 향상",
    "OSPO"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -47991,7 +48429,9 @@ const topics = [
    "ISO/IEC 5230(OpenChain)",
    "ISO/IEC 18974",
    "TODO Group"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -48126,7 +48566,9 @@ const topics = [
    "A/B·실험 테스트",
    "신경망 커버리지",
    "ISO 25059·AI 레드티밍"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -48254,7 +48696,9 @@ const topics = [
    "효율적 자원 배분",
    "ISO 29119·ISTQB",
    "FMEA"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -48386,7 +48830,9 @@ const topics = [
    "백투백 테스트",
    "Assertion",
    "LLM-as-a-Judge"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -48506,7 +48952,9 @@ const topics = [
    "경계 결함 미탐지",
    "경계값 분석",
    "블랙박스 기법"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -48639,7 +49087,9 @@ const topics = [
    "동등 분할",
    "강건성 경계값",
    "블랙박스 기법"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -48758,7 +49208,9 @@ const topics = [
    "조건 폭증",
    "원인-결과 그래프",
    "블랙박스 기법"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -48882,7 +49334,9 @@ const topics = [
    "무효 전이",
    "임베디드·프로토콜·워크플로",
    "상태 다이어그램"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -49007,7 +49461,9 @@ const topics = [
    "환경 호환성 테스트",
    "TC 대폭 감소",
    "3요인 이상 결함"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -49132,7 +49588,9 @@ const topics = [
    "DO-178C Level A",
    "ISO 26262 ASIL D",
    "LDRA·VectorCAST"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -49257,7 +49715,9 @@ const topics = [
    "재현성·측정 어려움",
    "스크립트 테스트와 병행",
    "경험 기반 기법"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -49383,7 +49843,9 @@ const topics = [
    "CTE XL·TESTONA",
    "동등 분할·페어와이즈",
    "블랙박스 기법"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -49508,7 +49970,9 @@ const topics = [
    "비문서화 가능",
    "회귀 테스트",
    "CI/CD 게이트"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -49634,7 +50098,9 @@ const topics = [
    "마이그레이션 검증",
    "N-버전 프로그래밍",
    "회귀 테스트"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -49762,7 +50228,9 @@ const topics = [
    "OSS-Fuzz",
    "DAST·보안 테스트",
    "준거성 테스트"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -49887,7 +50355,9 @@ const topics = [
    "모델링 비용",
    "GraphWalker·Conformiq",
    "상태 전이 테스트"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -50012,7 +50482,9 @@ const topics = [
    "KLEE·CUTE·SAGE",
    "보안 취약점 탐지",
    "퍼즈 테스트"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -50136,7 +50608,9 @@ const topics = [
    "저비용·자동화",
    "재현 어려움",
    "퍼즈 테스트"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -50262,7 +50736,9 @@ const topics = [
    "Robot Framework",
    "ISO/IEC/IEEE 29119-5",
    "데이터 주도 테스트"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -50389,7 +50865,10 @@ const topics = [
    "베타 테스트",
    "공공 신기술 도입",
    "카나리 배포"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "SW공학",
@@ -50524,7 +51003,9 @@ const topics = [
    "병목 분석·튜닝",
    "JMeter·nGrinder·k6",
    "성능 요구사항·BMT"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -50654,7 +51135,9 @@ const topics = [
   ],
   "prevKeys": [
    "IT경영::SLO(Service Level Objective), 에러 버짓(Error Budget)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -50778,7 +51261,9 @@ const topics = [
    "지속 리팩토링",
    "기술부채 관리",
    "매니 레만(Lehman)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -50909,7 +51394,9 @@ const topics = [
    "깨끗한 테스트(F.I.R.S.T)",
    "SOLID·리팩토링",
    "로버트 C. 마틴"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -51036,7 +51523,9 @@ const topics = [
    "예상 결함 수(B)",
    "유지보수성 지수(MI)",
    "모리스 할스테드(1977)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -51167,7 +51656,9 @@ const topics = [
    "모듈 설계 평가",
    "결합도·응집도",
    "디미터 법칙"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -51292,7 +51783,9 @@ const topics = [
    "캡슐화 강화",
    "위임 메서드 증가",
    "정보은닉·결합도"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -51419,7 +51912,9 @@ const topics = [
    "GitHub PR·Gerrit",
    "인스펙션",
    "IEEE 1028"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -51544,7 +52039,9 @@ const topics = [
    "비용·전문성",
    "항공·철도·암호",
    "DO-178C·IEC 61508"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -51675,7 +52172,9 @@ const topics = [
    "프로세스 개선",
    "신QC 7가지 도구",
    "PMBOK 품질 통제"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -51800,7 +52299,9 @@ const topics = [
    "GS 인증 시험",
    "ISO 25010",
    "ISO 25023"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -51931,7 +52432,9 @@ const topics = [
    "안전·보안·데이터",
    "SCAMPI·A등급",
    "SPICE·SP 인증"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -52060,7 +52563,9 @@ const topics = [
    "연속적 표현",
    "ISO/IEC 330xx",
    "Automotive SPICE"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -52189,7 +52694,9 @@ const topics = [
    "협상에 의한 계약",
    "상용SW 직접구매·분할발주",
    "PMO·감리"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "SW공학",
@@ -52316,7 +52823,9 @@ const topics = [
    "민간 혁신 활용",
    "예산 부담 완화",
    "SOC 민간투자(BTO·BTL)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -52441,7 +52950,9 @@ const topics = [
    "분리발주 이행 점검",
    "SW 영향평가",
    "분할발주"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -52566,7 +53077,9 @@ const topics = [
    "산출물 인수인계",
    "대형·복잡 사업",
    "요구사항 상세화"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -52692,7 +53205,9 @@ const topics = [
    "정량·정성 평가",
    "평가위원 풀",
    "기술성평가기준지침"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -52818,7 +53333,9 @@ const topics = [
    "사업 품질",
    "요구사항 상세화",
    "형상관리·변경통제"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "SW공학",
@@ -52945,7 +53462,9 @@ const topics = [
    "개발사 기술 보호",
    "SW 진흥법",
    "사업정보저장소"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -53127,7 +53646,9 @@ const topics = [
    "target": "오픈 모델 기반 AI 주권",
    "conclusion": "오픈 웨이트 모델은 데이터 주권 확보에 유리하지만 라이선스·안전성 평가를 거쳐 도입해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -53332,7 +53853,9 @@ const topics = [
    "target": "신뢰 가능한 자율 AI",
    "conclusion": "Agentic AI는 업무 자동화 효과가 크지만 권한·승인·관측성 체계를 갖춰 단계적으로 자율성을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -53509,7 +54032,9 @@ const topics = [
    "target": "안전한 토큰 인증",
    "conclusion": "JWT는 짧은 만료와 엄격한 알고리즘 검증으로 탈취·위조 위험을 줄여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -53689,7 +54214,9 @@ const topics = [
    "target": "DX에서 AX로",
    "conclusion": "DX로 구축한 데이터·클라우드 기반 위에 AI를 내재화해 AX로 진화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -53890,7 +54417,9 @@ const topics = [
    "target": "에이전트 친화적 API",
    "conclusion": "AI 에이전트가 API를 호출하는 시대이므로 OAS 명세와 권한 통제를 정비해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -54087,7 +54616,9 @@ const topics = [
    "target": "레거시 서비스 AI 연계",
    "conclusion": "SOAP 레거시를 API 게이트웨이로 감싸 AI 에이전트가 안전하게 활용하도록 해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -54281,7 +54812,9 @@ const topics = [
    "target": "AI 게이트웨이",
    "conclusion": "API 게이트웨이를 AI 게이트웨이로 확장해 LLM 호출의 보안과 비용을 통제해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -54474,7 +55007,9 @@ const topics = [
    "target": "에이전트 시대 API 관리",
    "conclusion": "APIM 관리 대상을 MCP 도구와 AI 에이전트 호출까지 확장해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -54675,7 +55210,9 @@ const topics = [
    "target": "AI 네이티브 애플리케이션",
    "conclusion": "클라우드 네이티브 기반 위에 AI 서비스를 구성해 확장성과 운영 효율을 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -54872,7 +55409,9 @@ const topics = [
    "target": "멀티클라우드 AI 전략",
    "conclusion": "AI 모델과 데이터 위치를 고려해 멀티클라우드 배치와 거버넌스를 통합 설계해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -55061,7 +55600,9 @@ const topics = [
    "target": "클라우드-엣지 협업 AI",
    "conclusion": "학습은 클라우드, 추론은 엣지로 나누는 협업 구조로 실시간 AI 서비스를 구현해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -55260,7 +55801,9 @@ const topics = [
    "target": "서버리스 AI 서비스",
    "conclusion": "콜드 스타트를 고려해 간헐적 AI 추론 업무부터 서버리스로 전환해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -55434,7 +55977,9 @@ const topics = [
    "target": "AI 인프라 가상화",
    "conclusion": "고가 GPU 활용률을 높이기 위해 GPU 가상화와 지능형 스케줄링을 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -55635,7 +56180,9 @@ const topics = [
    "target": "컨테이너 기반 MLOps",
    "conclusion": "AI 모델을 컨테이너로 표준화해 학습부터 배포까지 일관된 MLOps 체계를 갖춰야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -55846,7 +56393,9 @@ const topics = [
    "target": "AI 플랫폼으로서의 K8s",
    "conclusion": "쿠버네티스를 AI 학습·서빙의 표준 운영 플랫폼으로 활용해 GPU 효율을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -56051,7 +56600,9 @@ const topics = [
    "target": "자율운영 마이크로그리드",
    "conclusion": "AI 예측·제어로 재생에너지 변동성을 흡수해 마이크로그리드의 자립률을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -56252,7 +56803,9 @@ const topics = [
    "target": "지능형 전력 관리",
    "conclusion": "AMI 데이터를 AI로 분석해 수요 예측과 이상 탐지, 맞춤 절전 서비스로 활용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -56447,7 +57000,9 @@ const topics = [
    "target": "배터리리스 AI 센서",
    "conclusion": "에너지 수확량에 맞춰 AI 추론을 분할·재개하는 설계로 무전원 지능형 IoT를 구현해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -56632,7 +57187,9 @@ const topics = [
    "target": "AI 정의 제조",
    "conclusion": "SDM 위에 AI와 피지컬 AI를 결합해 스스로 재구성하는 자율 제조로 발전해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -56815,7 +57372,9 @@ const topics = [
    "target": "지능형 DaaS",
    "conclusion": "DaaS에 AI 업무 도구와 이상 탐지를 결합해 안전한 하이브리드 근무 환경을 구축해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -57015,7 +57574,9 @@ const topics = [
    "target": "공공 AI 활용 보안",
    "conclusion": "N2SF로 공개·민감 업무부터 생성형 AI를 허용하고 등급별 통제로 위험을 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -57215,7 +57776,9 @@ const topics = [
    "target": "AI 네이티브 개발 전환",
    "conclusion": "AI 생성 코드의 품질·권리 위험을 가드레일로 통제하며 개발 조직을 재설계해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -57394,7 +57957,9 @@ const topics = [
    "target": "협업형 AI 업무 자동화",
    "conclusion": "MAS는 역할 분담과 상호 검증으로 품질을 높이되 비용·오류 전파·권한을 설계 단계에서 통제해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -57570,7 +58135,10 @@ const topics = [
    "target": "에이전틱 커머스 결제 인프라",
    "conclusion": "AI 에이전트 결제 수단으로 확산되므로 준비금 투명성과 AML 체계를 강화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "디지털서비스",
@@ -57763,7 +58331,9 @@ const topics = [
    "target": "지능형 디지털 화폐",
    "conclusion": "CBDC에 AI 기반 이상 거래 탐지와 프라이버시 기술을 함께 설계해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -57960,7 +58530,9 @@ const topics = [
    "target": "지속가능한 AI 팩토리",
    "conclusion": "전력·냉각 제약을 고려해 에너지 효율과 GPU 활용률 중심으로 AI 데이터센터를 설계해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -58142,7 +58714,9 @@ const topics = [
    "target": "지능형 OT 보안",
    "conclusion": "퍼듀 모델의 계층 경계에 AI 이상탐지를 결합해 OT 보안 관제를 고도화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -58346,7 +58920,10 @@ const topics = [
    "target": "지식 기반 신뢰 AI",
    "conclusion": "온톨로지와 지식 그래프를 LLM과 결합해 근거 있는 기업 AI를 구현해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "디지털서비스",
@@ -58539,7 +59116,9 @@ const topics = [
    "target": "AI 자율 제조",
    "conclusion": "스마트팩토리를 AI 자율 제조로 고도화하되 OT 보안과 데이터 표준을 함께 갖춰야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -58737,7 +59316,9 @@ const topics = [
    "target": "AI 디지털 트윈",
    "conclusion": "디지털 트윈을 AI 학습·추론 환경으로 활용해 자율 운영 수준으로 고도화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -58909,7 +59490,9 @@ const topics = [
    "target": "AI 기반 가상융합 서비스",
    "conclusion": "생성형 AI로 콘텐츠 제작 비용을 낮추고 공간 컴퓨팅 중심의 가상융합 서비스로 전환해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -59089,7 +59672,10 @@ const topics = [
    "target": "AI 기반 인프라 자동화",
    "conclusion": "AI가 생성한 IaC는 Policy as Code로 검증해 속도와 안전성을 함께 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "디지털서비스",
@@ -59265,7 +59851,9 @@ const topics = [
    "target": "AI 웨어러블 플랫폼",
    "conclusion": "스마트 글래스는 AI 비서의 핵심 기기가 되므로 촬영 프라이버시 보호 기준을 함께 마련해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -59437,7 +60025,9 @@ const topics = [
    "target": "자율운영 데이터센터",
    "conclusion": "SDDC에 AIOps를 결합해 사람 개입을 최소화한 자율운영 데이터센터로 발전해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -59621,7 +60211,9 @@ const topics = [
    "target": "AI 기반 그린 데이터센터",
    "conclusion": "DCIM 데이터를 AI로 분석해 냉각 에너지를 줄이고 설비 장애를 예방해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -59797,7 +60389,9 @@ const topics = [
    "target": "엣지 AI 인프라",
    "conclusion": "마이크로 데이터센터를 엣지 AI 추론 거점으로 활용하고 무인 관제를 AI로 고도화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -59973,7 +60567,9 @@ const topics = [
    "target": "AI 주권 확보",
    "conclusion": "AI 학습 데이터와 모델을 국내 인프라에 두는 지오패트리에이션 전략이 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -60172,7 +60768,9 @@ const topics = [
    "target": "소버린 AI 인프라",
    "conclusion": "소버린 클라우드를 기반으로 국가 AI 인프라와 데이터 주권을 함께 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -60376,7 +60974,9 @@ const topics = [
    "target": "AI 주권 확보",
    "conclusion": "소버린 AI는 인프라·데이터·모델을 균형 있게 확보하되 글로벌 협력과 개방성을 병행해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -60560,7 +61160,9 @@ const topics = [
    "target": "안전한 생체 결제",
    "conclusion": "딥페이크 위장 공격에 대비해 라이브니스 검증과 템플릿 보호를 강화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -60743,7 +61345,9 @@ const topics = [
    "target": "AI 적용 안전 시스템",
    "conclusion": "AI 구성요소는 SIL 입증이 어려우므로 안전 감시 채널과 TR 5469 기준을 함께 고려해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -60939,7 +61543,9 @@ const topics = [
    "target": "AI 자율주행 안전성",
    "conclusion": "AI 인지 기능은 ISO 26262만으로 부족하므로 SOTIF·PAS 8800을 함께 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -61120,7 +61726,9 @@ const topics = [
    "target": "AI 기반 능동 안전",
    "conclusion": "AI 인지 성능 한계를 SOTIF로 검증하며 ADAS를 자율주행으로 단계적으로 고도화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -61305,7 +61913,9 @@ const topics = [
    "target": "신뢰 가능한 자율주행",
    "conclusion": "AI 주행의 검증 한계를 시뮬레이션과 법·보험 체계로 보완해 상용화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -61489,7 +62099,9 @@ const topics = [
    "target": "지능형 생활 환경",
    "conclusion": "AI 에이전트가 생활 맥락을 이해하되 데이터는 온디바이스로 처리해 프라이버시를 지켜야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -61636,7 +62248,9 @@ const topics = [
    "target": "AI 워크로드용 하이퍼바이저",
    "conclusion": "AI 학습·추론 환경에 맞춰 GPU 할당과 기밀 VM 기능을 고려해 하이퍼바이저를 선정해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -61821,7 +62435,9 @@ const topics = [
    "target": "AI 슈퍼에이전트",
    "conclusion": "AI 에이전트가 슈퍼앱의 통합 창구 역할을 대체할 수 있어 에이전트 연동 전략이 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -62014,7 +62630,9 @@ const topics = [
    "target": "공공 AI 클라우드 도입",
    "conclusion": "CSAP를 N2SF와 연계해 공공의 AI SaaS 도입 기준을 정비해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -62203,7 +62821,9 @@ const topics = [
    "target": "AI 수용 모델",
    "conclusion": "AI 수용에는 유용성·용이성에 신뢰와 위험 인식을 더한 확장 모델로 접근해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -62361,7 +62981,9 @@ const topics = [
    "target": "AI 역기능 대응",
    "conclusion": "생성형 AI의 딥페이크·허위정보 확산에 대비해 탐지 기술과 AI 리터러시 교육을 병행해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -62514,7 +63136,9 @@ const topics = [
    "target": "지능정보사회 법제 정비",
    "conclusion": "지능정보화기본법과 AI 기본법의 역할을 정리해 중복 없이 AI 사회를 규율해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -62721,7 +63345,9 @@ const topics = [
    "target": "Agentic Web",
    "conclusion": "AI 에이전트가 거래하는 Agentic Web에서 웹 3.0의 신원·결제 기술을 활용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -63000,7 +63626,9 @@ const topics = [
    "target": "AI 데이터센터 입지",
    "conclusion": "AI 데이터센터는 전력·냉각 확보와 재해 분산을 함께 고려해 지역 분산 입지를 선정해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -63126,7 +63754,9 @@ const topics = [
    "세계은행 GTMI",
    "행정 효율·서비스 개선",
    "디지털플랫폼정부"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -63252,7 +63882,9 @@ const topics = [
    "개인정보 보호",
    "2025 교과서→교육자료 지위 변경",
    "에듀테크"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -63379,7 +64011,9 @@ const topics = [
    "2025 제정·2026 시행",
    "지능정보화기본법",
    "디지털 권리장전"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -63513,7 +64147,9 @@ const topics = [
    "디지털 신질서 정립 추진계획",
    "디지털 규범 기준",
    "디지털 포용법·AI 기본법"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -63639,7 +64275,9 @@ const topics = [
    "수용성 향상",
    "MIT·유럽 ENoLL",
    "디자인싱킹"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -63764,7 +64402,9 @@ const topics = [
    "그린 IT·에너지 관리",
    "공급망 요구",
    "ESG"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -63904,7 +64544,9 @@ const topics = [
    "CSR",
    "CSV",
    "ESG"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -64032,7 +64674,9 @@ const topics = [
    "데이터 주권·독점",
    "데이터 커머스",
    "플랫폼 경제"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -64157,7 +64801,9 @@ const topics = [
    "다크패턴 해지 방해",
    "SaaS",
    "공유경제"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -64285,7 +64931,9 @@ const topics = [
    "노동자 지위",
    "안전·책임",
    "플랫폼 경제"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -64413,7 +65061,9 @@ const topics = [
    "프라이버시 침해",
    "투명성·동의",
    "다크패턴"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -64540,7 +65190,9 @@ const topics = [
    "온플법 논의",
    "혁신 vs 규제",
    "다크패턴"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -64671,7 +65323,9 @@ const topics = [
    "EU DSA·FTC 규제",
    "공정위 가이드라인",
    "윤리적 UX 설계"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -64797,7 +65451,9 @@ const topics = [
    "법령 정비",
    "영국 FCA(2016)",
    "레그테크"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -64922,7 +65578,9 @@ const topics = [
    "블록체인",
    "금융 중심",
    "규제샌드박스"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -65049,7 +65707,9 @@ const topics = [
    "CISA",
    "IT 감사 가이드('25)",
    "정보시스템 감리"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -65175,7 +65835,10 @@ const topics = [
    "전력 수급·지역 분산",
    "수익성·운영 모델",
    "소버린 AI"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "IT경영",
@@ -65306,7 +65969,9 @@ const topics = [
    "보완재(6th Force)",
    "정적 분석·플랫폼 생태계 반영 부족",
    "가치사슬"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -65443,7 +66108,9 @@ const topics = [
    "M&A 통합",
    "정성적 진단",
    "SWOT"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -65566,7 +66233,9 @@ const topics = [
    "GE-맥킨지 매트릭스",
    "BCG(1970)",
    "제품수명주기"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -65709,7 +66378,9 @@ const topics = [
    "오스터왈더(2010)",
    "린 캔버스",
    "가치 제안 캔버스"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -65838,7 +66509,9 @@ const topics = [
    "이슈 탐색·백캐스팅",
    "CTO·R&D 조직",
    "개방형 혁신"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -65963,7 +66636,9 @@ const topics = [
    "시나리오 플래닝",
    "스웨덴 지속가능성 연구",
    "기술 로드맵"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -66093,7 +66768,9 @@ const topics = [
    "피터 드러커(1954)",
    "OKR",
    "BSC"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -66230,7 +66907,9 @@ const topics = [
    "CBAP·CCBA",
    "IIBA",
    "요구공학"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -66353,7 +67032,9 @@ const topics = [
    "과대 추정",
    "STP",
    "비즈니스 모델 캔버스"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -66480,7 +67161,9 @@ const topics = [
    "엘리야후 골드랫",
    "생산·IT 운영·DevOps",
    "린·칸반"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -66611,7 +67294,9 @@ const topics = [
    "그로스 팀",
    "션 엘리스(2010)",
    "린 스타트업"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -66736,7 +67421,9 @@ const topics = [
    "후발자 이점",
    "역량·시장 특성",
    "기술수용주기"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -66865,7 +67552,9 @@ const topics = [
    "CX 개선·서비스 설계",
    "디자인싱킹",
    "카노 모델"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -66988,7 +67677,9 @@ const topics = [
    "카노 노리아키(1984)",
    "요구 우선순위·제품 기획",
    "고객여정지도"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -67115,7 +67806,9 @@ const topics = [
    "제품 혁신·공학 설계",
    "SCAMPER",
    "기술경영"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -67255,7 +67948,9 @@ const topics = [
    "제품·서비스 개선",
    "브레인스토밍",
    "TRIZ"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -67380,7 +68075,9 @@ const topics = [
    "폐쇄형 혁신",
    "지재권 분쟁·기술 유출",
    "리빙랩"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -67511,7 +68208,9 @@ const topics = [
    "RPA·클라우드 COE",
    "경영진 후원",
    "PMO"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -67639,7 +68338,9 @@ const topics = [
    "iBPMS",
    "프로세스 마이닝",
    "RPA·하이퍼오토메이션"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -67764,7 +68465,9 @@ const topics = [
    "마이클 해머(1990)",
    "조직 저항·실패율",
    "ERP·AI 기반 BPR"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -67892,7 +68595,9 @@ const topics = [
    "Celonis 등",
    "빌 반 데르 알스트",
    "BPM·RPA"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -68018,7 +68723,9 @@ const topics = [
    "홀드업·홀드아웃",
    "Huawei v. ZTE(EU)",
    "지식재산권"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -68143,7 +68850,9 @@ const topics = [
    "기술 이전·M&A·IP 금융",
    "기술평가기관",
    "특허·지식재산권"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -68278,7 +68987,9 @@ const topics = [
    "다윈의 바다",
    "에버렛 로저스·제프리 무어",
    "하이프 사이클"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -68405,7 +69116,9 @@ const topics = [
    "에릭 리스(2011)",
    "워터폴 사업계획",
    "그로스해킹·디자인싱킹"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -68530,7 +69243,9 @@ const topics = [
    "Val IT·Risk IT",
    "ISACA",
    "IT 감사"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "IT경영",
@@ -68661,7 +69376,9 @@ const topics = [
    "비즈니스 케이스",
    "COBIT 5에 통합",
    "IT ROI·IT 투자평가"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -68790,7 +69507,9 @@ const topics = [
    "공공 AI 과제 성과관리",
    "PoC 함정",
    "IT ROI·Val IT"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -68917,7 +69636,9 @@ const topics = [
    "애자일·DevOps 통합",
    "ITIL v3",
    "ISO 20000"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -69041,7 +69762,9 @@ const topics = [
    "HLS 구조",
    "ITIL",
    "ISO 27001"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -69166,7 +69889,9 @@ const topics = [
    "ITIL 4",
    "NPS·CSAT",
    "IT 아웃소싱"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -69291,7 +70016,9 @@ const topics = [
    "CMMI-SVC",
    "공급자 선정·평가",
    "IT 아웃소싱·SLA"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -69416,7 +70143,9 @@ const topics = [
    "DR 훈련",
    "목표↓ 비용↑",
    "DRS"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -69553,7 +70282,9 @@ const topics = [
    "클라우드 ERP·Postmodern ERP",
    "ERP II·SEM 연계",
    "SCM·CRM"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -69681,7 +70412,9 @@ const topics = [
    "VRM",
    "PRM",
    "SCM·ERP"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -69806,7 +70539,9 @@ const topics = [
    "관계 관리 확장",
    "CRM",
    "의도경제"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -69931,7 +70666,10 @@ const topics = [
    "SOA 기반",
    "API 게이트웨이·iPaaS",
    "MSA·이벤트 기반"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "IT경영",
@@ -70062,7 +70800,9 @@ const topics = [
    "플랫폼 노동",
    "EU DMA·DSA",
    "공유경제·구독경제"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -70196,7 +70936,9 @@ const topics = [
    "간편결제",
    "과소비·다크패턴",
    "O2O·O4O"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -70321,7 +71063,9 @@ const topics = [
    "고객 행동 데이터",
    "개인정보·위치정보",
    "커머스 유형"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "IT경영",
@@ -70456,7 +71200,9 @@ const topics = [
    "규제·소비자 보호",
    "규제샌드박스",
    "레그테크"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -70721,7 +71467,9 @@ const topics = [
    "target": "인간 수준 인지 AI",
    "conclusion": "멀티모달 LLM은 활용 범위가 넓지만 딥페이크·개인정보 위험에 대한 통제를 함께 갖춰야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -70906,7 +71654,9 @@ const topics = [
    "target": "AI 데이터 활용 기반",
    "conclusion": "가명정보로 AI를 학습시키되 AI 추론에 의한 재식별 위험을 정기 평가해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -71145,7 +71895,9 @@ const topics = [
    "target": "공공 AI 서비스 신속 도입",
    "conclusion": "전문계약제도에 AI 서비스 검증 기준을 반영해 공공 AI 전환을 앞당겨야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -71292,7 +72044,9 @@ const topics = [
    "target": "신뢰 가능한 IoB",
    "conclusion": "AI 행동 유도는 조작 위험이 크므로 동의·투명성·윤리 기준 아래에서 활용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -71505,7 +72259,9 @@ const topics = [
    "target": "AI 종속성 회피",
    "conclusion": "LLM과 AI 플랫폼도 교체 가능하게 추상화해 AI 벤더 종속을 피해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -71635,7 +72391,9 @@ const topics = [
    "사용자 책임",
    "종량제(Pay-as-you-go)",
    "NIST SP 800-145"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -71770,7 +72528,9 @@ const topics = [
    "MSP",
    "CMP",
    "보안·규제·비용"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -71897,7 +72657,9 @@ const topics = [
    "비용 최적화",
    "SLA",
    "NIST SP 500-292"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -72024,7 +72786,9 @@ const topics = [
   ],
   "prevKeys": [
    "IT경영::FinOps (클라우드 재무 운영)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -72151,7 +72915,9 @@ const topics = [
    "IaC",
    "Account Vending",
    "CAF(Cloud Adoption Framework)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -72282,7 +73048,9 @@ const topics = [
    "SSO·MFA 연동",
    "SSE·SASE",
    "CSA CCM"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -72419,7 +73187,9 @@ const topics = [
    "ID 기반 접근",
    "SSE",
    "Gartner(2019)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -72544,7 +73314,9 @@ const topics = [
    "CNAPP",
    "공유 책임 모델",
    "CIS Benchmark"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -72671,7 +73443,9 @@ const topics = [
    "Docker Swarm",
    "Harbor·이미지 서명",
    "OCI 이미지 규격"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -72801,7 +73575,9 @@ const topics = [
    "퍼블릭 MEC",
    "프라이빗 MEC",
    "ETSI MEC(ISG)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -72933,7 +73709,9 @@ const topics = [
    "엣지 MLOps",
    "모델 보호·TEE",
    "스마트팩토리·자율주행"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -73063,7 +73841,10 @@ const topics = [
   ],
   "prevKeys": [
    "AI::온디바이스AI"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "디지털서비스",
@@ -73186,7 +73967,9 @@ const topics = [
    "이동성 지원",
    "엣지 컴퓨팅",
    "IEEE 1934 (OpenFog)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -73313,7 +74096,9 @@ const topics = [
    "기밀 VM·컨테이너",
    "데이터 클린룸",
    "CCC(Confidential Computing Consortium)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -73436,7 +74221,10 @@ const topics = [
    "HARA",
    "FMEA·FTA",
    "SOTIF (ISO 21448)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "디지털서비스",
@@ -73562,7 +74350,9 @@ const topics = [
    "프라이빗·컨소시엄",
    "레이어2·샤딩",
    "파일·DB 대비"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -73688,7 +74478,9 @@ const topics = [
    "인증서 투명성(CT)",
    "머클 패트리샤 트리",
    "홀수 처리"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -73825,7 +74617,9 @@ const topics = [
    "Service Worker",
    "Geolocation API",
    "WHATWG Living Standard"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -73952,7 +74746,9 @@ const topics = [
    "STOMP·Socket.IO",
    "Origin 검증·인증 토큰",
    "RFC 6455"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -74082,7 +74878,9 @@ const topics = [
   ],
   "prevKeys": [
    "네트워크::WebRTC"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -74207,7 +75005,9 @@ const topics = [
    "Cache API",
    "XSS 정보 탈취",
    "쿠키 동의(GDPR·ePrivacy)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -74335,7 +75135,9 @@ const topics = [
    "Web App Manifest",
    "HTTPS 필수",
    "이벤트 기반·DOM 접근 불가"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -74460,7 +75262,9 @@ const topics = [
    "적응형 웹",
    "웹 접근성(KWCAG)",
    "모바일 친화성·SEO"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -74583,7 +75387,9 @@ const topics = [
    "암호화폐 거래",
    "다크웹 모니터링",
    "위협 인텔리전스(CTI)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -74713,7 +75519,9 @@ const topics = [
    "하이브리드 검색",
    "SEO",
    "AI 검색(답변 엔진)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -74843,7 +75651,9 @@ const topics = [
    "저작권·DB권",
    "개인정보보호법",
    "오픈 API"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -74971,7 +75781,9 @@ const topics = [
    "중복·유사 사이트 통폐합",
    "전자정부법",
    "행정안전부"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -75102,7 +75914,9 @@ const topics = [
    "HTTPS 적용",
    "KWCAG 2.2",
    "평가 결과 공개"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -75233,7 +76047,9 @@ const topics = [
    "사람 승인(HITL)",
    "트래픽 구조 변화",
    "Agentic AI·웹 3.0"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -75366,7 +76182,9 @@ const topics = [
    "OpenAPI Generator",
    "Design-first",
    "OpenAPI Initiative"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -75493,7 +76311,9 @@ const topics = [
    "렌더링·저지연",
    "OpenXR",
    "사이버 멀미"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -75621,7 +76441,9 @@ const topics = [
    "디지털 트윈",
    "공간 AR·공간 XR",
    "공간 데이터 프라이버시"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -75747,7 +76569,9 @@ const topics = [
    "시야각·해상도",
    "의료 영상·교육",
    "JPEG Pleno"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -75874,7 +76698,9 @@ const topics = [
    "주변 경고(가디언)",
    "MTP 지연",
    "무게·발열·착용감"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -75999,7 +76825,9 @@ const topics = [
    "실감 협업",
    "디지털 휴먼",
    "데이터량·전송"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -76130,7 +76958,9 @@ const topics = [
    "가상 인플루언서",
    "딥페이크 악용",
    "AI 생성물 표시"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -76257,7 +77087,9 @@ const topics = [
    "가상융합 윤리원칙",
    "메타버스 윤리원칙",
    "과학기술정보통신부"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -76388,7 +77220,9 @@ const topics = [
    "계산·데이터 그리드",
    "CERN WLCG·SETI@home",
    "클라우드 컴퓨팅"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -76514,7 +77348,9 @@ const topics = [
    "클라우드 컴퓨팅",
    "그리드 컴퓨팅",
    "FinOps"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -76642,7 +77478,9 @@ const topics = [
    "스마트홈·위치기반 서비스",
    "프라이버시",
    "앰비언트·자율 컴퓨팅"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -76770,7 +77608,9 @@ const topics = [
    "Autonomic Manager",
    "Managed Resource·Touchpoint",
    "AIOps·자율운영"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -76896,7 +77736,9 @@ const topics = [
    "PIM(Processing-in-Memory)",
    "실시간 분석·HTAP",
    "비용·휘발성"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -77027,7 +77869,9 @@ const topics = [
    "패브릭 매니저",
    "SDDC·HCI",
    "자원 활용률 향상"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -77152,7 +77996,9 @@ const topics = [
    "3-Tier",
    "VDI·엣지·프라이빗 클라우드",
    "Nutanix·vSAN"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -77283,7 +78129,9 @@ const topics = [
    "단계적 전환(Wave)",
    "롤백·병행 운영",
    "공공 클라우드 전환 가이드"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -77408,7 +78256,9 @@ const topics = [
    "쿠버네티스·Terraform",
    "EU Data Act",
    "Egress 비용·종속 API"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -77539,7 +78389,9 @@ const topics = [
    "ITSM",
    "FinOps·CSPM",
    "CSB"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -77671,7 +78523,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::오토 스케일링(Auto Scaling)",
    "CAOS::오토 스케일링(Auto Scaling)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -77798,7 +78652,9 @@ const topics = [
    "품질·성능 기준 고시",
    "클라우드 보안인증 고시",
    "과학기술정보통신부"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -77920,7 +78776,9 @@ const topics = [
    "구축 비용 절감",
    "최신 기술 활용",
    "공공부문 클라우드 전환 정책"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -78047,7 +78905,9 @@ const topics = [
    "정보 위치 공개·통지",
    "ISO/IEC 27701",
    "CSAP·CSA STAR"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -78178,7 +79038,9 @@ const topics = [
    "CASB",
    "구독 과금·신속 도입",
    "CSA SecaaS 가이드"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -78305,7 +79167,9 @@ const topics = [
    "논리적 망분리",
    "SBC",
    "DaaS"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -78436,7 +79300,9 @@ const topics = [
    "세션 간 영향",
    "앱 호환성",
    "VDI"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -78571,7 +79437,9 @@ const topics = [
    "Ceilometer",
    "Ironic",
    "OpenInfra Foundation"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -78698,7 +79566,9 @@ const topics = [
    "Hooks",
    "차트 서명·OCI 레지스트리",
    "GitOps(Argo CD)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -78825,7 +79695,9 @@ const topics = [
    "이미지 스캔·서명(Cosign)",
    "Falco",
    "CIS K8s Benchmark·NSA 가이드"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -78957,7 +79829,9 @@ const topics = [
    "5G 측위(NR Positioning)",
    "LMF·위치 서버",
    "긴급구조 위치 제공"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -79080,7 +79954,9 @@ const topics = [
    "GPS·GLONASS·Galileo·BeiDou",
    "KPS",
    "재밍·스푸핑"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -79209,7 +80085,9 @@ const topics = [
    "RTCM",
    "기준국 거리",
    "측량·항만·자율주행"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -79340,7 +80218,9 @@ const topics = [
    "KASS",
    "항공 접근 절차(LPV)",
    "GBAS"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -79467,7 +80347,9 @@ const topics = [
    "AoA·RSSI",
    "작업자 안전·지오펜싱",
    "ISO/IEC 24730"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -79598,7 +80480,9 @@ const topics = [
    "긴급구조 실내 위치",
    "실내 내비게이션",
    "구축·유지 비용"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -79721,7 +80605,9 @@ const topics = [
    "DB 구축·갱신 비용",
    "기기 이질성",
    "크라우드소싱"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -79848,7 +80734,9 @@ const topics = [
    "OGC(WMS·WFS)",
    "GML·GeoJSON",
    "국가공간정보법·V-World"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -79973,7 +80861,9 @@ const topics = [
    "디지털 트윈 도시",
    "실내 내비게이션·재난 대피",
    "BIM(IFC)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -80098,7 +80988,9 @@ const topics = [
    "포크(Fork)",
    "51% 공격",
    "트릴레마"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -80223,7 +81115,9 @@ const topics = [
    "세그윗(SegWit)",
    "리플레이 공격",
    "리플레이 보호"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -80348,7 +81242,9 @@ const topics = [
    "Bech32(bc1)",
    "BIP 141",
    "탭루트(Taproot)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -80475,7 +81371,9 @@ const topics = [
    "세그윗",
    "즉시·소액 결제",
    "레이어2"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -80601,7 +81499,9 @@ const topics = [
    "Nano",
    "높은 확장성·무수수료",
    "보안·중앙화 논란"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -80728,7 +81628,9 @@ const topics = [
    "보증 정책(Endorsement Policy)",
    "허가형(Permissioned)",
    "Hyperledger(LF Decentralized Trust)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -80855,7 +81757,9 @@ const topics = [
    "계정 기반 모델",
    "롤업(레이어2)",
    "재진입 공격"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -80982,7 +81886,9 @@ const topics = [
    "총량 2,100만 BTC",
    "세그윗·라이트닝",
    "계정 모델(이더리움)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -81113,7 +82019,9 @@ const topics = [
    "정수 오버플로",
    "형식 검증",
    "DeFi·NFT·DAO"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -81240,7 +82148,9 @@ const topics = [
    "영지식 증명",
    "W3C DID·VC",
    "모바일 신분증"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -81365,7 +82275,9 @@ const topics = [
    "오라클 조작",
    "청산·뱅크런",
    "MiCA·가상자산이용자보호법"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -81492,7 +82404,9 @@ const topics = [
    "멤버십·티켓",
    "원본 저작권과 분리",
    "링크 소실·사기"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -81623,7 +82537,9 @@ const topics = [
    "자본시장법·전자증권법",
    "투자자 보호",
    "법제화·유통 시장"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -81750,7 +82666,9 @@ const topics = [
    "CoE(자동화 센터)",
    "UI 변경 취약",
    "봇 계정·권한 관리"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -81881,7 +82799,9 @@ const topics = [
    "충돌 방지(Anti-collision)",
    "EPC Gen2(ISO 18000-6C)",
    "도청·복제·프라이버시"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -82006,7 +82926,9 @@ const topics = [
    "모바일 결제·교통카드",
    "모바일 신분증·출입",
    "ISO/IEC 14443·18092"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -82131,7 +83053,9 @@ const topics = [
    "디지털 링크(GS1)",
    "큐싱(QR 피싱)",
    "URL 미리보기·검증"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -82262,7 +83186,9 @@ const topics = [
    "AI 스피커·차량·웨어러블",
    "오인식·프라이버시",
    "앰비언트 컴퓨팅"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -82393,7 +83319,9 @@ const topics = [
    "GPS 스푸핑·하이재킹",
    "안티드론",
    "항공안전법·드론법"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -82520,7 +83448,9 @@ const topics = [
    "C2 지휘통제",
    "전파 간섭·오탐",
    "전파법·드론법"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -82645,7 +83575,9 @@ const topics = [
    "고신뢰·저지연",
    "암호화·인증",
    "링크 손실 절차"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -82772,7 +83704,9 @@ const topics = [
    "UAM 사이버보안",
    "감항 인증",
    "K-UAM 로드맵·UAM법"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -82900,7 +83834,9 @@ const topics = [
    "스마트팩토리·SDM",
    "ESG·탄소중립",
    "EU 집행위원회"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -83028,7 +83964,9 @@ const topics = [
    "엣지 CPS",
    "CPS 보안",
    "IoT·디지털 트윈"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -83159,7 +84097,9 @@ const topics = [
    "ISA-88",
    "IEC 62264",
    "퍼듀 모델"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -83290,7 +84230,9 @@ const topics = [
    "DCS",
    "평문 프로토콜·레거시 OS",
    "IEC 62443"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -83417,7 +84359,9 @@ const topics = [
    "기밀성, 데이터 흐름 제한, 적시 대응, 가용성",
    "62443-4-1 SDL",
    "ISASecure"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -83548,7 +84492,9 @@ const topics = [
    "망분리 한계",
    "Industroyer·TRITON",
    "IEC 62443·퍼듀 모델"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -83674,7 +84620,9 @@ const topics = [
    "ISO 26262",
    "UN R155·R156",
    "ISO/SAE 21434·TARA"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -83801,7 +84749,9 @@ const topics = [
    "POSIX OS",
    "ARXML",
    "ISO 26262·SDV"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -83929,7 +84879,9 @@ const topics = [
    "센서 퓨전",
    "악천후·가격",
    "자율주행·HD맵·측량"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -84056,7 +85008,9 @@ const topics = [
    "경로·행동 계획",
    "NDS·OpenDRIVE",
    "국토지리정보원"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -84186,7 +85140,9 @@ const topics = [
    "ISO/SAE 21434",
    "UN R155(CSMS)",
    "HARA"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -84316,7 +85272,9 @@ const topics = [
    "VNA",
    "클라우드 PACS",
    "의료법·개인정보보호법"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -84447,7 +85405,9 @@ const topics = [
    "나의건강기록 앱",
    "동의 기반 전송",
    "EMR·EHR"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -84574,7 +85534,9 @@ const topics = [
    "KCD·SNOMED CT",
    "EMR 인증제",
    "의료법 전자의무기록 조항"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -84699,7 +85661,9 @@ const topics = [
    "JPEG·JPEG 2000",
    "익명화(De-identification)",
    "NEMA"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -84830,7 +85794,9 @@ const topics = [
    "HL7 v2·CDA",
    "SNOMED CT·LOINC",
    "의료 마이데이터"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -85033,7 +85999,9 @@ const topics = [
    "target": "신뢰 가능한 피지컬 AI",
    "conclusion": "피지컬 AI는 사고가 물리 피해로 이어지므로 안전 검증과 책임 제도를 함께 갖춰야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -85242,7 +86210,9 @@ const topics = [
    "target": "AI 네이티브 개발 플랫폼",
    "conclusion": "IDP에 AI 에이전트를 통합해 가드레일 안에서 개발 생산성을 극대화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -85367,7 +86337,9 @@ const topics = [
    "에이블테크",
    "윤리·형평성",
    "가트너 전략 기술"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -85498,7 +86470,9 @@ const topics = [
    "웹 접근성(KWCAG)",
    "디지털포용법",
    "휴먼 증강"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -85628,7 +86602,9 @@ const topics = [
    "재생에너지 연계",
    "열폭주·화재",
    "마이크로그리드·VPP"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -85759,7 +86735,9 @@ const topics = [
    "계통 보조 서비스",
    "분산에너지법",
    "제어 통신 보안"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -85886,7 +86864,9 @@ const topics = [
    "IEC 61850·IEC 61970(CIM)",
    "스마트그리드 보안",
    "지능형전력망법"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -86016,7 +86996,9 @@ const topics = [
    "슈퍼커패시터·박막전지",
    "배터리리스 IoT 센서",
    "인터미턴트 컴퓨팅"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -86143,7 +87125,9 @@ const topics = [
    "C-ITS",
    "ISO TC204",
    "국가통합교통체계효율화법"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -86274,7 +87258,9 @@ const topics = [
    "위험 구간·돌발 경고",
    "SCMS(보안인증체계)",
    "통신 방식 단일화(LTE-V2X)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -86401,7 +87387,9 @@ const topics = [
    "오픈 API 데이터",
    "UAM·자율주행",
    "Whim(헬싱키)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -86532,7 +87520,9 @@ const topics = [
    "영상정보 보호",
    "ISO 37120·37122",
    "스마트도시법"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -86659,7 +87649,9 @@ const topics = [
    "개인정보보호법",
    "ISO 13482",
    "산업통상자원부"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -86786,7 +87778,9 @@ const topics = [
    "시뮬레이션 학습(Sim2Real)",
    "모방 학습·원격 조작",
    "안전·비용·내구성"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -86913,7 +87907,9 @@ const topics = [
    "Sim2Real",
    "RT-2·π0·GR00T",
    "안전 검증·데이터 부족"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -87039,7 +88035,9 @@ const topics = [
    "멀티 로봇 관제",
    "ROS 2 SROS",
    "RoaaS·로봇 상호운용"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -87170,7 +88168,9 @@ const topics = [
    "국방혁신 4.0",
    "신속획득제도",
    "자율무기 윤리"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -87296,7 +88296,9 @@ const topics = [
    "전력 인프라",
    "파운데이션 모델 학습",
    "국가 AI 컴퓨팅센터"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -87427,7 +88429,9 @@ const topics = [
   ],
   "prevKeys": [
    "AI::DsLM 도메인 언어 특화 모델"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -87554,7 +88558,9 @@ const topics = [
    "제로트러스트",
    "EDR·XDR",
    "가트너 2026 전략 기술"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -87688,7 +88694,9 @@ const topics = [
    "블록체인",
    "AI 기본법·EU AI Act 투명성",
    "허위정보 보안"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -87816,7 +88824,9 @@ const topics = [
    "OWASP LLM Top 10",
    "MITRE ATLAS",
    "AI TRiSM"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -87943,7 +88953,9 @@ const topics = [
    "신원 검증 강화",
    "AI 생성물 표시 의무",
    "디지털 출처 확인"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -88070,7 +89082,10 @@ const topics = [
    "PUE·CUE",
    "SCI(SW 탄소 강도)",
    "지속가능 기술·ESG"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "디지털서비스",
@@ -88201,7 +89216,9 @@ const topics = [
    "신약·소재 시뮬레이션",
    "복잡성·표준 부재",
    "AI 슈퍼컴퓨팅 플랫폼"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -88330,7 +89347,9 @@ const topics = [
    "의료 재활·의사소통",
    "신경 데이터 프라이버시",
    "Neuralink"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -88461,7 +89480,9 @@ const topics = [
    "멀티 로봇 관제",
    "ISO 10218·13482",
    "휴머노이드·피지컬 AI"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -88584,7 +89605,9 @@ const topics = [
    "도입 기간 단축",
    "벤더 종속",
    "컴포저블 엔터프라이즈"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "디지털서비스",
@@ -88711,7 +89734,9 @@ const topics = [
    "기계 친화 서비스",
    "책임·사기",
    "에이전틱 커머스·Agentic Web"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -88838,7 +89863,9 @@ const topics = [
    "ISSB·EU CSRD",
    "RE100·탄소중립기본법",
    "ESG·클린테크·기후테크"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "디지털서비스",
@@ -88968,7 +89995,9 @@ const topics = [
    "스마트 공간",
    "프라이버시",
    "앰비언트 컴퓨팅·인터미턴트 컴퓨팅"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -89142,7 +90171,9 @@ const topics = [
    "target": "효율적 지도학습",
    "conclusion": "라벨 비용을 자동 라벨링과 파운데이션 모델 파인튜닝으로 줄여 지도학습 효율을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -89326,7 +90357,9 @@ const topics = [
    "target": "라벨 없는 데이터 활용",
    "conclusion": "비지도·자기지도 학습으로 대량의 미라벨 데이터 가치를 끌어내야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -89500,7 +90533,9 @@ const topics = [
    "target": "추론·행동 AI",
    "conclusion": "강화학습은 LLM 추론 강화와 피지컬 AI 제어의 핵심이므로 보상 설계와 안전성 검증이 중요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -89673,7 +90708,9 @@ const topics = [
    "target": "경량 고성능 분류",
    "conclusion": "파운데이션 모델 임베딩 위에 SVM을 학습해 적은 데이터로 효율적 분류가 가능함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -89851,7 +90888,9 @@ const topics = [
    "target": "대규모 임베딩 군집",
    "conclusion": "K-means는 벡터 인덱스(IVF)와 임베딩 군집의 기반으로 AI 검색에 활용됨"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -90031,7 +91070,9 @@ const topics = [
    "target": "밀도 기반 패턴 탐지",
    "conclusion": "DBSCAN 계열로 위치·임베딩 데이터의 자연스러운 군집과 이상치를 함께 탐지할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "통계",
@@ -90222,7 +91263,9 @@ const topics = [
    "target": "AI 데이터 정제",
    "conclusion": "AI로 노이즈·레이블 오류를 자동 탐지하되 의도적 노이즈는 강건성 학습에 활용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -90415,7 +91458,9 @@ const topics = [
    "target": "범용 파운데이션 아키텍처",
    "conclusion": "트랜스포머는 모든 생성형 AI의 기반이므로 긴 문맥·추론 효율화가 핵심 과제임"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -90590,7 +91635,9 @@ const topics = [
    "target": "신경망 기초",
    "conclusion": "퍼셉트론은 현대 딥러닝의 기본 단위로, 그 한계와 극복 과정이 신경망 발전의 핵심 흐름임"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -90766,7 +91813,9 @@ const topics = [
    "target": "딥러닝 기본 구조",
    "conclusion": "FFNN은 트랜스포머와 MoE의 핵심 구성으로 대형 모델에서도 여전히 중심 역할을 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -90940,7 +91989,9 @@ const topics = [
    "target": "효율적 대형 모델 학습",
    "conclusion": "역전파는 모든 딥러닝 학습의 기반이며 대형 모델에서는 메모리·분산 최적화가 핵심 과제임"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -91109,7 +92160,9 @@ const topics = [
    "target": "효율적 신경망 설계",
    "conclusion": "모델 규모와 하드웨어에 맞는 활성화 함수 선택이 학습 안정성과 추론 효율을 좌우함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -91301,7 +92354,9 @@ const topics = [
    "target": "설명 가능한 정형 데이터 AI",
    "conclusion": "의사결정나무의 해석성을 활용해 고영향 AI의 설명 의무에 대응할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -91478,7 +92533,9 @@ const topics = [
    "target": "관계 기반 AI",
    "conclusion": "GNN은 지식그래프·사기 탐지·신약 개발 등 관계 데이터 분석의 핵심 기술임"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -91676,7 +92733,9 @@ const topics = [
    "target": "규모와 효율의 균형",
    "conclusion": "파라미터 규모 경쟁에서 양자화·MoE·sLM 등 효율 중심으로 전환하는 추세를 고려해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -91849,7 +92908,9 @@ const topics = [
    "target": "자동화된 튜닝",
    "conclusion": "베이지안 최적화 기반 AutoML로 튜닝을 자동화하고 LLM 생성 파라미터도 용도에 맞게 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -92021,7 +93082,10 @@ const topics = [
    "target": "범용 시각 지능",
    "conclusion": "ViT는 멀티모달·로봇 파운데이션 모델의 비전 기반으로 확장되고 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "AI",
@@ -92203,7 +93267,9 @@ const topics = [
    "target": "신뢰 가능한 모델 평가",
    "conclusion": "데이터 특성에 맞는 분할 방식을 선택하고 누수를 막아야 AI 성능 평가를 신뢰할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -92395,7 +93461,9 @@ const topics = [
    "target": "업무 맞춤 AI 평가",
    "conclusion": "혼동행렬로 오류 유형과 집단별 차이를 분석해 업무 비용과 공정성을 함께 고려해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -92590,7 +93658,9 @@ const topics = [
    "target": "견고한 AI",
    "conclusion": "AI 생애주기별 적대적 공격에 대비해 레드티밍·적대적 학습·가드레일을 다층 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -92794,7 +93864,9 @@ const topics = [
    "target": "맥락 설계 역량",
    "conclusion": "프롬프트 작성에서 컨텍스트·하네스 전체 설계로 확장해 AI 활용 품질을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -92997,7 +94069,9 @@ const topics = [
    "target": "AI 기본법 준수 체계",
    "conclusion": "기업은 고영향 여부를 판단하고 표시·위험관리·영향평가 의무를 내부 거버넌스로 이행해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -93193,7 +94267,9 @@ const topics = [
    "target": "책임 있는 AI 경영",
    "conclusion": "AI 거버넌스는 ISO 42001·RMF를 기반으로 조직·프로세스·도구를 갖춰 규제와 혁신을 함께 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -93394,7 +94470,9 @@ const topics = [
    "target": "의미 기반 검색",
    "conclusion": "단어 임베딩에서 문맥·문장 임베딩으로 발전해 RAG 의미 검색의 기반이 됨"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -93577,7 +94655,9 @@ const topics = [
    "target": "AI 역량 사회",
    "conclusion": "AI 리터러시를 교육·직무 전반에 확산해 AI 과의존과 오남용을 예방해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -93779,7 +94859,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::뉴로모픽 컴퓨팅 (Neuromorphic Computing)과 폰노이만 한계 극복",
    "CAOS::뉴로모픽 컴퓨팅 (Neuromorphic Computing)과 폰노이만 한계 극복"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -93956,7 +95038,9 @@ const topics = [
    "target": "삭제 가능한 AI",
    "conclusion": "개인정보 삭제 요구에 대비해 학습 설계 단계부터 언러닝 가능 구조를 고려해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -94158,7 +95242,9 @@ const topics = [
    "target": "목적에 맞는 모델 적응",
    "conclusion": "지식 주입은 RAG, 형식·스타일은 파인튜닝으로 구분해 비용 대비 효과를 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -94361,7 +95447,9 @@ const topics = [
    "target": "저비용 도메인 특화",
    "conclusion": "PEFT로 기관·업무별 어댑터를 저비용으로 만들어 하나의 모델을 다목적으로 활용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -94562,7 +95650,9 @@ const topics = [
    "target": "사내 지식 AI",
    "conclusion": "RAG는 검색 품질과 문서 권한 통제가 성패를 좌우하므로 평가 체계와 함께 구축해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -94754,7 +95844,9 @@ const topics = [
    "target": "관계 추론 AI",
    "conclusion": "GraphRAG로 흩어진 지식 간 관계를 연결해 복합 질의와 설명 가능한 답변을 제공해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -94937,7 +96029,9 @@ const topics = [
    "target": "고정확 검색 증강",
    "conclusion": "검색 전·후 최적화로 RAG 정확도를 높이되 단계별 지표로 개선 효과를 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -95125,7 +96219,9 @@ const topics = [
    "target": "유연한 지식 시스템",
    "conclusion": "Modular RAG로 질의 유형별 최적 경로를 구성하고 검증 모듈로 신뢰도를 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -95308,7 +96404,9 @@ const topics = [
    "target": "자율 지식 탐색 AI",
    "conclusion": "Agentic RAG는 반복 상한·권한 통제·추적 로그를 갖춰 자율성과 통제의 균형을 맞춰야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -95507,7 +96605,9 @@ const topics = [
    "target": "검증된 안전 AI",
    "conclusion": "레드티밍을 배포 전후 상시 활동으로 내재화해 AI 안전성을 지속적으로 입증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -95680,7 +96780,9 @@ const topics = [
    "target": "균형 잡힌 AI 개발",
    "conclusion": "파운데이션 모델 시대에는 모델 개선과 데이터 품질 개선을 균형 있게 병행해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -95854,7 +96956,9 @@ const topics = [
    "target": "AI로 데이터를 개선하는 AI",
    "conclusion": "LLM과 합성 데이터로 데이터 품질 개선을 자동화해 데이터 중심 AI를 가속해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -96061,7 +97165,9 @@ const topics = [
    "target": "책임 있는 프론티어 AI",
    "conclusion": "프론티어 AI는 역량 기반 위험 평가와 차등 배포·안전조치로 혁신과 안전의 균형을 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -96268,7 +97374,9 @@ const topics = [
    "target": "안전한 AI 도구 생태계",
    "conclusion": "MCP는 AI 통합을 표준화하지만 도구 포이즈닝·권한 남용에 대비한 보안 통제가 필수임"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "통계",
@@ -96455,7 +97563,9 @@ const topics = [
    "target": "AI 모델 진단",
    "conclusion": "AI 회귀 모델도 잔차 분산을 점검해 예측 불확실성을 구간별로 제시해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "통계",
@@ -96648,7 +97758,9 @@ const topics = [
    "target": "AI 피처 선택",
    "conclusion": "AI 모델도 공선성 피처는 설명력 왜곡을 일으키므로 자동 선택과 XAI로 점검해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -96829,7 +97941,9 @@ const topics = [
    "target": "효율적 AI 데이터 표현",
    "conclusion": "임베딩·특징 축소로 AI 연산 비용을 줄이되 정보 손실을 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -97010,7 +98124,9 @@ const topics = [
    "target": "안전한 AI 서비스 운영",
    "conclusion": "가드레일은 과차단과 보안의 균형을 맞추고 레드티밍 결과로 지속 갱신해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -97200,7 +98316,9 @@ const topics = [
    "target": "책임 있는 감성 AI",
    "conclusion": "정서 AI는 감정 데이터 보호와 규제 금지 영역을 준수하며 보조적 용도로 활용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -97375,7 +98493,9 @@ const topics = [
    "target": "프라이버시 보존 AI",
    "conclusion": "연합학습에 차등 프라이버시·보안 집계를 결합해 민감 데이터 협업 AI를 구현해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -97526,7 +98646,9 @@ const topics = [
    "target": "지능형 이상 탐지",
    "conclusion": "이상치는 도메인 맥락에서 판단하고 AI 탐지 결과에 설명을 붙여 오판을 줄여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -97733,7 +98855,9 @@ const topics = [
    "target": "사람 중심 AI",
    "conclusion": "윤리기준을 자율점검표와 거버넌스로 구체화해 개발 현장에서 실천해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -97949,7 +99073,9 @@ const topics = [
    "target": "위험 기반 AI 관리",
    "conclusion": "AI RMF로 위험을 체계적으로 식별·측정하고 ISO 42001과 결합해 실행력을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -98096,7 +99222,9 @@ const topics = [
    "target": "인증 가능한 AI 거버넌스",
    "conclusion": "ISO 42001 인증으로 AI 관리 체계를 대외에 입증하고 보안·개인정보 체계와 통합 운영해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -98306,7 +99434,9 @@ const topics = [
    "target": "AI 성과 평가 체계",
    "conclusion": "기술 지표와 업무 KPI를 함께 사용해 AI 모델의 실제 효과를 평가해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -98505,7 +99635,9 @@ const topics = [
    "target": "확률적 생성 모델",
    "conclusion": "VAE는 단독 생성보다 디퓨전·합성 데이터의 잠재 표현 기반으로 중요성이 커짐"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -98755,7 +99887,9 @@ const topics = [
    "target": "저전력 AI 추론",
    "conclusion": "NPU는 온디바이스·추론 서버의 핵심이므로 하드웨어와 SW 생태계를 함께 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -98987,7 +100121,9 @@ const topics = [
    "target": "신뢰 가능한 딥러닝",
    "conclusion": "딥러닝의 성능을 살리되 XAI와 경량화로 설명 가능성과 배포 효율을 보완해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -99220,7 +100356,9 @@ const topics = [
    "target": "대화형 데이터 분석",
    "conclusion": "TEXT2SQL은 시맨틱 레이어와 권한 통제를 갖춰야 현업 셀프 분석 도구로 안전하게 쓸 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -99405,7 +100543,9 @@ const topics = [
    "target": "업무 맞춤 LLM 도입",
    "conclusion": "LLM은 업무별 성과 목표를 정하고 환각·보안·비용 통제 체계를 갖춰 단계적으로 도입해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -99700,7 +100840,9 @@ const topics = [
    "target": "일반화 성능 확보",
    "conclusion": "LLM 파인튜닝에서도 과적합과 학습 데이터 암기를 점검해 일반화와 프라이버시를 지켜야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -99968,7 +101110,9 @@ const topics = [
    "target": "적절한 판별력 평가",
    "conclusion": "ROC-AUC는 불균형 데이터에서 과대평가될 수 있어 PR-AUC와 업무 비용을 함께 고려해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -100168,7 +101312,9 @@ const topics = [
    "target": "표현 학습 기반 AI",
    "conclusion": "오토인코더는 이상 탐지와 생성형 AI의 잠재 공간 압축에 핵심적으로 활용됨"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "통계",
@@ -100362,7 +101508,9 @@ const topics = [
    "target": "AI 시계열 예측",
    "conclusion": "ARIMA의 해석력과 딥러닝 예측력을 결합한 하이브리드 예측을 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -100597,7 +101745,9 @@ const topics = [
    "target": "비용 효율적 AI",
    "conclusion": "업무 난이도별로 sLLM과 대형 LLM을 라우팅해 비용과 보안을 최적화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -100749,7 +101899,9 @@ const topics = [
    "target": "검증된 AI 시장",
    "conclusion": "CAT 인증을 공공 조달과 연계해 검증된 AI의 시장 신뢰를 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -100932,7 +102084,9 @@ const topics = [
    "target": "안전한 범용 AI",
    "conclusion": "범용 AI는 식별-분석-평가-대응의 순환 체계와 역량 임계값으로 창발적 위험을 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -101162,7 +102316,9 @@ const topics = [
    "target": "적법·고품질 학습 데이터",
    "conclusion": "학습 데이터는 품질과 함께 저작권·개인정보 적법성을 전주기에서 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -101393,7 +102549,9 @@ const topics = [
    "target": "고품질 멀티모달 학습",
    "conclusion": "멀티모달 품질검증을 자동화해 생성형 AI 학습 데이터의 정렬 품질을 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -101642,7 +102800,9 @@ const topics = [
    "target": "신뢰받는 공공 AI",
    "conclusion": "공공 초거대 AI는 보안 등급별 활용과 인간 최종 판단 원칙 아래 단계적으로 확산해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -101918,7 +103078,9 @@ const topics = [
    "target": "효율적 LLM 추론",
    "conclusion": "KV 캐시 양자화로 긴 문맥 LLM 추론의 메모리 병목을 줄여 서비스 비용을 낮춰야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -102123,7 +103285,9 @@ const topics = [
    "target": "범용 언어 지능",
    "conclusion": "NLP 개별 과제는 LLM으로 통합되었으나 한국어 처리 특성을 고려한 최적화가 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -102292,7 +103456,9 @@ const topics = [
    "target": "파운데이션 모델 도입 전략",
    "conclusion": "업무 특성·비용·데이터 주권을 고려해 파운데이션 모델과 적응 방식을 선택해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "통계",
@@ -102438,7 +103604,9 @@ const topics = [
    "target": "AI A/B 테스트",
    "conclusion": "AI 서비스 개선 효과를 t-검정 기반 A/B 테스트로 통계적으로 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -102614,7 +103782,9 @@ const topics = [
    "target": "딥페이크 대응 체계",
    "conclusion": "딥페이크는 탐지 기술·출처 증명·법적 규제를 결합한 다층 대응이 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -102763,7 +103933,10 @@ const topics = [
    "target": "비용 효율적 추론 인프라",
    "conclusion": "처리량·지연·전성비를 함께 측정해 서비스 특성에 맞는 추론 인프라를 선택해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "AI",
@@ -102906,7 +104079,9 @@ const topics = [
    "target": "AI 기반 최적화",
    "conclusion": "메타휴리스틱을 강화학습·LLM과 결합해 복잡한 최적화 문제 해결 효율을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -103058,7 +104233,9 @@ const topics = [
    "target": "고성능 AI 안전 배포",
    "conclusion": "고성능 AI는 모델 보호·오용 방지·공급망 관리를 결합한 전주기 보안 체계로 배포해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -103295,7 +104472,9 @@ const topics = [
    "target": "뉴로모픽 AI",
    "conclusion": "SNN과 뉴로모픽 칩으로 초저전력 엣지 AI를 구현해 AI 전력 문제에 대응할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -103455,7 +104634,9 @@ const topics = [
    "target": "의미 기반 AI 서비스",
    "conclusion": "임베딩 모델 선택과 차원 최적화가 RAG·추천 서비스의 검색 품질과 비용을 좌우함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "통계",
@@ -103616,7 +104797,9 @@ const topics = [
    "target": "베이지안 AI",
    "conclusion": "베이지안 추론으로 AI 예측의 불확실성을 정량화해 고위험 의사결정에 활용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -103851,7 +105034,9 @@ const topics = [
    "target": "신뢰 가능한 일반화",
    "conclusion": "귀납 학습의 한계를 인식하고 대표 데이터와 검증으로 일반화 성능을 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "통계",
@@ -104022,7 +105207,9 @@ const topics = [
    "target": "AI 데이터 영향 분석",
    "conclusion": "잭나이프 원리로 학습 데이터별 영향과 예측 불확실성을 추정해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -104208,7 +105395,9 @@ const topics = [
    "target": "진화 기반 AI 최적화",
    "conclusion": "유전알고리즘을 신경망 구조·프롬프트 탐색에 적용해 AI 모델 최적화를 자동화할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -104494,7 +105683,9 @@ const topics = [
    "target": "양자-AI 융합",
    "conclusion": "양자머신러닝은 아직 NISQ 한계가 있어 하이브리드 방식으로 특정 문제부터 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -104639,7 +105830,9 @@ const topics = [
    "target": "이용자 중심 생성형 AI",
    "conclusion": "생성물 표시·한계 고지·피해 구제 절차를 갖춰 생성형 AI 이용자 신뢰를 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "통계",
@@ -104835,7 +106028,9 @@ const topics = [
    "target": "AI 실험 검증",
    "conclusion": "AI 모델 개선을 가설검정으로 검증하고 다중비교 오류를 보정해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -105030,7 +106225,9 @@ const topics = [
    "target": "전략적 AI 도입",
    "conclusion": "AIaaS는 빠른 도입에 유리하나 데이터 보호·종속·비용을 고려한 멀티 모델 전략이 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -105188,7 +106385,9 @@ const topics = [
    "target": "안전한 자율주행 AI",
    "conclusion": "차량 AI는 ISO 26262·SOTIF·PAS 8800을 결합해 데이터부터 운영까지 안전을 논증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -105341,7 +106540,9 @@ const topics = [
    "target": "위험 기반 AI 거버넌스",
    "conclusion": "AI 리스크를 보안·프라이버시·사회 영역으로 체계화해 위험 기반 거버넌스로 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "통계",
@@ -105487,7 +106688,9 @@ const topics = [
    "target": "AI 예측 구간",
    "conclusion": "AI 예측도 점 예측과 함께 신뢰·예측 구간을 제시해 의사결정 위험을 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -105731,7 +106934,9 @@ const topics = [
    "target": "효율적 AI 최적화",
    "conclusion": "베이지안 최적화로 고비용 AI 학습·실험의 시행착오를 줄여 개발 효율을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -105921,7 +107126,9 @@ const topics = [
    "target": "지속 운영되는 AI",
    "conclusion": "MLOps를 LLMOps·AgenticOps로 확장해 생성형 AI까지 일관된 운영 체계를 갖춰야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -106075,7 +107282,9 @@ const topics = [
    "target": "인젝션 내성 AI",
    "conclusion": "프롬프트 인젝션은 완전 방어가 어려워 최소 권한·승인·다층 탐지로 피해를 제한해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "통계",
@@ -106263,7 +107472,9 @@ const topics = [
    "target": "AI와 정규분포",
    "conclusion": "AI 가중치 초기화·이상탐지·생성모델의 정규 가정을 이해하고 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -106448,7 +107659,9 @@ const topics = [
    "target": "LLM 앱 개발 표준화",
    "conclusion": "LangChain 생태계로 LLM 앱 개발을 가속하되 관측성·평가 도구를 함께 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -106602,7 +107815,9 @@ const topics = [
    "target": "안전한 AGI 전환",
    "conclusion": "AGI 가능성에 대비해 정렬 연구와 프론티어 AI 안전 평가 체계를 마련해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "통계",
@@ -106758,7 +107973,9 @@ const topics = [
   "prevKeys": [
    "통계::회귀분석 (다중 회귀 분석/ 로지스틱 회귀 분석)",
    "AI::회귀분석 (다중 회귀 분석/ 로지스틱 회귀 분석)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -106955,7 +108172,9 @@ const topics = [
    "target": "저비용 도메인 AI",
    "conclusion": "파운데이션 모델 전이학습과 PEFT로 적은 데이터와 비용으로 도메인 AI를 구축해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -107130,7 +108349,9 @@ const topics = [
    "target": "체계적 AI 개발",
    "conclusion": "CRISP-DM 기반 방법론에 MLOps와 거버넌스 게이트를 결합해 AI 프로젝트 성공률을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -107350,7 +108571,9 @@ const topics = [
    "target": "제도화된 AI 윤리",
    "conclusion": "2026 윤리원칙을 기업 AI 거버넌스·영향평가의 상위 기준으로 삼아 실천 체계를 구축해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -107560,7 +108783,9 @@ const topics = [
    "target": "AI 역기능 최소화",
    "conclusion": "AI 역기능은 법·기술·교육을 결합한 다층 대응으로 최소화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -107779,7 +109004,9 @@ const topics = [
    "target": "신뢰 가능한 의료 AI",
    "conclusion": "의료 AI는 설명 가능성과 인허가·책임 체계를 갖추고 의료진 판단을 보조하는 역할로 도입해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -107907,7 +109134,9 @@ const topics = [
    "뢰브너상",
    "LLM 통과 논란",
    "AI 벤치마크"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -108042,7 +109271,9 @@ const topics = [
    "지식 그래프",
    "임베딩 표현",
    "전문가시스템"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -108173,7 +109404,9 @@ const topics = [
    "자동차·산업 제어",
    "뉴로-퍼지",
    "로트피 자데(1965)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -108305,7 +109538,9 @@ const topics = [
    "MYCIN·DENDRAL",
    "지식 획득 병목",
    "LLM 기반 전문가 AI"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -108435,7 +109670,9 @@ const topics = [
    "범주형 인코딩",
    "차원 축소·특징 선택",
    "데이터 분할"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -108562,7 +109799,9 @@ const topics = [
    "임계값 조정",
    "AI Fairness 360",
    "ISO/IEC TS 12791:2024"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -108690,7 +109929,9 @@ const topics = [
    "작업자 간 일치도",
    "골든셋 검수",
    "CVAT·Label Studio"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -108815,7 +110056,9 @@ const topics = [
    "재현율·F1",
    "PR-AUC",
    "이상 탐지"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -108940,7 +110183,9 @@ const topics = [
    "데이터 증강",
    "데이터 정규화와 구분",
    "편향-분산 트레이드오프"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -109068,7 +110313,9 @@ const topics = [
    "모델 유효성 검증",
    "생성형 AI 데이터 품질관리 가이드",
    "NIA(한국지능정보사회진흥원)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -109196,7 +110443,9 @@ const topics = [
    "희귀 사례 증강",
    "모델 붕괴",
    "합성데이터 생성 참조모델('24.12)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -109321,7 +110570,9 @@ const topics = [
    "BoW·TDM",
    "TF-IDF",
    "더미 변수 함정"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -109446,7 +110697,9 @@ const topics = [
    "예측 비용",
    "차원의 저주",
    "KD-Tree·ANN 인덱스"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -109575,7 +110828,9 @@ const topics = [
    "임계값 조정",
    "해석 용이",
    "신용평가·질병 예측"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -109700,7 +110955,9 @@ const topics = [
    "R²·RMSE·MAE",
    "다중공선성",
    "로지스틱 회귀"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -109825,7 +111082,9 @@ const topics = [
    "계산량 O(n²)",
    "되돌릴 수 없음",
    "계통 분석·문서 분류"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -109953,7 +111212,9 @@ const topics = [
    "K-means",
    "지역 최적해",
    "음성 인식·이상 탐지"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -110081,7 +111342,9 @@ const topics = [
    "선형 변환",
    "해석 어려움",
    "커널 PCA"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -110209,7 +111472,9 @@ const topics = [
    "U-Matrix",
    "군집 시각화·차원 축소",
    "코호넨(Kohonen)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -110334,7 +111599,9 @@ const topics = [
    "오류 전파",
    "능동학습",
    "자기지도학습"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -110460,7 +111727,9 @@ const topics = [
    "스트림 기반",
    "라벨 비용 절감",
    "HITL"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -110585,7 +111854,9 @@ const topics = [
    "라벨 비용 절감",
    "비지도학습",
    "파운데이션 모델"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -110710,7 +111981,9 @@ const topics = [
    "상태 공간 폭발",
    "DQN",
    "Double·Dueling DQN"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -110839,7 +112112,9 @@ const topics = [
    "Prioritized Replay",
    "연속 행동 불가",
    "DeepMind 아타리(2015)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -110967,7 +112242,9 @@ const topics = [
    "도메인 지식 최소",
    "계산량",
    "LLM 추론 탐색"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -111092,7 +112369,9 @@ const topics = [
    "로봇 조작",
    "LLM 보상 모델",
    "보상 설계 부담 감소"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -111218,7 +112497,9 @@ const topics = [
    "DPO",
    "RLAIF·Constitutional AI",
    "정렬(Alignment)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -111343,7 +112624,9 @@ const topics = [
    "SimPO",
    "RLHF·PPO",
    "오픈 LLM 정렬"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -111470,7 +112753,9 @@ const topics = [
    "예시 민감성",
    "CoT 프롬프트",
    "전이학습"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -111596,7 +112881,9 @@ const topics = [
    "학습률 과대·과소",
    "역전파",
    "손실 함수"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -111727,7 +113014,9 @@ const topics = [
    "기울기 폭발",
    "그래디언트 클리핑",
    "역전파"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -111855,7 +113144,9 @@ const topics = [
    "LeNet·AlexNet·VGG",
    "ResNet",
    "이미지 분류·탐지·분할"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -111980,7 +113271,9 @@ const topics = [
    "기울기 소실·폭발",
    "LSTM·GRU",
    "트랜스포머"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -112107,7 +113400,9 @@ const topics = [
    "Peephole LSTM",
    "GRU",
    "음성 인식·번역·시계열"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -112232,7 +113527,9 @@ const topics = [
    "양방향 GRU",
    "음성·시계열·추천",
    "조경현 등(2014)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -112357,7 +113654,9 @@ const topics = [
    "정보 검색·추천",
    "ROC 곡선",
    "혼동행렬"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -112482,7 +113781,9 @@ const topics = [
    "대조 손실(InfoNCE)",
    "다음 토큰 교차 엔트로피",
    "비용 함수"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -112607,7 +113908,9 @@ const topics = [
    "실루엣 플롯",
    "엘보우 기법",
    "계산량·볼록 군집 가정"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -112732,7 +114035,9 @@ const topics = [
    "MC Dropout",
    "배치 정규화",
    "L1·L2 정규화"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -112861,7 +114166,9 @@ const topics = [
   ],
   "prevKeys": [
    "DB::BaggingBoosting"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -112988,7 +114295,9 @@ const topics = [
    "학습률·트리 수·깊이",
    "과적합·순차 처리",
    "배깅"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -113114,7 +114423,9 @@ const topics = [
    "최고 성능",
    "복잡도·해석",
    "배깅·부스팅"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -113237,7 +114548,9 @@ const topics = [
    "지속 학습(Continual Learning)",
    "정렬세(Alignment Tax)",
    "이전 과제 재평가"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -113362,7 +114675,9 @@ const topics = [
    "온라인 학습",
    "윈도우 기반 학습",
    "MLOps 모니터링"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -113488,7 +114803,9 @@ const topics = [
    "합성 데이터 증류",
    "DistilBERT",
    "양자화·프루닝"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -113619,7 +114936,9 @@ const topics = [
    "메모리 요구",
    "Mixtral·DeepSeek-MoE",
    "트랜스포머 FFN"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -113749,7 +115068,9 @@ const topics = [
    "RoBERTa·ALBERT·DistilBERT",
    "GPT",
    "임베딩·리랭커 모델"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -113876,7 +115197,9 @@ const topics = [
    "창발 능력",
    "In-context Learning",
    "BERT"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -114003,7 +115326,9 @@ const topics = [
    "시연 데이터",
    "오작동·권한 남용",
    "사람 승인(HITL)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -114128,7 +115453,9 @@ const topics = [
    "제조 AI",
    "데이터 해자",
    "호리즌탈 AI"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -114254,7 +115581,9 @@ const topics = [
    "RLVR",
    "충실성 문제",
    "토큰 비용"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -114385,7 +115714,10 @@ const topics = [
    "에이전트 평가셋",
    "컨텍스트 엔지니어링",
    "AgenticOps"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "AI",
@@ -114512,7 +115844,9 @@ const topics = [
    "자기 검증·교차 검증",
    "사실 검증 모델·LLM Judge",
    "인간 검토(HITL)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -114637,7 +115971,9 @@ const topics = [
    "조회 지연",
    "RAG",
    "Tool Use·Function Calling"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -114766,7 +116102,9 @@ const topics = [
    "결제 수단 중립",
    "MCP",
    "리눅스재단 이관"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -114893,7 +116231,9 @@ const topics = [
    "NMS",
    "IoU·mAP",
    "YOLO"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -115021,7 +116361,9 @@ const topics = [
    "앵커 프리",
    "작은 객체·밀집 객체",
    "CCTV·자율주행·드론"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -115152,7 +116494,9 @@ const topics = [
    "U-Net++·Attention U-Net",
    "의료 영상 분할",
    "디퓨전 모델 백본"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -115280,7 +116624,9 @@ const topics = [
    "EfficientDet",
    "파라미터 대비 고정확",
    "NAS"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -115403,7 +116749,9 @@ const topics = [
    "Mean IoU",
    "Dice 계수",
    "IoU Loss"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -115526,7 +116874,9 @@ const topics = [
    "BM25",
    "의미·순서 무시",
    "임베딩"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -115654,7 +117004,9 @@ const topics = [
    "화자 분리(Diarization)",
    "음성 마이닝",
    "TTS"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -115779,7 +117131,9 @@ const topics = [
    "멀티홉 독해",
    "RAG",
    "답 없음 판단"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -115908,7 +117262,9 @@ const topics = [
    "StyleGAN",
    "WGAN",
    "딥페이크"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -116033,7 +117389,9 @@ const topics = [
    "DDIM·샘플링 단계 축소",
    "비디오·3D 생성",
    "저작권·딥페이크"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -116162,7 +117520,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::GPU (Graphics Processing Unit) 병렬 아키텍처",
    "CAOS::GPU (Graphics Processing Unit) 병렬 아키텍처"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -116290,7 +117650,9 @@ const topics = [
    "국가 AI 컴퓨팅 자원 지원",
    "데이터 보안",
    "AIaaS·MLOps"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -116419,7 +117781,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::TPU (Tensor Processing Unit) 시스톨릭 어레이 구조",
    "CAOS::TPU (Tensor Processing Unit) 시스톨릭 어레이 구조"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -116549,7 +117913,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::HBM (고대역폭 메모리, High Bandwidth Memory)",
    "CAOS::HBM (고대역폭 메모리, High Bandwidth Memory)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -116674,7 +118040,9 @@ const topics = [
    "전력·지연 감소",
    "프로그래밍 모델",
    "인메모리 컴퓨팅·HBM"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -116809,7 +118177,9 @@ const topics = [
    "저랭크 분해",
    "모바일 LLM·sLLM",
    "정확도·지연·메모리"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -116934,7 +118304,9 @@ const topics = [
    "필터 버블·인기 편향",
    "콘텐츠 기반·하이브리드",
    "Precision@K·NDCG"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -117059,7 +118431,9 @@ const topics = [
    "레드티밍",
    "모니터링·계정 제재",
    "프롬프트 인젝션"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "AI",
@@ -117194,7 +118568,9 @@ const topics = [
    "무제한 소비",
    "OWASP Agentic AI 위협",
    "MITRE ATLAS"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -117318,7 +118694,9 @@ const topics = [
    "도구 설명 검증·고정",
    "사람 승인·로그",
    "샌드박스 실행"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -117444,7 +118822,9 @@ const topics = [
    "개인정보보호법 제37조의2",
    "GDPR 제22조",
    "XAI"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -117572,7 +118952,9 @@ const topics = [
   ],
   "prevKeys": [
    "보안::국내 AI 기술 도입 활용 시 프라이버시 이슈"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -117702,7 +119084,9 @@ const topics = [
   ],
   "prevKeys": [
    "보안::생성형 AI 개인정보 처리 생애주기"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -117829,7 +119213,9 @@ const topics = [
    "시스템 리스크 모델",
    "과징금",
    "단계적 적용('25~'27)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -117954,7 +119340,9 @@ const topics = [
    "충실성·이해 용이성",
    "AI 기본법 설명방안",
    "자동화된 결정 설명요구권"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -118079,7 +119467,9 @@ const topics = [
    "제거·위조 공격",
    "AI 기본법 제31조",
    "디지털 출처 확인"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -118204,7 +119594,9 @@ const topics = [
    "AI 산출물 등록 기준",
    "미국 저작권청·EU AI Act",
    "AI 워터마크"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -118331,7 +119723,9 @@ const topics = [
    "신뢰·도입 확대",
    "AI 보안 플랫폼",
    "AI 거버넌스 플랫폼"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -118464,7 +119858,9 @@ const topics = [
    "PoC·단계적 계약",
    "SW사업 대가산정 가이드",
    "디지털서비스 전문계약"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -118587,7 +119983,9 @@ const topics = [
    "안전 테스트·레드티밍",
    "ISO/IEC 25059·TR 29119-11",
    "회귀·모니터링 테스트"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -118714,7 +120112,9 @@ const topics = [
    "전자정부법 감리",
    "지능정보화 감리 가이드",
    "AI 신뢰성 인증"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -118848,7 +120248,9 @@ const topics = [
    "LLM-as-a-Judge",
    "데이터 오염·포화",
    "자체 업무 평가셋"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -118976,7 +120378,10 @@ const topics = [
    "운영 모니터링",
    "QA 조직·역할",
    "AI 테스트·CAT 인증"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "AI",
@@ -119104,7 +120509,9 @@ const topics = [
    "사용자 피드백",
    "FMOps",
    "LangSmith·Langfuse"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "AI",
@@ -119232,7 +120639,9 @@ const topics = [
    "감사 로그",
    "실패 분석·하네스 개선",
    "LLMOps·MAS"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -119420,7 +120829,9 @@ const topics = [
    "target": "AI 시대 정보보안",
    "conclusion": "AI를 방어에 활용하는 동시에 AI 자체를 보호 대상으로 삼아 CIA를 확장 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -119596,7 +121007,9 @@ const topics = [
    "target": "안전한 실시간 암호화",
    "conclusion": "키스트림 재사용을 막는 IV 관리와 인증 암호 결합으로 무결성까지 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -119770,7 +121183,9 @@ const topics = [
    "target": "고성능 안전 암호",
    "conclusion": "양자 위협에 대비해 256비트 키를 기본으로 하고 경량 암호로 IoT까지 확장해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -119947,7 +121362,9 @@ const topics = [
    "target": "Feistel 활용 확장",
    "conclusion": "Feistel 구조는 FPE 등 형식 유지 암호의 기반으로 개인정보 암호화에 활용됨"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -120126,7 +121543,9 @@ const topics = [
    "target": "고속 안전 암호",
    "conclusion": "SPN 구조의 AES는 하드웨어 가속과 256비트 키로 양자 시대에도 핵심 대칭 암호로 유지됨"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -120298,7 +121717,9 @@ const topics = [
    "target": "해시 기반 무결성",
    "conclusion": "AI 학습 데이터와 모델 파일의 해시 검증으로 공급망 변조를 탐지해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -120474,7 +121895,9 @@ const topics = [
    "target": "양자 안전 통신",
    "conclusion": "QKD는 거리·비용 한계가 있어 PQC와 병행하는 하이브리드 구조로 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -120678,7 +122101,9 @@ const topics = [
    "target": "양자 전환 로드맵",
    "conclusion": "암호 자산을 목록화하고 장기 보관 데이터부터 하이브리드 PQC로 단계적 전환해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -120854,7 +122279,9 @@ const topics = [
    "target": "지능형 웹 보호",
    "conclusion": "WAAP와 AI 탐지로 API·LLM 엔드포인트까지 보호 범위를 확장해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -121027,7 +122454,9 @@ const topics = [
    "target": "지능형 침입 탐지",
    "conclusion": "ML 기반 이상 탐지와 NDR로 시그니처 없는 신종 공격을 탐지해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -121202,7 +122631,9 @@ const topics = [
    "target": "자동 차단 고도화",
    "conclusion": "AI로 오탐을 줄여야 인라인 자동 차단을 확대할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -121373,7 +122804,9 @@ const topics = [
    "target": "VPN에서 ZTNA로",
    "conclusion": "VPN 장비가 주요 침투 경로가 되므로 ZTNA로 전환해 앱 단위 최소 권한 접근을 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -121552,7 +122985,9 @@ const topics = [
    "target": "AI 기반 차세대 SIEM",
    "conclusion": "LLM 질의와 AI 트리아지로 SIEM 분석 부담을 줄이고 탐지 정확도를 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -121729,7 +123164,9 @@ const topics = [
    "target": "에이전트형 보안 운영",
    "conclusion": "AI 에이전트가 조사·대응을 수행하고 사람은 고위험 조치를 승인하는 구조로 발전해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -121916,7 +123353,9 @@ const topics = [
    "target": "AI 시대 인증",
    "conclusion": "딥페이크로 생체 위장이 쉬워져 라이브니스 검증과 패스키 기반 다중 인증이 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -122090,7 +123529,9 @@ const topics = [
    "target": "지능형 DDoS 방어",
    "conclusion": "AI 기반 트래픽 분류와 자동 완화로 대규모 L7 공격에 실시간 대응해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -122261,7 +123702,9 @@ const topics = [
    "target": "반사 공격 차단",
    "conclusion": "ISP 간 Ingress 필터링 협력과 AI 패턴 탐지로 증폭 공격을 근원 차단해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -122440,7 +123883,9 @@ const topics = [
    "target": "지능형 APT 대응",
    "conclusion": "AI 활용 APT에 맞서 행위 기반 AI 탐지와 위협 인텔리전스 공유를 강화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -122616,7 +124061,9 @@ const topics = [
    "target": "랜섬웨어 회복력",
    "conclusion": "불변 백업과 AI 행위 탐지를 결합해 공격 성공 시에도 빠르게 복구해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -122793,7 +124240,10 @@ const topics = [
    "target": "RaaS 생태계 차단",
    "conclusion": "RaaS 인프라와 자금 흐름을 국제 공조로 차단하고 위협 인텔리전스로 선제 대응해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "보안",
@@ -122965,7 +124415,9 @@ const topics = [
    "target": "도청 무력화",
    "conclusion": "전 구간 암호화를 기본으로 하고 AI 트래픽 분석으로 이상 접근을 탐지해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -123148,7 +124600,9 @@ const topics = [
    "target": "AI 위장 공격 대응",
    "conclusion": "딥페이크로 사람의 신원까지 위장되므로 라이브니스 검증과 다중 인증을 결합해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -123336,7 +124790,9 @@ const topics = [
    "target": "실효성 있는 인증",
    "conclusion": "대형 사고 기업이 인증을 보유했던 문제를 반영해 기술 심사와 상시 점검을 강화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -123529,7 +124985,9 @@ const topics = [
    "target": "AI 시대 포렌식",
    "conclusion": "AI 에이전트 행위 로그를 포렌식 대상으로 확보하고 딥페이크 증거 진위를 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -123711,7 +125169,9 @@ const topics = [
    "target": "흔적 보존 체계",
    "conclusion": "로그를 불변 저장소로 실시간 이관하고 AI로 타임라인 불일치를 탐지해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -123903,7 +125363,9 @@ const topics = [
    "target": "AI 시대 접근통제",
    "conclusion": "RAG·에이전트가 사용자 권한을 넘는 정보를 노출하지 않도록 문서 단위 접근통제를 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -124097,7 +125559,9 @@ const topics = [
    "target": "PET 기반 AI 데이터 활용",
    "conclusion": "단일 기술보다 연합학습·차분 프라이버시·TEE를 조합해 AI 학습의 프라이버시를 보장해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -124274,7 +125738,9 @@ const topics = [
    "target": "AI 입력 무해화",
    "conclusion": "RAG·에이전트가 읽는 문서에도 CDR을 적용해 악성 객체와 숨은 지시를 제거해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -124457,7 +125923,9 @@ const topics = [
    "target": "HNDL 선제 대응",
    "conclusion": "데이터 보존 기간과 양자 도래 시점을 비교해 장기 데이터부터 PQC를 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -124637,7 +126105,9 @@ const topics = [
    "target": "프라이버시 보존 AI",
    "conclusion": "동형암호 기반 추론으로 민감 데이터를 노출하지 않고 AI 서비스를 제공할 수 있음"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -124844,7 +126314,9 @@ const topics = [
    "target": "AI 시대 제로트러스트",
    "conclusion": "AI 에이전트를 포함한 모든 주체에 지속 검증과 최소 권한을 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -125077,7 +126549,9 @@ const topics = [
    "target": "양자 시대 대칭키 암호",
    "conclusion": "양자 컴퓨터는 대칭키 강도를 절반으로 낮추므로 AES-256 등 키 길이 확대로 대응해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -125254,7 +126728,9 @@ const topics = [
    "target": "금융 혁신과 보안 균형",
    "conclusion": "규제 완화에 상응해 데이터 분류와 제로트러스트 통제, 사고 책임을 함께 강화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -125472,7 +126948,9 @@ const topics = [
    "target": "AI 공급망 보안",
    "conclusion": "오픈 모델과 데이터셋도 AIBOM·서명 검증으로 출처와 무결성을 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -125621,7 +127099,9 @@ const topics = [
    "target": "신속한 사고 대응 체계",
    "conclusion": "AI 이상 탐지로 유출을 조기 인지하고 대응 절차를 자동화해 72시간 의무를 이행해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -125859,7 +127339,9 @@ const topics = [
    "target": "계정 탈취 차단",
    "conclusion": "비밀번호 없는 인증과 세션 바인딩으로 탈취 정보의 재사용 가치를 없애야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -126089,7 +127571,9 @@ const topics = [
    "target": "봉투 암호화 확장",
    "conclusion": "클라우드 KMS의 봉투 암호화처럼 DEK·KEK를 분리하고 PQC KEM으로 전환해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -126327,7 +127811,9 @@ const topics = [
    "target": "계정 탈취 근절",
    "conclusion": "패스키로 비밀번호 자체를 없애면 크리덴셜 스터핑의 공격 기반이 사라짐"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -126539,7 +128025,9 @@ const topics = [
    "target": "콘텐츠 진위 보장",
    "conclusion": "AI 위조 콘텐츠 확산에 대응해 전자서명 기반 출처 증명을 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -126741,7 +128229,9 @@ const topics = [
    "target": "메시지 무결성 확보",
    "conclusion": "API·토큰 인증에 HMAC을 적용하고 키는 KMS로 관리해 위변조를 차단해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -126913,7 +128403,9 @@ const topics = [
    "target": "안전한 생성형 AI 활용",
    "conclusion": "가이드라인을 정책·기술 통제·교육으로 구체화해 생성형 AI 활용과 보안을 양립해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -127077,7 +128569,9 @@ const topics = [
    "target": "AI 서비스 가용성",
    "conclusion": "AI 게이트웨이에서 토큰·호출·비용 상한을 통제해 Model DoS와 비용 공격을 차단해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -127222,7 +128716,9 @@ const topics = [
    "target": "단계적 제로트러스트 전환",
    "conclusion": "가이드라인 성숙도 모델로 현 수준을 진단하고 AI 시스템까지 핵심요소를 확장 적용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -127422,7 +128918,9 @@ const topics = [
    "target": "에이전트 시대 신원 관리",
    "conclusion": "AI 에이전트를 NHI로 등록해 단기 자격증명과 최소 권한으로 통제해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -127652,7 +129150,9 @@ const topics = [
    "target": "은닉 백도어 대응",
    "conclusion": "리눅스 핵심 서버에 EDR과 행위 기반 AI 탐지를 적용해 은닉 백도어를 찾아야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -127820,7 +129320,9 @@ const topics = [
    "target": "격리 실행 확장",
    "conclusion": "AI 에이전트의 코드 실행도 샌드박스로 격리해 악성 행위가 시스템에 미치지 않게 해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -128022,7 +129524,9 @@ const topics = [
    "target": "프라이버시 보존 AI",
    "conclusion": "학습 단계의 비식별·차분 프라이버시와 출력 필터를 함께 적용해 데이터 복원을 막아야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -128177,7 +129681,9 @@ const topics = [
    "target": "AI 규제 포함 컴플라이언스",
    "conclusion": "AI 기본법 시행에 맞춰 AI 의무사항을 기존 보안 규제 통제와 통합 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -128396,7 +129902,9 @@ const topics = [
    "target": "신뢰 기반 데이터 이전",
    "conclusion": "해외 AI 서비스 이용 시 CBPR 등 인증으로 국외 이전 적법성을 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -128604,7 +130112,9 @@ const topics = [
    "target": "BOM의 확장",
    "conclusion": "SBOM을 AIBOM·CBOM으로 확장해 AI 모델과 암호 자산까지 투명하게 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -128784,7 +130294,9 @@ const topics = [
    "target": "차세대 보안 제품 인증",
    "conclusion": "AI 기반 보안 제품과 PQC 적용 제품에 대한 PP를 마련해 평가 체계를 확장해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -128930,7 +130442,9 @@ const topics = [
    "target": "안전한 AI 학습 공간",
    "conclusion": "안심구역에서 학습한 AI 모델 반출 시 개인정보 암기 여부를 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -129123,7 +130637,9 @@ const topics = [
    "target": "안전한 합성데이터 활용",
    "conclusion": "합성데이터는 재식별 평가와 원본 혼합 비율 관리로 프라이버시와 모델 품질을 함께 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -129249,7 +130765,9 @@ const topics = [
    "패딩 오라클",
    "AEAD 사용",
    "오류 전파"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -129376,7 +130894,9 @@ const topics = [
    "느린 연산",
    "Shor 알고리즘",
    "PQC 전환"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -129501,7 +131021,9 @@ const topics = [
    "TLS·블록체인",
    "Shor 알고리즘",
    "PQC 전환"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -129627,7 +131149,10 @@ const topics = [
    "TLS 1.3·IPSec IKE",
    "전방 비밀성(PFS)",
    "Shor 알고리즘"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "보안",
@@ -129756,7 +131281,9 @@ const topics = [
    "공동·금융인증서",
    "PMI",
    "CA 탈취·위조 인증서"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -129882,7 +131409,9 @@ const topics = [
    "은닉서명·그룹서명",
    "전자서명법",
    "PKI 인증서"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -130008,7 +131537,9 @@ const topics = [
    "SET 프로토콜",
    "전자봉투",
    "토큰화 결제"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -130135,7 +131666,10 @@ const topics = [
    "FIPS 140-3",
    "공공기관 도입",
    "CC 인증"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "보안",
@@ -130260,7 +131794,9 @@ const topics = [
    "테스트 데이터",
    "작은 도메인",
    "가명처리"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -130389,7 +131925,9 @@ const topics = [
    "zk-Rollup",
    "DID 선택적 공개",
    "PET"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -130517,7 +132055,9 @@ const topics = [
    "쇼단(Shodan)",
    "기본 비밀번호 변경",
    "IoT 보안 인증"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -130643,7 +132183,10 @@ const topics = [
    "질의 길이·엔트로피 분석",
    "보호 DNS",
    "DNSSEC은 기밀성 미제공"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "보안",
@@ -130774,7 +132317,9 @@ const topics = [
   ],
   "prevKeys": [
    "네트워크::네트워크 스캐닝(Network Scanning)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -130906,7 +132451,9 @@ const topics = [
    "내부자·클라우드 공격 반영 부족",
    "MITRE ATT&CK",
    "APT"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -131035,7 +132582,9 @@ const topics = [
    "레드팀·퍼플팀",
    "위협 인텔 공유",
    "사이버 킬체인"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -131170,7 +132719,9 @@ const topics = [
    "멀버타이징",
    "파일리스 악성코드",
    "논리폭탄·트랩도어"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -131297,7 +132848,9 @@ const topics = [
    "PowerShell 로깅·제한",
    "AMSI",
    "애플리케이션 화이트리스팅"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -131422,7 +132975,9 @@ const topics = [
    "IoC·YARA 규칙",
    "사이버 게놈",
    "난독화·안티VM"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -131547,7 +133102,9 @@ const topics = [
    "위협 헌터",
    "HMM 모델",
    "SOAR"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -131681,7 +133238,9 @@ const topics = [
    "CPE",
    "패치 우선순위",
    "SBOM"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -131807,7 +133366,9 @@ const topics = [
    "CFI",
    "안전 함수·메모리 안전 언어",
    "시큐어코딩"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -131935,7 +133496,9 @@ const topics = [
    "마스킹·하이딩",
    "차폐·노이즈",
    "스펙터·멜트다운"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -132062,7 +133625,9 @@ const topics = [
    "마이크로코드 업데이트",
    "성능 저하",
    "Foreshadow·Downfall 등"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -132201,7 +133766,9 @@ const topics = [
    "보안 인식 교육·훈련",
    "FIDO 인증",
    "URL 검사·보호 DNS"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -132328,7 +133895,9 @@ const topics = [
    "이중 확인 절차",
    "보안 인식 교육",
    "송금 승인 통제"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -132453,7 +134022,9 @@ const topics = [
    "입력·출력 필터링",
    "신뢰 경계 분리",
    "OWASP LLM Top 10"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -132583,7 +134154,9 @@ const topics = [
    "SSRF",
    "공급망 실패·예외 처리 추가",
    "OWASP LLM Top 10"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -132706,7 +134279,9 @@ const topics = [
    "에러 메시지 숨김",
    "웹방화벽(WAF)",
    "OWASP A03 인젝션"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -132831,7 +134406,9 @@ const topics = [
    "HttpOnly 쿠키",
    "프레임워크 자동 이스케이프",
    "CSRF"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -132958,7 +134535,9 @@ const topics = [
    "XSS",
    "SSRF",
    "세션 관리"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -133088,7 +134667,9 @@ const topics = [
    "SSL Offloading",
    "mTLS",
    "하이브리드 키 교환"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -133228,7 +134809,9 @@ const topics = [
    "SAST",
    "보안약점 진단원",
    "DevSecOps"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -133356,7 +134939,9 @@ const topics = [
    "스테그분석",
    "암호화",
    "워터마킹"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -133481,7 +135066,9 @@ const topics = [
    "전자지문(콘텐츠 해시)",
    "영상·음원·문서 유출 추적",
    "AI 생성물 워터마크"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -133608,7 +135195,9 @@ const topics = [
    "호환성·사용자 불편",
    "워터마킹",
    "DLP"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -133743,7 +135332,9 @@ const topics = [
    "DRM",
    "UEBA",
    "생성형 AI 입력 통제"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -133870,7 +135461,9 @@ const topics = [
    "내부자·암호 트래픽",
    "FWaaS·SASE",
    "웹방화벽"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -133995,7 +135588,9 @@ const topics = [
    "NAT 통과",
    "사이트 간 VPN",
    "IPv6"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -134122,7 +135717,9 @@ const topics = [
    "공격 거점 악용",
    "사이버 킬체인",
    "MITRE Engage"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -134249,7 +135846,9 @@ const topics = [
    "XDR",
    "MDR",
    "ATT&CK 매핑"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -134384,7 +135983,9 @@ const topics = [
    "SIEM",
    "SOAR",
    "경보 피로 감소"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -134515,7 +136116,9 @@ const topics = [
    "CAASM",
    "가트너 CTEM(2022)",
    "취약점 관리"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -134640,7 +136243,9 @@ const topics = [
    "비용·관리 절감",
    "UTM 단일 장애점·성능",
    "NGFW·SIEM·SASE"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -134769,7 +136374,9 @@ const topics = [
    "전자금융감독규정",
    "금융보안원 이상거래 정보 공유",
    "간편결제·보이스피싱"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -134897,7 +136504,9 @@ const topics = [
    "보안관제 전문기업 지정",
    "부문별 보안관제센터",
    "침해사고 대응"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -135022,7 +136631,9 @@ const topics = [
    "내부 확산 미대응",
    "N2SF·MLS",
    "금융 망분리 완화"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -135151,7 +136762,9 @@ const topics = [
    "자산 식별·이상 탐지",
    "원격 접속 통제",
    "제로트러스트 OT 적용"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -135279,7 +136892,9 @@ const topics = [
    "BCP·DR",
    "NIST CSF 대응·복구",
    "EU DORA"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -135416,7 +137031,9 @@ const topics = [
    "군사 전략",
    "복잡성·비용",
    "제로트러스트"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -135555,7 +137172,9 @@ const topics = [
    "CSF 2.0(2024)",
    "ISO 27001",
    "NIST AI RMF"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -135684,7 +137303,9 @@ const topics = [
    "IGA",
    "LDAP·AD",
    "NHI 관리"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -135811,7 +137432,9 @@ const topics = [
    "단일 실패점",
    "MFA 결합",
    "EAM·IAM"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -135938,7 +137561,10 @@ const topics = [
    "OIDC",
    "리다이렉트 URI 조작·토큰 탈취",
    "OAuth 2.1"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "보안",
@@ -136064,7 +137690,9 @@ const topics = [
    "시간 동기화 필요",
    "골든·실버 티켓·Kerberoasting",
    "Windows AD"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -136189,7 +137817,9 @@ const topics = [
    "TACACS+",
    "SS7·DIAMETER 공격",
    "EAP"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -136314,7 +137944,9 @@ const topics = [
    "SIM 스와핑",
    "FIDO 전환",
    "MFA"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -136440,7 +138072,9 @@ const topics = [
    "비밀번호 제거",
    "FIDO 인증 프로그램",
    "생체인식 보호 가이드"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -136567,7 +138201,9 @@ const topics = [
    "오인식·프라이버시",
    "제로트러스트",
    "FDS"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -136692,7 +138328,9 @@ const topics = [
    "이해충돌 클래스",
    "동적 접근 제한",
    "MAC"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -136820,7 +138458,9 @@ const topics = [
    "ISO 27002",
    "ISO 27701",
    "ISO 42001"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "보안",
@@ -136948,7 +138588,9 @@ const topics = [
    "미이행 과태료",
    "투자 확대·신뢰",
    "CISO 지정"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -137073,7 +138715,9 @@ const topics = [
    "사고 시 책임 강화",
    "CIO·CISO·CPO 협력",
    "ISMS-P"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -137200,7 +138844,9 @@ const topics = [
    "ISO 13335·27005",
    "NIST SP 800-30",
    "ISMS"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -137328,7 +138974,9 @@ const topics = [
    "가트너(2017)",
    "제로트러스트",
    "CTEM"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -137455,7 +139103,9 @@ const topics = [
    "주요 기술적 취약점 가이드",
    "사이버안보 체계",
    "OT 보안"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -137591,7 +139241,9 @@ const topics = [
    "미국 FRCP",
    "디지털포렌식",
    "기록 관리"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -137713,7 +139365,9 @@ const topics = [
    "보안 조직·사이버사령부",
    "국가 사이버안보 전략",
    "사이버 킬체인"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -137856,7 +139510,9 @@ const topics = [
    "APEC 프라이버시 프레임워크",
    "GDPR 원칙",
    "PbD"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -137996,7 +139652,9 @@ const topics = [
    "72시간 침해 통지",
    "최대 2천만 유로 또는 매출 4%",
    "적정성 결정"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -138127,7 +139785,9 @@ const topics = [
    "72시간 내 통지·신고(제34조)",
    "전체 매출 3% 이하 과징금",
    "개인정보보호위원회"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -138264,7 +139924,9 @@ const topics = [
    "파기",
    "2023 공공·민간 통합",
    "ISMS-P"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -138392,7 +140054,9 @@ const topics = [
    "대상기관·대상시스템·처리 단계",
    "GDPR DPIA",
    "PbD"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -138532,7 +140196,9 @@ const topics = [
    "개인정보 보호 중심 설계 인증",
    "PIA·PET",
    "시큐어 바이 디자인"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -138657,7 +140323,9 @@ const topics = [
    "영상 마스킹·비식별",
    "영상정보처리기기 가이드라인",
    "안면인식"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -138783,7 +140451,9 @@ const topics = [
    "재식별 금지·처리 기록",
    "ISO/IEC 20889·25237(의료)",
    "가명정보 처리 가이드라인(2024)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -138906,7 +140576,9 @@ const topics = [
    "억제(Suppression)",
    "차분 프라이버시",
    "적정성 평가"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -139033,7 +140705,9 @@ const topics = [
    "정확도 vs 프라이버시",
    "미국 인구조사·애플·구글",
    "PET"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -139160,7 +140834,9 @@ const topics = [
    "의료 공동 연구",
    "암호화폐 지갑(MPC 월렛)",
    "PET"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -139287,7 +140963,9 @@ const topics = [
    "AI 프라이버시 책임자",
    "개인정보보호위원회(2024.7)",
    "생성형 AI 개인정보 처리 안내서"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -139415,7 +141093,9 @@ const topics = [
    "개인정보위 과징금",
    "핵심 서버 EDR·인증키 암호화",
    "BPF door"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -139542,7 +141222,9 @@ const topics = [
    "피해 보상·유심 교체",
    "기지국 인증·이상 접속 탐지",
    "SMS 인증 취약점"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "보안",
@@ -139668,7 +141350,9 @@ const topics = [
    "퇴사 시 키·계정 즉시 폐기",
    "대량 조회 이상 탐지",
    "ISMS-P 실효성"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -139872,7 +141556,10 @@ const topics = [
    "target": "AI 트랜잭션 관리",
    "conclusion": "AI 에이전트의 DB 작업도 트랜잭션 경계와 보상 처리로 원자성을 보장해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "DB",
@@ -140068,7 +141755,10 @@ const topics = [
    "target": "AI 장애 대응",
    "conclusion": "AI로 실패 상태 원인을 분류해 재시작·종료 결정을 자동화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "DB",
@@ -140292,7 +141982,9 @@ const topics = [
    "target": "AI 병행제어",
    "conclusion": "워크로드를 AI로 분석해 충돌률에 맞는 병행제어·격리 수준을 동적으로 선택해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -140501,7 +142193,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::Locking"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -140697,7 +142391,9 @@ const topics = [
    "target": "AI 2PL 운영",
    "conclusion": "AI로 교착 발생 패턴을 학습해 2PL 변형과 타임아웃을 조정해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -140904,7 +142600,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::낙관적검증"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -141115,7 +142813,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::타임스탬프"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -141315,7 +143015,9 @@ const topics = [
    "target": "AI MVCC 운영",
    "conclusion": "AI로 버전 증가와 장기 트랜잭션을 감시해 Vacuum과 저장 공간을 최적화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -141497,7 +143199,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::Lost Update 갱신손실"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -141675,7 +143379,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::Dirty Read 현황파악 오류"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -141853,7 +143559,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::Inconsistency 모순성"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -142035,7 +143743,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::Cascading Rollback 연쇄 복귀"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -142230,7 +143940,10 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::트랜잭션 격리수준 Isolation Level"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "DB",
@@ -142442,7 +144155,9 @@ const topics = [
    "target": "AI 회복 자동화",
    "conclusion": "AI로 장애 유형을 판별해 회복 절차와 RTO를 자동 최적화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -142641,7 +144356,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::REDO UNDO"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -142838,7 +144555,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::로그기반"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -143038,7 +144757,9 @@ const topics = [
    "target": "AI 체크포인트 최적화",
    "conclusion": "AI로 부하를 예측해 체크포인트 주기를 조정하고 RTO와 성능을 균형해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -143235,7 +144956,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::그림자페이징"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -143451,7 +145174,9 @@ const topics = [
    "target": "AI 데이터 모델링",
    "conclusion": "AI로 함수 종속을 탐지해 정규화 수준을 제안하고 분석용은 반정규화를 병행해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -143659,7 +145384,9 @@ const topics = [
    "target": "AI 반정규화 판단",
    "conclusion": "AI로 쿼리 패턴을 분석해 반정규화 대상을 추천하고 정합성 위험을 평가해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -143865,7 +145592,9 @@ const topics = [
    "target": "AI용 NoSQL",
    "conclusion": "AI 서비스는 벡터·문서·그래프 등 목적별 NoSQL을 조합한 폴리글랏 구조가 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -144068,7 +145797,9 @@ const topics = [
    "target": "AI 분산 설계",
    "conclusion": "글로벌 AI 서비스는 데이터 성격별로 CP·AP를 나눠 설계해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -144271,7 +146002,9 @@ const topics = [
    "target": "AI 지연 최적화",
    "conclusion": "실시간 AI 추론은 EL을, 학습 메타데이터는 EC를 선택하는 혼합 설계가 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -144470,7 +146203,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::데이버 거버넌스"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -144653,7 +146388,9 @@ const topics = [
    "target": "AI MDM",
    "conclusion": "AI 매칭·정제로 마스터 데이터 품질을 높여 AI 서비스의 기준 데이터로 활용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -144852,7 +146589,9 @@ const topics = [
    "target": "AI 마이닝",
    "conclusion": "AutoML과 LLM 기반 분석으로 마이닝 과정을 자동화하되 결과 해석은 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -145058,7 +146797,10 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::정형  데이터 마이닝"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "DB",
@@ -145258,7 +147000,10 @@ const topics = [
    "target": "LLM 비정형 분석",
    "conclusion": "LLM과 멀티모달 모델로 비정형 데이터를 구조화해 분석·RAG에 활용해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "DB",
@@ -145462,7 +147207,9 @@ const topics = [
    "target": "LLM 텍스트 분석",
    "conclusion": "전통 텍스트 마이닝을 LLM 기반 추출·요약·분류로 고도화하고 환각을 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -145666,7 +147413,9 @@ const topics = [
    "target": "LLM 감성 분석",
    "conclusion": "LLM으로 속성별 감성과 반어 표현까지 분석하되 편향과 조작 리뷰를 걸러야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -145860,7 +147609,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::데이터마이닝 연관규칙분석"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -146061,7 +147812,9 @@ const topics = [
    "target": "AI 군집 고도화",
    "conclusion": "임베딩 기반 군집으로 비정형 데이터까지 세분화하고 군집 의미를 LLM으로 해석해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -146232,7 +147985,9 @@ const topics = [
    "target": "AI 시각화",
    "conclusion": "자연어 질의로 차트를 생성하는 AI BI를 활용하되 수치 정확성을 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -146446,7 +148201,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::분산DB"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -146651,7 +148408,9 @@ const topics = [
    "target": "AI 파티션 설계",
    "conclusion": "AI로 접근 패턴을 분석해 파티션 키와 핫·콜드 계층을 자동 설계해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -146846,7 +148605,9 @@ const topics = [
    "target": "AI 샤딩 운영",
    "conclusion": "AI로 샤드 부하를 예측해 핫스팟 발생 전 자동 리밸런싱해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -147057,7 +148818,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::DB 성능향상기법 = 튜닝"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -147260,7 +149023,9 @@ const topics = [
    "target": "AI 인덱스",
    "conclusion": "학습형 인덱스와 자율 인덱싱으로 인덱스 설계를 자동화하고 벡터 인덱스로 확장해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -147463,7 +149228,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::백터 DB"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -147663,7 +149430,9 @@ const topics = [
    "target": "GraphRAG",
    "conclusion": "지식그래프를 LLM과 결합한 GraphRAG로 다단계 추론과 환각 감소를 구현해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -147853,7 +149622,10 @@ const topics = [
    "target": "AI 데이터 인증",
    "conclusion": "AI 학습 데이터 품질 인증과 연계해 데이터 품질을 AI 신뢰성의 근거로 삼아야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "DB",
@@ -148028,7 +149800,9 @@ const topics = [
    "target": "AI 공공데이터",
    "conclusion": "AI 학습용 공공데이터는 품질 인증과 메타데이터를 강화해 AI 활용성을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -148225,7 +149999,9 @@ const topics = [
    "target": "벡터 검색 확장",
    "conclusion": "고차원 임베딩은 차원의 저주로 ANN 색인(HNSW·IVF)이 필요함을 고려해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -148422,7 +150198,9 @@ const topics = [
    "target": "학습형 옵티마이저",
    "conclusion": "ML 기반 카디널리티 추정과 학습형 옵티마이저로 실행계획 품질을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -148604,7 +150382,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::프로파일링 클렌징"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -148779,7 +150559,9 @@ const topics = [
    "target": "AI 리니지",
    "conclusion": "학습 데이터부터 모델·예측까지 리니지를 연결해 AI 결과의 추적성과 책임성을 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -148988,7 +150770,9 @@ const topics = [
    "target": "AI-Ready Mesh",
    "conclusion": "도메인 데이터 제품을 AI 학습·RAG에 바로 쓸 수 있도록 품질·계약을 표준화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -149169,7 +150953,9 @@ const topics = [
    "target": "AI 데이터 제품",
    "conclusion": "데이터 제품에 AI 학습 적합성 정보와 사용 정책을 포함해 AI 활용을 촉진해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -149378,7 +151164,10 @@ const topics = [
   "prevKeys": [
    "DB::DQM",
    "DB::데이터 품질관리 (관리자, 생명주기별 관리활동)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "DB",
@@ -149587,7 +151376,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::블록 스토리지, 파일 스토리지, 오브젝트 스토리지의 데이터 접근 방식"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -149754,7 +151545,9 @@ const topics = [
    "target": "AI 데이터 관측",
    "conclusion": "AI 학습·추론 데이터의 드리프트까지 관측 범위에 포함해 모델 성능 저하를 막아야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -149960,7 +151753,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::DB제5정규형"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -150202,7 +151997,9 @@ const topics = [
    "target": "AI 데이터 플랫폼",
    "conclusion": "레이크하우스에 피처 스토어·벡터 DB를 결합한 AI 데이터 플랫폼으로 진화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -150420,7 +152217,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::DA와DBA"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -150621,7 +152420,9 @@ const topics = [
    "target": "AI 정합성 검증",
    "conclusion": "AI로 제약 위반 패턴을 탐지하고 NoSQL 환경의 애플리케이션 무결성을 보완해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -150823,7 +152624,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::공간DB"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -151020,7 +152823,9 @@ const topics = [
    "target": "AI CRUD 분석",
    "conclusion": "AI로 코드·SQL을 분석해 CRUD 매트릭스를 자동 생성하고 정합성을 검증해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -151172,7 +152977,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::데이터 표준화 (필요성, 기대효과)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -151382,7 +153189,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::공공기관의 데이터베이스 표준화지침"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -151565,7 +153374,9 @@ const topics = [
    "target": "AI 오픈소스 DB",
    "conclusion": "pgvector 등 AI 확장을 갖춘 오픈소스 DB로 벡터·관계 데이터를 통합 관리해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -151759,7 +153570,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::데이터 모델링 (단계, 식별/비식별, 모델링 고려사항)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -151908,7 +153721,9 @@ const topics = [
    "target": "AI 데이터 거래",
    "conclusion": "AI 학습용 데이터 거래 시 라이선스·저작권과 품질을 검증하는 거래 체계가 필요함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -152116,7 +153931,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::시계열 데이터의 실시간 이상치 탐지"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -152308,7 +154125,9 @@ const topics = [
    "target": "AI 레이크 관리",
    "conclusion": "AI로 메타데이터를 자동 태깅해 데이터 늪을 방지하고 AI 학습 가능한 레이크를 유지해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -152521,7 +154340,9 @@ const topics = [
    "target": "AI Ops 통합",
    "conclusion": "DevOps·DataOps·MLOps를 통합 파이프라인으로 연결해 AI 서비스 전 주기를 자동화해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -152667,7 +154488,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::데이터 기반 의사결정과 AI 학습데이터 구축을 위한 표본추출"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -152820,7 +154643,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::데이터통합및 마이그레이션"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "DB",
@@ -152980,7 +154805,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::팬텀 충돌(Phantom Conflict)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -153205,7 +155032,9 @@ const topics = [
    "target": "AI 문서 DB",
    "conclusion": "MongoDB의 벡터 검색과 문서 모델을 결합해 RAG·에이전트 메모리를 단일 저장소로 구현해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -153361,7 +155190,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::데이터 가치평가 데이터 자산화"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -153566,7 +155397,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::LOD"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -153799,7 +155632,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "DB::분산 데이터베이스의 5가지 투명성"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -153948,7 +155783,9 @@ const topics = [
    "target": "AI 자료구조",
    "conclusion": "AI 서비스는 그래프·벡터 인덱스 등 비선형 구조를 활용해 검색·추론 성능을 높여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -154100,7 +155937,9 @@ const topics = [
    "target": "AI 경로 최적화",
    "conclusion": "실시간 교통 예측 AI와 최단경로 알고리즘을 결합해 동적 경로를 산출해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -154274,7 +156113,9 @@ const topics = [
    "target": "생성형 AI 분석",
    "conclusion": "LLM 기반 분석 에이전트로 질의·분석·보고를 자동화하되 결과 검증 체계를 갖춰야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "DB",
@@ -154468,7 +156309,9 @@ const topics = [
    "target": "RAG 검색 품질",
    "conclusion": "ANN 파라미터와 재순위화를 조정해 RAG 검색 재현율과 응답 지연을 균형해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -154667,7 +156510,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::서브네팅 (Subnetting)과 VLSM"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -154862,7 +156707,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::슈퍼네팅 (Supernetting / CIDR 경로 요약)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "네트워크",
@@ -155075,7 +156922,10 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::6G 이동통신 주요 기술요소와 비전 (IMT-2030)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "네트워크",
@@ -155274,7 +157124,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::TCP 3-Way Handshake (연결 설정 절차)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -155477,7 +157329,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::TCP 4-Way Handshake (연결 종료와 TIME_WAIT)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -155656,7 +157510,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::오버레이 네트워크 (Overlay Network, VXLAN)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -155835,7 +157691,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::언더레이 네트워크 (Underlay Network, Spine-Leaf)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "네트워크",
@@ -156022,7 +157880,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::CDN (Content Delivery Network) 트래픽 최적화 기술"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -156209,7 +158069,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::5G 네트워크 슬라이싱 (5G Network Slicing)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -156398,7 +158260,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::Wi-Fi 7 (IEEE 802.11be, EHT: Extremely High Throughput)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "추정"
  },
  {
   "domain": "네트워크",
@@ -156581,7 +158445,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::MQTT (Message Queuing Telemetry Transport)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -156764,7 +158630,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::CoAP (Constrained Application Protocol)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -156963,7 +158831,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::소프트웨어 정의 네트워크 (SDN, Software-Defined Networking)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -157166,7 +159036,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::소켓 (Socket) 통신의 개념, 동작 절차 및 종류 (TCP · UDP · WebSocket)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -157355,7 +159227,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::OSI 2계층 (데이터링크 계층) 링크 오류제어"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -157542,7 +159416,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::OSI 4계층 (전송 계층) 종단 간 오류제어"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -157729,7 +159605,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::트래픽 폴리싱 (Traffic Policing, 토큰 버킷)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "네트워크",
@@ -157912,7 +159790,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::트래픽 쉐이핑 (Traffic Shaping, 리키 버킷)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "네트워크",
@@ -158097,7 +159977,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::저궤도 위성통신 (LEO, Low Earth Orbit Satellite Communication)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -158292,7 +160174,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::네트워크 프로토콜의 개념, 3대 요소 (구문·의미·타이밍) 및 주요 기능"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -158479,7 +160363,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::RIP (Routing Information Protocol, 거리 벡터)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -158666,7 +160552,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::OSPF (Open Shortest Path First, 링크 상태)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -158847,7 +160735,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::전진오류수정 (FEC, Forward Error Correction)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -159034,7 +160924,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::자동재전송요구 (ARQ)와 하이브리드 ARQ (HARQ)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -159217,7 +161109,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::TCP 흐름제어 · 슬라이딩 윈도우 · Silly Window Syndrome (SWS)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -159396,7 +161290,10 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::AI-RAN (인공지능 무선접속망) 개념, 3대 영역 및 기존 RAN과의 차이점"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "네트워크",
@@ -159593,7 +161490,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::네트워크 QoS 제공 모델 (IntServ · DiffServ)과 AI 트래픽 제어"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -159878,7 +161777,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::SCTP(Stream Control Transmission Protocol)(메신호스)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -160092,7 +161993,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::AIoT(개념, 취약점, 보안기술)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -160275,7 +162178,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::5세대 이동통신(5G) 특화망"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -160504,7 +162409,9 @@ const topics = [
    "target": "AI 서비스 이중화",
    "conclusion": "AI 추론 서버는 GPU 노드 이중화와 모델 상태 복제로 무중단 추론을 보장해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "네트워크",
@@ -160722,7 +162629,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::IBN(Intent-Based Networking)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -160872,7 +162781,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::무선 통신 프로토콜 - CSMA/CA · CDMA · TDMA"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -161065,7 +162976,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::WFQ(Weighted Fair Queuing)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -161330,7 +163243,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::HDLC(High-level Data Link Control)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -161528,7 +163443,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::TCP (혼잡제어)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -161692,7 +163609,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::프레임 릴레이(Frame Relay)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -161939,7 +163858,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::IGP(Interior Gateway Protocol)와 EGP(Exterior Gateway Protocol)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -162136,7 +164057,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::NaaS(Network as a Service)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -162344,7 +164267,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::비직교 다중접속(NOMA, Non-Orthogonal Multiple Access)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -162584,7 +164509,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::3계층 프로토콜 (ICMP와 IGMP)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -162750,7 +164677,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::OSI 7 Layer(기능, 프로토콜, 데이터, 장비)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -162935,7 +164864,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::SATIN (Satellite-Aerial-Terrestrial Integrated Network)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -163209,7 +165140,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::DNS(Domain Name System)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -163437,7 +165370,9 @@ const topics = [
   "v2": true,
   "prevKeys": [
    "네트워크::개방형 무선 접속망 Open RAN(Open Radio Access Network)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "네트워크",
@@ -163581,7 +165516,9 @@ const topics = [
    "세션 유지(Sticky Session)",
    "NAT / DSR",
    "Active-Standby 이중화"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "CA/OS",
@@ -163774,7 +165711,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::교착상태 (Deadlock) 발생 4대 필요충분조건과 해결방안",
    "CAOS::교착상태 (Deadlock) 발생 4대 필요충분조건과 해결방안"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -163973,7 +165912,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::프로세스 스레싱 (Thrashing) 원인과 해결방안 (Working Set · PFF)",
    "CAOS::프로세스 스레싱 (Thrashing) 원인과 해결방안 (Working Set · PFF)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -164156,7 +166097,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::인터럽트 (Interrupt) 종류와 처리 과정 (ISR)",
    "CAOS::인터럽트 (Interrupt) 종류와 처리 과정 (ISR)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -164339,7 +166282,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::인터럽트 판별 기법 (폴링 · 데이지체인 · 벡터 방식)",
    "CAOS::인터럽트 판별 기법 (폴링 · 데이지체인 · 벡터 방식)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -164528,7 +166473,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::UPS (무정전 전원공급장치, Uninterruptible Power Supply) 구성요소와 동작 방식",
    "CAOS::UPS (무정전 전원공급장치, Uninterruptible Power Supply) 구성요소와 동작 방식"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "추정"
  },
  {
   "domain": "CA/OS",
@@ -164715,7 +166662,10 @@ const topics = [
   "prevKeys": [
    "CA/OS::경쟁조건 (Race Condition) 발생 원인과 임계영역 해결 조건",
    "CAOS::경쟁조건 (Race Condition) 발생 원인과 임계영역 해결 조건"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "CA/OS",
@@ -164904,7 +166854,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::은행가 알고리즘 (Banker's Algorithm, 다익스트라 교착상태 회피)",
    "CAOS::은행가 알고리즘 (Banker's Algorithm, 다익스트라 교착상태 회피)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -165095,7 +167047,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::파이프라인 해저드 (Pipeline Hazard: 구조적 · 데이터 · 제어 해저드)",
    "CAOS::파이프라인 해저드 (Pipeline Hazard: 구조적 · 데이터 · 제어 해저드)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -165294,7 +167248,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::고가용성 (HA, High Availability) 클러스터링",
    "CAOS::고가용성 (HA, High Availability) 클러스터링"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -165495,7 +167451,10 @@ const topics = [
   "prevKeys": [
    "CA/OS::결함허용시스템 (FTS, Fault Tolerant System)",
    "CAOS::결함허용시스템 (FTS, Fault Tolerant System)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "CA/OS",
@@ -165696,7 +167655,9 @@ const topics = [
    "CAOS::운영체제 동기화 기법 (Mutex · Semaphore · Monitor · Spinlock · RCU)",
    "CA/OS::뮤텍스, 세마포어, 모니터 3번",
    "CAOS::뮤텍스, 세마포어, 모니터 3번"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -165879,7 +167840,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::메모리 단편화 (내부 · 외부 단편화)와 해결방안 (페이징 · 압축 · 버디 · 슬랩)",
    "CAOS::메모리 단편화 (내부 · 외부 단편화)와 해결방안 (페이징 · 압축 · 버디 · 슬랩)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -166080,7 +168043,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::프로세스 메모리 4대 영역 (Code · Data · Heap · Stack)과 동작 메커니즘",
    "CAOS::프로세스 메모리 4대 영역 (Code · Data · Heap · Stack)과 동작 메커니즘"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -166265,7 +168230,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::캐시 메모리 (Cache Memory) 사상·교체 기법 및 지역성 (Locality)",
    "CAOS::캐시 메모리 (Cache Memory) 사상·교체 기법 및 지역성 (Locality)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -166454,7 +168421,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::운영체제 문맥교환 (Context Switching) 개념, 발생 시점 및 절차",
    "CAOS::운영체제 문맥교환 (Context Switching) 개념, 발생 시점 및 절차"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -166645,7 +168614,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::병렬 컴퓨팅 (Parallel Computing)과 플린(Flynn)의 분류 및 메모리 구조",
    "CAOS::병렬 컴퓨팅 (Parallel Computing)과 플린(Flynn)의 분류 및 메모리 구조"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -166846,7 +168817,10 @@ const topics = [
   "prevKeys": [
    "CA/OS::HBF (고대역폭 플래시, High Bandwidth Flash)",
    "CAOS::HBF (고대역폭 플래시, High Bandwidth Flash)"
-  ]
+  ],
+  "lv": "심화",
+  "lvSrc": "한장",
+  "fire": true
  },
  {
   "domain": "CA/OS",
@@ -167053,7 +169027,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::CXL 3.0 (Compute Express Link) 메모리 풀링·공유",
    "CAOS::CXL 3.0 (Compute Express Link) 메모리 풀링·공유"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -167276,7 +169252,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::기아현상(Starvation)(발생조건, 해결방안, 교착상태와 비교)",
    "CAOS::기아현상(Starvation)(발생조건, 해결방안, 교착상태와 비교)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -167469,7 +169447,9 @@ const topics = [
    "CAOS::운영체제 메모리 관리 기법, 페이징, 세그멘테이션 (가상메모리)",
    "CA/OS::가상 메모리(Virtual Memory)",
    "CAOS::가상 메모리(Virtual Memory)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -167619,7 +169599,9 @@ const topics = [
    "target": "AI 주소 변환",
    "conclusion": "AI 대용량 메모리 작업은 Huge Page와 IOMMU 최적화로 TLB 미스를 줄여야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -167785,7 +169767,9 @@ const topics = [
    "target": "AI 누수 탐지",
    "conclusion": "AI로 메모리 사용 추세를 분석해 누수를 조기 탐지하고 GPU 메모리 누수도 감시해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -167943,7 +169927,9 @@ const topics = [
    "target": "AI 신뢰 컴퓨팅",
    "conclusion": "TPM 원격 증명과 기밀 컴퓨팅을 결합해 AI 모델·데이터의 실행 환경 무결성을 보장해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정"
  },
  {
   "domain": "CA/OS",
@@ -168160,7 +170146,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::DAS, NAS, SAN",
    "CAOS::DAS, NAS, SAN"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -168316,7 +170304,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::캐시 일관성(Cache Coherency)과 MESI 프로토콜",
    "CAOS::캐시 일관성(Cache Coherency)과 MESI 프로토콜"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -168513,7 +170503,9 @@ const topics = [
    "target": "AI 슈퍼컴퓨팅",
    "conclusion": "대규모 AI 학습은 GPU 간 통신 최적화와 장애 복구 체크포인트로 확장 효율을 확보해야 함"
   },
-  "v2": true
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -168758,7 +170750,9 @@ const topics = [
    "CAOS::운영체제 스케줄링(목적, 주요 알고리즘)",
    "CA/OS::선점형 스케줄링 (Preemptive Scheduling: RR · SRT · MLQ · MLFQ)",
    "CAOS::선점형 스케줄링 (Preemptive Scheduling: RR · SRT · MLQ · MLFQ)"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -169007,7 +171001,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::큐비트(Qubit) 6번",
    "CAOS::큐비트(Qubit) 6번"
-  ]
+  ],
+  "lv": "기본",
+  "lvSrc": "한장"
  },
  {
   "domain": "CA/OS",
@@ -169157,7 +171153,9 @@ const topics = [
   "prevKeys": [
    "CA/OS::우선 순위 역전 (Priority Inversion)",
    "CAOS::우선 순위 역전 (Priority Inversion)"
-  ]
+  ],
+  "lv": "중급",
+  "lvSrc": "한장"
  },
  {
   "domain": "경영·PM 문항형",
