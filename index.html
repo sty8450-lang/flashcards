@@ -396,7 +396,7 @@
         <header id="app-header">
             <h1>기술사 암기장</h1>
             <div style="display:flex; align-items:center; gap:8px;">
-                <a href="simulator.html" style="text-decoration:none; background:linear-gradient(135deg, #4f46e5, #7c3aed); color:#ffffff; padding:5px 10px; border-radius:8px; font-size:0.76rem; font-weight:800; border:1px solid rgba(167, 139, 250, 0.45); box-shadow:0 2px 10px rgba(99, 102, 241, 0.35); white-space:nowrap;">🖋️ 모의고사 머신</a>
+                
                 <span id="total-badge" style="font-size: 0.8rem; color: var(--text-secondary);"></span>
                 <button class="tutor-icon-btn" style="width:30px; height:30px; font-size:0.82rem;" title="Gemini API 키 설정" onclick="promptApiKeyConfig()">⚙️</button>
             </div>
@@ -408,7 +408,7 @@
             <div class="mode-switcher three">
                 <button class="mode-tab active-study" id="tab-study-mode" onclick="switchHomeMode('STUDY')">🎴 암기카드</button>
                 <button class="mode-tab" id="tab-recall-mode" onclick="switchHomeMode('RECALL')">🔑 키워드 인출</button>
-                <button class="mode-tab" id="tab-test-mode" onclick="switchHomeMode('TEST')">📝 백지 테스트</button>
+                <button class="mode-tab" id="tab-test-mode" onclick="location.href='simulator.html'">🖋️ 모의고사 머신</button>
             </div>
 
             <!-- 🔑 키워드 인출 옵션 (인출 모드에서만 노출) -->
@@ -427,14 +427,14 @@
                 <button class="recall-export-btn recall-reset-btn" onclick="resetRecallStats()">🗑️ 기록 초기화</button>
             </div>
 
-            <!-- 실전 모의고사 시뮬레이터 진입 배너 -->
-            <a href="simulator.html" style="display:flex; align-items:center; justify-content:space-between; text-decoration:none; background:linear-gradient(135deg, rgba(79, 70, 229, 0.22), rgba(16, 185, 129, 0.16)); border:1px solid rgba(99, 102, 241, 0.5); border-radius:14px; padding:14px 16px; color:var(--text-primary); transition:transform 0.15s;">
-                <div>
-                    <div style="font-size:0.95rem; font-weight:800; color:#e0e7ff; margin-bottom:3px;">🖋️ 정보관리기술사 실전 모의고사 머신 (152제)</div>
-                    <div style="font-size:0.78rem; color:#94a3b8;">1교시(104문항)·2교시(48문항) 자율 선택형 백지 인출 및 일괄 복사 시뮬레이터</div>
+            <!-- 🔎 암기카드 토픽 검색 (암기카드 모드에서만) -->
+            <div id="topic-search-wrap" style="display:flex; flex-direction:column; gap:6px;">
+                <div style="position:relative;">
+                    <input id="topic-search" type="search" placeholder="🔎 토픽 검색 (이름·키워드)" autocomplete="off" oninput="renderTopicSearch()" style="width:100%; box-sizing:border-box; padding:12px 38px 12px 14px; border-radius:12px; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-primary); font-size:0.95rem;">
+                    <button id="topic-search-clear" onclick="clearTopicSearch()" style="display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%); background:transparent; border:none; color:var(--text-secondary); font-size:1.1rem; cursor:pointer;">✕</button>
                 </div>
-                <span style="background:#4f46e5; color:#fff; font-size:0.75rem; font-weight:800; padding:6px 11px; border-radius:8px; white-space:nowrap; margin-left:10px;">입장 →</span>
-            </a>
+                <div id="topic-search-results" style="display:none; flex-direction:column; gap:6px;"></div>
+            </div>
 
             <div class="hero-card" id="home-hero-card" onclick="handleHeroStart()">
                 <h2 id="home-hero-title">전체 셔플 학습</h2>
@@ -818,7 +818,7 @@
         </div>
     </div>
 
-    <script src="topics.js?v=1796966962"></script>
+    <script src="topics.js?v=1797114979"></script>
     <script>
         let currentDeck = [];
         let currentIndex = 0;
@@ -910,6 +910,8 @@
                 modePill.innerText = '🎴 암기 모드';
                 sectionLabel.innerText = '도메인 선택';
             }
+            const sw = document.getElementById('topic-search-wrap');
+            if (sw) sw.style.display = homeMode === 'STUDY' ? 'flex' : 'none';
             initApp();
         }
 
@@ -997,6 +999,58 @@
             document.getElementById('recall-view').style.display = 'none';
             document.getElementById('study-view').style.display = 'flex';
             renderCard();
+        }
+
+        function openStudyDeck(deck, idx) {
+            if (!deck.length) return;
+            currentDeck = [...deck];
+            currentIndex = Math.max(0, Math.min(idx || 0, deck.length - 1));
+            isFlipped = false;
+            document.getElementById('app-header').style.display = 'none';
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('test-view').style.display = 'none';
+            document.getElementById('recall-view').style.display = 'none';
+            document.getElementById('study-view').style.display = 'flex';
+            renderCard();
+        }
+        let topicSearchHits = [];
+        function topicSearchScore(t, q) {
+            const name = normKw(t.topic);
+            if (name === q) return 100;
+            if (name.startsWith(q)) return 80;
+            if (name.includes(q)) return 60;
+            const kws = (t.components ? t.components.map(r => r[1]) : (t.keywords || [])).map(normKw);
+            if (kws.some(k => k === q)) return 40;
+            if (kws.some(k => k.includes(q))) return 25;
+            if (t.def && normKw(t.def).includes(q)) return 10;
+            return 0;
+        }
+        function renderTopicSearch() {
+            const input = document.getElementById('topic-search');
+            const box = document.getElementById('topic-search-results');
+            const q = normKw(input.value);
+            document.getElementById('topic-search-clear').style.display = input.value ? 'block' : 'none';
+            if (!q) { box.style.display = 'none'; box.innerHTML = ''; topicSearchHits = []; return; }
+            topicSearchHits = topics.filter(t => isCardDomain(t.domain))
+                .map(t => ({ t, sc: topicSearchScore(t, q) })).filter(x => x.sc > 0)
+                .sort((a, b) => b.sc - a.sc || a.t.topic.length - b.t.topic.length).map(x => x.t);
+            const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+            const shown = topicSearchHits.slice(0, 40);
+            box.style.display = 'flex';
+            box.innerHTML = `<div style="font-size:0.78rem; color:var(--text-secondary); padding:0 2px;">${topicSearchHits.length ? `검색 결과 ${topicSearchHits.length}개${topicSearchHits.length > shown.length ? ` (상위 ${shown.length}개 표시)` : ''} · 탭하면 결과 순서대로 넘겨볼 수 있어요` : '검색 결과가 없어요'}</div>` +
+                shown.map((t, i) => {
+                    const nameHit = normKw(t.topic).includes(q);
+                    const kwHit = !nameHit && (t.components || []).map(r => r[1]).find(k => normKw(k).includes(q));
+                    return `<div onclick="openStudyDeck(topicSearchHits, ${i})" style="cursor:pointer; background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:10px 12px;">
+                        <div style="font-weight:800; font-size:0.92rem; line-height:1.35; word-break:keep-all;">${esc(t.topic)} ${isMastered(t) ? '<span style="color:#4ade80; font-size:0.75rem;">✓이해</span>' : ''}</div>
+                        <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:2px;">${esc(t.domain)}${kwHit ? ` · 키워드 "${esc(kwHit)}"` : ''}</div></div>`;
+                }).join('');
+        }
+        function clearTopicSearch() {
+            const input = document.getElementById('topic-search');
+            input.value = '';
+            renderTopicSearch();
+            input.focus();
         }
 
         function startTestMode(domain) {
