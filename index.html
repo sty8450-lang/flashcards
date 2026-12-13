@@ -888,7 +888,7 @@
         </div>
     </div>
 
-    <script src="topics.js?v=1797153634"></script>
+    <script src="topics.js?v=1797153642"></script>
     <script>
         let currentDeck = [];
         let currentIndex = 0;
@@ -1111,6 +1111,7 @@
         function passLevelFilter(t) {
             if (studyLevelFilter === 'ALL') return true;
             if (studyLevelFilter === 'FIRE') return !!t.fire;
+            if (studyLevelFilter === 'MOCK141') return !!t.mock141;
             return t.lv === studyLevelFilter;
         }
         function setStudyLevelFilter(v) {
@@ -1122,8 +1123,8 @@
         function renderLevelFilter() {
             const box = document.getElementById('level-filter');
             if (!box) return;
-            const opts = [['ALL', '전체'], ['기본', '기본'], ['중급', '중급'], ['심화', '심화'], ['FIRE', '🔥 출제예상']];
-            const cnt = v => topics.filter(t => isCardDomain(t.domain) && (v === 'ALL' || (v === 'FIRE' ? t.fire : t.lv === v))).length;
+            const opts = [['ALL', '전체'], ['기본', '기본'], ['중급', '중급'], ['심화', '심화'], ['FIRE', '🔥 출제예상'], ['MOCK141', '📝 141회 오답']];
+            const cnt = v => topics.filter(t => isCardDomain(t.domain) && (v === 'ALL' || (v === 'FIRE' ? t.fire : v === 'MOCK141' ? t.mock141 : t.lv === v))).length;
             box.innerHTML = '<span style="font-size:0.76rem; color:var(--text-secondary); font-weight:800;">난이도</span>' + opts.map(([v, l]) => `<button onclick="setStudyLevelFilter('${v}')" style="padding:5px 9px; border-radius:999px; font-size:0.76rem; font-weight:800; cursor:pointer; border:1px solid ${studyLevelFilter === v ? 'var(--accent)' : 'var(--border-color)'}; background:${studyLevelFilter === v ? 'rgba(56,189,248,0.18)' : 'transparent'}; color:${studyLevelFilter === v ? 'var(--accent)' : 'var(--text-secondary)'};">${l} ${cnt(v)}</button>`).join('');
         }
         function openStudyDeck(deck, idx) {
