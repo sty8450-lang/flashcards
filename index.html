@@ -360,6 +360,45 @@
         .recall-goal { font-size: 0.8rem; color: var(--text-secondary); }
         .recall-goal b { color: #fef3c7; }
         .recall-hint { display: none; font-size: 0.84rem; color: #fde68a; background: rgba(120, 53, 15, 0.3); border: 1px dashed rgba(251, 191, 36, 0.5); border-radius: 8px; padding: 7px 10px; }
+
+        /* ✍️ 필사 모드 (#copy-view) */
+        .mode-switcher.four { grid-template-columns: repeat(4, 1fr); }
+        .mode-switcher.four .mode-tab { font-size: 0.78rem; padding: 10px 4px; white-space: normal; text-align: center; line-height: 1.25; }
+        .mode-tab.active-copy { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.6); color: #fcd34d; box-shadow: 0 0 14px rgba(251, 191, 36, 0.22); }
+        .hero-card.copy-theme { background: linear-gradient(135deg, #d97706 0%, #db2777 100%); box-shadow: 0 6px 20px rgba(217, 119, 6, 0.3); }
+        .copy-card-btn { border-color: rgba(251, 191, 36, 0.35) !important; }
+        #copy-view { display: none; flex-direction: column; flex: 1; min-height: 0; gap: 10px; padding-bottom: 20px; }
+        .copy-head { background: linear-gradient(145deg, rgba(120, 53, 15, 0.45), rgba(30, 41, 59, 0.95)); border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+        .copy-sub { font-size: 0.74rem; color: #fcd34d; font-weight: 700; }
+        .copy-title { font-size: 1.05rem; font-weight: 800; line-height: 1.4; word-break: keep-all; }
+        .copy-source { max-height: 46vh; overflow-y: auto; background: rgba(15, 23, 42, 0.92); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; -webkit-overflow-scrolling: touch; }
+        .copy-source.copy-hidden { filter: blur(7px); max-height: 90px; overflow: hidden; user-select: none; }
+        .copy-sec { display: flex; flex-direction: column; gap: 4px; }
+        .copy-sec-label { font-size: 0.74rem; font-weight: 800; color: #fcd34d; }
+        .copy-line { font-size: 0.9rem; line-height: 1.6; color: var(--text-primary); padding: 2px 6px; border-left: 3px solid transparent; border-radius: 4px; word-break: keep-all; }
+        .copy-line-ok { border-left-color: #4ade80; }
+        .copy-line-skip { border-left-color: #f87171; background: rgba(239, 68, 68, 0.08); }
+        mark.copy-miss { background: rgba(239, 68, 68, 0.3); color: #fecaca; border-radius: 3px; padding: 0 2px; }
+        .copy-fig { margin: 2px 0 4px; }
+        .copy-pre { font-size: 0.72rem; line-height: 1.45; white-space: pre; overflow-x: auto; background: #0b1324; border: 1px dashed var(--border-color); border-radius: 8px; padding: 8px; margin: 0; color: #cbd5e1; }
+        .copy-img { max-width: 100%; border-radius: 8px; background: #fff; }
+        .copy-input { width: 100%; min-height: 180px; resize: vertical; background: #0b1324; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; font-size: 0.95rem; line-height: 1.6; box-sizing: border-box; }
+        .copy-input:focus { outline: none; border-color: #fbbf24; }
+        .copy-live { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary); }
+        .copy-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .copy-btn { background: rgba(30, 41, 59, 0.95); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 10px; padding: 10px 4px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+        .copy-btn.primary { background: linear-gradient(135deg, #d97706, #db2777); border-color: transparent; color: #fff; }
+        .copy-result { display: none; flex-direction: column; gap: 8px; background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 12px; padding: 12px; }
+        .copy-score { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+        .copy-score span { font-size: 1.6rem; font-weight: 900; }
+        .copy-score small { font-size: 0.78rem; color: var(--text-secondary); }
+        .copy-res-label { font-size: 0.76rem; font-weight: 800; color: var(--text-secondary); }
+        .copy-chip { display: inline-block; font-size: 0.8rem; padding: 4px 9px; border-radius: 999px; margin: 0 4px 4px 0; }
+        .copy-chip.miss { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(248, 113, 113, 0.55); color: #fecaca; }
+        .copy-chip.ok { background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(74, 222, 128, 0.45); color: #bbf7d0; }
+        .copy-res-note { font-size: 0.74rem; color: var(--text-secondary); }
+        .copy-options { display: none; gap: 8px; align-items: center; justify-content: flex-end; }
+        body.mode-copy .copy-options { display: flex; }
         .recall-input { width: 100%; min-height: 130px; resize: vertical; background: #0b1324; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; font-size: 0.95rem; line-height: 1.6; }
         .recall-input:focus { outline: none; border-color: var(--recall-accent); }
         .recall-live { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary); }
@@ -405,9 +444,10 @@
         <!-- Home View -->
         <div id="home-view">
             <!-- 1. 메인 홈 화면 모드 전환 탭 -->
-            <div class="mode-switcher three">
+            <div class="mode-switcher four">
                 <button class="mode-tab active-study" id="tab-study-mode" onclick="switchHomeMode('STUDY')">🎴 암기카드</button>
                 <button class="mode-tab" id="tab-recall-mode" onclick="switchHomeMode('RECALL')">🔑 키워드 인출</button>
+                <button class="mode-tab" id="tab-copy-mode" onclick="switchHomeMode('COPY')">✍️ 필사</button>
                 <button class="mode-tab" id="tab-test-mode" onclick="location.href='simulator.html'">🖋️ 모의고사 머신</button>
             </div>
 
@@ -425,6 +465,11 @@
                 </label>
                 <button class="recall-export-btn" onclick="exportRecallReport()">📋 학습 기록 내보내기</button>
                 <button class="recall-export-btn recall-reset-btn" onclick="resetRecallStats()">🗑️ 기록 초기화</button>
+            </div>
+
+            <!-- ✍️ 필사 옵션 (필사 모드에서만 노출) -->
+            <div class="copy-options" id="copy-options">
+                <button class="recall-export-btn recall-reset-btn" onclick="resetCopyStats()">🗑️ 필사 기록 초기화</button>
             </div>
 
             <!-- 🔎 암기카드 토픽 검색 (암기카드 모드에서만) -->
@@ -662,6 +707,29 @@
         </div>
 
         <!-- 🔑 Keyword Recall View (토픽명만 보고 핵심 키워드 인출) -->
+        <!-- ✍️ Copy View (필사: 모범답안 보고 타이핑) -->
+        <div id="copy-view">
+            <div class="recall-header">
+                <button class="back-btn" onclick="goHome()">← 홈으로</button>
+                <span class="copy-sub" id="copy-best"></span>
+                <div class="progress-text card-counter" id="copy-progress">1 / 10</div>
+            </div>
+            <div class="copy-head">
+                <span class="copy-sub" id="copy-sub">DOMAIN · 필사</span>
+                <div class="copy-title" id="copy-title">토픽 제목</div>
+            </div>
+            <div class="copy-source" id="copy-source"></div>
+            <textarea id="copy-input" class="copy-input" oninput="handleCopyInput()" placeholder="위 모범답안을 보면서 그대로 타이핑해 보세요. 작성 중인 내용은 자동 저장돼요."></textarea>
+            <div class="copy-live"><span id="copy-live">키워드 0 / 0</span><button class="recall-export-btn" style="margin-left:0;" onclick="clearCopyInput()">지우기</button></div>
+            <div class="copy-actions">
+                <button class="copy-btn" onclick="prevCopyCard()">← 이전</button>
+                <button class="copy-btn" id="copy-toggle-btn" onclick="toggleCopySource()">🙈 원문 가리기</button>
+                <button class="copy-btn primary" onclick="submitCopy()">비교하기</button>
+                <button class="copy-btn" onclick="nextCopyCard()">다음 →</button>
+            </div>
+            <div class="copy-result" id="copy-result"></div>
+        </div>
+
         <div id="recall-view">
             <div class="recall-header">
                 <button class="back-btn" onclick="goHome()">← 홈으로</button>
@@ -870,7 +938,10 @@
         }
 
         function switchHomeMode(mode) {
-            homeMode = (mode === 'TEST' || mode === 'RECALL') ? mode : 'STUDY';
+            homeMode = (mode === 'TEST' || mode === 'RECALL' || mode === 'COPY') ? mode : 'STUDY';
+            document.getElementById('tab-copy-mode').className = homeMode === 'COPY' ? 'mode-tab active-copy' : 'mode-tab';
+            document.body.classList.toggle('mode-copy', homeMode === 'COPY');
+            document.getElementById('home-hero-card').classList.toggle('copy-theme', homeMode === 'COPY');
             const recallTab = document.getElementById('tab-recall-mode');
             recallTab.className = homeMode === 'RECALL' ? 'mode-tab active-recall' : 'mode-tab';
             document.body.classList.toggle('mode-recall', homeMode === 'RECALL');
@@ -892,6 +963,15 @@
                 heroDesc.innerText = `전체 ${typeof topics !== 'undefined' ? topics.length : 382}개 토픽 무작위 백지 인출 및 초고속 AI 실시간 채점`;
                 modePill.innerText = '📝 실전 백지 테스트 모드';
                 sectionLabel.innerText = '도메인별 실전 백지 테스트 선택';
+            } else if (homeMode === 'COPY') {
+                document.body.classList.remove('mode-test');
+                studyTab.className = 'mode-tab';
+                testTab.className = 'mode-tab';
+                heroCard.classList.remove('test-theme');
+                heroTitle.innerText = '전체 필사';
+                heroDesc.innerText = '모범답안을 보면서 그대로 타이핑 · 빠진 키워드와 어절을 빨간색으로 표시 · 안 해본 카드 우선';
+                modePill.innerText = '✍️ 필사 모드';
+                sectionLabel.innerText = '도메인별 필사 (맨 아래: 모의고사 모범답안)';
             } else if (homeMode === 'RECALL') {
                 document.body.classList.remove('mode-test');
                 studyTab.className = 'mode-tab';
@@ -921,6 +1001,8 @@
         function handleHeroStart() {
             if (homeMode === 'TEST') {
                 startTestMode('ALL');
+            } else if (homeMode === 'COPY') {
+                startCopyMode('ALL');
             } else if (homeMode === 'RECALL') {
                 startRecallMode('ALL');
             } else {
@@ -931,6 +1013,7 @@
         function initApp() {
             loadMastered();
             loadRecallStats();
+            loadCopyData();
             if (typeof topics === 'undefined' || !topics.length) {
                 document.getElementById('domain-grid').innerHTML = '<p style="color:red; grid-column:span 2;">topics.js 로드 대기 중...</p>';
                 return;
@@ -952,11 +1035,19 @@
             grid.innerHTML = '';
 
             Object.keys(domainCounts).sort((a, b) => { const ia = CARD_DOMAINS.indexOf(a), ib = CARD_DOMAINS.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); }).forEach(domain => {
-                if (homeMode !== 'TEST' && !isCardDomain(domain)) return;
+                if (homeMode === 'COPY' ? !isCopyDomain(domain) : (homeMode !== 'TEST' && !isCardDomain(domain))) return;
                 const total = domainCounts[domain];
                 const done = domainMasteredCounts[domain] || 0;
                 const btn = document.createElement('div');
-                if (homeMode === 'RECALL') {
+                if (homeMode === 'COPY') {
+                    const cs = domainCopySummary(domain);
+                    btn.className = 'domain-btn copy-card-btn';
+                    btn.onclick = () => startCopyMode(domain);
+                    btn.innerHTML = `
+                        <div class="domain-name"><span>${copyDomainLabel(domain)}</span><span>✍️</span></div>
+                        <div class="domain-count">${total}개 · ${cs.tried ? `<span style="color:${cs.avg >= 80 ? '#4ade80' : cs.avg >= 50 ? '#fbbf24' : '#f87171'};">평균 ${cs.avg}%</span> (${cs.tried}개 필사)` : '미시도'}</div>
+                    `;
+                } else if (homeMode === 'RECALL') {
                     const rs = domainRecallSummary(domain);
                     btn.className = 'domain-btn recall-card-btn';
                     btn.onclick = () => startRecallMode(domain);
@@ -1115,6 +1206,7 @@
             isTestGrading = false;
             stopRecallTimer();
             document.getElementById('recall-view').style.display = 'none';
+            document.getElementById('copy-view').style.display = 'none';
             document.getElementById('study-view').style.display = 'none';
             document.getElementById('test-view').style.display = 'none';
             document.getElementById('app-header').style.display = 'flex';
@@ -3491,6 +3583,248 @@ ${purpose ? `- 목적·필요성: ${purpose}
             const d = g.domain;
             document.getElementById('catch-again').onclick = () => startCatchGame(d);
             document.getElementById('catch-exit').onclick = endCatchGame;
+        }
+
+        /* =========================================================
+         * ✍️ 필사 모드: 모범답안을 보면서 그대로 타이핑 → 빠진 키워드·문장 표시
+         * - 대상: 암기카드 10개 도메인 + 모의고사 모범답안(읽기 전용, 데이터는 건드리지 않음)
+         * ========================================================= */
+        const COPY_STATS_KEY = 'itpe_copy_stats_v1';
+        const COPY_DRAFT_KEY = 'itpe_copy_drafts_v1';
+        const COPY_MOCK_DOMAIN = '모의고사';
+        const COPY_MOCK_LABEL = '모의고사 모범답안';
+        let copyStats = {};
+        let copyDrafts = {};
+        let copyDeck = [];
+        let copyIndex = 0;
+        let copyDraftTimer = null;
+
+        function loadCopyData() {
+            try { copyStats = JSON.parse(localStorage.getItem(COPY_STATS_KEY) || '{}') || {}; } catch (e) { copyStats = {}; }
+            try { copyDrafts = JSON.parse(localStorage.getItem(COPY_DRAFT_KEY) || '{}') || {}; } catch (e) { copyDrafts = {}; }
+        }
+        function saveCopyStats() { try { localStorage.setItem(COPY_STATS_KEY, JSON.stringify(copyStats)); } catch (e) {} }
+        function saveCopyDrafts() { try { localStorage.setItem(COPY_DRAFT_KEY, JSON.stringify(copyDrafts)); } catch (e) {} }
+
+        const isCopyDomain = d => isCardDomain(d) || d === COPY_MOCK_DOMAIN;
+        const copyDomainLabel = d => d === COPY_MOCK_DOMAIN ? COPY_MOCK_LABEL : d;
+
+        function stripMd(s) {
+            return String(s == null ? '' : s).replace(/\*\*/g, '').replace(/<br\s*\/?>/gi, ' ').replace(/\s+/g, ' ').trim();
+        }
+        function itemsToLines(items) {
+            if (!items) return [];
+            if (typeof items === 'string') return items.split('\n').map(stripMd).filter(Boolean);
+            if (!Array.isArray(items)) return [];
+            return items.map(it => stripMd(it && typeof it === 'object' ? it.text : it)).filter(Boolean);
+        }
+        function mdTableLines(md) {
+            if (!md || typeof md !== 'string') return [];
+            return md.split('\n')
+                .filter(l => l.trim().startsWith('|') && !/^\|\s*-/.test(l.trim()))
+                .map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => stripMd(c)).filter(Boolean).join(' | '))
+                .filter(Boolean)
+                .slice(1); // 헤더 행 제외
+        }
+        function gridLines(grids) {
+            const out = [];
+            (Array.isArray(grids) ? grids : []).forEach(g => {
+                (g.rows || []).forEach(r => {
+                    const line = r.map(c => stripMd(c).replace(/\n-?\s*/g, ' · ')).filter(Boolean).join(' | ');
+                    if (line) out.push(line);
+                });
+            });
+            return out;
+        }
+        function figureLines(f) {
+            if (!f) return [];
+            const t = n => { const o = typeof n === 'string' ? { t: n } : (n || {}); return stripMd(o.t) + (o.s ? ` (${stripMd(o.s)})` : ''); };
+            if (f.type === 'flow' || f.type === 'cycle') return [(f.nodes || []).map(t).join(' → ')];
+            if (f.type === 'layer') return [(f.nodes || []).map(t).join(' / ')];
+            if (f.type === 'hub') return [[...(f.left || []), f.center, ...(f.right || [])].filter(Boolean).map(t).join(' · ')];
+            if (f.type === 'compare') return [`${stripMd((f.left || {}).t)} vs ${stripMd((f.right || {}).t)}`];
+            return [];
+        }
+
+        // 카드 → 필사할 원문 섹션 [{label, lines[]}]
+        function buildCopySections(card) {
+            const secs = [];
+            const add = (label, lines) => { const l = (lines || []).map(stripMd).filter(Boolean); if (l.length) secs.push({ label, lines: l }); };
+            if (card.v2) {
+                add('① 정의', [card.def]);
+                add('② 목적·필요성', card.purpose2);
+                add('③ 구성도', figureLines(card.figure));
+                add('④ 구성요소', (card.components || []).map(r => r.filter(Boolean).join(' | ')));
+                if (card.ai3) add('⑤ AI 연계', [...(card.ai3.items || []).map(x => `${x.k}: ${x.d}`), card.ai3.conclusion]);
+            } else {
+                add('① 정의', itemsToLines(card.definition));
+                add(`② ${card.purposeLabel || '목적·필요성'}`, itemsToLines(card.purpose));
+                add('③ 구성요소', [...gridLines(card.detailTables), ...mdTableLines(card.details), ...(Array.isArray(card.tableRows) ? card.tableRows.map(r => Array.isArray(r) ? r.map(stripMd).filter(Boolean).join(' | ') : (r && typeof r === 'object') ? Object.values(r).map(stripMd).filter(Boolean).join(' | ') : stripMd(r)) : [])]);
+                add('④ 적용·사례', itemsToLines(card.application));
+                add('⑤ 차별화', [...itemsToLines(typeof card.differentiation === 'string' ? card.differentiation : card.differentiation), ...gridLines(card.compareTables)]);
+                if (card.answerLine) add('✍️ 답안 한 줄', [card.answerLine]);
+            }
+            return secs;
+        }
+
+        const copyNorm = s => String(s || '').toLowerCase().replace(/[\s·.,()\[\]{}:;'"“”‘’!?~\-–—_/\\|<>=+*`→⇄↻]/g, '');
+        function copyTokens(line) {
+            return String(line).split(/[\s|·,()/]+/).map(w => w.trim()).filter(w => copyNorm(w).length >= 2);
+        }
+        function keywordHit(kw, typedNorm) {
+            const full = copyNorm(kw);
+            if (!full) return true;
+            if (typedNorm.includes(full)) return true;
+            const parts = String(kw).split(/[·/(),]+/).map(copyNorm).filter(p => p.length >= 2);
+            return parts.length > 1 && parts.every(p => typedNorm.includes(p));
+        }
+
+        function copyStatOf(card) { return copyStats[getTopicKey(card)]; }
+        function domainCopySummary(domain) {
+            const pool = topics.filter(t => t.domain === domain);
+            const tried = pool.filter(t => copyStatOf(t));
+            const avg = tried.length ? Math.round(tried.reduce((a, t) => a + copyStatOf(t).best, 0) / tried.length) : 0;
+            return { tried: tried.length, avg };
+        }
+
+        function startCopyMode(domain) {
+            loadCopyData();
+            const pool = domain === 'ALL' ? topics.filter(t => isCardDomain(t.domain)) : topics.filter(t => t.domain === domain);
+            if (!pool.length) { alert('해당 도메인에 토픽이 없습니다.'); return; }
+            const notDone = pool.filter(t => !copyStatOf(t)).sort(() => Math.random() - 0.5);
+            const done = pool.filter(t => copyStatOf(t)).sort((a, b) => copyStatOf(a).best - copyStatOf(b).best);
+            copyDeck = [...notDone, ...done];
+            copyIndex = 0;
+            document.getElementById('app-header').style.display = 'none';
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('copy-view').style.display = 'flex';
+            renderCopyCard();
+        }
+
+        function renderCopyCard() {
+            const card = copyDeck[copyIndex];
+            if (!card) return;
+            const key = getTopicKey(card);
+            document.getElementById('copy-progress').innerText = `${copyIndex + 1} / ${copyDeck.length}`;
+            document.getElementById('copy-sub').innerText = `${copyDomainLabel(card.domain)}${card.exam ? ' · ' + card.exam : ''} · 필사`;
+            document.getElementById('copy-title').innerText = card.topic;
+            const st = copyStats[key];
+            document.getElementById('copy-best').innerText = st ? `최고 ${st.best}% · ${st.count}회` : '첫 필사';
+
+            const secs = buildCopySections(card);
+            let html = secs.map((s, si) => `
+                <div class="copy-sec">
+                    <div class="copy-sec-label">${escapeHtml(s.label)}</div>
+                    ${s.lines.map((l, li) => `<div class="copy-line" id="copy-line-${si}-${li}">${escapeHtml(l)}</div>`).join('')}
+                </div>`).join('');
+            if (card.v2 && card.figure) html = html.replace('<div class="copy-sec-label">③ 구성도</div>', `<div class="copy-sec-label">③ 구성도</div><div class="copy-fig">${v2FigureHtml(card.figure)}</div>`);
+            const asciiFigs = [card.diagram, (typeof card.details === 'string' && !mdTableLines(card.details).length) ? card.details : ''].filter(x => typeof x === 'string' && x.trim());
+            if (asciiFigs.length) html += `<div class="copy-sec"><div class="copy-sec-label">🖼 도식 (종이에 그려 보기 · 비교 제외)</div>${asciiFigs.map(a => `<pre class="copy-pre">${escapeHtml(a)}</pre>`).join('')}</div>`;
+            const imgs = [card.diagramImg, ...(Array.isArray(card.images) ? card.images : [])].filter(x => typeof x === 'string' && x);
+            if (imgs.length) html += `<div class="copy-sec"><div class="copy-sec-label">🖼 도식 (비교 제외)</div>${imgs.map(src => `<img class="copy-img" src="${escapeHtml(src)}" loading="lazy" alt="도식">`).join('')}</div>`;
+            if (!secs.length && !imgs.length) html = '<div class="copy-line">원문이 비어 있는 카드예요.</div>';
+            const src = document.getElementById('copy-source');
+            src.innerHTML = html;
+            src.scrollTop = 0;
+
+            const input = document.getElementById('copy-input');
+            input.value = copyDrafts[key] || '';
+            document.getElementById('copy-result').style.display = 'none';
+            document.getElementById('copy-result').innerHTML = '';
+            updateCopyLive();
+        }
+
+        function handleCopyInput() {
+            updateCopyLive();
+            clearTimeout(copyDraftTimer);
+            copyDraftTimer = setTimeout(() => {
+                const card = copyDeck[copyIndex];
+                if (!card) return;
+                const v = document.getElementById('copy-input').value;
+                if (v.trim()) copyDrafts[getTopicKey(card)] = v; else delete copyDrafts[getTopicKey(card)];
+                saveCopyDrafts();
+            }, 400);
+        }
+        function updateCopyLive() {
+            const card = copyDeck[copyIndex];
+            if (!card) return;
+            const typedNorm = copyNorm(document.getElementById('copy-input').value);
+            const kws = card.keywords || [];
+            const hit = kws.filter(k => keywordHit(k, typedNorm)).length;
+            document.getElementById('copy-live').innerText = `키워드 ${hit} / ${kws.length} · ${document.getElementById('copy-input').value.replace(/\s/g, '').length}자`;
+        }
+
+        function submitCopy() {
+            const card = copyDeck[copyIndex];
+            if (!card) return;
+            const typed = document.getElementById('copy-input').value;
+            const typedNorm = copyNorm(typed);
+            if (!typedNorm) { alert('먼저 모범답안을 보면서 타이핑해 주세요.'); return; }
+
+            // 1) 원문 문장별: 빠진 어절 빨간 표시
+            const secs = buildCopySections(card);
+            let totalTok = 0, hitTok = 0;
+            secs.forEach((s, si) => s.lines.forEach((l, li) => {
+                const el = document.getElementById(`copy-line-${si}-${li}`);
+                const toks = copyTokens(l);
+                totalTok += toks.length;
+                let lineHit = 0;
+                toks.forEach(w => { if (typedNorm.includes(copyNorm(w))) { hitTok++; lineHit++; }  });
+                if (!el) return;
+                const h = l.split(/([\s|·,()/]+)/).map((p, i) => {
+                    if (i % 2 === 1) return escapeHtml(p);
+                    const n = copyNorm(p);
+                    return (n.length >= 2 && !typedNorm.includes(n)) ? `<mark class="copy-miss">${escapeHtml(p)}</mark>` : escapeHtml(p);
+                }).join('');
+                el.innerHTML = h;
+                el.classList.toggle('copy-line-ok', toks.length > 0 && lineHit === toks.length);
+                el.classList.toggle('copy-line-skip', toks.length > 0 && lineHit === 0);
+            }));
+            const coverage = totalTok ? Math.round(hitTok / totalTok * 100) : 0;
+
+            // 2) 핵심 키워드
+            const kws = card.keywords || [];
+            const hits = kws.filter(k => keywordHit(k, typedNorm));
+            const misses = kws.filter(k => !keywordHit(k, typedNorm));
+            const kwPct = kws.length ? Math.round(hits.length / kws.length * 100) : coverage;
+            const score = Math.round(kwPct * 0.6 + coverage * 0.4);
+
+            const key = getTopicKey(card);
+            const prev = copyStats[key] || { best: 0, count: 0 };
+            copyStats[key] = { best: Math.max(prev.best, score), last: score, count: prev.count + 1, at: Date.now() };
+            saveCopyStats();
+            document.getElementById('copy-best').innerText = `최고 ${copyStats[key].best}% · ${copyStats[key].count}회`;
+
+            const color = score >= 80 ? '#4ade80' : score >= 50 ? '#fbbf24' : '#f87171';
+            const res = document.getElementById('copy-result');
+            res.innerHTML = `
+                <div class="copy-score"><span style="color:${color}">${score}%</span>
+                    <small>키워드 ${hits.length}/${kws.length} (${kwPct}%) · 원문 어절 ${hitTok}/${totalTok} (${coverage}%)</small></div>
+                ${misses.length ? `<div class="copy-res-label">빠진 핵심 키워드 ${misses.length}개</div>
+                <div class="kw-chips">${misses.map(k => `<span class="copy-chip miss">${escapeHtml(k)}</span>`).join('')}</div>` : '<div class="copy-res-label">핵심 키워드를 모두 썼어요 👍</div>'}
+                ${hits.length ? `<div class="copy-res-label">쓴 키워드</div>
+                <div class="kw-chips">${hits.map(k => `<span class="copy-chip ok">${escapeHtml(k)}</span>`).join('')}</div>` : ''}
+                <div class="copy-res-note">위 원문에서 <mark class="copy-miss">빨간 부분</mark>이 빠뜨린 어절이에요.</div>`;
+            res.style.display = 'flex';
+            res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function clearCopyInput() {
+            const card = copyDeck[copyIndex];
+            document.getElementById('copy-input').value = '';
+            if (card) { delete copyDrafts[getTopicKey(card)]; saveCopyDrafts(); }
+            renderCopyCard();
+        }
+        function toggleCopySource() {
+            const src = document.getElementById('copy-source');
+            const hidden = src.classList.toggle('copy-hidden');
+            document.getElementById('copy-toggle-btn').innerText = hidden ? '👁 원문 보기' : '🙈 원문 가리기';
+        }
+        function nextCopyCard() { if (copyIndex < copyDeck.length - 1) { copyIndex++; renderCopyCard(); } else { alert('마지막 카드예요.'); } }
+        function prevCopyCard() { if (copyIndex > 0) { copyIndex--; renderCopyCard(); } }
+        function resetCopyStats() {
+            if (!confirm('필사 기록을 모두 지울까요? (작성 중인 필사 내용도 함께 지워집니다)')) return;
+            copyStats = {}; copyDrafts = {}; saveCopyStats(); saveCopyDrafts(); initApp();
         }
     </script>
 </body>
