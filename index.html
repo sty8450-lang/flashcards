@@ -2834,7 +2834,8 @@ ${purpose ? `- 목적·필요성: ${purpose}
                     <input id="recall-count-custom" type="number" min="1" max="${available}" placeholder="직접 입력" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(148,163,184,0.4);background:#1e293b;color:#e2e8f0;font-size:0.95rem;">
                     <button onclick="(function(){const v=parseInt(document.getElementById('recall-count-custom').value,10);if(!v||v<1){return;}startRecallMode('${domain.replace(/'/g, "\\'")}', null, Math.min(v, ${available}));closeRecallCountPicker();})()" style="padding:10px 14px;border-radius:10px;border:none;background:#10b981;color:#052e16;font-weight:900;cursor:pointer;">시작</button>
                 </div>
-                <button onclick="closeRecallCountPicker(); startCatchGame('${domain.replace(/'/g, "\\'")}')" style="width:100%;padding:12px;margin-bottom:8px;border-radius:10px;border:1px solid rgba(250,204,21,0.6);background:linear-gradient(135deg,rgba(250,204,21,0.2),rgba(244,114,182,0.2));color:#fde68a;font-weight:900;font-size:0.95rem;cursor:pointer;">🎮 키워드 캐치 게임 (10라운드)</button>
+                <button onclick="closeRecallCountPicker(); startMindmap('${domain.replace(/'/g, "\\'")}')" style="width:100%;padding:12px;margin-bottom:4px;border-radius:10px;border:1px solid rgba(96,165,250,0.6);background:linear-gradient(135deg,rgba(59,130,246,0.22),rgba(52,211,153,0.18));color:#bfdbfe;font-weight:900;font-size:0.95rem;cursor:pointer;">🧠 빈칸 마인드맵 (1토픽 · 10분)</button>
+                <div style="font-size:0.75rem;color:#94a3b8;text-align:center;margin-bottom:10px;">랜덤 토픽 하나의 가지별 키워드를 떠올려 채워요</div>
                 <button onclick="closeRecallCountPicker()" style="width:100%;padding:9px;border-radius:10px;border:1px solid rgba(148,163,184,0.3);background:transparent;color:#94a3b8;cursor:pointer;">취소</button>
             </div>`;
             wrap.addEventListener('click', e => { if (e.target === wrap) closeRecallCountPicker(); });
@@ -3379,211 +3380,261 @@ ${purpose ? `- 목적·필요성: ${purpose}
         };
 
         /* =========================================================
-         * 🎮 키워드 캐치 게임
-         *  - 토픽이 제시되고 키워드 버블이 떨어짐
-         *  - 이 토픽의 핵심 키워드만 탭(+), 다른 토픽 키워드(함정)는 피하기
+         * 🧠 빈칸 마인드맵 (키워드 인출 하위 모드, 키워드 캐치 게임 대체)
+         *  - 랜덤 토픽 1개를 가운데 두고 구성요소 구분(가지)별 키워드를 가려 둠
+         *  - 떠오르는 키워드를 입력하면 맞은 칸이 열림 → 정답 보기로 놓친 키워드 확인
+         *  - 결과는 별도 키(itpe_mindmap_stats_v1)에 저장, 약한 토픽부터 출제
          * ========================================================= */
-        const CATCH_BEST_KEY = 'itpe_catch_best_v1';
-        const CATCH_ROUNDS = 10;
-        let catchG = null;
-        function catchBest() { try { return JSON.parse(localStorage.getItem(CATCH_BEST_KEY) || '{}') || {}; } catch (e) { return {}; } }
-        function startCatchGame(domain) {
-            const pool = (domain === 'ALL' ? topics.filter(t => isCardDomain(t.domain)) : topics.filter(t => t.domain === domain)).filter(t => getCardKeywords(t).length >= 4);
-            if (pool.length < 3) { alert('게임할 토픽이 부족합니다.'); return; }
-            // 약한 토픽 우선 + 랜덤
-            loadRecallStats();
-            const deck = [...pool].sort(() => Math.random() - 0.5)
-                .sort((a, b) => ((getRecallStat(a) || { last: -1 }).last) - ((getRecallStat(b) || { last: -1 }).last))
-                .slice(0, CATCH_ROUNDS).sort(() => Math.random() - 0.5);
-            catchG = { domain, pool, deck, round: 0, score: 0, combo: 0, maxCombo: 0, lives: 5, results: [], timers: [], live: [] };
-            let ov = document.getElementById('catch-overlay');
-            if (ov) ov.remove();
-            ov = document.createElement('div');
-            ov.id = 'catch-overlay';
-            ov.style.cssText = 'position:fixed;inset:0;z-index:9998;background:radial-gradient(circle at 50% 0%,#1e1b4b 0%,#020617 70%);color:#e2e8f0;display:flex;flex-direction:column;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;';
-            ov.innerHTML = `
-              <style>
-                @keyframes catchFall { from { transform: translateY(-60px); } to { transform: translateY(var(--fall)); } }
-                @keyframes catchPop { to { transform: scale(1.5); opacity: 0; } }
-                @keyframes catchShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
-                .catch-bubble { position:absolute; top:0; max-width:46%; padding:8px 12px; border-radius:999px; font-weight:800; font-size:0.86rem; line-height:1.25; text-align:center; word-break:keep-all; background:rgba(30,41,59,0.92); border:1.5px solid rgba(148,163,184,0.55); box-shadow:0 4px 14px rgba(0,0,0,0.35); cursor:pointer; animation: catchFall linear forwards; }
-                .catch-bubble.good { background:rgba(34,197,94,0.85); border-color:#86efac; color:#052e16; animation: catchPop .25s forwards; }
-                .catch-bubble.bad { background:rgba(239,68,68,0.85); border-color:#fca5a5; animation: catchPop .35s forwards; }
-                .catch-float { position:absolute; font-weight:900; font-size:1rem; pointer-events:none; transition: transform .6s, opacity .6s; }
-              </style>
-              <div style="display:flex;align-items:center;gap:8px;padding:12px 14px 6px;">
-                <button id="catch-quit" style="background:transparent;border:1px solid rgba(148,163,184,0.4);color:#94a3b8;border-radius:8px;padding:5px 9px;font-weight:800;cursor:pointer;">✕</button>
-                <div id="catch-round" style="font-size:0.8rem;color:#a5b4fc;font-weight:800;"></div>
-                <div id="catch-lives" style="margin-left:auto;font-size:1rem;"></div>
-                <div id="catch-score" style="font-weight:900;color:#fde68a;min-width:70px;text-align:right;"></div>
-              </div>
-              <div id="catch-topic-box" style="margin:4px 14px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(99,102,241,0.35),rgba(236,72,153,0.25));border:1px solid rgba(165,180,252,0.5);">
-                <div style="font-size:0.72rem;color:#c7d2fe;font-weight:800;">이 토픽의 키워드만 잡아라!</div>
-                <div id="catch-topic" style="font-size:1.08rem;font-weight:900;line-height:1.35;word-break:keep-all;"></div>
-                <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:#cbd5e1;margin-top:4px;"><span id="catch-progress"></span><span id="catch-combo" style="color:#f9a8d4;font-weight:900;"></span></div>
-              </div>
-              <div id="catch-field" style="position:relative;flex:1;min-height:0;overflow:hidden;"></div>
-              <div id="catch-panel" style="display:none;position:absolute;inset:0;background:rgba(2,6,23,0.88);align-items:center;justify-content:center;padding:18px;"></div>`;
-            document.body.appendChild(ov);
-            document.getElementById('catch-quit').onclick = endCatchGame;
-            catchShowIntro();
-        }
-        function catchClearTimers() { if (!catchG) return; catchG.timers.forEach(t => clearTimeout(t)); catchG.timers = []; }
-        function endCatchGame() { catchClearTimers(); catchG = null; const ov = document.getElementById('catch-overlay'); if (ov) ov.remove(); }
-        function catchHud() {
-            const g = catchG;
-            document.getElementById('catch-round').textContent = `라운드 ${Math.min(g.round + 1, g.deck.length)} / ${g.deck.length}`;
-            document.getElementById('catch-lives').textContent = '❤️'.repeat(g.lives) + '🖤'.repeat(Math.max(0, 5 - g.lives));
-            document.getElementById('catch-score').textContent = `${g.score}점`;
-            document.getElementById('catch-combo').textContent = g.combo >= 2 ? `🔥 ${g.combo} 콤보` : '';
-        }
-        function catchPanel(html) { const p = document.getElementById('catch-panel'); p.innerHTML = html; p.style.display = 'flex'; }
-        function catchShowIntro() {
-            const best = catchBest()[catchG.domain];
-            catchHud();
-            document.getElementById('catch-topic').textContent = catchG.domain === 'ALL' ? '전체 도메인' : catchG.domain;
-            catchPanel(`<div style="max-width:360px;text-align:center;">
-                <div style="font-size:2.2rem;">🎮</div><div style="font-size:1.25rem;font-weight:900;margin:4px 0 10px;">키워드 캐치</div>
-                <div style="font-size:0.88rem;color:#cbd5e1;line-height:1.7;text-align:left;background:rgba(30,41,59,0.8);border-radius:12px;padding:12px 14px;">
-                  • 위에 뜬 <b>토픽의 핵심 키워드</b>만 탭 → <b style="color:#86efac">+10점</b>, 연속이면 콤보 보너스<br>
-                  • <b>다른 토픽 키워드(함정)</b> 탭 → <b style="color:#fca5a5">-5점 & ❤️ 1개</b><br>
-                  • 핵심 키워드를 놓치면 콤보 끊김<br>• ❤️ 5개를 다 잃거나 ${catchG.deck.length}라운드 끝나면 종료</div>
-                <div style="font-size:0.8rem;color:#94a3b8;margin-top:10px;">${best ? `최고 기록 ${best}점` : '첫 도전'}</div>
-                <button id="catch-start" style="margin-top:14px;width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#facc15,#f472b6);color:#1e1b4b;font-weight:900;font-size:1.05rem;cursor:pointer;">시작!</button></div>`);
-            document.getElementById('catch-start').onclick = () => { document.getElementById('catch-panel').style.display = 'none'; catchStartRound(); };
-        }
-        function catchDecoys(card, n) {
-            const own = new Set((card.components || []).map(r => normKw(r[1])).concat((card.keywords || []).map(normKw)));
-            const others = catchG.pool.filter(t => t !== card);
-            const out = [], seen = new Set();
-            let guard = 0;
-            while (out.length < n && guard++ < 400) {
-                const t = others[Math.floor(Math.random() * others.length)];
-                const ks = (t.components ? t.components.map(r => r[1]) : (t.keywords || [])).filter(k => k && String(k).length <= 24);
-                if (!ks.length) continue;
-                const k = ks[Math.floor(Math.random() * ks.length)];
-                const nk = normKw(k);
-                if (!nk || own.has(nk) || seen.has(nk)) continue;
-                seen.add(nk); out.push({ kw: k, from: t.topic });
+        const MINDMAP_STATS_KEY = 'itpe_mindmap_stats_v1';
+        const MINDMAP_SECONDS = 600;
+        let mm = null;
+        function mmStats() { try { return JSON.parse(localStorage.getItem(MINDMAP_STATS_KEY) || '{}') || {}; } catch (e) { return {}; } }
+        function mmSaveStats(s) { try { localStorage.setItem(MINDMAP_STATS_KEY, JSON.stringify(s)); } catch (e) {} }
+        function mmBranches(card) {
+            if (card.v2 && Array.isArray(card.components) && card.components.length) {
+                const order = [];
+                const map = {};
+                card.components.forEach(r => {
+                    if (!r || normKw(r[1]).length === 0) return;
+                    const g = String(r[0] || '구성요소').trim();
+                    if (!map[g]) { map[g] = []; order.push(g); }
+                    map[g].push(String(r[1]));
+                });
+                return order.map(g => ({ title: g, kws: map[g] }));
             }
+            const kws = getCardKeywords(card);
+            const out = [];
+            for (let i = 0; i < kws.length; i += 4) out.push({ title: kws.length > 4 ? `핵심 키워드 ${out.length + 1}` : '핵심 키워드', kws: kws.slice(i, i + 4) });
             return out;
         }
-        function catchStartRound() {
-            const g = catchG;
-            const card = g.deck[g.round];
-            const core = getCardKeywords(card);
-            const decoys = catchDecoys(card, Math.min(core.length + 2, 8));
-            const items = core.map(kw => ({ kw, good: true })).concat(decoys.map(d => ({ kw: d.kw, good: false, from: d.from }))).sort(() => Math.random() - 0.5);
-            g.cur = { card, core, caught: new Set(), missed: new Set(), wrong: [], left: items.length };
-            document.getElementById('catch-topic').textContent = card.topic;
-            catchHud();
-            catchProgress();
-            const speed = Math.max(0.6, 1 - g.round * 0.04); // 라운드가 갈수록 빨라짐
-            const gap = 900 * speed, fall = 5200 * speed;
-            items.forEach((it, i) => g.timers.push(setTimeout(() => catchSpawn(it, fall), 400 + i * gap)));
+        function mmPickCard(pool, excludeKey) {
+            const st = mmStats();
+            const cands = pool.filter(t => getTopicKey(t) !== excludeKey);
+            const list = cands.length ? cands : pool;
+            // 안 해본 토픽·점수 낮은 토픽 위주로 상위 1/3 중 랜덤
+            const sorted = [...list].sort(() => Math.random() - 0.5)
+                .sort((a, b) => ((st[getTopicKey(a)] || { last: -1 }).last) - ((st[getTopicKey(b)] || { last: -1 }).last));
+            const top = sorted.slice(0, Math.max(1, Math.ceil(sorted.length / 3)));
+            return top[Math.floor(Math.random() * top.length)];
         }
-        function catchProgress() { const c = catchG.cur; document.getElementById('catch-progress').textContent = `잡은 키워드 ${c.caught.size} / ${c.core.length}`; }
-        function catchSpawn(it, fall) {
-            if (!catchG) return;
-            const field = document.getElementById('catch-field');
-            const el = document.createElement('div');
-            el.className = 'catch-bubble';
-            el.textContent = it.kw;
-            const h = field.clientHeight;
-            el.style.setProperty('--fall', (h + 20) + 'px');
-            el.style.animationDuration = fall + 'ms';
-            field.appendChild(el);
-            const maxLeft = Math.max(4, field.clientWidth - el.offsetWidth - 4);
-            el.style.left = (4 + Math.random() * (maxLeft - 4)) + 'px';
-            let done = false;
-            const finish = () => { if (done) return; done = true; catchG && catchItemDone(); };
-            el.addEventListener('pointerdown', e => {
-                e.preventDefault();
-                if (done || !catchG) return;
-                const r = el.getBoundingClientRect(), fr = field.getBoundingClientRect();
-                const g = catchG;
-                if (it.good) {
-                    g.combo++; g.maxCombo = Math.max(g.maxCombo, g.combo);
-                    const pts = 10 + Math.min(g.combo - 1, 5) * 2;
-                    g.score += pts; g.cur.caught.add(it.kw);
-                    el.className = 'catch-bubble good';
-                    catchFloat(`+${pts}`, '#86efac', r.left - fr.left, r.top - fr.top);
-                    if (navigator.vibrate) navigator.vibrate(15);
-                } else {
-                    g.combo = 0; g.score = Math.max(0, g.score - 5); g.lives--; g.cur.wrong.push(it);
-                    el.className = 'catch-bubble bad';
-                    catchFloat('-5 💔', '#fca5a5', r.left - fr.left, r.top - fr.top);
-                    document.getElementById('catch-topic-box').style.animation = 'catchShake .3s';
-                    setTimeout(() => { const b = document.getElementById('catch-topic-box'); if (b) b.style.animation = ''; }, 320);
-                    if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
-                }
-                catchHud(); catchProgress();
-                setTimeout(() => el.remove(), 350);
-                finish();
-                if (catchG && catchG.lives <= 0) catchRoundEnd(true);
-            });
-            el.addEventListener('animationend', ev => {
-                if (ev.animationName !== 'catchFall' || done) return;
-                if (it.good && catchG) { catchG.cur.missed.add(it.kw); catchG.combo = 0; catchHud(); }
-                el.remove(); finish();
-            });
+        function startMindmap(domain) {
+            const pool = (domain === 'ALL' ? topics.filter(t => isCardDomain(t.domain)) : topics.filter(t => t.domain === domain))
+                .filter(t => mmBranches(t).reduce((n, b) => n + b.kws.length, 0) >= 4);
+            if (!pool.length) { alert('마인드맵으로 풀 토픽이 없습니다.'); return; }
+            mm = { domain, pool, card: null, branches: [], found: new Set(), revealed: false, timer: null, remaining: MINDMAP_SECONDS, log: [] };
+            let ov = document.getElementById('mm-overlay');
+            if (ov) ov.remove();
+            ov = document.createElement('div');
+            ov.id = 'mm-overlay';
+            ov.innerHTML = `
+                <style>
+                    #mm-overlay { position: fixed; inset: 0; z-index: 9998; background: #020617; color: #e2e8f0; display: flex; flex-direction: column; }
+                    #mm-overlay .mm-top { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid rgba(148,163,184,0.2); }
+                    #mm-overlay .mm-sub { font-size: 0.74rem; color: #93c5fd; font-weight: 700; }
+                    #mm-overlay .mm-title { font-size: 1.05rem; font-weight: 900; line-height: 1.35; word-break: keep-all; }
+                    #mm-overlay .mm-timer { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 800; font-size: 0.9rem; color: #93c5fd; background: rgba(59,130,246,0.12); border: 1px solid rgba(96,165,250,0.4); padding: 4px 10px; border-radius: 999px; }
+                    #mm-overlay .mm-timer.warn { color: #fca5a5; background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.5); }
+                    #mm-overlay .mm-x { background: transparent; border: 1px solid rgba(148,163,184,0.35); color: #94a3b8; border-radius: 10px; min-width: 44px; min-height: 40px; cursor: pointer; font-size: 1rem; }
+                    #mm-overlay .mm-score { padding: 8px 14px 0; display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: #94a3b8; }
+                    #mm-overlay .mm-bar { flex: 1; height: 8px; background: rgba(148,163,184,0.2); border-radius: 4px; overflow: hidden; }
+                    #mm-overlay .mm-bar > div { height: 100%; width: 0; background: linear-gradient(90deg, #10b981, #34d399); transition: width .3s; }
+                    #mm-overlay .mm-score b { color: #6ee7b7; font-size: 0.95rem; }
+                    #mm-overlay .mm-body { flex: 1; overflow-y: auto; padding: 14px; }
+                    #mm-overlay .mm-map { display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 1100px; margin: 0 auto; }
+                    #mm-overlay .mm-center { justify-self: center; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; font-weight: 900; border-radius: 999px; padding: 12px 20px; text-align: center; word-break: keep-all; max-width: 100%; box-shadow: 0 6px 20px rgba(37,99,235,0.35); }
+                    #mm-overlay .mm-col { display: flex; flex-direction: column; gap: 10px; }
+                    #mm-overlay .mm-branch { background: #0f172a; border: 1px solid rgba(148,163,184,0.28); border-radius: 12px; padding: 10px 12px; position: relative; }
+                    #mm-overlay .mm-bt { font-size: 0.84rem; font-weight: 800; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; }
+                    #mm-overlay .mm-bt span { color: #94a3b8; font-weight: 600; }
+                    #mm-overlay .mm-leaves { display: flex; flex-wrap: wrap; gap: 6px; }
+                    #mm-overlay .mm-leaf { font-size: 0.8rem; padding: 4px 9px; border-radius: 7px; line-height: 1.4; }
+                    #mm-overlay .mm-leaf.hidden { border: 1px dashed rgba(148,163,184,0.55); color: #94a3b8; }
+                    #mm-overlay .mm-leaf.found { background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.6); color: #a7f3d0; font-weight: 700; }
+                    #mm-overlay .mm-leaf.missed { background: rgba(245,158,11,0.15); border: 1px solid rgba(251,191,36,0.55); color: #fde68a; }
+                    #mm-overlay .mm-log { max-width: 1100px; margin: 14px auto 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.75rem; color: #94a3b8; }
+                    #mm-overlay .mm-log span { padding: 3px 8px; border-radius: 6px; background: rgba(148,163,184,0.12); }
+                    #mm-overlay .mm-log span.hit { color: #6ee7b7; }
+                    #mm-overlay .mm-result { display: none; max-width: 1100px; margin: 14px auto 0; background: #0b1a2c; border: 1px solid rgba(251,191,36,0.4); border-radius: 14px; padding: 12px 14px; font-size: 0.85rem; }
+                    #mm-overlay .mm-bottom { border-top: 1px solid rgba(148,163,184,0.2); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #0b1224; }
+                    #mm-overlay .mm-row { display: flex; gap: 8px; max-width: 1100px; margin: 0 auto; }
+                    #mm-overlay .mm-input { flex: 1; min-width: 0; min-height: 46px; background: #0b1324; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.4); border-radius: 12px; padding: 0 12px; font-size: 16px; }
+                    #mm-overlay .mm-input:focus { outline: none; border-color: #60a5fa; }
+                    #mm-overlay .mm-btn { min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.35); background: #1e293b; color: #e2e8f0; font-weight: 800; font-size: 0.88rem; cursor: pointer; white-space: nowrap; }
+                    #mm-overlay .mm-btn.primary { background: linear-gradient(135deg, #2563eb, #0ea5e9); border-color: transparent; color: #fff; }
+                    #mm-overlay .mm-btn.warn { background: rgba(245,158,11,0.15); border-color: rgba(251,191,36,0.55); color: #fde68a; }
+                    #mm-overlay .mm-msg { max-width: 1100px; margin: 6px auto 0; font-size: 0.75rem; color: #94a3b8; min-height: 1.1em; }
+                    @media (min-width: 760px) {
+                        #mm-overlay .mm-map { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; column-gap: 26px; }
+                        #mm-overlay .mm-center { grid-column: 2; grid-row: 1; max-width: 200px; }
+                        #mm-overlay .mm-col.left { grid-column: 1; grid-row: 1; }
+                        #mm-overlay .mm-col.right { grid-column: 3; grid-row: 1; }
+                        #mm-overlay .mm-col.left .mm-branch::after, #mm-overlay .mm-col.right .mm-branch::before { content: ''; position: absolute; top: 50%; width: 26px; height: 2px; background: rgba(148,163,184,0.45); }
+                        #mm-overlay .mm-col.left .mm-branch::after { right: -27px; }
+                        #mm-overlay .mm-col.right .mm-branch::before { left: -27px; }
+                    }
+                </style>
+                <div class="mm-top">
+                    <div style="min-width:0;">
+                        <div class="mm-sub" id="mm-sub"></div>
+                        <div class="mm-title" id="mm-title"></div>
+                    </div>
+                    <div class="mm-timer" id="mm-timer">10:00</div>
+                    <button class="mm-x" id="mm-close" aria-label="닫기">✕</button>
+                </div>
+                <div class="mm-score"><span>커버리지</span><div class="mm-bar"><div id="mm-bar"></div></div><b id="mm-pct">0%</b><span id="mm-count"></span></div>
+                <div class="mm-body">
+                    <div class="mm-map" id="mm-map"></div>
+                    <div class="mm-result" id="mm-result"></div>
+                    <div class="mm-log" id="mm-log"></div>
+                </div>
+                <div class="mm-bottom">
+                    <div class="mm-row">
+                        <input class="mm-input" id="mm-input" placeholder="떠오르는 키워드 입력 후 Enter (쉼표로 여러 개)" autocomplete="off">
+                        <button class="mm-btn primary" id="mm-ok">확인</button>
+                    </div>
+                    <div class="mm-row" style="margin-top:8px;">
+                        <button class="mm-btn warn" id="mm-reveal" style="flex:1;">정답 보기</button>
+                        <button class="mm-btn" id="mm-next" style="flex:1;">다른 토픽</button>
+                    </div>
+                    <div class="mm-msg" id="mm-msg"></div>
+                </div>`;
+            document.body.appendChild(ov);
+            document.getElementById('mm-close').onclick = endMindmap;
+            document.getElementById('mm-ok').onclick = mmSubmit;
+            document.getElementById('mm-input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); mmSubmit(); } });
+            document.getElementById('mm-reveal').onclick = () => mmReveal(false);
+            document.getElementById('mm-next').onclick = () => mmLoad(mmPickCard(mm.pool, mm.card && getTopicKey(mm.card)));
+            mmLoad(mmPickCard(pool));
         }
-        function catchFloat(text, color, x, y) {
-            const field = document.getElementById('catch-field');
-            const f = document.createElement('div');
-            f.className = 'catch-float'; f.textContent = text; f.style.color = color; f.style.left = x + 'px'; f.style.top = y + 'px';
-            field.appendChild(f);
-            requestAnimationFrame(() => { f.style.transform = 'translateY(-40px)'; f.style.opacity = '0'; });
-            setTimeout(() => f.remove(), 650);
+        function endMindmap() {
+            if (mm && mm.timer) clearInterval(mm.timer);
+            if (mm && mm.card && !mm.revealed && mm.found.size) mmCommit();
+            mm = null;
+            const ov = document.getElementById('mm-overlay');
+            if (ov) ov.remove();
         }
-        function catchItemDone() {
-            const c = catchG.cur;
-            c.left--;
-            if (c.left <= 0) catchRoundEnd(false);
+        function mmLoad(card) {
+            if (!mm) return;
+            if (mm.card && !mm.revealed && mm.found.size) mmCommit();
+            if (mm.timer) clearInterval(mm.timer);
+            mm.card = card;
+            mm.branches = mmBranches(card);
+            mm.found = new Set();
+            mm.revealed = false;
+            mm.log = [];
+            mm.remaining = MINDMAP_SECONDS;
+            const prev = mmStats()[getTopicKey(card)];
+            document.getElementById('mm-sub').textContent = `🧠 빈칸 마인드맵 · ${card.domain}${prev ? ` · 지난 ${prev.last}% (최고 ${prev.best}%)` : ' · 첫 도전'}`;
+            document.getElementById('mm-title').textContent = card.topic;
+            document.getElementById('mm-result').style.display = 'none';
+            document.getElementById('mm-reveal').disabled = false;
+            document.getElementById('mm-msg').textContent = '가지별로 떠오르는 키워드를 입력하세요. 칸 안의 숫자는 글자 수 힌트예요.';
+            const inp = document.getElementById('mm-input');
+            inp.value = ''; inp.disabled = false;
+            mmTick();
+            mm.timer = setInterval(() => {
+                if (!mm) return;
+                mm.remaining--;
+                mmTick();
+                if (mm.remaining <= 0) mmReveal(true);
+            }, 1000);
+            mmRender();
+            if (window.matchMedia('(min-width: 760px)').matches) inp.focus();
         }
-        function catchRoundEnd(dead) {
-            const g = catchG;
-            if (!g || g.cur.ended) return;
-            g.cur.ended = true;
-            catchClearTimers();
-            document.getElementById('catch-field').innerHTML = '';
-            const c = g.cur;
-            const allCaught = c.caught.size === c.core.length && !c.wrong.length;
-            if (allCaught) g.score += 20;
-            g.results.push({ topic: c.card.topic, caught: c.caught.size, total: c.core.length });
-            catchHud();
-            const chip = (t, ok) => `<span style="display:inline-block;margin:3px;padding:5px 9px;border-radius:999px;font-size:0.8rem;font-weight:800;background:${ok ? 'rgba(34,197,94,0.2)' : 'rgba(239,68,68,0.18)'};border:1px solid ${ok ? '#86efac' : '#fca5a5'};">${ok ? '✓' : '✗'} ${t}</span>`;
-            const last = dead || g.round + 1 >= g.deck.length;
-            catchPanel(`<div style="width:100%;max-width:380px;">
-                <div style="font-size:0.78rem;color:#a5b4fc;font-weight:800;">라운드 ${g.round + 1} 결과 ${allCaught ? '· 🌟 퍼펙트 +20' : ''}</div>
-                <div style="font-size:1.05rem;font-weight:900;margin:2px 0 10px;word-break:keep-all;">${c.card.topic}</div>
-                <div style="margin-bottom:8px;">${c.core.map(k => chip(k, c.caught.has(k))).join('')}</div>
-                ${c.wrong.length ? `<div style="font-size:0.78rem;color:#fca5a5;margin:6px 0 4px;">잘못 잡은 함정</div>${c.wrong.map(w => `<div style="font-size:0.8rem;color:#cbd5e1;">✗ ${w.kw} <span style="color:#64748b">← ${w.from}</span></div>`).join('')}` : ''}
-                <button id="catch-next" style="margin-top:16px;width:100%;padding:13px;border-radius:12px;border:none;background:${dead ? '#ef4444' : 'linear-gradient(135deg,#facc15,#f472b6)'};color:#1e1b4b;font-weight:900;font-size:1rem;cursor:pointer;">${dead ? '💔 게임 오버 · 결과 보기' : last ? '최종 결과 보기' : '다음 라운드 →'}</button></div>`);
-            document.getElementById('catch-next').onclick = () => {
-                document.getElementById('catch-panel').style.display = 'none';
-                if (last) catchFinal(); else { g.round++; catchStartRound(); }
+        function mmTick() {
+            const el = document.getElementById('mm-timer');
+            if (!el || !mm) return;
+            const r = Math.max(0, mm.remaining);
+            el.textContent = `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`;
+            el.classList.toggle('warn', r <= 60);
+        }
+        function mmTotal() { return mm.branches.reduce((n, b) => n + b.kws.length, 0); }
+        function mmRender() {
+            const leaf = (kw, id) => {
+                if (mm.found.has(id)) return `<span class="mm-leaf found">${escapeHtml(kw)}</span>`;
+                if (mm.revealed) return `<span class="mm-leaf missed">${escapeHtml(kw)}</span>`;
+                const len = String(kw).replace(/\s/g, '').length;
+                return `<span class="mm-leaf hidden">? · ${len}자</span>`;
             };
+            const branchHtml = (b, bi) => {
+                const got = b.kws.filter((_, ki) => mm.found.has(bi + ':' + ki)).length;
+                return `<div class="mm-branch"><div class="mm-bt">${escapeHtml(b.title)}<span>${got}/${b.kws.length}</span></div>
+                    <div class="mm-leaves">${b.kws.map((k, ki) => leaf(k, bi + ':' + ki)).join('')}</div></div>`;
+            };
+            const half = Math.ceil(mm.branches.length / 2);
+            const left = mm.branches.slice(0, half).map((b, i) => branchHtml(b, i)).join('');
+            const right = mm.branches.slice(half).map((b, i) => branchHtml(b, i + half)).join('');
+            document.getElementById('mm-map').innerHTML =
+                `<div class="mm-center">${escapeHtml(mm.card.topic)}</div><div class="mm-col left">${left}</div><div class="mm-col right">${right}</div>`;
+            const total = mmTotal();
+            const pct = total ? Math.round(mm.found.size / total * 100) : 0;
+            document.getElementById('mm-bar').style.width = pct + '%';
+            document.getElementById('mm-pct').textContent = pct + '%';
+            document.getElementById('mm-count').textContent = `${mm.found.size}/${total}`;
+            document.getElementById('mm-log').innerHTML = mm.log.length
+                ? '<span style="background:none;padding-left:0;">입력 기록</span>' + mm.log.map(l => `<span class="${l.hit ? 'hit' : ''}">${escapeHtml(l.text)}${l.hit ? ' +' + l.hit : ''}</span>`).join('')
+                : '';
         }
-        function catchFinal() {
-            const g = catchG;
-            const bests = catchBest();
-            const prev = bests[g.domain] || 0;
-            const isBest = g.score > prev;
-            if (isBest) { bests[g.domain] = g.score; try { localStorage.setItem(CATCH_BEST_KEY, JSON.stringify(bests)); } catch (e) {} }
-            const tot = g.results.reduce((a, r) => a + r.total, 0), got = g.results.reduce((a, r) => a + r.caught, 0);
-            const weak = g.results.filter(r => r.caught < r.total).sort((a, b) => a.caught / a.total - b.caught / b.total).slice(0, 5);
-            catchPanel(`<div style="width:100%;max-width:380px;text-align:center;">
-                <div style="font-size:2.4rem;">${isBest ? '🏆' : '🎯'}</div>
-                <div style="font-size:2rem;font-weight:900;color:#fde68a;">${g.score}점</div>
-                <div style="font-size:0.85rem;color:#cbd5e1;margin:4px 0 12px;">${isBest ? '최고 기록 갱신!' : `최고 기록 ${prev}점`} · 키워드 ${got}/${tot} · 최대 ${g.maxCombo}콤보</div>
-                ${weak.length ? `<div style="text-align:left;background:rgba(30,41,59,0.8);border-radius:12px;padding:10px 12px;font-size:0.82rem;"><div style="color:#fca5a5;font-weight:800;margin-bottom:4px;">다시 볼 토픽</div>${weak.map(r => `<div>• ${r.topic} <span style="color:#94a3b8">(${r.caught}/${r.total})</span></div>`).join('')}</div>` : ''}
-                <div style="display:flex;gap:8px;margin-top:14px;">
-                  <button id="catch-again" style="flex:1;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,#facc15,#f472b6);color:#1e1b4b;font-weight:900;cursor:pointer;">한 판 더</button>
-                  <button id="catch-exit" style="flex:1;padding:13px;border-radius:12px;border:1px solid rgba(148,163,184,0.4);background:transparent;color:#cbd5e1;font-weight:800;cursor:pointer;">나가기</button></div></div>`);
-            const d = g.domain;
-            document.getElementById('catch-again').onclick = () => startCatchGame(d);
-            document.getElementById('catch-exit').onclick = endCatchGame;
+        function mmSubmit() {
+            if (!mm || mm.revealed) return;
+            const inp = document.getElementById('mm-input');
+            const raw = inp.value.trim();
+            if (!raw) return;
+            let total = 0;
+            raw.split(/[,，\n]/).map(s => s.trim()).filter(Boolean).forEach(entry => {
+                const n = normKw(entry);
+                let hit = 0;
+                if (n.length) {
+                    mm.branches.forEach((b, bi) => b.kws.forEach((k, ki) => {
+                        const id = bi + ':' + ki;
+                        if (!mm.found.has(id) && scoreKeyword(k, n) >= 0.999) { mm.found.add(id); hit++; }
+                    }));
+                }
+                mm.log.push({ text: entry, hit });
+                total += hit;
+            });
+            inp.value = '';
+            document.getElementById('mm-msg').textContent = total ? `+${total}개 열림!` : `“${raw}”는 이 토픽 키워드에 없어요 (표현을 바꿔 보세요)`;
+            mmRender();
+            if (mm.found.size === mmTotal()) mmReveal(false);
+        }
+        function mmCommit() {
+            const total = mmTotal();
+            const pct = total ? Math.round(mm.found.size / total * 100) : 0;
+            const st = mmStats();
+            const key = getTopicKey(mm.card);
+            const prev = st[key];
+            const miss = [];
+            mm.branches.forEach((b, bi) => b.kws.forEach((k, ki) => { if (!mm.found.has(bi + ':' + ki)) miss.push(k); }));
+            st[key] = { n: (prev ? prev.n : 0) + 1, last: pct, best: Math.max(prev ? prev.best : 0, pct), miss, ts: Date.now() };
+            mmSaveStats(st);
+            return { pct, miss };
+        }
+        function mmReveal(byTimeout) {
+            if (!mm || mm.revealed) return;
+            if (mm.timer) clearInterval(mm.timer);
+            mm.revealed = true;
+            const { pct, miss } = mmCommit();
+            document.getElementById('mm-input').disabled = true;
+            document.getElementById('mm-reveal').disabled = true;
+            document.getElementById('mm-msg').textContent = byTimeout ? '⏰ 시간 종료! 주황색이 놓친 키워드예요.' : '주황색이 놓친 키워드예요.';
+            mmRender();
+            const res = document.getElementById('mm-result');
+            res.style.display = 'block';
+            res.innerHTML = `<div style="font-weight:900;margin-bottom:6px;">${pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '💪'} 커버리지 ${pct}% · 놓친 키워드 ${miss.length}개</div>
+                ${mm.card.mnemonic ? `<div style="color:#fde68a;margin-bottom:8px;">💡 ${escapeHtml(mm.card.mnemonic)}</div>` : ''}
+                ${miss.length ? `<button class="mm-btn warn" id="mm-copy" style="width:100%;">✍️ 이 토픽 필사하러 가기</button>` : ''}`;
+            const cb = document.getElementById('mm-copy');
+            if (cb) cb.onclick = () => { const card = mm.card; endMindmap(); startCopyForCard(card); };
+        }
+        function startCopyForCard(card) {
+            loadCopyData();
+            copyDeck = [card];
+            copyIndex = 0;
+            document.getElementById('app-header').style.display = 'none';
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('copy-view').style.display = 'flex';
+            renderCopyCard();
         }
 
         /* =========================================================
