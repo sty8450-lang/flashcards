@@ -463,6 +463,11 @@
                         <option value="weak">약점 우선</option><option value="random">무작위</option>
                     </select>
                 </label>
+                <label>대상
+                    <select id="recall-opt-scope" onchange="handleRecallOptionChange()">
+                        <option value="all">전체 토픽</option><option value="mastered">✅ 이해함만</option>
+                    </select>
+                </label>
                 <button class="recall-export-btn" onclick="exportRecallReport()">📋 학습 기록 내보내기</button>
                 <button class="recall-export-btn recall-reset-btn" onclick="resetRecallStats()">🗑️ 기록 초기화</button>
             </div>
@@ -1025,6 +1030,7 @@
             const domainMasteredCounts = {};
             topics.forEach(t => {
                 if (homeMode === 'STUDY' && isCardDomain(t.domain) && !passLevelFilter(t)) return;
+                if (homeMode === 'RECALL' && isCardDomain(t.domain) && !passRecallScope(t)) return;
                 domainCounts[t.domain] = (domainCounts[t.domain] || 0) + 1;
                 if (isMastered(t)) {
                     domainMasteredCounts[t.domain] = (domainMasteredCounts[t.domain] || 0) + 1;
@@ -2812,7 +2818,9 @@ ${purpose ? `- 목적·필요성: ${purpose}
         const RECALL_STATS_KEY = 'itpe_kw_recall_v1';
         const RECALL_SETTINGS_KEY = 'itpe_kw_recall_settings_v1';
         let recallStats = {};
-        let recallSettings = { seconds: 60, size: 20, order: 'weak' };
+        let recallSettings = { seconds: 60, size: 20, order: 'weak', scope: 'all' };
+        // 대상 필터: 'mastered'면 암기카드에서 ☑ 이해함 체크한 토픽만 인출
+        const passRecallScope = t => recallSettings.scope !== 'mastered' || isMastered(t);
         // 모의고사 도메인은 백지 테스트 전용: 키워드 인출에서 제외
         const CARD_DOMAINS = ['IT경영', 'PM', 'SW공학', '디지털서비스', 'AI', '통계', '보안', 'DB', '네트워크', 'CA/OS'];
         // 암기카드·키워드 인출은 10개 토픽 도메인만 (모의고사·문항형은 문제 단위라 제외)
@@ -2828,7 +2836,7 @@ ${purpose ? `- 목적·필요성: ${purpose}
             const btn = (n, label) => `<button onclick="startRecallMode('${domain.replace(/'/g, "\\'")}', null, ${n}); closeRecallCountPicker();" style="flex:1 1 30%;min-width:70px;padding:12px 6px;border-radius:10px;border:1px solid ${n === last ? '#34d399' : 'rgba(148,163,184,0.4)'};background:${n === last ? 'rgba(52,211,153,0.18)' : 'rgba(30,41,59,0.9)'};color:#e2e8f0;font-weight:800;font-size:0.95rem;cursor:pointer;">${label}</button>`;
             wrap.innerHTML = `<div style="width:100%;max-width:380px;background:#0f172a;border:1px solid rgba(52,211,153,0.45);border-radius:16px;padding:18px;color:#e2e8f0;">
                 <div style="font-weight:900;font-size:1.05rem;margin-bottom:4px;">몇 문제 풀까요?</div>
-                <div style="font-size:0.82rem;color:#94a3b8;margin-bottom:14px;">${domain === 'ALL' ? '전체 10개 도메인' : domain} · 풀 수 있는 토픽 ${available}개</div>
+                <div style="font-size:0.82rem;color:#94a3b8;margin-bottom:14px;">${domain === 'ALL' ? '전체 10개 도메인' : domain} · ${recallSettings.scope === 'mastered' ? '✅ 이해함 ' : ''}풀 수 있는 토픽 ${available}개</div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">${presets.map(n => btn(n, n + '문제')).join('')}${btn(0, '전체 ' + available)}</div>
                 <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;">
                     <input id="recall-count-custom" type="number" min="1" max="${available}" placeholder="직접 입력" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(148,163,184,0.4);background:#1e293b;color:#e2e8f0;font-size:0.95rem;">
@@ -2890,11 +2898,15 @@ ${purpose ? `- 목적·필요성: ${purpose}
             const o = document.getElementById('recall-opt-order');
             if (s) s.value = String(recallSettings.seconds);
             if (o) o.value = recallSettings.order;
+            const c = document.getElementById('recall-opt-scope');
+            if (c) c.value = recallSettings.scope || 'all';
         }
         function handleRecallOptionChange() {
             recallSettings.seconds = parseInt(document.getElementById('recall-opt-seconds').value, 10) || 0;
             recallSettings.order = document.getElementById('recall-opt-order').value;
+            recallSettings.scope = document.getElementById('recall-opt-scope').value;
             saveRecallSettings();
+            if (homeMode === 'RECALL') initApp();
         }
 
         /* ---------- 매칭 로직 ---------- */
@@ -3012,8 +3024,8 @@ ${purpose ? `- 목적·필요성: ${purpose}
         }
         function startRecallMode(domain, presetDeck, chosenSize) {
             loadRecallStats();
-            const pool = presetDeck || (domain === 'ALL' ? topics.filter(t => isCardDomain(t.domain)) : topics.filter(t => t.domain === domain)).filter(t => getCardKeywords(t).length);
-            if (!pool.length) { alert('해당 도메인에 키워드가 있는 토픽이 없습니다.'); return; }
+            const pool = presetDeck || (domain === 'ALL' ? topics.filter(t => isCardDomain(t.domain)) : topics.filter(t => t.domain === domain)).filter(t => getCardKeywords(t).length && (presetDeck || passRecallScope(t)));
+            if (!pool.length) { alert(recallSettings.scope === 'mastered' ? '이 도메인에 ☑ 이해함 체크한 토픽이 아직 없습니다.\n암기카드에서 이해한 토픽에 체크하거나, 대상을 "전체 토픽"으로 바꿔 주세요.' : '해당 도메인에 키워드가 있는 토픽이 없습니다.'); return; }
             if (!presetDeck && chosenSize === undefined) { openRecallCountPicker(domain, pool.length); return; }
             if (!presetDeck) {
                 recallSettings.size = chosenSize;
