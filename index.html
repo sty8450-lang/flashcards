@@ -82,6 +82,13 @@
         .card-title { width: 100%; font-size: 1.2rem; font-weight: 700; margin: 6px 0; line-height: 1.35; word-break: break-word; overflow-wrap: anywhere; }
         .front-center-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 28px; padding: 16px 6px; width: 100%; max-width: 100%; min-width: 0; }
         .front-main-title { font-size: clamp(1.85rem, 6.8vw, 3.3rem); font-weight: 900; line-height: 1.28; color: #ffffff; word-break: break-word; overflow-wrap: anywhere; letter-spacing: -0.02em; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); width: 100%; }
+        .mn-edit-btn { flex-shrink: 0; background: rgba(15,23,42,0.55); border: 1px solid rgba(250,204,21,0.6); color: #fef08a; border-radius: 10px; padding: 4px 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+        .mn-add-btn { background: transparent; border: 2px dashed rgba(250,204,21,0.55); color: #fde68a; border-radius: 14px; padding: 10px 14px; font-size: 1rem; font-weight: 700; cursor: pointer; width: 100%; }
+        .mn-editor { display: none; flex-direction: column; gap: 8px; width: 100%; padding: 12px; background: rgba(15,23,42,0.85); border: 2px solid rgba(250,204,21,0.65); border-radius: 16px; }
+        .mn-editor textarea { width: 100%; min-height: 84px; resize: vertical; background: #0f172a; color: #fef08a; border: 1px solid rgba(250,204,21,0.45); border-radius: 10px; padding: 10px; font-size: 1.05rem; font-weight: 700; line-height: 1.4; font-family: inherit; box-sizing: border-box; }
+        .mn-editor-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+        .mn-editor-row button { border: none; border-radius: 10px; padding: 8px 12px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+        .mn-orig { font-size: 0.8rem; color: #cbd5e1; text-align: left; word-break: break-word; }
         .front-mnemonic-box { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 100%; padding: 16px 14px; background: rgba(250, 204, 21, 0.18); border: 2px solid rgba(250, 204, 21, 0.65); border-radius: 16px; color: #fef08a; font-size: clamp(1.15rem, 4.4vw, 2rem); font-weight: 800; letter-spacing: 0.02em; line-height: 1.4; word-break: break-word; overflow-wrap: anywhere; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28); }
         .card-body { width: 100%; max-width: 100%; min-width: 0; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.45; flex: 1; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 12px; padding-right: 2px; box-sizing: border-box; }
         .card-body > div { width: 100%; max-width: 100%; min-width: 0; height: auto !important; max-height: none !important; overflow: visible !important; flex-shrink: 0 !important; box-sizing: border-box; }
@@ -522,7 +529,17 @@
                         <div class="front-center-area">
                             <div class="front-exam-pill" id="front-exam" style="display:none;">1교시 1</div>
                             <div class="front-main-title" id="front-title">토픽 제목</div>
-                            <div class="front-mnemonic-box" id="front-mnemonic">💡 두음: -</div>
+                            <div class="front-mnemonic-box" id="front-mnemonic-wrap"><span id="front-mnemonic">💡 두음: -</span><button type="button" class="mn-edit-btn" onclick="openMnemonicEditor(event)" title="두음 직접 수정">✏️</button></div>
+                            <button type="button" class="mn-add-btn" id="front-mnemonic-add" style="display:none;" onclick="openMnemonicEditor(event)">✏️ 두음 직접 쓰기</button>
+                            <div class="mn-editor" id="mn-editor" onclick="event.stopPropagation()" ontouchstart="event.stopPropagation()" ontouchend="event.stopPropagation()">
+                                <textarea id="mn-editor-input" placeholder="나만의 두음을 입력하세요 (예: 기·변·영·승)" onkeydown="handleMnemonicKeydown(event)"></textarea>
+                                <div class="mn-orig" id="mn-editor-orig"></div>
+                                <div class="mn-editor-row">
+                                    <button type="button" id="mn-reset-btn" style="background:#475569;color:#f8fafc;" onclick="resetMnemonic(event)">↺ 원래 두음</button>
+                                    <button type="button" style="background:#334155;color:#f8fafc;" onclick="closeMnemonicEditor(event)">취소</button>
+                                    <button type="button" style="background:#facc15;color:#1e293b;" onclick="saveMnemonic(event)">저장</button>
+                                </div>
+                            </div>
                         </div>
                         <div style="text-align: center; font-size: 0.9rem; color: var(--text-secondary);">카드를 터치하여 뒷면 확인 ↻</div>
                     </div>
@@ -934,6 +951,97 @@
             } catch (e) {}
         }
 
+        /* ✏️ 내 두음: 카드별 두음을 직접 작성해 localStorage에 저장 */
+        const MNEMONIC_OVERRIDE_KEY = 'itpe_mnemonic_overrides_v1';
+        let mnemonicOverrides = {};
+
+        function loadMnemonicOverrides() {
+            try { mnemonicOverrides = JSON.parse(localStorage.getItem(MNEMONIC_OVERRIDE_KEY) || '{}') || {}; } catch (e) { mnemonicOverrides = {}; }
+            if (typeof topics === 'undefined') return;
+            topics.forEach(t => {
+                if (t._origMnemonic === undefined) t._origMnemonic = t.mnemonic || '';
+                const k = getTopicKey(t);
+                if (Object.prototype.hasOwnProperty.call(mnemonicOverrides, k)) t.mnemonic = mnemonicOverrides[k];
+            });
+        }
+
+        function saveMnemonicOverrides() {
+            try { localStorage.setItem(MNEMONIC_OVERRIDE_KEY, JSON.stringify(mnemonicOverrides)); return true; } catch (e) { return false; }
+        }
+
+        function isMnemonicEdited(card) {
+            return Object.prototype.hasOwnProperty.call(mnemonicOverrides, getTopicKey(card));
+        }
+
+        function renderFrontMnemonic(card) {
+            const wrap = document.getElementById('front-mnemonic-wrap');
+            const el = document.getElementById('front-mnemonic');
+            const addBtn = document.getElementById('front-mnemonic-add');
+            document.getElementById('mn-editor').style.display = 'none';
+            if (card.mnemonic && card.mnemonic.trim() !== '') {
+                wrap.style.display = 'flex';
+                addBtn.style.display = 'none';
+                el.innerText = `${isMnemonicEdited(card) ? '✏️ 내 두음' : '💡 두음'}: ${card.mnemonic}`;
+            } else {
+                wrap.style.display = 'none';
+                addBtn.style.display = 'block';
+            }
+        }
+
+        function openMnemonicEditor(e) {
+            if (e) e.stopPropagation();
+            const card = currentDeck[currentIndex];
+            if (!card) return;
+            if (card._origMnemonic === undefined) card._origMnemonic = card.mnemonic || '';
+            document.getElementById('front-mnemonic-wrap').style.display = 'none';
+            document.getElementById('front-mnemonic-add').style.display = 'none';
+            const ed = document.getElementById('mn-editor');
+            ed.style.display = 'flex';
+            const input = document.getElementById('mn-editor-input');
+            input.value = card.mnemonic || '';
+            const edited = isMnemonicEdited(card);
+            document.getElementById('mn-editor-orig').textContent = edited && card._origMnemonic ? `원래 두음: ${card._origMnemonic}` : '';
+            document.getElementById('mn-reset-btn').style.display = edited ? 'inline-block' : 'none';
+            input.focus();
+            input.setSelectionRange(input.value.length, input.value.length);
+        }
+
+        function closeMnemonicEditor(e) {
+            if (e) e.stopPropagation();
+            const card = currentDeck[currentIndex];
+            if (card) renderFrontMnemonic(card);
+        }
+
+        function saveMnemonic(e) {
+            if (e) e.stopPropagation();
+            const card = currentDeck[currentIndex];
+            if (!card) return;
+            const val = document.getElementById('mn-editor-input').value.trim();
+            const k = getTopicKey(card);
+            if (val === '' || val === card._origMnemonic) delete mnemonicOverrides[k];
+            else mnemonicOverrides[k] = val;
+            card.mnemonic = val === '' ? card._origMnemonic : val;
+            if (!saveMnemonicOverrides()) alert('두음 저장에 실패했습니다 (브라우저 저장공간 확인).');
+            renderFrontMnemonic(card);
+        }
+
+        function resetMnemonic(e) {
+            if (e) e.stopPropagation();
+            const card = currentDeck[currentIndex];
+            if (!card) return;
+            delete mnemonicOverrides[getTopicKey(card)];
+            card.mnemonic = card._origMnemonic || '';
+            saveMnemonicOverrides();
+            renderFrontMnemonic(card);
+        }
+
+        function handleMnemonicKeydown(e) {
+            e.stopPropagation();
+            if (e.isComposing) return;
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); saveMnemonic(e); }
+            else if (e.key === 'Escape') { e.preventDefault(); closeMnemonicEditor(e); }
+        }
+
         function getTopicKey(card) {
             return `${card.domain}::${card.topic}`;
         }
@@ -1017,6 +1125,7 @@
 
         function initApp() {
             loadMastered();
+            loadMnemonicOverrides();
             loadRecallStats();
             loadCopyData();
             if (typeof topics === 'undefined' || !topics.length) {
@@ -1708,13 +1817,7 @@
                 }
             }
 
-            const mnemonicEl = document.getElementById('front-mnemonic');
-            if (card.mnemonic && card.mnemonic.trim() !== '') {
-                mnemonicEl.style.display = 'flex';
-                mnemonicEl.innerText = `💡 두음: ${card.mnemonic}`;
-            } else {
-                mnemonicEl.style.display = 'none';
-            }
+            renderFrontMnemonic(card);
             
             document.getElementById('back-domain').innerText = `${card.domain}${card.exam ? ' · ' + card.exam : ''} · 서브노트`;
             document.getElementById('back-title').innerText = card.topic;
