@@ -910,7 +910,7 @@
         </div>
     </div>
 
-    <script src="topics.js?v=1797153642"></script>
+    <script src="topics.js?v=1797418996"></script>
     <script>
         let currentDeck = [];
         let currentIndex = 0;
@@ -1266,6 +1266,13 @@
             if (t.def && normKw(t.def).includes(q)) return 10;
             return 0;
         }
+        // 동의어: ai ↔ 인공지능 (예: "AI윤리" → "인공지능 윤리")
+        function searchVariants(q) {
+            const v = new Set([q]);
+            if (q.includes('ai')) v.add(q.replace(/ai/g, '인공지능'));
+            if (q.includes('인공지능')) v.add(q.replace(/인공지능/g, 'ai'));
+            return [...v];
+        }
         function renderTopicSearch() {
             const input = document.getElementById('topic-search');
             const box = document.getElementById('topic-search-results');
@@ -1273,14 +1280,14 @@
             document.getElementById('topic-search-clear').style.display = input.value ? 'block' : 'none';
             if (!q) { box.style.display = 'none'; box.innerHTML = ''; topicSearchHits = []; return; }
             topicSearchHits = topics.filter(t => isCardDomain(t.domain))
-                .map(t => ({ t, sc: topicSearchScore(t, q) })).filter(x => x.sc > 0)
+                .map(t => ({ t, sc: Math.max(...searchVariants(q).map(v => topicSearchScore(t, v))) })).filter(x => x.sc > 0)
                 .sort((a, b) => b.sc - a.sc || a.t.topic.length - b.t.topic.length).map(x => x.t);
             const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
             const shown = topicSearchHits.slice(0, 40);
             box.style.display = 'flex';
             box.innerHTML = `<div style="font-size:0.78rem; color:var(--text-secondary); padding:0 2px;">${topicSearchHits.length ? `검색 결과 ${topicSearchHits.length}개${topicSearchHits.length > shown.length ? ` (상위 ${shown.length}개 표시)` : ''} · 탭하면 결과 순서대로 넘겨볼 수 있어요` : '검색 결과가 없어요'}</div>` +
                 shown.map((t, i) => {
-                    const nameHit = normKw(t.topic).includes(q);
+                    const nameHit = searchVariants(q).some(v => normKw(t.topic).includes(v));
                     const kwHit = !nameHit && (t.components || []).map(r => r[1]).find(k => normKw(k).includes(q));
                     return `<div onclick="openStudyDeck(topicSearchHits, ${i})" style="cursor:pointer; background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:10px 12px;">
                         <div style="font-weight:800; font-size:0.92rem; line-height:1.35; word-break:keep-all;">${esc(t.topic)} ${isMastered(t) ? '<span style="color:#4ade80; font-size:0.75rem;">✓이해</span>' : ''}</div>
