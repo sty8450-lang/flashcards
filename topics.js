@@ -95292,7 +95292,8 @@ const topics = [
      "t": "임베딩 + 위치 인코딩"
     }
    ],
-   "caption": "Attention Is All You Need 구조"
+   "caption": "Attention Is All You Need 인코더-디코더 구조 (GPT=디코더만, BERT=인코더만)",
+   "img": "ai_transformer.png"
   },
   "components": [
    [
