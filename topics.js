@@ -75748,7 +75748,8 @@ const topics = [
      "s": "AP 내장 가속기"
     }
    ],
-   "caption": "단말 내부에서 완결되는 AI 구조"
+   "caption": "온디바이스-클라우드 하이브리드 AI 구조",
+   "img": "ai_ondevice_hybrid.png"
   },
   "components": [
    [
@@ -96917,7 +96918,8 @@ const topics = [
      "t": "분류 헤드"
     }
    ],
-   "caption": "Vision Transformer 구조"
+   "caption": "ViT: 패치 분할 → 선형 투영 + [CLS]·위치 임베딩 → 트랜스포머 인코더 → MLP Head",
+   "img": "ai_vit.png"
   },
   "components": [
    [
@@ -99504,7 +99506,8 @@ const topics = [
      "s": "출처 포함"
     }
    ],
-   "caption": "RAG 파이프라인"
+   "caption": "RAG 동작 흐름: ① 색인(청킹·임베딩·벡터DB) ② 질의(검색 Top-K·증강·생성)",
+   "img": "ai_rag_flow.png"
   },
   "components": [
    [
@@ -124592,7 +124595,8 @@ const topics = [
      "s": "품질·편향"
     }
    ],
-   "caption": "AI 테스트 계층"
+   "caption": "AI 프로젝트 성능 테스트 절차: 계획 → 데이터 준비 → 모델·시스템 성능 → 분석·개선 (운영 모니터링 환류)",
+   "img": "ai_test_process.png"
   },
   "components": [
    [
