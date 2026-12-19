@@ -87959,7 +87959,8 @@ const topics = [
     }
    ],
    "loop": "환경 피드백 학습",
-   "caption": "인지-추론-행동 루프"
+   "caption": "센서·관측 → 인지(VLM) → 행동(VLA) → 안전·제어 → 로봇·환경, 폐루프 피드백",
+   "img": "ai_physical_loop.png"
   },
   "components": [
    [
