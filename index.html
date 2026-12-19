@@ -279,6 +279,8 @@
         .v2-len { font-size: 0.7rem; color: #64748b; font-weight: 600; margin-left: 4px; }
         .v2-ul { margin: 0; padding-left: 18px; color: #e2e8f0; font-size: 0.86rem; line-height: 1.55; }
         .v2-fig { background: rgba(15,23,42,0.6); border: 1px dashed rgba(148,163,184,0.35); border-radius: 10px; padding: 12px 8px; overflow-x: auto; }
+        .v2-fig-imgbox { background: #fff; padding: 8px; }
+        .v2-fig-imgbox img { display: block; width: 100%; height: auto; border-radius: 6px; }
         .v2-box { border: 1.5px solid #60a5fa; border-radius: 6px; padding: 6px 8px; text-align: center; background: rgba(30,58,138,0.25); min-width: 64px; }
         .v2-box b { display: block; color: #f1f5f9; font-size: 0.8rem; line-height: 1.3; }
         .v2-box small { display: block; color: #93c5fd; font-size: 0.68rem; margin-top: 2px; line-height: 1.3; }
@@ -1607,7 +1609,9 @@
             };
             const arrow = (label, dir = '→') => `<div class="v2-arrow">${label ? `<span>${safeInline(label)}</span>` : ''}${dir}</div>`;
             let body = '';
-            if (f.type === 'flow' || f.type === 'cycle') {
+            if (f.img) {
+                return `<div class="v2-fig v2-fig-imgbox"><img src="${escapeHtml(f.img)}" alt="구성도" loading="lazy"></div>${f.caption ? `<div class="v2-cap">${safeInline(f.caption)}</div>` : ''}`;
+            } else if (f.type === 'flow' || f.type === 'cycle') {
                 const n = f.nodes || [];
                 body = `<div class="v2-flow">${n.map((x, i) => box(x) + (i < n.length - 1 ? arrow((f.labels || [])[i]) : '')).join('')}</div>`;
                 if (f.type === 'cycle') body += `<div class="v2-cycle-back">↻ ${safeInline(f.loop || '반복·환류')}</div>`;

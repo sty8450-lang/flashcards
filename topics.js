@@ -55306,7 +55306,8 @@ const topics = [
     }
    ],
    "loop": "목표 달성까지 반복",
-   "caption": "에이전트 실행 루프"
+   "caption": "에이전트 실행 루프 (인지 → 추론·계획 → 행동, 피드백 반복)",
+   "img": "ai_agent_loop.png"
   },
   "components": [
    [
