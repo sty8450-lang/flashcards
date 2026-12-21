@@ -3088,16 +3088,9 @@ ${purpose ? `- 목적·필요성: ${purpose}
             });
             return out.slice(0, 10);
         }
-        // v2 카드: 구성요소 10~12개 중 구분별 대표를 우선해 핵심 6개만 채점, 나머지는 보너스
-        const RECALL_CORE_SIZE = 6;
+        // v2 카드: 암기카드 ④ 구성요소 표가 기준 — 표의 모든 구성요소를 카드 순서대로 채점
         function v2CoreRows(card) {
-            const rows = (card.components || []).filter(r => r && normKw(r[1]).length > 0);
-            // 표 앞쪽(유형·구성·절차)이 핵심이고 관련·비교·한계·사례 등 부가 행은 뒤로 미룸
-            const SIDE = /관련|비교|한계|단점|위험|과제|쟁점|주의|사례|제안|창시|유래|발간|주관|근거|효과|장점|확장|진화|발전/;
-            const core = [];
-            rows.forEach(r => { if (core.length < RECALL_CORE_SIZE && !SIDE.test(r[0])) core.push(r); });
-            rows.forEach(r => { if (core.length < RECALL_CORE_SIZE && !core.includes(r)) core.push(r); });
-            return rows.filter(r => core.includes(r)); // 카드 표 순서 유지
+            return (card.components || []).filter(r => r && normKw(r[1]).length > 0);
         }
         function getCardKeywords(card) {
             if (card.v2 && Array.isArray(card.components) && card.components.length) return v2CoreRows(card).map(r => r[1]);
