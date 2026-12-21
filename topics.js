@@ -128378,7 +128378,8 @@ const topics = [
    "라운드 수 필요",
    "DES",
    "SEED",
-   "Blowfish·Camellia",
+   "Blowfish",
+   "Camellia",
    "SPN",
    "차분·선형 분석"
   ],
@@ -128463,8 +128464,13 @@ const topics = [
    ],
    [
     "알고리즘",
-    "Blowfish·Camellia",
-    "Feistel 계열"
+    "Blowfish",
+    "64비트 블록·16라운드"
+   ],
+   [
+    "알고리즘",
+    "Camellia",
+    "128비트 블록·18/24라운드"
    ],
    [
     "비교",
