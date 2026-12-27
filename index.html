@@ -273,6 +273,25 @@
         .tutor-send-btn { background: var(--accent-gradient); color: #ffffff; border: none; padding: 0 16px; height: 40px; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: opacity 0.15s; }
         .tutor-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
+        /* ===== 답안지 형태 ===== */
+        .as-sheet { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+        .as-q { font-weight: 800; color: #f8fafc; font-size: 0.92rem; line-height: 1.4; }
+        .as-h1 { font-weight: 800; color: #fbbf24; font-size: 0.92rem; margin-top: 8px; line-height: 1.4; }
+        .as-h2 { font-weight: 700; color: #bfdbfe; font-size: 0.84rem; padding-left: 14px; line-height: 1.4; }
+        .as-h1 span, .as-h2 span { margin-right: 6px; }
+        .as-note { color: #e2e8f0; font-size: 0.82rem; line-height: 1.5; padding-left: 14px; text-indent: -9px; }
+        .as-feat { display: inline-block; margin-right: 14px; }
+        .as-fig { background: rgba(15,23,42,0.6); border: 1px solid rgba(148,163,184,0.35); border-radius: 8px; padding: 12px 8px; }
+        .as-row { display: flex; align-items: flex-start; justify-content: center; gap: 6px; }
+        .as-cell { flex: 1; min-width: 0; }
+        .as-cell .v2-box { min-width: 0; }
+        .as-quote { text-align: center; color: #cbd5e1; font-size: 0.72rem; margin-top: 4px; line-height: 1.35; }
+        .as-arrow { color: #94a3b8; padding-top: 6px; }
+        .as-cmp td { width: 42%; }
+        .as-sheet .v2-table { table-layout: fixed; }
+        .as-sheet .v2-table th:first-child, .as-sheet .v2-table td.v2-g { width: 17%; }
+        .as-sheet .v2-table td, .as-sheet .v2-table th { overflow-wrap: anywhere; }
+        .as-end { text-align: right; font-weight: 800; color: #f8fafc; }
         /* ===== v2 카드 ===== */
         .v2-card { flex-direction: column; gap: 14px; }
         .v2-sec { display: flex; flex-direction: column; gap: 6px; }
@@ -912,7 +931,7 @@
         </div>
     </div>
 
-    <script src="topics.js?v=1797985045"></script>
+    <script src="topics.js?v=1798367280"></script>
     <script>
         let currentDeck = [];
         let currentIndex = 0;
@@ -1647,17 +1666,33 @@
                 : `<div class="v2-ai-conv"><div class="v2-ai-col">${items}</div><div class="v2-ai-arrow">⇒</div><div class="v2-ai-target">${safeInline(a.target || '')}</div></div>`;
             return `${fig}${a.conclusion ? `<div class="v2-concl">✍️ ${safeInline(a.conclusion)}</div>` : ''}`;
         }
+        /* ===== 답안지 형태: Ⅰ 개요(개념·특징) → Ⅱ 가.그림 나.3단 표 → Ⅲ 차별화 → "끝" ===== */
+        function p3Html(p) {
+            if (!p) return '';
+            const note = p.note ? `<div class="as-note">- ${safeInline(p.note)}</div>` : '';
+            if (p.type === 'cmp') {
+                const h = p.heads || [];
+                return `<table class="v2-table as-cmp"><thead><tr><th>구분</th><th>${safeInline(h[0] || '')}</th><th>${safeInline(h[1] || '')}</th></tr></thead><tbody>${(p.rows || []).map(r => `<tr><td class="v2-g">${safeInline(r[0])}</td><td>${safeInline(r[1])}</td><td>${safeInline(r[2])}</td></tr>`).join('')}</tbody></table>${note}`;
+            }
+            const sep = p.type === 'flow' ? '<div class="as-arrow">→</div>' : '';
+            return `<div class="as-fig as-row">${(p.items || []).map(x => `<div class="as-cell"><div class="v2-box"><b>${safeInline(x.k)}</b></div><div class="as-quote">"${safeInline(x.d || '')}"</div></div>`).join(sep)}</div>${note}`;
+        }
         function renderV2Html(card) {
-            const def = String(card.def || '');
-            const len = def.length; // 답안지 칸 기준(띄어쓰기 포함)
-            const sec = (label, inner) => inner ? `<div class="v2-sec"><div class="back-section-label">${label}</div>${inner}</div>` : '';
-            return [
-                sec(`① 정의 <span class="v2-len">${len}자</span>`, def ? `<div class="definition-callout">${safeInline(def)}</div>` : ''),
-                sec('② 목적·필요성 (간글)', (card.purpose2 || []).length ? `<ul class="v2-ul">${card.purpose2.map(x => `<li>${safeInline(x)}</li>`).join('')}</ul>` : ''),
-                sec('③ 구성도', v2FigureHtml(card.figure)),
-                sec(`④ 구성요소 <span class="v2-len">${(card.components || []).length}개</span>`, v2ComponentsHtml(card.components)),
-                sec('⑤ 3단락 · AI 연계', v2Ai3Html(card.ai3))
-            ].join('');
+            const name = safeInline(String(card.topic || '').replace(/\s*\([^)]*\)\s*$/, ''));
+            const ft = (card.figure || {}).type;
+            const figName = (ft === 'flow' || ft === 'cycle') ? '절차도' : ft === 'compare' ? '비교도' : '구성도';
+            const h1 = (no, t) => `<div class="as-h1"><span>${no}.</span>${t}</div>`;
+            const h2 = (no, t) => `<div class="as-h2"><span>${no}.</span>${t}</div>`;
+            const feat = (card.feat || []).map((x, i) => `<span class="as-feat">${'①②③'[i]} ${safeInline(x)}</span>`).join('');
+            const notes = (card.purpose2 || []).map(x => `<div class="as-note">- ${safeInline(x)}</div>`).join('');
+            let html = `<div class="as-q">문) ${safeInline(card.topic || '')}</div><div class="as-q">답)</div>`;
+            html += h1('Ⅰ', `${card.lead ? safeInline(card.lead) + ', ' : ''}${name}의 개요`);
+            html += `<table class="v2-table"><tbody><tr><td class="v2-g">개념</td><td>- ${safeInline(card.def || '')}</td></tr>${feat ? `<tr><td class="v2-g">특징</td><td>${feat}</td></tr>` : ''}</tbody></table>${notes}`;
+            html += h1('Ⅱ', `${name}의 ${figName} 및 구성요소`);
+            html += h2('가', `${name}의 ${figName}`) + v2FigureHtml(card.figure);
+            html += h2('나', `${name}의 구성요소 <span class="v2-len">${(card.components || []).length}개</span>`) + v2ComponentsHtml(card.components);
+            if (card.p3) html += h1('Ⅲ', safeInline(card.p3.title || '')) + p3Html(card.p3);
+            return `<div class="as-sheet">${html}<div class="as-end">"끝"</div></div>`;
         }
 
         function renderCardBody(card, ids) {
@@ -3832,7 +3867,7 @@ ${purpose ? `- 목적·필요성: ${purpose}
                 add('② 목적·필요성', card.purpose2);
                 add('③ 구성도', figureLines(card.figure));
                 add('④ 구성요소', (card.components || []).map(r => r.filter(Boolean).join(' | ')));
-                if (card.ai3) add('⑤ AI 연계', [...(card.ai3.items || []).map(x => `${x.k}: ${x.d}`), card.ai3.conclusion]);
+                if (card.p3) add(`Ⅲ ${card.p3.title}`, [...(card.p3.type === 'cmp' ? [['구분', ...(card.p3.heads || [])].join(' | '), ...(card.p3.rows || []).map(r => r.join(' | '))] : (card.p3.items || []).map(x => `${x.k}: ${x.d}`)), card.p3.note]);
             } else {
                 add('① 정의', itemsToLines(card.definition));
                 add(`② ${card.purposeLabel || '목적·필요성'}`, itemsToLines(card.purpose));
