@@ -179720,26 +179720,13 @@ const topics = [
    "부분 완료·실패 상태를 구분해 원자성 보장"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
-    {
-     "t": "활동(Active)",
-     "s": "실행 중"
-    },
-    {
-     "t": "부분 완료",
-     "s": "마지막 연산 후"
-    },
-    {
-     "t": "완료(Committed)",
-     "s": "영구 반영"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 160\" role=\"img\"><rect x=\"8\" y=\"62\" width=\"84\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"50.0\" y=\"80.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">활성</text><text x=\"50.0\" y=\"94.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">Active</text><rect x=\"150\" y=\"14\" width=\"100\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"200.0\" y=\"32.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">부분 완료</text><text x=\"200.0\" y=\"46.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">Partial Committed</text><rect x=\"305\" y=\"14\" width=\"88\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"349.0\" y=\"32.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">완료</text><text x=\"349.0\" y=\"46.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">Committed</text><rect x=\"150\" y=\"110\" width=\"100\" height=\"40\" rx=\"4\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"200.0\" y=\"128.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">실패</text><text x=\"200.0\" y=\"142.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">Failed</text><rect x=\"305\" y=\"110\" width=\"88\" height=\"40\" rx=\"4\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"349.0\" y=\"128.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">철회</text><text x=\"349.0\" y=\"142.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">Aborted</text><line x1=\"92\" y1=\"76\" x2=\"143.9\" y2=\"40.8\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"148.0,38.0 139.1,39.3 143.5,45.8\" fill=\"#94a3b8\"/><line x1=\"92\" y1=\"88\" x2=\"143.9\" y2=\"123.2\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"148.0,126.0 143.5,118.2 139.1,124.7\" fill=\"#94a3b8\"/><line x1=\"250\" y1=\"34\" x2=\"298.0\" y2=\"34.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"303.0,34.0 294.9,30.1 294.9,37.9\" fill=\"#94a3b8\"/><line x1=\"250\" y1=\"130\" x2=\"298.0\" y2=\"130.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"303.0,130.0 294.9,126.1 294.9,133.9\" fill=\"#94a3b8\"/><line x1=\"200\" y1=\"54\" x2=\"200.0\" y2=\"103.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"200.0,108.0 203.9,99.9 196.1,99.9\" fill=\"#94a3b8\"/><text x=\"277\" y=\"28\" fill=\"#94a3b8\" font-size=\"9\" text-anchor=\"middle\" font-weight=\"600\">Commit</text><text x=\"277\" y=\"124\" fill=\"#94a3b8\" font-size=\"9\" text-anchor=\"middle\" font-weight=\"600\">Rollback</text></svg>",
+   "lines": [
+    "활성 → 부분 완료 → 완료",
+    "활성·부분 완료 → 실패 → 철회"
    ],
-   "caption": "트랜잭션 상태전이도",
-   "labels": [
-    "",
-    "COMMIT"
-   ]
+   "caption": "부분 완료 상태에서도 장애가 나면 실패로 전이"
   },
   "components": [
    [
@@ -179957,8 +179944,8 @@ const topics = [
   "figure": {
    "type": "hub",
    "center": {
-    "t": "병행제어",
-    "s": "직렬 가능성"
+    "t": "DBMS 병행제어",
+    "s": "직렬성 보장"
    },
    "left": [
     {
@@ -179970,27 +179957,49 @@ const topics = [
      "s": "Dirty Read"
     },
     {
-     "t": "모순성·연쇄 복귀",
+     "t": "모순성",
      "s": "Inconsistency"
+    },
+    {
+     "t": "연쇄 복귀",
+     "s": "Cascading Rollback"
     }
    ],
    "right": [
     {
-     "t": "로킹·2PL",
-     "s": "비관적"
+     "t": "락킹",
+     "s": "S·X Lock"
+    },
+    {
+     "t": "2PL",
+     "s": "확장·수축"
+    },
+    {
+     "t": "낙관적 검증",
+     "s": "종료 시 검사"
     },
     {
      "t": "타임스탬프",
      "s": "순서 기반"
     },
     {
-     "t": "낙관적 검증·MVCC",
-     "s": "검증·다중버전"
+     "t": "다중버전",
+     "s": "MVCC"
     }
    ],
-   "caption": "병행제어 문제와 기법",
+   "caption": "갱현모연(문제) / 락2낙타다(기법)",
    "leftLabel": "문제",
-   "rightLabel": "기법"
+   "rightLabel": "기법",
+   "more": [
+    {
+     "type": "svg",
+     "svg": "<svg viewBox=\"0 0 400 142\" role=\"img\"><rect x=\"6\" y=\"10\" width=\"92\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"52.0\" y=\"29.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">트랜잭션 1</text><line x1=\"98\" y1=\"25\" x2=\"142.4\" y2=\"67.5\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"146.0,71.0 142.9,62.6 137.4,68.2\" fill=\"#94a3b8\"/><rect x=\"6\" y=\"56\" width=\"92\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"52.0\" y=\"75.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">트랜잭션 2</text><line x1=\"98\" y1=\"71\" x2=\"141.0\" y2=\"71.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"146.0,71.0 137.9,67.1 137.9,74.9\" fill=\"#94a3b8\"/><rect x=\"6\" y=\"102\" width=\"92\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"52.0\" y=\"121.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">트랜잭션 3</text><line x1=\"98\" y1=\"117\" x2=\"142.4\" y2=\"74.5\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"146.0,71.0 137.4,73.8 142.9,79.4\" fill=\"#94a3b8\"/><text x=\"208\" y=\"42\" fill=\"#fbbf24\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">직렬화 수행</text><line x1=\"148\" y1=\"54\" x2=\"268\" y2=\"54\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"148\" y1=\"88\" x2=\"268\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"168\" y=\"76\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">3번</text><line x1=\"188\" y1=\"54\" x2=\"188\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"208\" y=\"76\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">2번</text><line x1=\"228\" y1=\"54\" x2=\"228\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"248\" y=\"76\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">1번</text><line x1=\"270\" y1=\"71\" x2=\"299.0\" y2=\"71.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"304.0,71.0 295.9,67.1 295.9,74.9\" fill=\"#94a3b8\"/><rect x=\"306\" y=\"54\" width=\"86\" height=\"34\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"349.0\" y=\"75.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">데이터</text></svg>",
+     "lines": [
+      "트랜잭션 1·2·3 → 직렬화 수행 → 데이터"
+     ],
+     "caption": "동시 실행해도 순차 실행과 같은 결과 보장"
+    }
+   ]
   },
   "components": [
    [
@@ -180212,24 +180221,50 @@ const topics = [
    "잠금 단위·모드로 일관성과 동시성 균형"
   ],
   "figure": {
-   "type": "compare",
-   "left": {
-    "t": "공유 잠금(S-Lock)",
-    "items": [
-     "읽기 전용",
-     "S-S 공존 가능",
-     "다중 읽기 허용"
-    ]
-   },
-   "right": {
-    "t": "배타 잠금(X-Lock)",
-    "items": [
-     "읽기·쓰기",
-     "다른 잠금 불가",
-     "단독 접근"
-    ]
-   },
-   "caption": "공유 잠금 vs 배타 잠금"
+   "type": "seq",
+   "mid": "x 잠금",
+   "rows": [
+    {
+     "a": "Lock(x)",
+     "v": "T1"
+    },
+    {
+     "v": "T1",
+     "b": "Lock(x) 요청 → 대기",
+     "hi": 1
+    },
+    {
+     "a": "Unlock(x)",
+     "v": "해제"
+    },
+    {
+     "v": "T2",
+     "b": "Lock(x) 획득"
+    }
+   ],
+   "caption": "T1이 해제할 때까지 T2는 대기 상태",
+   "more": [
+    {
+     "type": "compare",
+     "left": {
+      "t": "공유 잠금(S-Lock)",
+      "items": [
+       "읽기 전용",
+       "S-S 공존 가능",
+       "다중 읽기 허용"
+      ]
+     },
+     "right": {
+      "t": "배타 잠금(X-Lock)",
+      "items": [
+       "읽기·쓰기",
+       "다른 잠금 불가",
+       "단독 접근"
+      ]
+     },
+     "caption": "공유 잠금 vs 배타 잠금"
+    }
+   ]
   },
   "components": [
    [
@@ -180446,22 +180481,14 @@ const topics = [
    "단계 분리로 충돌 직렬 가능성을 보장"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
-    {
-     "t": "확장 단계",
-     "s": "Lock만 가능"
-    },
-    {
-     "t": "Lock Point",
-     "s": "최대 잠금"
-    },
-    {
-     "t": "축소 단계",
-     "s": "Unlock만 가능"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 184\" role=\"img\"><rect x=\"140\" y=\"14\" width=\"120\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"146\" y=\"34\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"start\" font-weight=\"600\">Lock3</text><text x=\"254\" y=\"34\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"end\" font-weight=\"600\">Unlock3</text><rect x=\"85\" y=\"50\" width=\"230\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"91\" y=\"70\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"start\" font-weight=\"600\">Lock2</text><text x=\"309\" y=\"70\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"end\" font-weight=\"600\">Unlock2</text><rect x=\"30\" y=\"86\" width=\"340\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"36\" y=\"106\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"start\" font-weight=\"600\">Lock1</text><text x=\"364\" y=\"106\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"end\" font-weight=\"600\">Unlock1</text><line x1=\"140\" y1=\"8\" x2=\"140\" y2=\"128\" stroke=\"#fbbf24\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"260\" y1=\"8\" x2=\"260\" y2=\"128\" stroke=\"#fbbf24\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"80\" y=\"144\" fill=\"#fbbf24\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\">확장</text><text x=\"80\" y=\"161\" fill=\"#94a3b8\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"400\">Lock만</text><text x=\"200\" y=\"144\" fill=\"#fbbf24\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\">차단</text><text x=\"200\" y=\"161\" fill=\"#94a3b8\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"400\">모두 보유</text><text x=\"320\" y=\"144\" fill=\"#fbbf24\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\">수축</text><text x=\"320\" y=\"161\" fill=\"#94a3b8\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"400\">Unlock만</text><line x1=\"20\" y1=\"174\" x2=\"375.0\" y2=\"174.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"380.0,174.0 371.9,170.1 371.9,177.9\" fill=\"#94a3b8\"/><text x=\"388\" y=\"178\" fill=\"#94a3b8\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">t</text></svg>",
+   "lines": [
+    "확장: Lock만 가능",
+    "차단: 모든 Lock 보유 (Lock Point)",
+    "수축: Unlock만 가능"
    ],
-   "caption": "2PL 단계"
+   "caption": "확차수: 확장 → 차단 → 수축 (먼저 건 Lock을 나중에 해제한 예)"
   },
   "components": [
    [
@@ -180683,22 +180710,13 @@ const topics = [
    "판독 위주 환경에서 동시성 극대화"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
-    {
-     "t": "판독 단계",
-     "s": "지역 사본 실행"
-    },
-    {
-     "t": "검증 단계",
-     "s": "직렬성 확인"
-    },
-    {
-     "t": "기록 단계",
-     "s": "DB 반영"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 120\" role=\"img\"><rect x=\"15\" y=\"12\" width=\"123\" height=\"66\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"76\" y=\"42\" fill=\"#f1f5f9\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\">Read 단계</text><text x=\"76\" y=\"62\" fill=\"#94a3b8\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"400\">지역 사본에서 실행</text><rect x=\"138\" y=\"12\" width=\"123\" height=\"66\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"199\" y=\"42\" fill=\"#f1f5f9\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\">검증 단계</text><text x=\"199\" y=\"62\" fill=\"#94a3b8\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"400\">직렬성 확인</text><rect x=\"261\" y=\"12\" width=\"123\" height=\"66\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"322\" y=\"42\" fill=\"#f1f5f9\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\">Write 단계</text><text x=\"322\" y=\"62\" fill=\"#94a3b8\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"400\">DB에 반영</text><line x1=\"15\" y1=\"94\" x2=\"380.0\" y2=\"94.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"385.0,94.0 376.9,90.1 376.9,97.9\" fill=\"#94a3b8\"/><text x=\"200\" y=\"112\" fill=\"#fca5a5\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">검증 실패 시 철회 후 재시작</text></svg>",
+   "lines": [
+    "Read 단계 → 검증 단계 → Write 단계",
+    "검증 실패 시 철회 후 재시작"
    ],
-   "caption": "낙관적 검증 3단계"
+   "caption": "종료 시점에 일괄 검사, 충돌이 적은 환경에 유리"
   },
   "components": [
    [
@@ -180916,26 +180934,36 @@ const topics = [
    "시간 순서 강제로 교착 없이 직렬 가능성 보장"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
-    {
-     "t": "TS(T) 부여",
-     "s": "시작 시각"
-    },
-    {
-     "t": "R/W-TS(X) 비교",
-     "s": "항목 타임스탬프"
-    },
-    {
-     "t": "순서 위반?",
-     "s": "검사"
-    },
-    {
-     "t": "허용 또는 철회",
-     "s": "재시작"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 142\" role=\"img\"><text x=\"40\" y=\"16\" fill=\"#94a3b8\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">트랜잭션</text><circle cx=\"40\" cy=\"38\" r=\"14\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"40\" y=\"42\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">T1</text><line x1=\"56\" y1=\"38\" x2=\"121.7\" y2=\"77.4\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"126.0,80.0 121.1,72.5 117.0,79.2\" fill=\"#94a3b8\"/><circle cx=\"40\" cy=\"80\" r=\"14\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"40\" y=\"84\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">T2</text><line x1=\"56\" y1=\"80\" x2=\"121.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"126.0,80.0 117.9,76.1 117.9,83.9\" fill=\"#94a3b8\"/><circle cx=\"40\" cy=\"122\" r=\"14\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"40\" y=\"126\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">T3</text><line x1=\"56\" y1=\"122\" x2=\"121.7\" y2=\"82.6\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"126.0,80.0 117.0,80.8 121.1,87.5\" fill=\"#94a3b8\"/><line x1=\"130\" y1=\"56\" x2=\"265\" y2=\"56\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><line x1=\"130\" y1=\"104\" x2=\"265\" y2=\"104\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"197\" y=\"44\" fill=\"#fbbf24\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">스케줄러</text><text x=\"197\" y=\"124\" fill=\"#94a3b8\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">Timestamp Ordering</text><circle cx=\"150\" cy=\"80\" r=\"14\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"150\" y=\"84\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">3</text><circle cx=\"197\" cy=\"80\" r=\"14\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"197\" y=\"84\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">2</text><circle cx=\"244\" cy=\"80\" r=\"14\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"244\" y=\"84\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">1</text><line x1=\"268\" y1=\"80\" x2=\"313.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"318.0,80.0 309.9,76.1 309.9,83.9\" fill=\"#94a3b8\"/><rect x=\"320\" y=\"60\" width=\"66\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"353\" y=\"84\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">실행</text></svg>",
+   "lines": [
+    "트랜잭션 → 스케줄러(Timestamp Ordering) → 실행"
    ],
-   "caption": "타임스탬프 순서 규칙"
+   "caption": "타임스탬프가 빠른 순서대로 실행",
+   "more": [
+    {
+     "type": "flow",
+     "nodes": [
+      {
+       "t": "TS(T) 부여",
+       "s": "시작 시각"
+      },
+      {
+       "t": "R/W-TS(X) 비교",
+       "s": "항목 타임스탬프"
+      },
+      {
+       "t": "순서 위반?",
+       "s": "검사"
+      },
+      {
+       "t": "허용 또는 철회",
+       "s": "재시작"
+      }
+     ],
+     "caption": "타임스탬프 순서 규칙"
+    }
+   ]
   },
   "components": [
    [
@@ -181152,26 +181180,38 @@ const topics = [
    "스냅샷 읽기로 동시성과 일관된 조회 보장"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
-    {
-     "t": "쓰기 시 새 버전",
-     "s": "버전 체인"
-    },
-    {
-     "t": "트랜잭션 스냅샷",
-     "s": "시작 시점"
-    },
-    {
-     "t": "가시성 판단",
-     "s": "버전 선택"
-    },
-    {
-     "t": "GC·Vacuum",
-     "s": "구버전 정리"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 152\" role=\"img\"><text x=\"60\" y=\"16\" fill=\"#fbbf24\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">조회 SCN=1024</text><rect x=\"22\" y=\"26\" width=\"76\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"60\" y=\"46\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">1021</text><rect x=\"22\" y=\"56\" width=\"76\" height=\"30\" rx=\"4\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"60\" y=\"76\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">1025</text><rect x=\"22\" y=\"86\" width=\"76\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"60\" y=\"106\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">1011</text><rect x=\"22\" y=\"116\" width=\"76\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"60\" y=\"136\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">1023</text><line x1=\"10\" y1=\"26\" x2=\"10.0\" y2=\"141.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"10.0,146.0 13.9,137.9 6.1,137.9\" fill=\"#94a3b8\"/><line x1=\"100\" y1=\"71\" x2=\"153.0\" y2=\"71.0\" stroke=\"#fca5a5\" stroke-width=\"1.5\"/><polygon points=\"158.0,71.0 149.9,67.1 149.9,74.9\" fill=\"#fca5a5\"/><text x=\"129\" y=\"62\" fill=\"#fca5a5\" font-size=\"9\" text-anchor=\"middle\" font-weight=\"600\">1025 &gt; 1024</text><text x=\"196\" y=\"46\" fill=\"#94a3b8\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">CR 블록</text><rect x=\"160\" y=\"54\" width=\"72\" height=\"34\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"196\" y=\"76\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">1021</text><rect x=\"300\" y=\"34\" width=\"88\" height=\"74\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"344\" y=\"66\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">Undo</text><text x=\"344\" y=\"84\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">Segment</text><line x1=\"298\" y1=\"71\" x2=\"240.0\" y2=\"71.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"235.0,71.0 243.1,74.9 243.1,67.1\" fill=\"#94a3b8\"/><text x=\"266\" y=\"62\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"600\">CR Copy</text><text x=\"244\" y=\"130\" fill=\"#94a3b8\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">조회 시점 이전 버전을 읽음</text></svg>",
+   "lines": [
+    "조회 SCN=1024",
+    "블록 SCN 1025 > 1024 → Undo Segment에서 CR Copy",
+    "CR 블록 SCN 1021을 읽음"
    ],
-   "caption": "MVCC 동작"
+   "caption": "조회 SCN보다 나중에 바뀐 블록은 Undo로 과거 버전을 만들어 읽음",
+   "more": [
+    {
+     "type": "flow",
+     "nodes": [
+      {
+       "t": "쓰기 시 새 버전",
+       "s": "버전 체인"
+      },
+      {
+       "t": "트랜잭션 스냅샷",
+       "s": "시작 시점"
+      },
+      {
+       "t": "가시성 판단",
+       "s": "버전 선택"
+      },
+      {
+       "t": "GC·Vacuum",
+       "s": "구버전 정리"
+      }
+     ],
+     "caption": "MVCC 동작"
+    }
+   ]
   },
   "components": [
    [
@@ -181360,30 +181400,29 @@ const topics = [
    "잠금·버전 검증으로 갱신 직렬화 필요"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
+   "type": "seq",
+   "mid": "x",
+   "rows": [
     {
-     "t": "T1 Read X=100",
-     "s": "읽기"
+     "a": "Read(x)",
+     "v": "500"
     },
     {
-     "t": "T2 Read X=100",
-     "s": "읽기"
+     "v": "500",
+     "b": "Read(x)"
     },
     {
-     "t": "T1 Write X=150",
-     "s": "갱신"
+     "a": "Write(x) +100",
+     "v": "600"
     },
     {
-     "t": "T2 Write X=80",
-     "s": "덮어씀"
-    },
-    {
-     "t": "T1 갱신 소실",
-     "s": "손실"
+     "v": "700",
+     "b": "Write(x) +200",
+     "hi": 1
     }
    ],
-   "caption": "갱신 손실 발생"
+   "result": "T1의 +100 소실 (정상 800 → 결과 700)",
+   "caption": "리와 리와: T1 리와, T2 리와를 엇갈려 배치 (둘 다 먼저 읽음)"
   },
   "components": [
    [
@@ -181568,26 +181607,29 @@ const topics = [
    "커밋된 데이터만 읽도록 격리 필요"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
+   "type": "seq",
+   "mid": "x",
+   "rows": [
     {
-     "t": "T1 Write X",
-     "s": "미완료"
+     "a": "Read(x)",
+     "v": "500"
     },
     {
-     "t": "T2 Read X",
-     "s": "중간값 읽기"
+     "a": "Write(x) +100",
+     "v": "600"
     },
     {
-     "t": "T1 ROLLBACK",
-     "s": "철회"
+     "v": "600",
+     "b": "Read(x)",
+     "hi": 1
     },
     {
-     "t": "T2 오류 데이터",
-     "s": "불일치"
+     "a": "Rollback",
+     "v": "500"
     }
    ],
-   "caption": "현황 파악 오류 발생"
+   "result": "T2는 취소된 값 600을 참조",
+   "caption": "리와 리 롤"
   },
   "components": [
    [
@@ -181779,26 +181821,45 @@ const topics = [
    "트랜잭션 단위 직렬화로 일관 결과 보장"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
+   "type": "seq",
+   "mid": "x, y",
+   "rows": [
     {
-     "t": "T1 합계 시작",
-     "s": "A 읽기"
+     "a": "Read(x)",
+     "v": "x=100"
     },
     {
-     "t": "T2 A→B 이체",
-     "s": "갱신·커밋"
+     "a": "Write(x) +100",
+     "v": "x=200"
     },
     {
-     "t": "T1 B 읽기",
-     "s": "이체 후 값"
+     "v": "x=200",
+     "b": "Read(x)"
     },
     {
-     "t": "합계 불일치",
-     "s": "모순"
+     "v": "x=400",
+     "b": "Write(x) ×2"
+    },
+    {
+     "v": "y=100",
+     "b": "Read(y)"
+    },
+    {
+     "v": "y=200",
+     "b": "Write(y) ×2"
+    },
+    {
+     "a": "Read(y)",
+     "v": "y=200"
+    },
+    {
+     "a": "Write(y) +100",
+     "v": "y=300",
+     "hi": 1
     }
    ],
-   "caption": "모순성 발생"
+   "result": "x=400, y=300 불일치 (순차 실행이면 x=y)",
+   "caption": "리와 / 리와리와 / 리와: x는 T1→T2, y는 T2→T1"
   },
   "components": [
    [
@@ -181983,30 +182044,37 @@ const topics = [
    "회복 가능·비연쇄 스케줄 보장 필요"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
+   "type": "seq",
+   "mid": "x",
+   "rows": [
     {
-     "t": "T1 Write X",
-     "s": "미완료"
+     "a": "Read(x)",
+     "v": "500"
     },
     {
-     "t": "T2 Read X",
-     "s": "의존"
+     "a": "Write(x) +100",
+     "v": "600"
     },
     {
-     "t": "T3 Read T2 결과",
-     "s": "의존 확산"
+     "v": "600",
+     "b": "Read(x)"
     },
     {
-     "t": "T1 철회",
-     "s": "장애"
+     "v": "800",
+     "b": "Write(x) +200"
     },
     {
-     "t": "T2·T3 연쇄 철회",
-     "s": "비용 증가"
+     "v": "800",
+     "b": "Commit"
+    },
+    {
+     "a": "Rollback",
+     "v": "?",
+     "hi": 1
     }
    ],
-   "caption": "연쇄 복귀 발생"
+   "result": "T2는 이미 커밋되어 취소 불가 (회복 불가능)",
+   "caption": "리와 / 리와커 / 롤백: T2가 커밋 전이면 T2도 함께 연쇄 롤백"
   },
   "components": [
    [
@@ -182227,7 +182295,84 @@ const topics = [
      "s": "이상 현상 없음"
     }
    ],
-   "caption": "격리 수준 (아래로 갈수록 강함)"
+   "caption": "격리 수준 (아래로 갈수록 강함)",
+   "more": [
+    {
+     "type": "seq",
+     "title": "Dirty Read",
+     "mid": "x",
+     "rows": [
+      {
+       "a": "Read(x)",
+       "v": "500"
+      },
+      {
+       "a": "Write(x) +100",
+       "v": "600"
+      },
+      {
+       "v": "600",
+       "b": "Read(x)",
+       "hi": 1
+      },
+      {
+       "a": "Rollback",
+       "v": "500"
+      }
+     ],
+     "caption": "D: 리와 리 롤"
+    },
+    {
+     "type": "seq",
+     "title": "Non-Repeatable Read",
+     "mid": "x",
+     "rows": [
+      {
+       "a": "Read(x)",
+       "v": "500"
+      },
+      {
+       "v": "600",
+       "b": "Write(x)"
+      },
+      {
+       "v": "600",
+       "b": "Commit"
+      },
+      {
+       "a": "Read(x)",
+       "v": "600",
+       "hi": 1
+      }
+     ],
+     "caption": "N: 리 와커 리 (같은 행의 값이 바뀜)"
+    },
+    {
+     "type": "seq",
+     "title": "Phantom Read",
+     "mid": "행 수",
+     "rows": [
+      {
+       "a": "Read(범위)",
+       "v": "2건"
+      },
+      {
+       "v": "3건",
+       "b": "Insert"
+      },
+      {
+       "v": "3건",
+       "b": "Commit"
+      },
+      {
+       "a": "Read(범위)",
+       "v": "3건",
+       "hi": 1
+      }
+     ],
+     "caption": "P: 리 추커 리 (없던 행이 나타남)"
+    }
+   ]
   },
   "components": [
    [
@@ -182434,42 +182579,52 @@ const topics = [
    "로그·백업 기반 복원으로 원자성·지속성 보장"
   ],
   "figure": {
-   "type": "hub",
-   "center": {
-    "t": "회복 관리자",
-    "s": "UNDO·REDO"
-   },
-   "left": [
-    {
-     "t": "트랜잭션 장애",
-     "s": "논리 오류"
-    },
-    {
-     "t": "시스템 장애",
-     "s": "전원·OS"
-    },
-    {
-     "t": "매체 장애",
-     "s": "디스크 손상"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 164\" role=\"img\"><rect x=\"140\" y=\"8\" width=\"120\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"200.0\" y=\"28.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">트랜잭션 수행</text><rect x=\"140\" y=\"66\" width=\"120\" height=\"32\" rx=\"4\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"200.0\" y=\"86.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">장애 발생</text><rect x=\"140\" y=\"124\" width=\"120\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"200.0\" y=\"144.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">DB 회복 기법</text><line x1=\"200\" y1=\"40\" x2=\"200.0\" y2=\"59.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"200.0,64.0 203.9,55.9 196.1,55.9\" fill=\"#94a3b8\"/><line x1=\"200\" y1=\"98\" x2=\"200.0\" y2=\"117.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"200.0,122.0 203.9,113.9 196.1,113.9\" fill=\"#94a3b8\"/><ellipse cx=\"56\" cy=\"53\" rx=\"46\" ry=\"18\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"56\" y=\"57\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">로그 기록</text><line x1=\"102\" y1=\"53\" x2=\"198\" y2=\"53\" stroke=\"#fbbf24\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><ellipse cx=\"56\" cy=\"111\" rx=\"46\" ry=\"18\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"56\" y=\"115\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">회복 관리자</text><line x1=\"102\" y1=\"111\" x2=\"198\" y2=\"111\" stroke=\"#fbbf24\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><polygon points=\"272,8 296,82 272,156\" fill=\"#334155\" stroke=\"#94a3b8\"/><rect x=\"306\" y=\"46\" width=\"86\" height=\"72\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"349.0\" y=\"80.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">DB 일관성</text><text x=\"349.0\" y=\"94.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">복구</text></svg>",
+   "lines": [
+    "트랜잭션 수행 → (로그 기록) → 장애 발생 → (회복 관리자) → DB 회복 기법 → DB 일관성 복구"
    ],
-   "right": [
+   "caption": "회로체그: 로그 기반, 체크포인트, 그림자 페이징",
+   "more": [
     {
-     "t": "로그 기반",
-     "s": "즉시·지연 갱신"
-    },
-    {
-     "t": "체크포인트",
-     "s": "회복 범위 축소"
-    },
-    {
-     "t": "그림자 페이징·백업",
-     "s": "페이지·덤프"
+     "type": "hub",
+     "center": {
+      "t": "회복 관리자",
+      "s": "UNDO·REDO"
+     },
+     "left": [
+      {
+       "t": "트랜잭션 장애",
+       "s": "논리 오류"
+      },
+      {
+       "t": "시스템 장애",
+       "s": "전원·OS"
+      },
+      {
+       "t": "매체 장애",
+       "s": "디스크 손상"
+      }
+     ],
+     "right": [
+      {
+       "t": "로그 기반",
+       "s": "즉시·지연 갱신"
+      },
+      {
+       "t": "체크포인트",
+       "s": "회복 범위 축소"
+      },
+      {
+       "t": "그림자 페이징·백업",
+       "s": "페이지·덤프"
+      }
+     ],
+     "caption": "장애 유형과 회복 기법",
+     "leftLabel": "장애",
+     "rightLabel": "기법"
     }
-   ],
-   "caption": "장애 유형과 회복 기법",
-   "leftLabel": "장애",
-   "rightLabel": "기법"
+   ]
   },
   "components": [
    [
@@ -182672,26 +182827,37 @@ const topics = [
    "로그의 이전·이후 값으로 원자성·지속성 복원"
   ],
   "figure": {
-   "type": "compare",
-   "left": {
-    "t": "REDO",
-    "items": [
-     "커밋된 트랜잭션 대상",
-     "After Image 사용",
-     "지속성 보장",
-     "순방향 재실행"
-    ]
-   },
-   "right": {
-    "t": "UNDO",
-    "items": [
-     "미완료 트랜잭션 대상",
-     "Before Image 사용",
-     "원자성 보장",
-     "역방향 취소"
-    ]
-   },
-   "caption": "REDO vs UNDO"
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 162\" role=\"img\"><line x1=\"200\" y1=\"4\" x2=\"200\" y2=\"160\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><rect x=\"8\" y=\"8\" width=\"106\" height=\"32\" rx=\"4\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"61.0\" y=\"28.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">장애 발생</text><rect x=\"8\" y=\"64\" width=\"106\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"61.0\" y=\"84.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">REDO 로그 확인</text><rect x=\"8\" y=\"120\" width=\"106\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"61.0\" y=\"140.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">변경 내용 재실행</text><line x1=\"61\" y1=\"40\" x2=\"61.0\" y2=\"57.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"61.0,62.0 64.9,53.9 57.1,53.9\" fill=\"#94a3b8\"/><line x1=\"61\" y1=\"96\" x2=\"61.0\" y2=\"113.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"61.0,118.0 64.9,109.9 57.1,109.9\" fill=\"#94a3b8\"/><line x1=\"61\" y1=\"108\" x2=\"124\" y2=\"108\" stroke=\"#fbbf24\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><rect x=\"124\" y=\"86\" width=\"70\" height=\"44\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"159.0\" y=\"106.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">커밋 완료</text><text x=\"159.0\" y=\"120.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">트랜잭션</text><rect x=\"208\" y=\"8\" width=\"106\" height=\"32\" rx=\"4\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"261.0\" y=\"28.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">장애 발생</text><rect x=\"208\" y=\"64\" width=\"106\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"261.0\" y=\"84.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">UNDO 로그 확인</text><rect x=\"208\" y=\"120\" width=\"106\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"261.0\" y=\"140.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">변경 내용 되돌리기</text><line x1=\"261\" y1=\"40\" x2=\"261.0\" y2=\"57.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"261.0,62.0 264.9,53.9 257.1,53.9\" fill=\"#94a3b8\"/><line x1=\"261\" y1=\"96\" x2=\"261.0\" y2=\"113.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"261.0,118.0 264.9,109.9 257.1,109.9\" fill=\"#94a3b8\"/><line x1=\"261\" y1=\"108\" x2=\"324\" y2=\"108\" stroke=\"#fbbf24\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><rect x=\"324\" y=\"86\" width=\"70\" height=\"44\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"359.0\" y=\"106.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">커밋 미완료</text><text x=\"359.0\" y=\"120.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">트랜잭션</text></svg>",
+   "lines": [
+    "REDO: 장애 발생 → REDO 로그 확인 → 커밋 완료 트랜잭션 재실행",
+    "UNDO: 장애 발생 → UNDO 로그 확인 → 커밋 미완료 트랜잭션 되돌리기"
+   ],
+   "caption": "커밋 완료 재실행 / 커밋 미완료 되돌림",
+   "more": [
+    {
+     "type": "compare",
+     "left": {
+      "t": "REDO",
+      "items": [
+       "커밋된 트랜잭션 대상",
+       "After Image 사용",
+       "지속성 보장",
+       "순방향 재실행"
+      ]
+     },
+     "right": {
+      "t": "UNDO",
+      "items": [
+       "미완료 트랜잭션 대상",
+       "Before Image 사용",
+       "원자성 보장",
+       "역방향 취소"
+      ]
+     },
+     "caption": "REDO vs UNDO"
+    }
+   ]
   },
   "components": [
    [
@@ -182897,24 +183063,44 @@ const topics = [
    "로그 기록으로 원자성·지속성 보장"
   ],
   "figure": {
-   "type": "compare",
-   "left": {
-    "t": "즉시 갱신",
-    "items": [
-     "변경 즉시 DB 반영",
-     "UNDO·REDO 필요",
-     "Before·After 기록"
-    ]
-   },
-   "right": {
-    "t": "지연 갱신",
-    "items": [
-     "커밋 시 DB 반영",
-     "REDO만 필요",
-     "After Image 기록"
-    ]
-   },
-   "caption": "즉시 갱신 vs 지연 갱신"
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 156\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"104\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"28.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">트랜잭션 수행</text><rect x=\"8\" y=\"62\" width=\"104\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"82.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">로그 기록</text><rect x=\"8\" y=\"116\" width=\"104\" height=\"32\" rx=\"4\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"136.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">장애 발생</text><line x1=\"60\" y1=\"40\" x2=\"60.0\" y2=\"55.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"60.0,60.0 63.9,51.9 56.1,51.9\" fill=\"#94a3b8\"/><line x1=\"60\" y1=\"94\" x2=\"60.0\" y2=\"109.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"60.0,114.0 63.9,105.9 56.1,105.9\" fill=\"#94a3b8\"/><rect x=\"142\" y=\"36\" width=\"136\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"210.0\" y=\"60.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">커밋 완료 → REDO</text><rect x=\"142\" y=\"84\" width=\"136\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"210.0\" y=\"108.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">커밋 미완료 → UNDO</text><line x1=\"112\" y1=\"132\" x2=\"127\" y2=\"132\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"127\" y1=\"132\" x2=\"127\" y2=\"56\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"127\" y1=\"56\" x2=\"135.0\" y2=\"56.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"140.0,56.0 131.9,52.1 131.9,59.9\" fill=\"#94a3b8\"/><line x1=\"127\" y1=\"104\" x2=\"135.0\" y2=\"104.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"140.0,104.0 131.9,100.1 131.9,107.9\" fill=\"#94a3b8\"/><polygon points=\"288,30 306,80 288,130\" fill=\"#334155\" stroke=\"#94a3b8\"/><rect x=\"314\" y=\"50\" width=\"80\" height=\"60\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"354.0\" y=\"78.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">DB 일관성</text><text x=\"354.0\" y=\"92.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">확보</text></svg>",
+   "lines": [
+    "트랜잭션 수행 → 로그 기록 → 장애 발생",
+    "커밋 완료 → REDO / 커밋 미완료 → UNDO → DB 일관성 확보"
+   ],
+   "caption": "장애 발생 시 로그를 확인해 REDO·UNDO 결정",
+   "more": [
+    {
+     "type": "svg",
+     "svg": "<svg viewBox=\"0 0 400 170\" role=\"img\"><line x1=\"200\" y1=\"4\" x2=\"200\" y2=\"166\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"100\" y=\"16\" fill=\"#fbbf24\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">즉시 갱신</text><rect x=\"36\" y=\"26\" width=\"66\" height=\"26\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"69.0\" y=\"43.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">트랜잭션</text><line x1=\"56\" y1=\"52\" x2=\"38.2\" y2=\"87.5\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"36.0,92.0 43.1,86.5 36.1,83.0\" fill=\"#94a3b8\"/><line x1=\"84\" y1=\"52\" x2=\"101.5\" y2=\"81.7\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"104.0,86.0 103.3,77.0 96.5,81.0\" fill=\"#94a3b8\"/><text x=\"34\" y=\"72\" fill=\"#94a3b8\" font-size=\"9\" text-anchor=\"middle\" font-weight=\"600\">갱신</text><text x=\"121\" y=\"72\" fill=\"#94a3b8\" font-size=\"9\" text-anchor=\"middle\" font-weight=\"600\">즉시 반영</text><rect x=\"12\" y=\"94\" width=\"48\" height=\"34\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"36.0\" y=\"115.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">로그</text><path d=\"M78,94 v34 a26,7 0 0 0 52,0 v-34\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><ellipse cx=\"104\" cy=\"94\" rx=\"26\" ry=\"7\" fill=\"#1e3a8a\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"104\" y=\"118\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">DB</text><rect x=\"146\" y=\"26\" width=\"46\" height=\"26\" rx=\"4\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"169.0\" y=\"43.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">장애</text><line x1=\"169\" y1=\"52\" x2=\"169.0\" y2=\"83.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"169.0,88.0 172.9,79.9 165.1,79.9\" fill=\"#94a3b8\"/><text x=\"100\" y=\"148\" fill=\"#fca5a5\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">미완료: UNDO</text><text x=\"100\" y=\"163\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">완료: REDO</text><rect x=\"146\" y=\"90\" width=\"46\" height=\"34\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"169.0\" y=\"105.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">로그</text><text x=\"169.0\" y=\"119.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">참조</text><text x=\"300\" y=\"16\" fill=\"#fbbf24\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">지연 갱신</text><rect x=\"236\" y=\"26\" width=\"66\" height=\"26\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"269.0\" y=\"43.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">트랜잭션</text><line x1=\"256\" y1=\"52\" x2=\"238.2\" y2=\"87.5\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"236.0,92.0 243.1,86.5 236.1,83.0\" fill=\"#94a3b8\"/><line x1=\"284\" y1=\"52\" x2=\"301.5\" y2=\"81.7\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"304.0,86.0 303.3,77.0 296.5,81.0\" fill=\"#94a3b8\"/><text x=\"234\" y=\"72\" fill=\"#94a3b8\" font-size=\"9\" text-anchor=\"middle\" font-weight=\"600\">갱신</text><text x=\"321\" y=\"72\" fill=\"#94a3b8\" font-size=\"9\" text-anchor=\"middle\" font-weight=\"600\">커밋 후 반영</text><rect x=\"212\" y=\"94\" width=\"48\" height=\"34\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"236.0\" y=\"115.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">로그</text><path d=\"M278,94 v34 a26,7 0 0 0 52,0 v-34\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><ellipse cx=\"304\" cy=\"94\" rx=\"26\" ry=\"7\" fill=\"#1e3a8a\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"304\" y=\"118\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">DB</text><rect x=\"346\" y=\"26\" width=\"46\" height=\"26\" rx=\"4\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"369.0\" y=\"43.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">장애</text><line x1=\"369\" y1=\"52\" x2=\"369.0\" y2=\"83.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"369.0,88.0 372.9,79.9 365.1,79.9\" fill=\"#94a3b8\"/><text x=\"300\" y=\"148\" fill=\"#fca5a5\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">미완료: 로그 폐기</text><text x=\"300\" y=\"163\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">완료: REDO</text><rect x=\"346\" y=\"90\" width=\"46\" height=\"34\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"369.0\" y=\"105.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">로그</text><text x=\"369.0\" y=\"119.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">참조</text></svg>",
+     "lines": [
+      "즉시 갱신: 미완료 UNDO, 완료 REDO",
+      "지연 갱신: 미완료 로그 폐기, 완료 REDO"
+     ],
+     "caption": "갱신 시점에 따른 회복 방법"
+    },
+    {
+     "type": "compare",
+     "left": {
+      "t": "즉시 갱신",
+      "items": [
+       "변경 즉시 DB 반영",
+       "UNDO·REDO 필요",
+       "Before·After 기록"
+      ]
+     },
+     "right": {
+      "t": "지연 갱신",
+      "items": [
+       "커밋 시 DB 반영",
+       "REDO만 필요",
+       "After Image 기록"
+      ]
+     },
+     "caption": "즉시 갱신 vs 지연 갱신"
+    }
+   ]
   },
   "components": [
    [
@@ -183124,30 +183310,42 @@ const topics = [
    "체크포인트 이후만 처리해 회복 시간 단축"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
-    {
-     "t": "체크포인트 기록",
-     "s": "버퍼 Flush"
-    },
-    {
-     "t": "장애 발생",
-     "s": "시스템"
-    },
-    {
-     "t": "로그 역방향 검색",
-     "s": "최근 체크포인트"
-    },
-    {
-     "t": "REDO 목록",
-     "s": "커밋 완료"
-    },
-    {
-     "t": "UNDO 목록",
-     "s": "미완료"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 172\" role=\"img\"><line x1=\"10\" y1=\"34\" x2=\"387.0\" y2=\"34.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"392.0,34.0 383.9,30.1 383.9,37.9\" fill=\"#94a3b8\"/><line x1=\"90\" y1=\"34\" x2=\"90\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"210\" y1=\"34\" x2=\"210\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"300\" y1=\"34\" x2=\"300\" y2=\"150\" stroke=\"#f87171\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><rect x=\"108\" y=\"6\" width=\"84\" height=\"22\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"150.0\" y=\"21.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">체크포인트</text><line x1=\"108\" y1=\"17\" x2=\"95.8\" y2=\"27.7\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><polygon points=\"92.0,31.0 100.7,28.6 95.5,22.7\" fill=\"#fbbf24\"/><line x1=\"192\" y1=\"17\" x2=\"204.2\" y2=\"27.7\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><polygon points=\"208.0,31.0 204.5,22.7 199.3,28.6\" fill=\"#fbbf24\"/><rect x=\"276\" y=\"6\" width=\"48\" height=\"22\" rx=\"4\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"21.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">장애</text><line x1=\"20\" y1=\"62\" x2=\"55.0\" y2=\"62.0\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><polygon points=\"60.0,62.0 51.9,58.1 51.9,65.9\" fill=\"#60a5fa\"/><text x=\"34.0\" y=\"56\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">T1</text><line x1=\"70\" y1=\"92\" x2=\"115.0\" y2=\"92.0\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><polygon points=\"120.0,92.0 111.9,88.1 111.9,95.9\" fill=\"#60a5fa\"/><text x=\"89.0\" y=\"86\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">T2</text><line x1=\"130\" y1=\"122\" x2=\"175.0\" y2=\"122.0\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><polygon points=\"180.0,122.0 171.9,118.1 171.9,125.9\" fill=\"#60a5fa\"/><text x=\"149.0\" y=\"116\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">T3</text><line x1=\"190\" y1=\"62\" x2=\"235.0\" y2=\"62.0\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><polygon points=\"240.0,62.0 231.9,58.1 231.9,65.9\" fill=\"#60a5fa\"/><text x=\"209.0\" y=\"56\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">T4</text><line x1=\"228\" y1=\"92\" x2=\"275.0\" y2=\"92.0\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><polygon points=\"280.0,92.0 271.9,88.1 271.9,95.9\" fill=\"#60a5fa\"/><text x=\"248.0\" y=\"86\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">T5</text><line x1=\"270\" y1=\"122\" x2=\"317.0\" y2=\"122.0\" stroke=\"#f87171\" stroke-width=\"1.5\"/><polygon points=\"322.0,122.0 313.9,118.1 313.9,125.9\" fill=\"#f87171\"/><text x=\"290.0\" y=\"116\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">T6</text><rect x=\"338\" y=\"50\" width=\"54\" height=\"24\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"365.0\" y=\"66.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">REDO</text><rect x=\"338\" y=\"80\" width=\"54\" height=\"24\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"365.0\" y=\"96.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">REDO</text><rect x=\"338\" y=\"110\" width=\"54\" height=\"24\" rx=\"4\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"365.0\" y=\"126.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">UNDO</text><line x1=\"110\" y1=\"146\" x2=\"17.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"12.0,146.0 20.1,149.9 20.1,142.1\" fill=\"#94a3b8\"/><line x1=\"110\" y1=\"146\" x2=\"201.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"206.0,146.0 197.9,142.1 197.9,149.9\" fill=\"#94a3b8\"/><text x=\"108\" y=\"164\" fill=\"#94a3b8\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">회복 제외 (T1·T2·T3 커밋 완료)</text><line x1=\"255\" y1=\"146\" x2=\"219.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"214.0,146.0 222.1,149.9 222.1,142.1\" fill=\"#94a3b8\"/><line x1=\"255\" y1=\"146\" x2=\"293.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"298.0,146.0 289.9,142.1 289.9,149.9\" fill=\"#94a3b8\"/><text x=\"262\" y=\"164\" fill=\"#fbbf24\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">회복 대상</text></svg>",
+   "lines": [
+    "T1·T2·T3: 체크포인트 이전 커밋 → 회복 제외",
+    "T4·T5: 체크포인트 이후 커밋 → REDO",
+    "T6: 장애 시 미완료 → UNDO"
    ],
-   "caption": "체크포인트 회복"
+   "caption": "마지막 체크포인트 이후만 회복해 시간 단축",
+   "more": [
+    {
+     "type": "flow",
+     "nodes": [
+      {
+       "t": "체크포인트 기록",
+       "s": "버퍼 Flush"
+      },
+      {
+       "t": "장애 발생",
+       "s": "시스템"
+      },
+      {
+       "t": "로그 역방향 검색",
+       "s": "최근 체크포인트"
+      },
+      {
+       "t": "REDO 목록",
+       "s": "커밋 완료"
+      },
+      {
+       "t": "UNDO 목록",
+       "s": "미완료"
+      }
+     ],
+     "caption": "체크포인트 회복"
+    }
+   ]
   },
   "components": [
    [
@@ -184559,26 +184757,39 @@ const topics = [
    "정상 시 지연(L)과 일관성(C) 선택까지 설계 기준화"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
-    {
-     "t": "분할(P)?",
-     "s": "네트워크"
-    },
-    {
-     "t": "예: A vs C",
-     "s": "CAP"
-    },
-    {
-     "t": "아니오(Else)",
-     "s": "정상"
-    },
-    {
-     "t": "L vs C",
-     "s": "지연 vs 일관성"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 176\" role=\"img\"><polygon points=\"200,34 300,84 200,134 100,84\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"200\" y=\"20\" fill=\"#fbbf24\" font-size=\"17\" text-anchor=\"middle\" font-weight=\"600\">EC</text><text x=\"200\" y=\"33\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">정상 시 일관성</text><text x=\"200\" y=\"154\" fill=\"#fbbf24\" font-size=\"17\" text-anchor=\"middle\" font-weight=\"600\">EL</text><text x=\"200\" y=\"168\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">정상 시 지연 최소</text><text x=\"66\" y=\"84\" fill=\"#fbbf24\" font-size=\"17\" text-anchor=\"middle\" font-weight=\"600\">PA</text><text x=\"66\" y=\"98\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">분할 시 가용성</text><text x=\"334\" y=\"84\" fill=\"#fbbf24\" font-size=\"17\" text-anchor=\"middle\" font-weight=\"600\">PC</text><text x=\"334\" y=\"98\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">분할 시 일관성</text><text x=\"96\" y=\"46\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">MongoDB</text><text x=\"312\" y=\"40\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">VoltDB·HBase</text><text x=\"312\" y=\"54\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">Megastore</text><text x=\"96\" y=\"124\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">Dynamo</text><text x=\"96\" y=\"138\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">Cassandra</text><text x=\"312\" y=\"130\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">PNUTS</text></svg>",
+   "lines": [
+    "PA/EC: MongoDB",
+    "PC/EC: VoltDB·Megastore·HBase",
+    "PA/EL: Dynamo·Cassandra",
+    "PC/EL: PNUTS"
    ],
-   "caption": "PACELC 판단"
+   "caption": "P(장애)일 때 A/C, E(정상)일 때 L/C 선택",
+   "more": [
+    {
+     "type": "flow",
+     "nodes": [
+      {
+       "t": "분할(P)?",
+       "s": "네트워크"
+      },
+      {
+       "t": "예: A vs C",
+       "s": "CAP"
+      },
+      {
+       "t": "아니오(Else)",
+       "s": "정상"
+      },
+      {
+       "t": "L vs C",
+       "s": "지연 vs 일관성"
+      }
+     ],
+     "caption": "PACELC 판단"
+    }
+   ]
   },
   "components": [
    [
@@ -184999,34 +185210,45 @@ const topics = [
    "단일 기준 정보(Golden Record)로 일관성 확보"
   ],
   "figure": {
-   "type": "hub",
-   "center": {
-    "t": "MDM 허브",
-    "s": "Golden Record"
-   },
-   "left": [
-    {
-     "t": "ERP",
-     "s": "원천"
-    },
-    {
-     "t": "CRM",
-     "s": "원천"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 172\" role=\"img\"><rect x=\"10\" y=\"8\" width=\"380\" height=\"84\" rx=\"4\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"22\" y=\"24\" width=\"104\" height=\"52\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"74.0\" y=\"48.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">MRM</text><text x=\"74.0\" y=\"62.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">마스터 관계 정의</text><circle cx=\"200\" cy=\"50\" r=\"36\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"200\" y=\"47\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">마스터</text><text x=\"200\" y=\"63\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">데이터</text><rect x=\"274\" y=\"24\" width=\"104\" height=\"52\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"326.0\" y=\"48.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">업무 데이터</text><text x=\"326.0\" y=\"62.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">표준화</text><line x1=\"126\" y1=\"50\" x2=\"157.0\" y2=\"50.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"162.0,50.0 153.9,46.1 153.9,53.9\" fill=\"#94a3b8\"/><line x1=\"274\" y1=\"50\" x2=\"243.0\" y2=\"50.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"238.0,50.0 246.1,53.9 246.1,46.1\" fill=\"#94a3b8\"/><rect x=\"40\" y=\"120\" width=\"90\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"85.0\" y=\"139.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">ERP</text><line x1=\"85\" y1=\"106\" x2=\"85.0\" y2=\"99.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"85.0,94.0 81.1,102.1 88.9,102.1\" fill=\"#94a3b8\"/><line x1=\"85\" y1=\"106\" x2=\"85.0\" y2=\"113.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"85.0,118.0 88.9,109.9 81.1,109.9\" fill=\"#94a3b8\"/><rect x=\"155\" y=\"120\" width=\"90\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"200.0\" y=\"139.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">SCM</text><line x1=\"200\" y1=\"106\" x2=\"200.0\" y2=\"99.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"200.0,94.0 196.1,102.1 203.9,102.1\" fill=\"#94a3b8\"/><line x1=\"200\" y1=\"106\" x2=\"200.0\" y2=\"113.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"200.0,118.0 203.9,109.9 196.1,109.9\" fill=\"#94a3b8\"/><rect x=\"270\" y=\"120\" width=\"90\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"315.0\" y=\"139.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">SRM</text><line x1=\"315\" y1=\"106\" x2=\"315.0\" y2=\"99.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"315.0,94.0 311.1,102.1 318.9,102.1\" fill=\"#94a3b8\"/><line x1=\"315\" y1=\"106\" x2=\"315.0\" y2=\"113.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"315.0,118.0 318.9,109.9 311.1,109.9\" fill=\"#94a3b8\"/><text x=\"14\" y=\"166\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"start\" font-weight=\"600\">업무 시스템(Legacy)</text></svg>",
+   "lines": [
+    "MRM(마스터 관계 정의) → 마스터 데이터 ← 업무 데이터 표준화",
+    "ERP·SCM·SRM 등 업무 시스템과 연계"
    ],
-   "right": [
+   "caption": "업무 시스템에 흩어진 기준 데이터를 통합",
+   "more": [
     {
-     "t": "SCM·BI",
-     "s": "소비"
-    },
-    {
-     "t": "AI·분석",
-     "s": "소비"
+     "type": "hub",
+     "center": {
+      "t": "MDM 허브",
+      "s": "Golden Record"
+     },
+     "left": [
+      {
+       "t": "ERP",
+       "s": "원천"
+      },
+      {
+       "t": "CRM",
+       "s": "원천"
+      }
+     ],
+     "right": [
+      {
+       "t": "SCM·BI",
+       "s": "소비"
+      },
+      {
+       "t": "AI·분석",
+       "s": "소비"
+      }
+     ],
+     "caption": "MDM 구조",
+     "leftLabel": "통합",
+     "rightLabel": "배포"
     }
-   ],
-   "caption": "MDM 구조",
-   "leftLabel": "통합",
-   "rightLabel": "배포"
+   ]
   },
   "components": [
    [
@@ -185235,30 +185457,40 @@ const topics = [
    "통계·기계학습으로 예측·분류·연관 지식 추출"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
-    {
-     "t": "데이터 선택",
-     "s": "Selection"
-    },
-    {
-     "t": "전처리",
-     "s": "정제"
-    },
-    {
-     "t": "변환",
-     "s": "Transformation"
-    },
-    {
-     "t": "데이터 마이닝",
-     "s": "패턴 추출"
-    },
-    {
-     "t": "해석·평가",
-     "s": "지식"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 150\" role=\"img\"><rect x=\"8\" y=\"28\" width=\"104\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"46.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">K-means</text><text x=\"60.0\" y=\"60.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">거리 기반</text><rect x=\"8\" y=\"80\" width=\"104\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"98.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">DBSCAN</text><text x=\"60.0\" y=\"112.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">밀도 기반</text><polygon points=\"122,28 138,74 122,120\" fill=\"#334155\" stroke=\"#94a3b8\"/><circle cx=\"200\" cy=\"74\" r=\"38\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"200\" y=\"72\" fill=\"#f1f5f9\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"600\">SVM</text><text x=\"200\" y=\"88\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"600\">라벨링</text><polygon points=\"262,28 278,74 262,120\" fill=\"#334155\" stroke=\"#94a3b8\"/><rect x=\"288\" y=\"28\" width=\"104\" height=\"92\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"340\" y=\"66\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">의사결정</text><text x=\"340\" y=\"88\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">데이터 의미 분석</text><text x=\"60\" y=\"142\" fill=\"#fbbf24\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">비지도 학습(군집)</text><text x=\"200\" y=\"142\" fill=\"#fbbf24\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">지도 학습(분류)</text><text x=\"340\" y=\"142\" fill=\"#fbbf24\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">기대 효과</text></svg>",
+   "lines": [
+    "비지도 학습(K-means·DBSCAN) → 지도 학습(SVM) → 의사결정·의미 분석"
    ],
-   "caption": "KDD 프로세스"
+   "caption": "군집화 → 분류 → 의사결정",
+   "more": [
+    {
+     "type": "flow",
+     "nodes": [
+      {
+       "t": "데이터 선택",
+       "s": "Selection"
+      },
+      {
+       "t": "전처리",
+       "s": "정제"
+      },
+      {
+       "t": "변환",
+       "s": "Transformation"
+      },
+      {
+       "t": "데이터 마이닝",
+       "s": "패턴 추출"
+      },
+      {
+       "t": "해석·평가",
+       "s": "지식"
+      }
+     ],
+     "caption": "KDD 프로세스"
+    }
+   ]
   },
   "components": [
    [
@@ -185708,30 +185940,40 @@ const topics = [
    "자연어·영상 처리로 숨은 의미와 여론 파악"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
-    {
-     "t": "수집",
-     "s": "크롤링·로그"
-    },
-    {
-     "t": "전처리",
-     "s": "토큰화·정제"
-    },
-    {
-     "t": "구조화",
-     "s": "벡터·임베딩"
-    },
-    {
-     "t": "분석",
-     "s": "분류·군집·감성"
-    },
-    {
-     "t": "시각화·활용",
-     "s": "인사이트"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 158\" role=\"img\"><rect x=\"8\" y=\"10\" width=\"92\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"54.0\" y=\"30.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">영상</text><rect x=\"300\" y=\"10\" width=\"92\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"346.0\" y=\"30.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">예측</text><line x1=\"256\" y1=\"70\" x2=\"294.5\" y2=\"29.6\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"298.0,26.0 289.6,29.2 295.2,34.6\" fill=\"#94a3b8\"/><rect x=\"8\" y=\"54\" width=\"92\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"54.0\" y=\"74.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">음성</text><rect x=\"300\" y=\"54\" width=\"92\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"346.0\" y=\"74.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">분류</text><line x1=\"256\" y1=\"70\" x2=\"293.0\" y2=\"70.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"298.0,70.0 289.9,66.1 289.9,73.9\" fill=\"#94a3b8\"/><rect x=\"8\" y=\"98\" width=\"92\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"54.0\" y=\"118.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">텍스트</text><rect x=\"300\" y=\"98\" width=\"92\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"346.0\" y=\"118.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">군집</text><line x1=\"256\" y1=\"70\" x2=\"294.5\" y2=\"110.4\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"298.0,114.0 295.2,105.4 289.6,110.8\" fill=\"#94a3b8\"/><polygon points=\"110,10 130,70 110,130\" fill=\"#334155\" stroke=\"#94a3b8\"/><rect x=\"142\" y=\"32\" width=\"114\" height=\"76\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"199.0\" y=\"68.0\" fill=\"#f1f5f9\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\">비정형</text><text x=\"199.0\" y=\"82.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">데이터 마이닝</text><text x=\"54\" y=\"150\" fill=\"#fbbf24\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">다양한 포맷</text><text x=\"346\" y=\"150\" fill=\"#fbbf24\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">분석 결과</text></svg>",
+   "lines": [
+    "영상·음성·텍스트 → 비정형 데이터 마이닝 → 예측·분류·군집"
    ],
-   "caption": "비정형 마이닝 절차"
+   "caption": "다양한 포맷에서 숨은 의미 도출",
+   "more": [
+    {
+     "type": "flow",
+     "nodes": [
+      {
+       "t": "수집",
+       "s": "크롤링·로그"
+      },
+      {
+       "t": "전처리",
+       "s": "토큰화·정제"
+      },
+      {
+       "t": "구조화",
+       "s": "벡터·임베딩"
+      },
+      {
+       "t": "분석",
+       "s": "분류·군집·감성"
+      },
+      {
+       "t": "시각화·활용",
+       "s": "인사이트"
+      }
+     ],
+     "caption": "비정형 마이닝 절차"
+    }
+   ]
   },
   "components": [
    [
@@ -186400,30 +186642,42 @@ const topics = [
    "규칙 도출로 교차 판매·상품 배치 최적화"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
-    {
-     "t": "최소 지지도 설정",
-     "s": "기준"
-    },
-    {
-     "t": "빈발 1-항목집합",
-     "s": "카운트"
-    },
-    {
-     "t": "후보 k-항목집합",
-     "s": "조합 생성"
-    },
-    {
-     "t": "빈발 항목집합",
-     "s": "가지치기"
-    },
-    {
-     "t": "규칙 생성",
-     "s": "신뢰도·향상도"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 162\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"140\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"78.0\" y=\"26.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">지지도</text><text x=\"78.0\" y=\"40.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">P(A∩B)</text><line x1=\"148\" y1=\"28\" x2=\"183.0\" y2=\"74.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"186.0,78.0 184.2,69.2 178.0,73.9\" fill=\"#94a3b8\"/><rect x=\"8\" y=\"58\" width=\"140\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"78.0\" y=\"76.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">신뢰도</text><text x=\"78.0\" y=\"90.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">P(A∩B) / P(A)</text><line x1=\"148\" y1=\"78\" x2=\"181.0\" y2=\"78.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"186.0,78.0 177.9,74.1 177.9,81.9\" fill=\"#94a3b8\"/><rect x=\"8\" y=\"108\" width=\"140\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"78.0\" y=\"126.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">향상도</text><text x=\"78.0\" y=\"140.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">P(A∩B) / (P(A)·P(B))</text><line x1=\"148\" y1=\"128\" x2=\"183.0\" y2=\"82.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"186.0,78.0 178.0,82.1 184.2,86.8\" fill=\"#94a3b8\"/><circle cx=\"222\" cy=\"78\" r=\"34\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"222\" y=\"75\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">연관</text><text x=\"222\" y=\"91\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">규칙</text><polygon points=\"266,48 282,78 266,108\" fill=\"#334155\" stroke=\"#94a3b8\"/><rect x=\"292\" y=\"34\" width=\"100\" height=\"88\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"342\" y=\"64\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">장바구니 분석</text><text x=\"342\" y=\"84\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">마케팅</text><text x=\"342\" y=\"104\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">의사결정</text><text x=\"222\" y=\"130\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"600\">확률적 분석</text></svg>",
+   "lines": [
+    "지지도 P(A∩B)",
+    "신뢰도 P(A∩B)/P(A)",
+    "향상도 P(A∩B)/(P(A)·P(B))"
    ],
-   "caption": "Apriori 절차"
+   "caption": "지신향: 향상도 1 초과면 양의 연관",
+   "more": [
+    {
+     "type": "flow",
+     "nodes": [
+      {
+       "t": "최소 지지도 설정",
+       "s": "기준"
+      },
+      {
+       "t": "빈발 1-항목집합",
+       "s": "카운트"
+      },
+      {
+       "t": "후보 k-항목집합",
+       "s": "조합 생성"
+      },
+      {
+       "t": "빈발 항목집합",
+       "s": "가지치기"
+      },
+      {
+       "t": "규칙 생성",
+       "s": "신뢰도·향상도"
+      }
+     ],
+     "caption": "Apriori 절차"
+    }
+   ]
   },
   "components": [
    [
@@ -186660,7 +186914,27 @@ const topics = [
      "s": "GMM·SOM"
     }
    ],
-   "caption": "군집분석 기법"
+   "caption": "군집분석 기법",
+   "more": [
+    {
+     "type": "compare",
+     "left": {
+      "t": "실루엣 계수",
+      "items": [
+       "군집 간 거리",
+       "군집 내 거리"
+      ]
+     },
+     "right": {
+      "t": "엘보우 기법",
+      "items": [
+       "WCSS 기울기",
+       "꺾이는 지점의 k"
+      ]
+     },
+     "caption": "군집분석 평가 기법"
+    }
+   ]
   },
   "components": [
    [
@@ -186842,26 +187116,37 @@ const topics = [
    "시각적 표현으로 패턴 인지와 의사결정 가속"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
-    {
-     "t": "구조화",
-     "s": "목표·데이터 정의"
-    },
-    {
-     "t": "시각화",
-     "s": "차트·도구 선택"
-    },
-    {
-     "t": "시각 표현",
-     "s": "디자인·인터랙션"
-    },
-    {
-     "t": "인사이트 전달",
-     "s": "스토리텔링"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 176\" role=\"img\"><text x=\"200\" y=\"16\" fill=\"#fbbf24\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">정보 디자인</text><line x1=\"200\" y1=\"28\" x2=\"69.0\" y2=\"28.0\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><polygon points=\"64.0,28.0 72.1,31.9 72.1,24.1\" fill=\"#fbbf24\"/><line x1=\"200\" y1=\"28\" x2=\"331.0\" y2=\"28.0\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><polygon points=\"336.0,28.0 327.9,24.1 327.9,31.9\" fill=\"#fbbf24\"/><text x=\"32\" y=\"32\" fill=\"#94a3b8\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">정보형</text><text x=\"368\" y=\"32\" fill=\"#94a3b8\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">설득형</text><circle cx=\"130\" cy=\"90\" r=\"48\" fill=\"#60a5fa\" fill-opacity=\"0.22\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"114.6\" y=\"84\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">데이터</text><text x=\"114.6\" y=\"99\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">시각화</text><circle cx=\"200\" cy=\"90\" r=\"48\" fill=\"#f472b6\" fill-opacity=\"0.22\" stroke=\"#f472b6\" stroke-width=\"1.5\"/><text x=\"200\" y=\"84\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">정보</text><text x=\"200\" y=\"99\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">시각화</text><circle cx=\"270\" cy=\"90\" r=\"48\" fill=\"#94a3b8\" fill-opacity=\"0.22\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"285.4\" y=\"84\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">인포</text><text x=\"285.4\" y=\"99\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">그래픽</text><rect x=\"100\" y=\"146\" width=\"130\" height=\"24\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"165.0\" y=\"162.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">빅데이터 시각화</text><line x1=\"100\" y1=\"142\" x2=\"100\" y2=\"138\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"138\" x2=\"230\" y2=\"138\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><line x1=\"230\" y1=\"138\" x2=\"230\" y2=\"142\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/></svg>",
+   "lines": [
+    "데이터 시각화 – 정보 시각화 – 인포그래픽 (정보형 → 설득형)",
+    "빅데이터 시각화: 데이터 시각화 + 정보 시각화"
    ],
-   "caption": "시각화 절차"
+   "caption": "정보형 메시지에서 설득형 메시지로",
+   "more": [
+    {
+     "type": "flow",
+     "nodes": [
+      {
+       "t": "구조화",
+       "s": "목표·데이터 정의"
+      },
+      {
+       "t": "시각화",
+       "s": "차트·도구 선택"
+      },
+      {
+       "t": "시각 표현",
+       "s": "디자인·인터랙션"
+      },
+      {
+       "t": "인사이트 전달",
+       "s": "스토리텔링"
+      }
+     ],
+     "caption": "시각화 절차"
+    }
+   ]
   },
   "components": [
    [
@@ -187071,34 +187356,44 @@ const topics = [
    "분산 저장으로 성능·가용성·지역 자율성 확보"
   ],
   "figure": {
-   "type": "hub",
-   "center": {
-    "t": "분산 DBMS",
-    "s": "전역 스키마"
-   },
-   "left": [
-    {
-     "t": "지역 DB 1",
-     "s": "사이트 A"
-    },
-    {
-     "t": "지역 DB 2",
-     "s": "사이트 B"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 160\" role=\"img\"><rect x=\"6\" y=\"50\" width=\"56\" height=\"36\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"34.0\" y=\"72.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">Client</text><rect x=\"86\" y=\"50\" width=\"72\" height=\"36\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"122.0\" y=\"66.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">분산</text><text x=\"122.0\" y=\"80.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">DBMS</text><ellipse cx=\"222\" cy=\"68\" rx=\"40\" ry=\"24\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"222\" y=\"66\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">분산</text><text x=\"222\" y=\"79\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">네트워크</text><line x1=\"62\" y1=\"68\" x2=\"79.0\" y2=\"68.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"84.0,68.0 75.9,64.1 75.9,71.9\" fill=\"#94a3b8\"/><line x1=\"158\" y1=\"68\" x2=\"175.0\" y2=\"68.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"180.0,68.0 171.9,64.1 171.9,71.9\" fill=\"#94a3b8\"/><text x=\"222\" y=\"108\" fill=\"#fca5a5\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">투명성, 2PC</text><rect x=\"278\" y=\"8\" width=\"62\" height=\"36\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"309.0\" y=\"24.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">지역</text><text x=\"309.0\" y=\"38.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">DBMS</text><path d=\"M356,16 v20 a18,5 0 0 0 36,0 v-20\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><ellipse cx=\"374\" cy=\"16\" rx=\"18\" ry=\"5\" fill=\"#1e3a8a\" stroke=\"#60a5fa\"/><text x=\"374\" y=\"34\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">DB</text><line x1=\"340\" y1=\"26\" x2=\"349.0\" y2=\"26.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"354.0,26.0 345.9,22.1 345.9,29.9\" fill=\"#94a3b8\"/><rect x=\"278\" y=\"86\" width=\"62\" height=\"36\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"309.0\" y=\"102.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">지역</text><text x=\"309.0\" y=\"116.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">DBMS</text><path d=\"M356,94 v20 a18,5 0 0 0 36,0 v-20\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><ellipse cx=\"374\" cy=\"94\" rx=\"18\" ry=\"5\" fill=\"#1e3a8a\" stroke=\"#60a5fa\"/><text x=\"374\" y=\"112\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">DB</text><line x1=\"340\" y1=\"104\" x2=\"349.0\" y2=\"104.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"354.0,104.0 345.9,100.1 345.9,107.9\" fill=\"#94a3b8\"/><line x1=\"254\" y1=\"54\" x2=\"272.6\" y2=\"33.7\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"276.0,30.0 267.6,33.3 273.4,38.6\" fill=\"#94a3b8\"/><line x1=\"254\" y1=\"82\" x2=\"272.3\" y2=\"98.6\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"276.0,102.0 272.6,93.7 267.4,99.4\" fill=\"#94a3b8\"/><line x1=\"6\" y1=\"136\" x2=\"68\" y2=\"136\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"37.0\" y=\"152\" fill=\"#fbbf24\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">사용자</text><line x1=\"76\" y1=\"136\" x2=\"166\" y2=\"136\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"121.0\" y=\"152\" fill=\"#fbbf24\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">통합 제어</text><line x1=\"176\" y1=\"136\" x2=\"392\" y2=\"136\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"284.0\" y=\"152\" fill=\"#fbbf24\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">DB 노드 분산</text></svg>",
+   "lines": [
+    "Client → 분산 DBMS → 분산 네트워크(투명성, 2PC) → 지역 DBMS → DB"
    ],
-   "right": [
+   "caption": "위복병분장: 위치·복제·병행·분할·장애 투명성",
+   "more": [
     {
-     "t": "단편화",
-     "s": "수평·수직"
-    },
-    {
-     "t": "복제",
-     "s": "동기·비동기"
+     "type": "hub",
+     "center": {
+      "t": "분산 DBMS",
+      "s": "전역 스키마"
+     },
+     "left": [
+      {
+       "t": "지역 DB 1",
+       "s": "사이트 A"
+      },
+      {
+       "t": "지역 DB 2",
+       "s": "사이트 B"
+      }
+     ],
+     "right": [
+      {
+       "t": "단편화",
+       "s": "수평·수직"
+      },
+      {
+       "t": "복제",
+       "s": "동기·비동기"
+      }
+     ],
+     "caption": "분산 DB 구조",
+     "leftLabel": "네트워크",
+     "rightLabel": "설계"
     }
-   ],
-   "caption": "분산 DB 구조",
-   "leftLabel": "네트워크",
-   "rightLabel": "설계"
+   ]
   },
   "components": [
    [
@@ -187314,32 +187609,52 @@ const topics = [
    "분할로 성능·가용성·관리 용이성 향상"
   ],
   "figure": {
-   "type": "hub",
-   "center": {
-    "t": "파티션 테이블",
-    "s": "논리적 단일"
-   },
-   "left": [
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 154\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"92\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"54.0\" y=\"28.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">성능 향상</text><rect x=\"8\" y=\"50\" width=\"92\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"54.0\" y=\"70.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">가용성</text><rect x=\"8\" y=\"92\" width=\"92\" height=\"32\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"54.0\" y=\"112.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">관리 용이성</text><polygon points=\"110,8 128,66 110,124\" fill=\"#334155\" stroke=\"#94a3b8\"/><rect x=\"138\" y=\"42\" width=\"124\" height=\"48\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"200.0\" y=\"64.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">데이터베이스</text><text x=\"200.0\" y=\"78.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">파티셔닝</text><rect x=\"306\" y=\"18\" width=\"86\" height=\"34\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"349.0\" y=\"39.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">수직 분할</text><rect x=\"306\" y=\"80\" width=\"86\" height=\"34\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"349.0\" y=\"101.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">수평 분할</text><line x1=\"262\" y1=\"60\" x2=\"299.7\" y2=\"38.5\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"304.0,36.0 295.0,36.6 298.9,43.4\" fill=\"#94a3b8\"/><line x1=\"262\" y1=\"72\" x2=\"299.7\" y2=\"93.5\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"304.0,96.0 298.9,88.6 295.0,95.4\" fill=\"#94a3b8\"/><text x=\"54\" y=\"146\" fill=\"#fbbf24\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">목적</text><text x=\"349\" y=\"146\" fill=\"#fbbf24\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">종류</text></svg>",
+   "lines": [
+    "목적: 성능 향상·가용성·관리 용이성",
+    "종류: 수직 분할·수평 분할"
+   ],
+   "caption": "복리레해: 복합, 리스트, 레인지, 해시",
+   "more": [
     {
-     "t": "Range",
-     "s": "범위·날짜"
+     "type": "svg",
+     "svg": "<svg viewBox=\"0 0 400 140\" role=\"img\"><text x=\"66\" y=\"14\" fill=\"#fbbf24\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">Range</text><rect x=\"6\" y=\"28\" width=\"40\" height=\"100\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"26.0\" y=\"76.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">대상</text><text x=\"26.0\" y=\"90.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">DB</text><line x1=\"46\" y1=\"78\" x2=\"63.0\" y2=\"78.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"68.0,78.0 59.9,74.1 59.9,81.9\" fill=\"#94a3b8\"/><rect x=\"70\" y=\"28\" width=\"52\" height=\"28\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"96.0\" y=\"46.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">1월</text><rect x=\"70\" y=\"64\" width=\"52\" height=\"28\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"96.0\" y=\"82.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">2월</text><rect x=\"70\" y=\"100\" width=\"52\" height=\"28\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"96.0\" y=\"118.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">3월</text><line x1=\"138\" y1=\"6\" x2=\"138\" y2=\"136\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"268\" y=\"14\" fill=\"#fbbf24\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">Range-Hash (복합)</text><rect x=\"228\" y=\"24\" width=\"80\" height=\"26\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"268.0\" y=\"41.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">대상 DB</text><line x1=\"268\" y1=\"50\" x2=\"212.9\" y2=\"62.9\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"208.0,64.0 216.8,66.0 215.0,58.3\" fill=\"#94a3b8\"/><rect x=\"150\" y=\"66\" width=\"116\" height=\"24\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"208.0\" y=\"82.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">1월</text><line x1=\"208\" y1=\"90\" x2=\"168\" y2=\"104\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"152\" y=\"104\" width=\"32\" height=\"26\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"168.0\" y=\"121.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">H1</text><line x1=\"208\" y1=\"90\" x2=\"208\" y2=\"104\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"192\" y=\"104\" width=\"32\" height=\"26\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"208.0\" y=\"121.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">H2</text><line x1=\"208\" y1=\"90\" x2=\"248\" y2=\"104\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"232\" y=\"104\" width=\"32\" height=\"26\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"248.0\" y=\"121.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">H3</text><line x1=\"268\" y1=\"50\" x2=\"327.1\" y2=\"62.9\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"332.0,64.0 324.9,58.4 323.2,66.1\" fill=\"#94a3b8\"/><rect x=\"274\" y=\"66\" width=\"116\" height=\"24\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"332.0\" y=\"82.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">2월</text><line x1=\"332\" y1=\"90\" x2=\"292\" y2=\"104\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"276\" y=\"104\" width=\"32\" height=\"26\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"292.0\" y=\"121.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">H1</text><line x1=\"332\" y1=\"90\" x2=\"332\" y2=\"104\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"316\" y=\"104\" width=\"32\" height=\"26\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"332.0\" y=\"121.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">H2</text><line x1=\"332\" y1=\"90\" x2=\"372\" y2=\"104\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"356\" y=\"104\" width=\"32\" height=\"26\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"372.0\" y=\"121.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">H3</text></svg>",
+     "lines": [
+      "Range: 대상 DB → 1월·2월·3월",
+      "Range-Hash: 대상 DB → 월 → H1·H2·H3"
+     ],
+     "caption": "List는 서울·대전·대구, Hash는 해시1~3으로 분할"
     },
     {
-     "t": "List",
-     "s": "값 목록"
+     "type": "hub",
+     "center": {
+      "t": "파티션 테이블",
+      "s": "논리적 단일"
+     },
+     "left": [
+      {
+       "t": "Range",
+       "s": "범위·날짜"
+      },
+      {
+       "t": "List",
+       "s": "값 목록"
+      }
+     ],
+     "right": [
+      {
+       "t": "Hash",
+       "s": "균등 분산"
+      },
+      {
+       "t": "Composite",
+       "s": "복합"
+      }
+     ],
+     "caption": "파티셔닝 유형"
     }
-   ],
-   "right": [
-    {
-     "t": "Hash",
-     "s": "균등 분산"
-    },
-    {
-     "t": "Composite",
-     "s": "복합"
-    }
-   ],
-   "caption": "파티셔닝 유형"
+   ]
   },
   "components": [
    [
@@ -188483,30 +188798,41 @@ const topics = [
    "개체·관계 구조화로 검색·추천·추론 고도화"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
-    {
-     "t": "데이터 수집",
-     "s": "정형·비정형"
-    },
-    {
-     "t": "개체·관계 추출",
-     "s": "NER·RE"
-    },
-    {
-     "t": "온톨로지 매핑",
-     "s": "스키마"
-    },
-    {
-     "t": "그래프 저장",
-     "s": "트리플·속성 그래프"
-    },
-    {
-     "t": "추론·질의",
-     "s": "SPARQL·Cypher"
-    }
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 140\" role=\"img\"><ellipse cx=\"70\" cy=\"40\" rx=\"46\" ry=\"22\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"70\" y=\"44\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">A 사람</text><ellipse cx=\"200\" cy=\"110\" rx=\"46\" ry=\"22\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"200\" y=\"114\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">B 회사</text><ellipse cx=\"330\" cy=\"40\" rx=\"46\" ry=\"22\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"330\" y=\"44\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">C 도시</text><line x1=\"104\" y1=\"56\" x2=\"159.8\" y2=\"91.3\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"164.0,94.0 159.2,86.4 155.1,93.0\" fill=\"#94a3b8\"/><line x1=\"236\" y1=\"96\" x2=\"293.7\" y2=\"60.6\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"298.0,58.0 289.0,58.9 293.1,65.6\" fill=\"#94a3b8\"/><text x=\"118\" y=\"92\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">근무</text><text x=\"284\" y=\"92\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">위치</text><line x1=\"116\" y1=\"40\" x2=\"274\" y2=\"40\" stroke=\"#f87171\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"272\" y1=\"40\" x2=\"279.0\" y2=\"40.0\" stroke=\"#f87171\" stroke-width=\"1.5\"/><polygon points=\"284.0,40.0 275.9,36.1 275.9,43.9\" fill=\"#f87171\"/><text x=\"200\" y=\"32\" fill=\"#fca5a5\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">활동 지역 (추론)</text></svg>",
+   "lines": [
+    "A -근무→ B -위치→ C",
+    "A → C (추론)"
    ],
-   "caption": "지식그래프 구축"
+   "caption": "a → b → c 이면 a → c 추론",
+   "more": [
+    {
+     "type": "flow",
+     "nodes": [
+      {
+       "t": "데이터 수집",
+       "s": "정형·비정형"
+      },
+      {
+       "t": "개체·관계 추출",
+       "s": "NER·RE"
+      },
+      {
+       "t": "온톨로지 매핑",
+       "s": "스키마"
+      },
+      {
+       "t": "그래프 저장",
+       "s": "트리플·속성 그래프"
+      },
+      {
+       "t": "추론·질의",
+       "s": "SPARQL·Cypher"
+      }
+     ],
+     "caption": "지식그래프 구축"
+    }
+   ]
   },
   "components": [
    [
@@ -194646,26 +194972,29 @@ const topics = [
    "범위 잠금·직렬화로 행 집합 일관성 보장"
   ],
   "figure": {
-   "type": "flow",
-   "nodes": [
+   "type": "seq",
+   "mid": "행 수",
+   "rows": [
     {
-     "t": "T1 범위 조회",
-     "s": "조건 검색"
+     "a": "Read(범위)",
+     "v": "2건"
     },
     {
-     "t": "T2 신규 행 삽입",
-     "s": "조건 만족·커밋"
+     "v": "3건",
+     "b": "Insert"
     },
     {
-     "t": "T1 재조회",
-     "s": "행 증가"
+     "v": "3건",
+     "b": "Commit"
     },
     {
-     "t": "팬텀 발생",
-     "s": "불일치"
+     "a": "Read(범위)",
+     "v": "3건",
+     "hi": 1
     }
    ],
-   "caption": "팬텀 발생"
+   "result": "같은 조건인데 없던 행이 나타남",
+   "caption": "리 추커 리"
   },
   "components": [
    [
@@ -198082,6 +198411,2169 @@ const topics = [
     ]
    ],
    "note": "다중값이 서로 독립인지 업무 규칙으로 확인한 뒤 분해함"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "조인 (Join)",
+  "mnemonic": "세동자세외 / NL·SM·Hash",
+  "def": "둘 이상의 릴레이션에서 연관된 튜플을 결합해 하나의 결과 릴레이션을 만드는 연산",
+  "purpose2": [
+   "정규화로 분리된 데이터를 다시 통합해 조회",
+   "데이터 양·분포에 맞는 수행 방식 선택으로 성능 확보"
+  ],
+  "figure": {
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 166\" role=\"img\"><text x=\"38\" y=\"26\" fill=\"#fbbf24\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">NL</text><text x=\"38\" y=\"41\" fill=\"#94a3b8\" font-size=\"9\" text-anchor=\"middle\" font-weight=\"400\">소량·OLTP</text><rect x=\"84\" y=\"8\" width=\"88\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"128.0\" y=\"32.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">선행 A</text><rect x=\"206\" y=\"8\" width=\"88\" height=\"40\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"250.0\" y=\"32.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">행마다 반복</text><rect x=\"328\" y=\"8\" width=\"68\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"362.0\" y=\"26.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">후행 B</text><text x=\"362.0\" y=\"40.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">인덱스</text><line x1=\"172\" y1=\"28\" x2=\"199.0\" y2=\"28.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"204.0,28.0 195.9,24.1 195.9,31.9\" fill=\"#94a3b8\"/><line x1=\"294\" y1=\"28\" x2=\"321.0\" y2=\"28.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"326.0,28.0 317.9,24.1 317.9,31.9\" fill=\"#94a3b8\"/><text x=\"38\" y=\"80\" fill=\"#fbbf24\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">Sort-Merge</text><text x=\"38\" y=\"95\" fill=\"#94a3b8\" font-size=\"9\" text-anchor=\"middle\" font-weight=\"400\">비동등·정렬됨</text><rect x=\"84\" y=\"62\" width=\"88\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"128.0\" y=\"86.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">A 정렬</text><rect x=\"206\" y=\"62\" width=\"88\" height=\"40\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"250.0\" y=\"86.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">병합</text><rect x=\"328\" y=\"62\" width=\"68\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"362.0\" y=\"86.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">B 정렬</text><line x1=\"172\" y1=\"82\" x2=\"199.0\" y2=\"82.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"204.0,82.0 195.9,78.1 195.9,85.9\" fill=\"#94a3b8\"/><line x1=\"328\" y1=\"82\" x2=\"301.0\" y2=\"82.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"296.0,82.0 304.1,85.9 304.1,78.1\" fill=\"#94a3b8\"/><text x=\"38\" y=\"134\" fill=\"#fbbf24\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">Hash</text><text x=\"38\" y=\"149\" fill=\"#94a3b8\" font-size=\"9\" text-anchor=\"middle\" font-weight=\"400\">대용량·동등</text><rect x=\"84\" y=\"116\" width=\"88\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"128.0\" y=\"134.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">A(작은 쪽)</text><text x=\"128.0\" y=\"148.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">Build</text><rect x=\"206\" y=\"116\" width=\"88\" height=\"40\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"250.0\" y=\"140.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">해시 테이블</text><rect x=\"328\" y=\"116\" width=\"68\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"362.0\" y=\"134.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">B(큰 쪽)</text><text x=\"362.0\" y=\"148.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">Probe</text><line x1=\"172\" y1=\"136\" x2=\"199.0\" y2=\"136.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"204.0,136.0 195.9,132.1 195.9,139.9\" fill=\"#94a3b8\"/><line x1=\"328\" y1=\"136\" x2=\"301.0\" y2=\"136.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"296.0,136.0 304.1,139.9 304.1,132.1\" fill=\"#94a3b8\"/></svg>",
+   "lines": [
+    "NL: 선행 행마다 후행 인덱스 탐색",
+    "Sort-Merge: 양쪽 정렬 후 병합",
+    "Hash: 작은 쪽으로 해시 테이블 생성 후 큰 쪽 탐색"
+   ],
+   "caption": "물리 조인 3가지 (옵티마이저가 선택)"
+  },
+  "components": [
+   [
+    "논리",
+    "세타 조인",
+    "=, ≠, >, < 비교 결합"
+   ],
+   [
+    "논리",
+    "동등 조인",
+    "= 조건 결합"
+   ],
+   [
+    "논리",
+    "자연 조인",
+    "같은 이름 컬럼, 중복 제거"
+   ],
+   [
+    "논리",
+    "세미 조인",
+    "EXISTS, 존재하는 행만"
+   ],
+   [
+    "논리",
+    "외부 조인",
+    "불일치 행을 NULL로 보존"
+   ],
+   [
+    "물리",
+    "Nested Loop",
+    "선행 행만큼 후행 반복"
+   ],
+   [
+    "물리",
+    "Sort-Merge",
+    "정렬 후 병합"
+   ],
+   [
+    "물리",
+    "Hash",
+    "Build·Probe, 동등 조건만"
+   ],
+   [
+    "성능 요인",
+    "데이터 양·분포",
+    "I/O, Skew"
+   ],
+   [
+    "성능 요인",
+    "인덱스",
+    "후행 테이블 인덱스 유무"
+   ],
+   [
+    "성능 요인",
+    "정규화 수준",
+    "과도하면 조인 증가"
+   ],
+   [
+    "성능 요인",
+    "실행계획",
+    "조인 순서·방식 결정"
+   ]
+  ],
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "세타 조인",
+   "동등 조인",
+   "자연 조인",
+   "세미 조인",
+   "외부 조인",
+   "Nested Loop",
+   "Sort-Merge",
+   "Hash",
+   "데이터 양·분포",
+   "인덱스",
+   "정규화 수준",
+   "실행계획"
+  ],
+  "lead": "정규화된 테이블 간 정보 통합",
+  "feat": [
+   "논리·물리 유형 구분",
+   "옵티마이저 선택"
+  ],
+  "p3": {
+   "type": "box",
+   "title": "조인 성능 향상 방안",
+   "items": [
+    {
+     "k": "선행 집합 최소화",
+     "d": "조건으로 먼저 거름"
+    },
+    {
+     "k": "인덱스 설계",
+     "d": "후행 조인 컬럼"
+    },
+    {
+     "k": "통계 최신화",
+     "d": "CBO 정확도"
+    }
+   ],
+   "note": "힌트는 통계와 인덱스를 점검한 뒤 보조로 사용함"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "DB 암호화",
+  "mnemonic": "플에하티파 (Plug-in·API·Hybrid·TDE·파일)",
+  "def": "데이터 암호화와 안전한 암호키 관리로 유출 시에도 해독을 막아 기밀성을 유지하는 데이터 보호 방법",
+  "purpose2": [
+   "고유식별정보 등 법적 암호화 의무 준수",
+   "디스크·백업 유출 시 평문 노출 방지"
+  ],
+  "figure": {
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 148\" role=\"img\"><rect x=\"6\" y=\"46\" width=\"92\" height=\"56\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"52.0\" y=\"72.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">애플리케이션</text><text x=\"52.0\" y=\"86.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">API 방식</text><rect x=\"150\" y=\"8\" width=\"132\" height=\"132\" rx=\"4\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"216.0\" y=\"78.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\"></text><text x=\"216\" y=\"26\" fill=\"#fbbf24\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">DB 서버</text><rect x=\"162\" y=\"36\" width=\"108\" height=\"28\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"216.0\" y=\"54.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">Plug-in</text><rect x=\"162\" y=\"70\" width=\"108\" height=\"28\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"216.0\" y=\"88.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">TDE (DBMS)</text><rect x=\"162\" y=\"104\" width=\"108\" height=\"28\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"216.0\" y=\"122.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">파일 암호화 (OS)</text><rect x=\"318\" y=\"46\" width=\"76\" height=\"56\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"356.0\" y=\"72.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">KMS·HSM</text><text x=\"356.0\" y=\"86.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">키 분리</text><line x1=\"98\" y1=\"74\" x2=\"143.0\" y2=\"74.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"148.0,74.0 139.9,70.1 139.9,77.9\" fill=\"#94a3b8\"/><line x1=\"318\" y1=\"74\" x2=\"289.0\" y2=\"74.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"284.0,74.0 292.1,77.9 292.1,70.1\" fill=\"#94a3b8\"/><text x=\"123\" y=\"66\" fill=\"#94a3b8\" font-size=\"9\" text-anchor=\"middle\" font-weight=\"600\">암호문</text></svg>",
+   "lines": [
+    "애플리케이션: API 방식",
+    "DB 서버: Plug-in, TDE, 파일 암호화",
+    "KMS·HSM: 키 분리 보관"
+   ],
+   "caption": "암·복호화 위치에 따른 방식"
+  },
+  "components": [
+   [
+    "방식",
+    "Plug-in",
+    "DB 서버, 부하 높음"
+   ],
+   [
+    "방식",
+    "API",
+    "앱 서버, 앱 수정 필요"
+   ],
+   [
+    "방식",
+    "Hybrid",
+    "Plug-in + API"
+   ],
+   [
+    "방식",
+    "TDE",
+    "DBMS 커널, 앱 수정 거의 없음"
+   ],
+   [
+    "방식",
+    "파일 암호화",
+    "OS 커널 단위"
+   ],
+   [
+    "알고리즘",
+    "AES·ARIA·SEED",
+    "128bit 이상 대칭키"
+   ],
+   [
+    "알고리즘",
+    "SHA-256 이상",
+    "비밀번호 일방향"
+   ],
+   [
+    "키 관리",
+    "KMS·HSM",
+    "DB와 키 분리 보관"
+   ],
+   [
+    "키 관리",
+    "키 회전",
+    "주기적 교체·폐기"
+   ],
+   [
+    "한계",
+    "인덱스 범위 검색 제약",
+    "정렬 순서 상실"
+   ],
+   [
+    "보완",
+    "FPE·토큰화",
+    "형태 보존·대체값"
+   ],
+   [
+    "근거",
+    "개인정보 보호법",
+    "고유식별정보 암호화"
+   ]
+  ],
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "Plug-in",
+   "API",
+   "Hybrid",
+   "TDE",
+   "파일 암호화",
+   "AES·ARIA·SEED",
+   "SHA-256 이상",
+   "KMS·HSM",
+   "키 회전",
+   "인덱스 범위 검색 제약",
+   "FPE·토큰화",
+   "개인정보 보호법"
+  ],
+  "lead": "데이터 유출 피해 최소화",
+  "feat": [
+   "암호화 위치별 방식",
+   "키 분리 관리"
+  ],
+  "p3": {
+   "type": "cmp",
+   "title": "API와 TDE의 비교",
+   "heads": [
+    "API",
+    "TDE"
+   ],
+   "rows": [
+    [
+     "위치",
+     "앱 서버",
+     "DB 서버"
+    ],
+    [
+     "앱 수정",
+     "필요",
+     "거의 없음"
+    ],
+    [
+     "DB 부하",
+     "낮음",
+     "낮음"
+    ],
+    [
+     "방어 범위",
+     "DB 계정 탈취에도 암호문",
+     "파일·백업 탈취"
+    ]
+   ],
+   "note": "TDE는 정상 계정에 평문을 보이므로 접근통제를 병행함"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "논리 데이터 모델링·이력 관리",
+  "mnemonic": "엔속식관정무 / 유최불존 / 점선",
+  "def": "개념 모델을 특정 DBMS에 종속되지 않는 엔터티·속성·식별자·관계로 상세화하고 정규화하는 과정",
+  "purpose2": [
+   "업무 규칙을 반영한 데이터 구조의 기준 확정",
+   "변경 이력 보존으로 과거 시점 조회 지원"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "엔터티 정의",
+     "s": "기본·중심·행위"
+    },
+    {
+     "t": "속성 정의",
+     "s": "도메인"
+    },
+    {
+     "t": "식별자 정의",
+     "s": "PK·AK"
+    },
+    {
+     "t": "관계 정의",
+     "s": "FK·카디널리티"
+    },
+    {
+     "t": "정규화",
+     "s": "보통 3NF"
+    },
+    {
+     "t": "무결성·ERD",
+     "s": "검증·확정"
+    }
+   ],
+   "caption": "논리 데이터 모델링 절차",
+   "more": [
+    {
+     "type": "compare",
+     "left": {
+      "t": "점 이력",
+      "s": "",
+      "items": [
+       "변경일자 1개",
+       "입력 단순",
+       "조회 시 MAX 서브쿼리"
+      ]
+     },
+     "right": {
+      "t": "선분 이력",
+      "s": "",
+      "items": [
+       "시작일 + 종료일",
+       "직전 행 종료일 갱신",
+       "BETWEEN으로 시점 조회"
+      ]
+     },
+     "caption": "데이터 이력 관리 방식"
+    }
+   ]
+  },
+  "components": [
+   [
+    "절차",
+    "엔터티 정의",
+    "기본·중심·행위"
+   ],
+   [
+    "절차",
+    "속성 정의",
+    "타입·길이·제약"
+   ],
+   [
+    "절차",
+    "식별자 정의",
+    "유일·최소·불변·존재"
+   ],
+   [
+    "절차",
+    "관계 정의",
+    "1:1, 1:N, M:N"
+   ],
+   [
+    "절차",
+    "정규화",
+    "중복·이상현상 제거"
+   ],
+   [
+    "절차",
+    "무결성 규칙",
+    "개체·참조·도메인"
+   ],
+   [
+    "절차",
+    "논리 ERD",
+    "IE, Barker, IDEF1X"
+   ],
+   [
+    "이력 종류",
+    "발생 이력",
+    "사건마다 기록"
+   ],
+   [
+    "이력 종류",
+    "변경 이력",
+    "이전 값 보관"
+   ],
+   [
+    "이력 방식",
+    "점 이력",
+    "변경 시점만 저장"
+   ],
+   [
+    "이력 방식",
+    "선분 이력",
+    "시작일·종료일 저장"
+   ],
+   [
+    "DW 이력",
+    "SCD Type 1·2·3",
+    "덮어쓰기·행 추가·컬럼 추가"
+   ]
+  ],
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "엔터티 정의",
+   "속성 정의",
+   "식별자 정의",
+   "관계 정의",
+   "정규화",
+   "무결성 규칙",
+   "논리 ERD",
+   "발생 이력",
+   "변경 이력",
+   "점 이력",
+   "선분 이력",
+   "SCD Type 1·2·3"
+  ],
+  "lead": "개념과 물리 모델의 가교",
+  "feat": [
+   "DBMS 독립적",
+   "정규화 기반"
+  ],
+  "p3": {
+   "type": "cmp",
+   "title": "점 이력과 선분 이력의 비교",
+   "heads": [
+    "점 이력",
+    "선분 이력"
+   ],
+   "rows": [
+    [
+     "저장",
+     "변경일자",
+     "시작일·종료일"
+    ],
+    [
+     "쓰기",
+     "INSERT만",
+     "직전 행도 UPDATE"
+    ],
+    [
+     "시점 조회",
+     "서브쿼리 필요",
+     "BETWEEN 조건"
+    ]
+   ],
+   "note": "시점 조회가 많으면 선분 이력을 선택하고 기간 중첩을 검증함"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "데이터베이스 키 (Key)",
+  "mnemonic": "슈후기대외 / 유최",
+  "def": "릴레이션에서 튜플을 유일하게 식별하거나 릴레이션 간 관계를 맺는 속성 또는 속성 집합",
+  "purpose2": [
+   "튜플 식별로 중복 방지와 개체 무결성 확보",
+   "외래키로 릴레이션 간 참조 무결성 확보"
+  ],
+  "figure": {
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 168\" role=\"img\"><ellipse cx=\"200\" cy=\"84\" rx=\"192\" ry=\"78\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><ellipse cx=\"200\" cy=\"94\" rx=\"140\" ry=\"54\" fill=\"#1e3a8a\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"200\" y=\"24\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">슈퍼키 (유일성)</text><text x=\"200\" y=\"58\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">후보키 (유일성 + 최소성)</text><rect x=\"88\" y=\"74\" width=\"100\" height=\"44\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"138.0\" y=\"94.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">기본키</text><text x=\"138.0\" y=\"108.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">선택된 1개</text><rect x=\"212\" y=\"74\" width=\"100\" height=\"44\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"262.0\" y=\"94.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">대체키</text><text x=\"262.0\" y=\"108.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">나머지 후보키</text></svg>",
+   "lines": [
+    "슈퍼키(유일성) ⊃ 후보키(유일성+최소성) = 기본키 + 대체키"
+   ],
+   "caption": "키의 포함 관계"
+  },
+  "components": [
+   [
+    "식별",
+    "슈퍼키",
+    "유일성만 만족"
+   ],
+   [
+    "식별",
+    "후보키",
+    "유일성·최소성 만족"
+   ],
+   [
+    "식별",
+    "기본키",
+    "후보키 중 대표, NOT NULL"
+   ],
+   [
+    "식별",
+    "대체키",
+    "기본키가 아닌 후보키"
+   ],
+   [
+    "참조",
+    "외래키",
+    "다른 릴레이션 기본키 참조"
+   ],
+   [
+    "특성",
+    "유일성",
+    "튜플을 하나로 구분"
+   ],
+   [
+    "특성",
+    "최소성",
+    "속성을 빼면 식별 불가"
+   ],
+   [
+    "구성",
+    "복합키",
+    "둘 이상 속성"
+   ],
+   [
+    "구성",
+    "자연키",
+    "업무 의미 있는 값"
+   ],
+   [
+    "구성",
+    "인조키",
+    "시퀀스·UUID"
+   ],
+   [
+    "무결성",
+    "개체 무결성",
+    "기본키 NULL 불가"
+   ],
+   [
+    "무결성",
+    "참조 무결성",
+    "외래키는 참조값 또는 NULL"
+   ]
+  ],
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "슈퍼키",
+   "후보키",
+   "기본키",
+   "대체키",
+   "외래키",
+   "유일성",
+   "최소성",
+   "복합키",
+   "자연키",
+   "인조키",
+   "개체 무결성",
+   "참조 무결성"
+  ],
+  "lead": "튜플 식별과 관계의 기준",
+  "feat": [
+   "유일성",
+   "최소성"
+  ],
+  "p3": {
+   "type": "cmp",
+   "title": "자연키와 인조키의 비교",
+   "heads": [
+    "자연키",
+    "인조키"
+   ],
+   "rows": [
+    [
+     "값",
+     "업무 데이터",
+     "시스템 생성"
+    ],
+    [
+     "변경",
+     "가능성 있음",
+     "거의 없음"
+    ],
+    [
+     "주의",
+     "복합키 비대화",
+     "업무 중복 별도 방지"
+    ]
+   ],
+   "note": "인조키를 쓰더라도 업무 식별자에 유니크 제약을 둠"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "함수적 종속·이상현상",
+  "mnemonic": "완부이 / 삽삭갱",
+  "def": "속성 X의 값이 Y의 값을 유일하게 결정하는 관계(X→Y)로, 이상현상을 제거하는 정규화의 근거",
+  "purpose2": [
+   "중복으로 인한 삽입·삭제·갱신 이상의 원인 파악",
+   "종속 유형별로 분해 기준 제시"
+  ],
+  "figure": {
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 160\" role=\"img\"><rect x=\"8\" y=\"60\" width=\"70\" height=\"34\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"43.0\" y=\"81.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">학번</text><rect x=\"8\" y=\"112\" width=\"70\" height=\"34\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"43.0\" y=\"133.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">과목</text><rect x=\"2\" y=\"52\" width=\"82\" height=\"102\" rx=\"4\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"43\" y=\"44\" fill=\"#fbbf24\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">기본키</text><rect x=\"300\" y=\"100\" width=\"90\" height=\"34\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"345.0\" y=\"121.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">성적</text><line x1=\"86\" y1=\"126\" x2=\"293.0\" y2=\"118.2\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"298.0,118.0 289.8,114.4 290.0,122.2\" fill=\"#94a3b8\"/><text x=\"200\" y=\"140\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">완전 함수 종속</text><rect x=\"150\" y=\"14\" width=\"80\" height=\"34\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"35.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">학과</text><rect x=\"300\" y=\"14\" width=\"90\" height=\"34\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"345.0\" y=\"35.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">학과 전화</text><line x1=\"80\" y1=\"68\" x2=\"143.5\" y2=\"38.1\" stroke=\"#f87171\" stroke-width=\"1.5\"/><polygon points=\"148.0,36.0 139.0,35.9 142.3,43.0\" fill=\"#f87171\"/><text x=\"98\" y=\"34\" fill=\"#fca5a5\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">부분</text><line x1=\"230\" y1=\"31\" x2=\"293.0\" y2=\"31.0\" stroke=\"#f87171\" stroke-width=\"1.5\"/><polygon points=\"298.0,31.0 289.9,27.1 289.9,34.9\" fill=\"#f87171\"/><text x=\"264\" y=\"24\" fill=\"#fca5a5\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">이행</text></svg>",
+   "lines": [
+    "{학번, 과목} → 성적: 완전 함수 종속",
+    "학번 → 학과: 부분 함수 종속",
+    "학번 → 학과 → 학과 전화: 이행 함수 종속"
+   ],
+   "caption": "기본키가 {학번, 과목}인 수강 릴레이션"
+  },
+  "components": [
+   [
+    "종속",
+    "완전 함수 종속",
+    "기본키 전체에 종속"
+   ],
+   [
+    "종속",
+    "부분 함수 종속",
+    "기본키 일부에 종속"
+   ],
+   [
+    "종속",
+    "이행 함수 종속",
+    "X→Y, Y→Z면 X→Z"
+   ],
+   [
+    "종속",
+    "결정자·종속자",
+    "X가 Y를 결정"
+   ],
+   [
+    "이상",
+    "삽입 이상",
+    "불필요한 값 함께 입력"
+   ],
+   [
+    "이상",
+    "삭제 이상",
+    "필요한 값까지 소실"
+   ],
+   [
+    "이상",
+    "갱신 이상",
+    "일부만 수정돼 불일치"
+   ],
+   [
+    "추론 규칙",
+    "반사 규칙",
+    "Y⊆X이면 X→Y"
+   ],
+   [
+    "추론 규칙",
+    "증가 규칙",
+    "X→Y면 XZ→YZ"
+   ],
+   [
+    "추론 규칙",
+    "이행 규칙",
+    "X→Y, Y→Z면 X→Z"
+   ],
+   [
+    "정규화",
+    "2NF",
+    "부분 종속 제거"
+   ],
+   [
+    "정규화",
+    "3NF·BCNF",
+    "이행 종속·비후보키 결정자 제거"
+   ]
+  ],
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "완전 함수 종속",
+   "부분 함수 종속",
+   "이행 함수 종속",
+   "결정자·종속자",
+   "삽입 이상",
+   "삭제 이상",
+   "갱신 이상",
+   "반사 규칙",
+   "증가 규칙",
+   "이행 규칙",
+   "2NF",
+   "3NF·BCNF"
+  ],
+  "lead": "정규화의 이론적 근거",
+  "feat": [
+   "결정자와 종속자",
+   "이상현상의 원인"
+  ],
+  "p3": {
+   "type": "flow",
+   "title": "종속 제거와 정규형",
+   "items": [
+    {
+     "k": "부분 종속 제거",
+     "d": "2NF"
+    },
+    {
+     "k": "이행 종속 제거",
+     "d": "3NF"
+    },
+    {
+     "k": "후보키 아닌 결정자 제거",
+     "d": "BCNF"
+    }
+   ],
+   "note": "분해 후 무손실 조인과 종속성 보존을 함께 확인함"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "3단계 스키마·데이터 독립성",
+  "mnemonic": "외개내 / 논물",
+  "def": "데이터베이스를 외부·개념·내부의 3계층으로 분리해 데이터 독립성을 확보하는 ANSI/SPARC 구조",
+  "purpose2": [
+   "한 계층의 변경이 상위 계층에 주는 영향 차단",
+   "사용자별 뷰 제공과 저장 구조 은닉"
+  ],
+  "figure": {
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 188\" role=\"img\"><rect x=\"40\" y=\"8\" width=\"96\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"88.0\" y=\"27.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">외부 스키마 1</text><line x1=\"88\" y1=\"38\" x2=\"165.4\" y2=\"70.1\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"170.0,72.0 164.0,65.3 161.0,72.5\" fill=\"#94a3b8\"/><rect x=\"152\" y=\"8\" width=\"96\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"200.0\" y=\"27.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">외부 스키마 2</text><line x1=\"200\" y1=\"38\" x2=\"200.0\" y2=\"67.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"200.0,72.0 203.9,63.9 196.1,63.9\" fill=\"#94a3b8\"/><rect x=\"264\" y=\"8\" width=\"96\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"312.0\" y=\"27.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">외부 스키마 3</text><line x1=\"312\" y1=\"38\" x2=\"234.6\" y2=\"70.1\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"230.0,72.0 239.0,72.5 236.0,65.3\" fill=\"#94a3b8\"/><rect x=\"120\" y=\"74\" width=\"160\" height=\"34\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"200.0\" y=\"95.0\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">개념 스키마</text><rect x=\"120\" y=\"146\" width=\"160\" height=\"34\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"200.0\" y=\"167.0\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">내부 스키마</text><line x1=\"200\" y1=\"108\" x2=\"200.0\" y2=\"139.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"200.0,144.0 203.9,135.9 196.1,135.9\" fill=\"#94a3b8\"/><text x=\"316\" y=\"62\" fill=\"#fca5a5\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">논리적 독립성</text><text x=\"278\" y=\"131\" fill=\"#fca5a5\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">물리적 독립성</text><text x=\"50\" y=\"62\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"600\">외부/개념 사상</text><text x=\"130\" y=\"131\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"600\">개념/내부 사상</text></svg>",
+   "lines": [
+    "외부 스키마 – (외부/개념 사상, 논리적 독립성) – 개념 스키마",
+    "개념 스키마 – (개념/내부 사상, 물리적 독립성) – 내부 스키마"
+   ],
+   "caption": "ANSI/SPARC 3단계 구조"
+  },
+  "components": [
+   [
+    "스키마",
+    "외부 스키마",
+    "사용자·응용별 뷰"
+   ],
+   [
+    "스키마",
+    "개념 스키마",
+    "조직 전체의 논리 구조"
+   ],
+   [
+    "스키마",
+    "내부 스키마",
+    "물리적 저장 구조"
+   ],
+   [
+    "사상",
+    "외부/개념 사상",
+    "논리적 독립성 제공"
+   ],
+   [
+    "사상",
+    "개념/내부 사상",
+    "물리적 독립성 제공"
+   ],
+   [
+    "독립성",
+    "논리적 독립성",
+    "개념 변경에도 응용 유지"
+   ],
+   [
+    "독립성",
+    "물리적 독립성",
+    "저장 변경에도 개념 유지"
+   ],
+   [
+    "사용자",
+    "응용 개발자",
+    "외부 스키마 사용"
+   ],
+   [
+    "사용자",
+    "DBA",
+    "개념·내부 스키마 관리"
+   ],
+   [
+    "구현",
+    "뷰(View)",
+    "외부 스키마 구현"
+   ],
+   [
+    "구현",
+    "테이블·제약조건",
+    "개념 스키마 구현"
+   ],
+   [
+    "구현",
+    "인덱스·파일",
+    "내부 스키마 구현"
+   ]
+  ],
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "외부 스키마",
+   "개념 스키마",
+   "내부 스키마",
+   "외부/개념 사상",
+   "개념/내부 사상",
+   "논리적 독립성",
+   "물리적 독립성",
+   "응용 개발자",
+   "DBA",
+   "뷰(View)",
+   "테이블·제약조건",
+   "인덱스·파일"
+  ],
+  "lead": "변경 영향의 최소화",
+  "feat": [
+   "계층 분리",
+   "사상 기반 독립성"
+  ],
+  "p3": {
+   "type": "cmp",
+   "title": "논리적·물리적 독립성의 비교",
+   "heads": [
+    "논리적 독립성",
+    "물리적 독립성"
+   ],
+   "rows": [
+    [
+     "변경 대상",
+     "개념 스키마",
+     "내부 스키마"
+    ],
+    [
+     "보호 대상",
+     "외부 스키마·응용",
+     "개념 스키마·응용"
+    ],
+    [
+     "예시",
+     "컬럼 추가",
+     "인덱스·파일 변경"
+    ]
+   ],
+   "note": "논리적 독립성이 물리적 독립성보다 확보하기 어려움"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "B-Tree·B+Tree",
+  "mnemonic": "비모리 / 연순범",
+  "def": "모든 리프의 깊이를 같게 유지하는 균형 다진 탐색 트리로, B+Tree는 데이터 포인터를 리프에만 두고 연결한 구조",
+  "purpose2": [
+   "디스크 I/O 횟수를 트리 높이로 제한",
+   "리프 연결로 범위·정렬 검색 성능 확보"
+  ],
+  "figure": {
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 174\" role=\"img\"><rect x=\"160\" y=\"6\" width=\"80\" height=\"28\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"200.0\" y=\"24.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">30 | 60</text><rect x=\"56\" y=\"60\" width=\"80\" height=\"28\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"96.0\" y=\"78.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">10 | 20</text><line x1=\"200\" y1=\"34\" x2=\"100.9\" y2=\"56.9\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"96.0,58.0 104.8,60.0 103.0,52.4\" fill=\"#94a3b8\"/><rect x=\"160\" y=\"60\" width=\"80\" height=\"28\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"200.0\" y=\"78.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">40 | 50</text><line x1=\"200\" y1=\"34\" x2=\"200.0\" y2=\"53.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"200.0,58.0 203.9,49.9 196.1,49.9\" fill=\"#94a3b8\"/><rect x=\"264\" y=\"60\" width=\"80\" height=\"28\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"304.0\" y=\"78.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">70 | 80</text><line x1=\"200\" y1=\"34\" x2=\"299.1\" y2=\"56.9\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"304.0,58.0 297.0,52.4 295.2,60.0\" fill=\"#94a3b8\"/><rect x=\"10\" y=\"118\" width=\"112\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"66.0\" y=\"137.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">10·12·15·18</text><line x1=\"96\" y1=\"88\" x2=\"69.7\" y2=\"112.6\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"66.0,116.0 74.6,113.3 69.3,107.6\" fill=\"#94a3b8\"/><line x1=\"122\" y1=\"133\" x2=\"129.0\" y2=\"133.0\" stroke=\"#f87171\" stroke-width=\"1.5\"/><polygon points=\"134.0,133.0 125.9,129.1 125.9,136.9\" fill=\"#f87171\"/><rect x=\"136\" y=\"118\" width=\"112\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"192.0\" y=\"137.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">40·42·45·48</text><line x1=\"200\" y1=\"88\" x2=\"193.4\" y2=\"111.2\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"192.0,116.0 198.0,109.3 190.5,107.1\" fill=\"#94a3b8\"/><line x1=\"248\" y1=\"133\" x2=\"255.0\" y2=\"133.0\" stroke=\"#f87171\" stroke-width=\"1.5\"/><polygon points=\"260.0,133.0 251.9,129.1 251.9,136.9\" fill=\"#f87171\"/><rect x=\"262\" y=\"118\" width=\"112\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"318.0\" y=\"137.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">70·72·75·78</text><line x1=\"304\" y1=\"88\" x2=\"315.8\" y2=\"111.5\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"318.0,116.0 317.9,107.0 310.9,110.5\" fill=\"#94a3b8\"/><text x=\"26\" y=\"24\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"start\" font-weight=\"600\">루트</text><text x=\"20\" y=\"78\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"start\" font-weight=\"600\">브랜치</text><text x=\"200\" y=\"166\" fill=\"#fca5a5\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">리프: 모든 키 + 데이터 포인터, 연결 리스트</text></svg>",
+   "lines": [
+    "루트 → 브랜치 → 리프",
+    "리프에 모든 키와 데이터 포인터, 리프끼리 연결"
+   ],
+   "caption": "B+Tree 구조 (브랜치마다 가운데 리프만 표시)"
+  },
+  "components": [
+   [
+    "구조",
+    "루트 노드",
+    "탐색 시작점"
+   ],
+   [
+    "구조",
+    "브랜치 노드",
+    "경로 안내용 키"
+   ],
+   [
+    "구조",
+    "리프 노드",
+    "키와 데이터 포인터"
+   ],
+   [
+    "구조",
+    "리프 연결 리스트",
+    "순차·범위 검색"
+   ],
+   [
+    "특성",
+    "균형 유지",
+    "모든 리프 깊이 동일"
+   ],
+   [
+    "특성",
+    "높은 차수",
+    "낮은 높이, 적은 I/O"
+   ],
+   [
+    "연산",
+    "노드 분할",
+    "가득 차면 분할"
+   ],
+   [
+    "연산",
+    "노드 병합",
+    "최소치 미달 시 병합"
+   ],
+   [
+    "연산",
+    "탐색 O(log n)",
+    "높이만큼 접근"
+   ],
+   [
+    "B-Tree",
+    "모든 노드에 데이터",
+    "중간에서 탐색 종료 가능"
+   ],
+   [
+    "B+Tree",
+    "리프에만 데이터",
+    "팬아웃 증가"
+   ],
+   [
+    "활용",
+    "RDBMS 인덱스",
+    "InnoDB 등"
+   ]
+  ],
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "루트 노드",
+   "브랜치 노드",
+   "리프 노드",
+   "리프 연결 리스트",
+   "균형 유지",
+   "높은 차수",
+   "노드 분할",
+   "노드 병합",
+   "탐색 O(log n)",
+   "모든 노드에 데이터",
+   "리프에만 데이터",
+   "RDBMS 인덱스"
+  ],
+  "lead": "디스크 기반 색인의 표준",
+  "feat": [
+   "균형 트리",
+   "범위 검색"
+  ],
+  "p3": {
+   "type": "cmp",
+   "title": "B-Tree와 B+Tree의 비교",
+   "heads": [
+    "B-Tree",
+    "B+Tree"
+   ],
+   "rows": [
+    [
+     "데이터 위치",
+     "모든 노드",
+     "리프 노드"
+    ],
+    [
+     "범위 검색",
+     "트리 재순회",
+     "리프 연결 순회"
+    ],
+    [
+     "탐색 시간",
+     "위치에 따라 다름",
+     "일정함"
+    ]
+   ],
+   "note": "쓰기 비중이 매우 크면 LSM-Tree를 함께 검토함"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "클러스터드·논클러스터드 인덱스",
+  "mnemonic": "정하리 / 별여포",
+  "def": "데이터 행을 인덱스 키 순서로 저장하는지, 별도 구조에서 행 위치를 가리키는지에 따른 인덱스 구분",
+  "purpose2": [
+   "범위 조회와 단건 조회에 맞는 접근 경로 설계",
+   "랜덤 I/O를 줄여 조회 성능 향상"
+  ],
+  "figure": {
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 174\" role=\"img\"><line x1=\"200\" y1=\"4\" x2=\"200\" y2=\"160\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"100\" y=\"16\" fill=\"#fbbf24\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">클러스터드</text><text x=\"300\" y=\"16\" fill=\"#fbbf24\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">논클러스터드</text><rect x=\"60\" y=\"28\" width=\"80\" height=\"26\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"45.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">인덱스</text><rect x=\"12\" y=\"100\" width=\"176\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"118.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">1 2 3 4 5 6</text><text x=\"100.0\" y=\"132.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">리프 = 데이터 (키 순 정렬)</text><line x1=\"100\" y1=\"54\" x2=\"100.0\" y2=\"93.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"100.0,98.0 103.9,89.9 96.1,89.9\" fill=\"#94a3b8\"/><rect x=\"260\" y=\"24\" width=\"80\" height=\"24\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"40.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">인덱스</text><rect x=\"214\" y=\"68\" width=\"172\" height=\"28\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"86.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">1 2 3 4 5 6</text><line x1=\"300\" y1=\"48\" x2=\"300.0\" y2=\"61.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"300.0,66.0 303.9,57.9 296.1,57.9\" fill=\"#94a3b8\"/><rect x=\"214\" y=\"122\" width=\"172\" height=\"28\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"140.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">4 1 6 3 5 2</text><line x1=\"240\" y1=\"96\" x2=\"270.9\" y2=\"117.2\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"275.0,120.0 270.5,112.2 266.1,118.6\" fill=\"#94a3b8\"/><line x1=\"275\" y1=\"96\" x2=\"365.2\" y2=\"118.8\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"370.0,120.0 363.1,114.2 361.2,121.8\" fill=\"#94a3b8\"/><line x1=\"325\" y1=\"96\" x2=\"236.8\" y2=\"118.8\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"232.0,120.0 240.8,121.8 238.9,114.2\" fill=\"#94a3b8\"/><text x=\"300\" y=\"166\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"600\">리프 = 행 위치(RID·PK)</text></svg>",
+   "lines": [
+    "클러스터드: 리프가 데이터, 키 순 정렬",
+    "논클러스터드: 리프가 행 위치(RID·PK)를 가리킴"
+   ],
+   "caption": "두 인덱스의 리프 구조"
+  },
+  "components": [
+   [
+    "클러스터드",
+    "키 순 정렬 저장",
+    "테이블당 1개"
+   ],
+   [
+    "클러스터드",
+    "리프 = 데이터",
+    "추가 조회 없음"
+   ],
+   [
+    "클러스터드",
+    "범위 조회 유리",
+    "연속 블록 읽기"
+   ],
+   [
+    "클러스터드",
+    "페이지 분할",
+    "중간 삽입 부하"
+   ],
+   [
+    "논클러스터드",
+    "별도 구조",
+    "테이블당 여러 개"
+   ],
+   [
+    "논클러스터드",
+    "행 위치 포인터",
+    "RID 또는 PK"
+   ],
+   [
+    "논클러스터드",
+    "랜덤 액세스",
+    "대량 조회 시 불리"
+   ],
+   [
+    "최적화",
+    "커버링 인덱스",
+    "테이블 접근 생략"
+   ],
+   [
+    "최적화",
+    "결합 인덱스",
+    "컬럼 순서가 중요"
+   ],
+   [
+    "기준",
+    "선택도·카디널리티",
+    "높을수록 효율적"
+   ],
+   [
+    "기준",
+    "클러스터링 팩터",
+    "저장 순서와 일치도"
+   ],
+   [
+    "주의",
+    "인덱스 과다",
+    "DML 성능 저하"
+   ]
+  ],
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "키 순 정렬 저장",
+   "리프 = 데이터",
+   "범위 조회 유리",
+   "페이지 분할",
+   "별도 구조",
+   "행 위치 포인터",
+   "랜덤 액세스",
+   "커버링 인덱스",
+   "결합 인덱스",
+   "선택도·카디널리티",
+   "클러스터링 팩터",
+   "인덱스 과다"
+  ],
+  "lead": "저장 순서에 따른 색인",
+  "feat": [
+   "정렬 저장 여부",
+   "리프 내용 차이"
+  ],
+  "p3": {
+   "type": "cmp",
+   "title": "클러스터드와 논클러스터드의 비교",
+   "heads": [
+    "클러스터드",
+    "논클러스터드"
+   ],
+   "rows": [
+    [
+     "개수",
+     "1개",
+     "여러 개"
+    ],
+    [
+     "리프",
+     "데이터 행",
+     "행 위치"
+    ],
+    [
+     "유리한 조회",
+     "범위·정렬",
+     "소량·커버링"
+    ]
+   ],
+   "note": "클러스터드 키는 짧고 변경이 적은 순차 증가 값이 좋음"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "데이터 웨어하우스 (DW)",
+  "mnemonic": "주통시비 / 별눈",
+  "def": "의사결정 지원을 위해 여러 원천 데이터를 주제별로 통합해 시계열로 축적하는 비휘발성 데이터 저장소",
+  "purpose2": [
+   "운영계와 분석계를 분리해 성능 간섭 방지",
+   "전사 기준으로 통합된 분석 데이터 제공"
+  ],
+  "figure": {
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 92\" role=\"img\"><rect x=\"4\" y=\"14\" width=\"70\" height=\"28\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"39.0\" y=\"32.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">운영 DB</text><rect x=\"4\" y=\"52\" width=\"70\" height=\"28\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"39.0\" y=\"70.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">외부 자료</text><rect x=\"96\" y=\"28\" width=\"58\" height=\"40\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"125.0\" y=\"52.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">ETL</text><rect x=\"178\" y=\"18\" width=\"82\" height=\"60\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"219.0\" y=\"46.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">DW</text><text x=\"219.0\" y=\"60.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">전사 통합</text><rect x=\"286\" y=\"14\" width=\"48\" height=\"28\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"310.0\" y=\"32.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">DM</text><rect x=\"286\" y=\"54\" width=\"48\" height=\"28\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"310.0\" y=\"72.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">DM</text><rect x=\"350\" y=\"28\" width=\"46\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"373.0\" y=\"52.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">OLAP</text><line x1=\"74\" y1=\"28\" x2=\"89.9\" y2=\"39.1\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"94.0,42.0 89.6,34.1 85.1,40.6\" fill=\"#94a3b8\"/><line x1=\"74\" y1=\"66\" x2=\"89.7\" y2=\"56.6\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"94.0,54.0 85.0,54.8 89.1,61.5\" fill=\"#94a3b8\"/><line x1=\"154\" y1=\"48\" x2=\"171.0\" y2=\"48.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"176.0,48.0 167.9,44.1 167.9,51.9\" fill=\"#94a3b8\"/><line x1=\"260\" y1=\"40\" x2=\"279.5\" y2=\"30.2\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"284.0,28.0 275.0,28.1 278.5,35.1\" fill=\"#94a3b8\"/><line x1=\"260\" y1=\"56\" x2=\"279.5\" y2=\"65.8\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"284.0,68.0 278.5,60.9 275.0,67.9\" fill=\"#94a3b8\"/><line x1=\"334\" y1=\"28\" x2=\"344.5\" y2=\"38.5\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"348.0,42.0 345.0,33.5 339.5,39.0\" fill=\"#94a3b8\"/><line x1=\"334\" y1=\"68\" x2=\"344.5\" y2=\"57.5\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"348.0,54.0 339.5,57.0 345.0,62.5\" fill=\"#94a3b8\"/></svg>",
+   "lines": [
+    "운영 DB·외부 자료 → ETL → DW → 데이터 마트 → OLAP"
+   ],
+   "caption": "DW 구성도",
+   "more": [
+    {
+     "type": "svg",
+     "svg": "<svg viewBox=\"0 0 400 170\" role=\"img\"><text x=\"100\" y=\"14\" fill=\"#fbbf24\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">스타 스키마</text><text x=\"300\" y=\"14\" fill=\"#fbbf24\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">스노우플레이크</text><line x1=\"200\" y1=\"4\" x2=\"200\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><rect x=\"68\" y=\"66\" width=\"64\" height=\"30\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"85.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">사실</text><rect x=\"12\" y=\"28\" width=\"54\" height=\"24\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"39.0\" y=\"44.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">시간</text><line x1=\"39\" y1=\"52\" x2=\"80\" y2=\"66\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"134\" y=\"28\" width=\"54\" height=\"24\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"161.0\" y=\"44.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">지역</text><line x1=\"161\" y1=\"52\" x2=\"120\" y2=\"66\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"12\" y=\"108\" width=\"54\" height=\"24\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"39.0\" y=\"124.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">상품</text><line x1=\"39\" y1=\"108\" x2=\"80\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"134\" y=\"108\" width=\"54\" height=\"24\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"161.0\" y=\"124.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">고객</text><line x1=\"161\" y1=\"108\" x2=\"120\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"268\" y=\"66\" width=\"64\" height=\"30\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"85.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">사실</text><rect x=\"212\" y=\"28\" width=\"54\" height=\"24\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"239.0\" y=\"44.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">시간</text><line x1=\"239\" y1=\"52\" x2=\"280\" y2=\"66\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"334\" y=\"28\" width=\"54\" height=\"24\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"361.0\" y=\"44.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">지역</text><line x1=\"361\" y1=\"52\" x2=\"320\" y2=\"66\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"212\" y=\"108\" width=\"54\" height=\"24\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"239.0\" y=\"124.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">상품</text><line x1=\"239\" y1=\"108\" x2=\"280\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"334\" y=\"108\" width=\"54\" height=\"24\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"361.0\" y=\"124.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">고객</text><line x1=\"361\" y1=\"108\" x2=\"320\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"212\" y=\"142\" width=\"54\" height=\"22\" rx=\"4\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"239.0\" y=\"157.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">분류</text><line x1=\"239\" y1=\"132\" x2=\"239\" y2=\"142\" stroke=\"#f87171\" stroke-width=\"1.5\"/></svg>",
+     "lines": [],
+     "caption": "다차원 모델: 차원 정규화 여부로 구분"
+    }
+   ]
+  },
+  "components": [
+   [
+    "특징",
+    "주제 지향성",
+    "고객·상품 등 주제별"
+   ],
+   [
+    "특징",
+    "통합성",
+    "코드·단위 일관화"
+   ],
+   [
+    "특징",
+    "시계열성",
+    "기간별 이력 축적"
+   ],
+   [
+    "특징",
+    "비휘발성",
+    "적재 후 조회 위주"
+   ],
+   [
+    "구성",
+    "ETL",
+    "추출·변환·적재"
+   ],
+   [
+    "구성",
+    "ODS",
+    "운영 데이터 임시 통합"
+   ],
+   [
+    "구성",
+    "데이터 마트",
+    "부서·주제별 부분집합"
+   ],
+   [
+    "구성",
+    "메타데이터",
+    "항목 정의·계보"
+   ],
+   [
+    "모델",
+    "사실·차원 테이블",
+    "측정값과 분석 관점"
+   ],
+   [
+    "모델",
+    "스타 스키마",
+    "차원 비정규화, 조인 적음"
+   ],
+   [
+    "모델",
+    "스노우플레이크",
+    "차원 정규화, 중복 적음"
+   ],
+   [
+    "활용",
+    "OLAP·BI",
+    "다차원 분석"
+   ]
+  ],
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "주제 지향성",
+   "통합성",
+   "시계열성",
+   "비휘발성",
+   "ETL",
+   "ODS",
+   "데이터 마트",
+   "메타데이터",
+   "사실·차원 테이블",
+   "스타 스키마",
+   "스노우플레이크",
+   "OLAP·BI"
+  ],
+  "lead": "의사결정용 통합 저장소",
+  "feat": [
+   "주제 지향·통합",
+   "시계열·비휘발"
+  ],
+  "p3": {
+   "type": "cmp",
+   "title": "DW와 데이터 레이크의 비교",
+   "heads": [
+    "DW",
+    "데이터 레이크"
+   ],
+   "rows": [
+    [
+     "데이터",
+     "정제된 정형",
+     "원시 정형·비정형"
+    ],
+    [
+     "스키마",
+     "On Write",
+     "On Read"
+    ],
+    [
+     "사용자",
+     "현업·BI 분석가",
+     "데이터 과학자"
+    ]
+   ],
+   "note": "두 장점을 합친 구조가 레이크하우스임"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "OLAP",
+  "mnemonic": "롤드슬다피 / RMH",
+  "def": "다차원 데이터를 사용자가 직접 대화식으로 분석해 의사결정을 지원하는 온라인 분석 처리 기술",
+  "purpose2": [
+   "다양한 관점의 집계를 빠르게 제공",
+   "현업 사용자의 직접 분석 지원"
+  ],
+  "figure": {
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 156\" role=\"img\"><g stroke=\"#60a5fa\" stroke-width=\"1.5\"><polygon points=\"150,50 230,50 230,130 150,130\" fill=\"#172554\"/><polygon points=\"150,50 180,24 260,24 230,50\" fill=\"#1e3a8a\"/><polygon points=\"230,50 260,24 260,104 230,130\" fill=\"#1e40af\"/></g><line x1=\"176.7\" y1=\"50\" x2=\"176.7\" y2=\"130\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"76.7\" x2=\"230\" y2=\"76.7\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><line x1=\"203.4\" y1=\"50\" x2=\"203.4\" y2=\"130\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"103.4\" x2=\"230\" y2=\"103.4\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"190\" y=\"148\" fill=\"#fbbf24\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">상품</text><text x=\"132\" y=\"94\" fill=\"#fbbf24\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">지역</text><text x=\"262\" y=\"122\" fill=\"#fbbf24\" font-size=\"11\" text-anchor=\"start\" font-weight=\"600\">시간</text><text x=\"56\" y=\"30\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">Roll-up</text><text x=\"56\" y=\"45\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"400\">월 → 분기 (요약)</text><text x=\"56\" y=\"80\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">Drill-down</text><text x=\"56\" y=\"95\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"400\">분기 → 월 (상세)</text><text x=\"56\" y=\"130\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">Pivot</text><text x=\"56\" y=\"145\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"400\">축 교체</text><text x=\"338\" y=\"30\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">Slice</text><text x=\"338\" y=\"45\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"400\">한 차원 고정</text><text x=\"338\" y=\"80\" fill=\"#f1f5f9\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"600\">Dice</text><text x=\"338\" y=\"95\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"400\">여러 차원 범위 선택</text></svg>",
+   "lines": [
+    "Roll-up, Drill-down, Slice, Dice, Pivot"
+   ],
+   "caption": "다차원 큐브와 분석 연산"
+  },
+  "components": [
+   [
+    "연산",
+    "Roll-up",
+    "상위 수준으로 요약"
+   ],
+   [
+    "연산",
+    "Drill-down",
+    "하위 수준으로 상세화"
+   ],
+   [
+    "연산",
+    "Slice",
+    "한 차원 값 고정"
+   ],
+   [
+    "연산",
+    "Dice",
+    "여러 차원 부분 큐브"
+   ],
+   [
+    "연산",
+    "Pivot",
+    "분석 축 회전"
+   ],
+   [
+    "유형",
+    "ROLAP",
+    "관계형 DB, 대용량"
+   ],
+   [
+    "유형",
+    "MOLAP",
+    "다차원 배열, 빠른 응답"
+   ],
+   [
+    "유형",
+    "HOLAP",
+    "상세는 R, 요약은 M"
+   ],
+   [
+    "구성",
+    "큐브",
+    "차원 × 측정값"
+   ],
+   [
+    "구성",
+    "차원·계층",
+    "연 > 분기 > 월"
+   ],
+   [
+    "성능",
+    "사전 집계",
+    "집계 테이블·뷰"
+   ],
+   [
+    "성능",
+    "컬럼 기반 저장",
+    "압축·필요 열만 읽기"
+   ]
+  ],
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "Roll-up",
+   "Drill-down",
+   "Slice",
+   "Dice",
+   "Pivot",
+   "ROLAP",
+   "MOLAP",
+   "HOLAP",
+   "큐브",
+   "차원·계층",
+   "사전 집계",
+   "컬럼 기반 저장"
+  ],
+  "lead": "다차원 의사결정 지원",
+  "feat": [
+   "대화식 분석",
+   "다차원 관점"
+  ],
+  "p3": {
+   "type": "cmp",
+   "title": "OLTP와 OLAP의 비교",
+   "heads": [
+    "OLTP",
+    "OLAP"
+   ],
+   "rows": [
+    [
+     "목적",
+     "거래 처리",
+     "분석·의사결정"
+    ],
+    [
+     "작업",
+     "짧은 읽기·쓰기",
+     "대량 집계 조회"
+    ],
+    [
+     "모델",
+     "정규화",
+     "스타 스키마"
+    ]
+   ],
+   "note": "둘을 한 시스템에서 처리하는 방식이 HTAP임"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "ETL·ELT",
+  "mnemonic": "추변적 / 추적변",
+  "def": "원천 데이터를 추출·변환·적재해 분석 저장소로 통합하는 처리로, 변환 시점에 따라 ETL과 ELT로 구분",
+  "purpose2": [
+   "흩어진 데이터를 일관된 형식으로 통합",
+   "저장소 특성에 맞는 변환 위치 선택"
+  ],
+  "figure": {
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 148\" role=\"img\"><text x=\"22\" y=\"36\" fill=\"#fbbf24\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\">ETL</text><rect x=\"48\" y=\"10\" width=\"58\" height=\"42\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"77.0\" y=\"35.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">원천</text><line x1=\"106\" y1=\"31\" x2=\"113.0\" y2=\"31.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"118.0,31.0 109.9,27.1 109.9,34.9\" fill=\"#94a3b8\"/><rect x=\"120\" y=\"10\" width=\"58\" height=\"42\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"149.0\" y=\"35.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">추출 E</text><line x1=\"178\" y1=\"31\" x2=\"185.0\" y2=\"31.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"190.0,31.0 181.9,27.1 181.9,34.9\" fill=\"#94a3b8\"/><rect x=\"192\" y=\"10\" width=\"58\" height=\"42\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"221.0\" y=\"35.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">변환 T</text><line x1=\"250\" y1=\"31\" x2=\"257.0\" y2=\"31.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"262.0,31.0 253.9,27.1 253.9,34.9\" fill=\"#94a3b8\"/><rect x=\"264\" y=\"10\" width=\"58\" height=\"42\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"293.0\" y=\"35.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">적재 L</text><line x1=\"322\" y1=\"31\" x2=\"329.0\" y2=\"31.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"334.0,31.0 325.9,27.1 325.9,34.9\" fill=\"#94a3b8\"/><rect x=\"336\" y=\"10\" width=\"58\" height=\"42\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"365.0\" y=\"35.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">DW</text><text x=\"22\" y=\"108\" fill=\"#fbbf24\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"600\">ELT</text><rect x=\"48\" y=\"82\" width=\"58\" height=\"42\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"77.0\" y=\"107.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">원천</text><line x1=\"106\" y1=\"103\" x2=\"113.0\" y2=\"103.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"118.0,103.0 109.9,99.1 109.9,106.9\" fill=\"#94a3b8\"/><rect x=\"120\" y=\"82\" width=\"58\" height=\"42\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"149.0\" y=\"107.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">추출 E</text><line x1=\"178\" y1=\"103\" x2=\"185.0\" y2=\"103.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"190.0,103.0 181.9,99.1 181.9,106.9\" fill=\"#94a3b8\"/><rect x=\"192\" y=\"82\" width=\"58\" height=\"42\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"221.0\" y=\"107.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">적재 L</text><line x1=\"250\" y1=\"103\" x2=\"257.0\" y2=\"103.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"262.0,103.0 253.9,99.1 253.9,106.9\" fill=\"#94a3b8\"/><rect x=\"264\" y=\"82\" width=\"58\" height=\"42\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"293.0\" y=\"107.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">변환 T</text><line x1=\"322\" y1=\"103\" x2=\"329.0\" y2=\"103.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"334.0,103.0 325.9,99.1 325.9,106.9\" fill=\"#94a3b8\"/><rect x=\"336\" y=\"82\" width=\"58\" height=\"42\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"365.0\" y=\"107.0\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">활용</text><text x=\"221\" y=\"68\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"600\">별도 변환 서버</text><text x=\"257\" y=\"140\" fill=\"#94a3b8\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"600\">DW·레이크 안에서 변환</text></svg>",
+   "lines": [
+    "ETL: 추출 → 변환 → 적재",
+    "ELT: 추출 → 적재 → 변환"
+   ],
+   "caption": "변환 위치의 차이"
+  },
+  "components": [
+   [
+    "추출",
+    "전체 추출",
+    "초기 적재"
+   ],
+   [
+    "추출",
+    "증분 추출",
+    "타임스탬프·CDC"
+   ],
+   [
+    "변환",
+    "정제",
+    "결측·중복·오류 처리"
+   ],
+   [
+    "변환",
+    "표준화",
+    "코드·단위 통일"
+   ],
+   [
+    "변환",
+    "통합·집계",
+    "키 매핑·요약"
+   ],
+   [
+    "적재",
+    "배치 적재",
+    "정해진 주기"
+   ],
+   [
+    "적재",
+    "스트리밍 적재",
+    "이벤트 단위"
+   ],
+   [
+    "적재",
+    "MERGE(Upsert)",
+    "있으면 갱신, 없으면 추가"
+   ],
+   [
+    "운영",
+    "워크플로 관리",
+    "의존성·스케줄"
+   ],
+   [
+    "운영",
+    "재처리·멱등성",
+    "중복 없이 재실행"
+   ],
+   [
+    "운영",
+    "품질 검증",
+    "건수·합계 대사"
+   ],
+   [
+    "운영",
+    "데이터 리니지",
+    "변환 경로 추적"
+   ]
+  ],
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "전체 추출",
+   "증분 추출",
+   "정제",
+   "표준화",
+   "통합·집계",
+   "배치 적재",
+   "스트리밍 적재",
+   "MERGE(Upsert)",
+   "워크플로 관리",
+   "재처리·멱등성",
+   "품질 검증",
+   "데이터 리니지"
+  ],
+  "lead": "분석 데이터 통합의 핵심",
+  "feat": [
+   "추출·변환·적재",
+   "변환 시점 차이"
+  ],
+  "p3": {
+   "type": "cmp",
+   "title": "ETL과 ELT의 비교",
+   "heads": [
+    "ETL",
+    "ELT"
+   ],
+   "rows": [
+    [
+     "변환 위치",
+     "별도 서버",
+     "저장소 내부"
+    ],
+    [
+     "원본 보존",
+     "변환 결과 위주",
+     "원본도 저장"
+    ],
+    [
+     "적합 환경",
+     "정형·규제 데이터",
+     "클라우드 DW·레이크"
+    ]
+   ],
+   "note": "개인정보는 ELT라도 적재 전에 마스킹함"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "CDC (Change Data Capture)",
+  "mnemonic": "로트타스",
+  "def": "원천 DB의 삽입·갱신·삭제를 감지해 변경분만 대상 시스템에 실시간으로 전달하는 데이터 통합 기술",
+  "purpose2": [
+   "전체 재적재 없이 변경분만 전송해 부하 절감",
+   "분석·검색·캐시와 준실시간 동기화"
+  ],
+  "figure": {
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 134\" role=\"img\"><rect x=\"6\" y=\"40\" width=\"66\" height=\"54\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"39.0\" y=\"71.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">원천 DB</text><rect x=\"90\" y=\"40\" width=\"70\" height=\"54\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"125.0\" y=\"65.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">트랜잭션</text><text x=\"125.0\" y=\"79.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">로그</text><rect x=\"180\" y=\"40\" width=\"64\" height=\"54\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"212.0\" y=\"65.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">CDC</text><text x=\"212.0\" y=\"79.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">로그 판독</text><rect x=\"264\" y=\"40\" width=\"60\" height=\"54\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"294.0\" y=\"65.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">메시지</text><text x=\"294.0\" y=\"79.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">큐</text><line x1=\"72\" y1=\"67\" x2=\"83.0\" y2=\"67.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"88.0,67.0 79.9,63.1 79.9,70.9\" fill=\"#94a3b8\"/><line x1=\"160\" y1=\"67\" x2=\"173.0\" y2=\"67.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"178.0,67.0 169.9,63.1 169.9,70.9\" fill=\"#94a3b8\"/><line x1=\"244\" y1=\"67\" x2=\"257.0\" y2=\"67.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"262.0,67.0 253.9,63.1 253.9,70.9\" fill=\"#94a3b8\"/><rect x=\"342\" y=\"10\" width=\"56\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"370.0\" y=\"29.0\" fill=\"#f1f5f9\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"600\">DW·레이크</text><line x1=\"324\" y1=\"67\" x2=\"338.2\" y2=\"29.7\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"340.0,25.0 333.5,31.2 340.8,34.0\" fill=\"#94a3b8\"/><rect x=\"342\" y=\"52\" width=\"56\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"370.0\" y=\"71.0\" fill=\"#f1f5f9\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"600\">검색 색인</text><line x1=\"324\" y1=\"67\" x2=\"335.0\" y2=\"67.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"340.0,67.0 331.9,63.1 331.9,70.9\" fill=\"#94a3b8\"/><rect x=\"342\" y=\"94\" width=\"56\" height=\"30\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"370.0\" y=\"113.0\" fill=\"#f1f5f9\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"600\">캐시</text><line x1=\"324\" y1=\"67\" x2=\"338.2\" y2=\"104.3\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"340.0,109.0 340.8,100.0 333.5,102.8\" fill=\"#94a3b8\"/></svg>",
+   "lines": [
+    "원천 DB → 트랜잭션 로그 → CDC → 메시지 큐 → DW·검색·캐시"
+   ],
+   "caption": "로그 기반 CDC 흐름"
+  },
+  "components": [
+   [
+    "방식",
+    "로그 기반",
+    "Redo·Binlog 판독, 저부하"
+   ],
+   [
+    "방식",
+    "트리거 기반",
+    "변경 테이블 기록, 부하 있음"
+   ],
+   [
+    "방식",
+    "타임스탬프 기반",
+    "수정일시 조회, 삭제 감지 곤란"
+   ],
+   [
+    "방식",
+    "스냅샷 비교",
+    "전후 비교, 대량 비용"
+   ],
+   [
+    "구성",
+    "캡처",
+    "변경 이벤트 추출"
+   ],
+   [
+    "구성",
+    "전달",
+    "메시지 큐·스트림"
+   ],
+   [
+    "구성",
+    "적용",
+    "대상에 반영"
+   ],
+   [
+    "보장",
+    "순서 보장",
+    "키 단위 파티션"
+   ],
+   [
+    "보장",
+    "멱등 적용",
+    "중복 전달 대비"
+   ],
+   [
+    "보장",
+    "초기 스냅샷",
+    "기존 데이터 먼저 적재"
+   ],
+   [
+    "활용",
+    "무중단 이관",
+    "구·신 DB 동기화"
+   ],
+   [
+    "활용",
+    "아웃박스 패턴",
+    "DB와 이벤트 정합성"
+   ]
+  ],
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "로그 기반",
+   "트리거 기반",
+   "타임스탬프 기반",
+   "스냅샷 비교",
+   "캡처",
+   "전달",
+   "적용",
+   "순서 보장",
+   "멱등 적용",
+   "초기 스냅샷",
+   "무중단 이관",
+   "아웃박스 패턴"
+  ],
+  "lead": "변경분 중심 실시간 통합",
+  "feat": [
+   "저부하 증분 처리",
+   "준실시간 동기화"
+  ],
+  "p3": {
+   "type": "cmp",
+   "title": "배치 ETL과 CDC의 비교",
+   "heads": [
+    "배치 ETL",
+    "CDC"
+   ],
+   "rows": [
+    [
+     "주기",
+     "시간·일 단위",
+     "준실시간"
+    ],
+    [
+     "대상",
+     "전체·조건 추출",
+     "변경분"
+    ],
+    [
+     "삭제 반영",
+     "별도 처리",
+     "로그로 감지"
+    ]
+   ],
+   "note": "원천 스키마 변경 시 대응 절차를 미리 정함"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "데이터 패브릭 (Data Fabric)",
+  "mnemonic": "메가통거",
+  "def": "흩어진 데이터를 활성 메타데이터로 연결해 위치와 관계없이 통합 접근·관리하는 데이터 아키텍처",
+  "purpose2": [
+   "다중 클라우드·온프레미스의 데이터 사일로 해소",
+   "통합·거버넌스 작업의 자동화"
+  ],
+  "figure": {
+   "type": "layer",
+   "nodes": [
+    {
+     "t": "데이터 소비",
+     "s": "BI·AI·애플리케이션"
+    },
+    {
+     "t": "통합 접근",
+     "s": "가상화·API"
+    },
+    {
+     "t": "활성 메타데이터·지식그래프",
+     "s": "추천·자동화의 핵심"
+    },
+    {
+     "t": "데이터 통합",
+     "s": "ETL·CDC·스트리밍"
+    },
+    {
+     "t": "데이터 원천",
+     "s": "클라우드·온프레미스·엣지"
+    }
+   ],
+   "caption": "데이터 패브릭 계층 (좌우 공통: 거버넌스·보안)"
+  },
+  "components": [
+   [
+    "메타데이터",
+    "활성 메타데이터",
+    "사용 이력 분석·자동화"
+   ],
+   [
+    "메타데이터",
+    "데이터 카탈로그",
+    "검색·자산 목록"
+   ],
+   [
+    "메타데이터",
+    "지식그래프",
+    "데이터 간 의미 연결"
+   ],
+   [
+    "통합",
+    "데이터 가상화",
+    "복제 없이 통합 조회"
+   ],
+   [
+    "통합",
+    "데이터 파이프라인",
+    "배치·실시간 연계"
+   ],
+   [
+    "통합",
+    "DataOps",
+    "파이프라인 자동 운영"
+   ],
+   [
+    "접근",
+    "셀프서비스",
+    "현업 직접 활용"
+   ],
+   [
+    "접근",
+    "API·시맨틱 계층",
+    "일관된 지표 제공"
+   ],
+   [
+    "거버넌스",
+    "정책 자동 적용",
+    "접근 권한·마스킹"
+   ],
+   [
+    "거버넌스",
+    "데이터 리니지",
+    "흐름 추적"
+   ],
+   [
+    "거버넌스",
+    "데이터 품질",
+    "자동 점검"
+   ],
+   [
+    "환경",
+    "하이브리드·멀티 클라우드",
+    "위치 독립"
+   ]
+  ],
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "활성 메타데이터",
+   "데이터 카탈로그",
+   "지식그래프",
+   "데이터 가상화",
+   "데이터 파이프라인",
+   "DataOps",
+   "셀프서비스",
+   "API·시맨틱 계층",
+   "정책 자동 적용",
+   "데이터 리니지",
+   "데이터 품질",
+   "하이브리드·멀티 클라우드"
+  ],
+  "lead": "메타데이터 기반 통합",
+  "feat": [
+   "위치 독립 접근",
+   "통합 자동화"
+  ],
+  "p3": {
+   "type": "cmp",
+   "title": "데이터 패브릭과 데이터 메시의 비교",
+   "heads": [
+    "데이터 패브릭",
+    "데이터 메시"
+   ],
+   "rows": [
+    [
+     "중심",
+     "기술·메타데이터",
+     "조직·도메인"
+    ],
+    [
+     "소유",
+     "중앙 플랫폼 중심",
+     "도메인 분산"
+    ],
+    [
+     "핵심 수단",
+     "자동화",
+     "데이터 제품"
+    ]
+   ],
+   "note": "서로 배타적이지 않아 메시의 플랫폼으로 패브릭을 쓸 수 있음"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "메타데이터·데이터 카탈로그",
+  "mnemonic": "비기운 / 수저검활",
+  "def": "데이터의 의미·구조·이력을 설명하는 데이터(메타데이터)와 이를 수집해 검색·활용하게 하는 자산 목록(카탈로그)",
+  "purpose2": [
+   "필요한 데이터를 찾고 이해하는 시간 단축",
+   "표준·품질·보안 관리의 기준 정보 제공"
+  ],
+  "figure": {
+   "type": "flow",
+   "nodes": [
+    {
+     "t": "데이터 원천",
+     "s": "DB·파일·API"
+    },
+    {
+     "t": "메타데이터 수집",
+     "s": "자동 스캔"
+    },
+    {
+     "t": "저장·분류",
+     "s": "용어·태그"
+    },
+    {
+     "t": "카탈로그 검색",
+     "s": "자산 탐색"
+    },
+    {
+     "t": "활용",
+     "s": "분석·거버넌스"
+    }
+   ],
+   "caption": "데이터 카탈로그 흐름"
+  },
+  "components": [
+   [
+    "유형",
+    "비즈니스 메타",
+    "업무 용어·정의"
+   ],
+   [
+    "유형",
+    "기술 메타",
+    "테이블·컬럼·타입"
+   ],
+   [
+    "유형",
+    "운영 메타",
+    "적재 이력·사용 통계"
+   ],
+   [
+    "카탈로그",
+    "자동 수집",
+    "커넥터·스캐너"
+   ],
+   [
+    "카탈로그",
+    "비즈니스 용어집",
+    "용어 표준"
+   ],
+   [
+    "카탈로그",
+    "검색·태깅",
+    "자산 탐색"
+   ],
+   [
+    "카탈로그",
+    "데이터 리니지",
+    "출처·영향 분석"
+   ],
+   [
+    "카탈로그",
+    "품질 정보",
+    "신뢰도 표시"
+   ],
+   [
+    "관리",
+    "데이터 스튜어드",
+    "정의·승인 책임"
+   ],
+   [
+    "관리",
+    "접근 권한",
+    "민감 데이터 분류"
+   ],
+   [
+    "표준",
+    "ISO/IEC 11179",
+    "메타데이터 레지스트리"
+   ],
+   [
+    "표준",
+    "DCAT",
+    "카탈로그 상호운용 어휘"
+   ]
+  ],
+  "v2": true,
+  "lv": "기본",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "비즈니스 메타",
+   "기술 메타",
+   "운영 메타",
+   "자동 수집",
+   "비즈니스 용어집",
+   "검색·태깅",
+   "데이터 리니지",
+   "품질 정보",
+   "데이터 스튜어드",
+   "접근 권한",
+   "ISO/IEC 11179",
+   "DCAT"
+  ],
+  "lead": "데이터를 설명하는 데이터",
+  "feat": [
+   "의미·구조·이력",
+   "검색 가능한 자산"
+  ],
+  "p3": {
+   "type": "box",
+   "title": "카탈로그 정착 방안",
+   "items": [
+    {
+     "k": "수집 자동화",
+     "d": "수기 입력 최소화"
+    },
+    {
+     "k": "책임자 지정",
+     "d": "스튜어드"
+    },
+    {
+     "k": "업무 연계",
+     "d": "신청·승인 절차"
+    }
+   ],
+   "note": "등록 건수보다 검색과 활용 실적으로 관리함"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "NewSQL",
+  "mnemonic": "에스에이스 (SQL·ACID·확장)",
+  "def": "관계형 모델과 SQL·ACID를 유지하면서 NoSQL 수준의 수평 확장을 제공하는 분산 관계형 데이터베이스",
+  "purpose2": [
+   "RDBMS의 확장 한계와 NoSQL의 일관성 한계 보완",
+   "글로벌 분산 환경의 강한 일관성 확보"
+  ],
+  "figure": {
+   "type": "layer",
+   "nodes": [
+    {
+     "t": "SQL 계층",
+     "s": "파싱·분산 실행계획"
+    },
+    {
+     "t": "트랜잭션 계층",
+     "s": "MVCC·2PC"
+    },
+    {
+     "t": "복제 계층",
+     "s": "Raft·Paxos 합의"
+    },
+    {
+     "t": "저장 계층",
+     "s": "샤드별 키-값 저장"
+    }
+   ],
+   "caption": "NewSQL 일반 구조"
+  },
+  "components": [
+   [
+    "특징",
+    "SQL 지원",
+    "기존 기술·도구 활용"
+   ],
+   [
+    "특징",
+    "ACID 보장",
+    "분산 트랜잭션"
+   ],
+   [
+    "특징",
+    "수평 확장",
+    "노드 추가로 증설"
+   ],
+   [
+    "구조",
+    "자동 샤딩",
+    "범위 단위 분할·재배치"
+   ],
+   [
+    "구조",
+    "합의 프로토콜",
+    "Raft·Paxos"
+   ],
+   [
+    "구조",
+    "MVCC",
+    "읽기·쓰기 비차단"
+   ],
+   [
+    "구조",
+    "분산 커밋",
+    "2PC 활용"
+   ],
+   [
+    "구조",
+    "시각 동기화",
+    "TrueTime·HLC"
+   ],
+   [
+    "제품",
+    "Google Spanner",
+    "외부 일관성"
+   ],
+   [
+    "제품",
+    "CockroachDB·TiDB",
+    "오픈 생태계 계열"
+   ],
+   [
+    "연계",
+    "HTAP",
+    "거래·분석 동시 처리"
+   ],
+   [
+    "한계",
+    "합의 지연",
+    "원거리 노드 간 쓰기 지연"
+   ]
+  ],
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "SQL 지원",
+   "ACID 보장",
+   "수평 확장",
+   "자동 샤딩",
+   "합의 프로토콜",
+   "MVCC",
+   "분산 커밋",
+   "시각 동기화",
+   "Google Spanner",
+   "CockroachDB·TiDB",
+   "HTAP",
+   "합의 지연"
+  ],
+  "lead": "확장성과 일관성의 양립",
+  "feat": [
+   "SQL·ACID 유지",
+   "수평 확장"
+  ],
+  "p3": {
+   "type": "cmp",
+   "title": "NoSQL과 NewSQL의 비교",
+   "heads": [
+    "NoSQL",
+    "NewSQL"
+   ],
+   "rows": [
+    [
+     "모델",
+     "비관계형",
+     "관계형"
+    ],
+    [
+     "일관성",
+     "BASE 위주",
+     "ACID"
+    ],
+    [
+     "적합 업무",
+     "대량·유연 스키마",
+     "분산 거래 처리"
+    ]
+   ],
+   "note": "단일 노드로 충분한 규모라면 기존 RDBMS가 유리함"
+  }
+ },
+ {
+  "domain": "DB",
+  "topic": "DB 복제·이중화 (Replication·HA)",
+  "mnemonic": "동비반 / 액액액스",
+  "def": "DB를 여러 노드에 중복 유지해 장애 시 서비스를 이어가고 읽기 부하를 분산하는 가용성 기술",
+  "purpose2": [
+   "단일 장애점 제거로 RTO·RPO 단축",
+   "읽기 요청 분산으로 처리량 향상"
+  ],
+  "figure": {
+   "type": "svg",
+   "svg": "<svg viewBox=\"0 0 400 140\" role=\"img\"><rect x=\"20\" y=\"46\" width=\"90\" height=\"46\" rx=\"4\" fill=\"#3b2408\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/><text x=\"65.0\" y=\"67.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">Primary</text><text x=\"65.0\" y=\"81.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">쓰기</text><rect x=\"180\" y=\"8\" width=\"90\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"225.0\" y=\"26.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">Replica 1</text><text x=\"225.0\" y=\"40.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">읽기</text><rect x=\"180\" y=\"92\" width=\"90\" height=\"40\" rx=\"4\" fill=\"#172554\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"225.0\" y=\"110.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">Replica 2</text><text x=\"225.0\" y=\"124.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">읽기·대기</text><line x1=\"110\" y1=\"60\" x2=\"173.4\" y2=\"32.0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"178.0,30.0 169.0,29.7 172.2,36.9\" fill=\"#94a3b8\"/><line x1=\"110\" y1=\"78\" x2=\"173.5\" y2=\"107.9\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polygon points=\"178.0,110.0 172.3,103.0 169.0,110.1\" fill=\"#94a3b8\"/><text x=\"128\" y=\"34\" fill=\"#fca5a5\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">동기</text><text x=\"126\" y=\"112\" fill=\"#f1f5f9\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"600\">비동기</text><rect x=\"312\" y=\"46\" width=\"82\" height=\"46\" rx=\"4\" fill=\"#450a0a\" stroke=\"#f87171\" stroke-width=\"1.5\"/><text x=\"353.0\" y=\"67.0\" fill=\"#f1f5f9\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">장애 감지</text><text x=\"353.0\" y=\"81.0\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"400\">자동 승격</text><line x1=\"270\" y1=\"28\" x2=\"290\" y2=\"28\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"290\" y1=\"28\" x2=\"290\" y2=\"112\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"270\" y1=\"112\" x2=\"290\" y2=\"112\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"290\" y1=\"69\" x2=\"312\" y2=\"69\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/></svg>",
+   "lines": [
+    "Primary(쓰기) → 동기·비동기 → Replica(읽기)",
+    "장애 감지 후 Replica 자동 승격"
+   ],
+   "caption": "복제와 장애 전환"
+  },
+  "components": [
+   [
+    "복제 방식",
+    "동기 복제",
+    "유실 최소, 쓰기 지연"
+   ],
+   [
+    "복제 방식",
+    "비동기 복제",
+    "빠른 쓰기, 유실 가능"
+   ],
+   [
+    "복제 방식",
+    "반동기 복제",
+    "일부 노드 수신 확인"
+   ],
+   [
+    "구성",
+    "Active-Standby",
+    "대기 노드 승격"
+   ],
+   [
+    "구성",
+    "Active-Active",
+    "동시 처리, 충돌 관리"
+   ],
+   [
+    "구성",
+    "공유 디스크",
+    "RAC 등 저장소 공유"
+   ],
+   [
+    "구성",
+    "비공유",
+    "노드별 저장소 복제"
+   ],
+   [
+    "전환",
+    "장애 감지",
+    "하트비트"
+   ],
+   [
+    "전환",
+    "Failover·Failback",
+    "전환·원복"
+   ],
+   [
+    "위험",
+    "스플릿 브레인",
+    "쿼럼·펜싱으로 방지"
+   ],
+   [
+    "위험",
+    "복제 지연",
+    "읽기 일관성 저하"
+   ],
+   [
+    "지표",
+    "RTO·RPO",
+    "복구 시간·복구 시점"
+   ]
+  ],
+  "v2": true,
+  "lv": "중급",
+  "lvSrc": "추정",
+  "src": "BP 모의고사·Claude 보완",
+  "keywords": [
+   "동기 복제",
+   "비동기 복제",
+   "반동기 복제",
+   "Active-Standby",
+   "Active-Active",
+   "공유 디스크",
+   "비공유",
+   "장애 감지",
+   "Failover·Failback",
+   "스플릿 브레인",
+   "복제 지연",
+   "RTO·RPO"
+  ],
+  "lead": "무중단 서비스의 기반",
+  "feat": [
+   "가용성 확보",
+   "읽기 분산"
+  ],
+  "p3": {
+   "type": "cmp",
+   "title": "동기 복제와 비동기 복제의 비교",
+   "heads": [
+    "동기 복제",
+    "비동기 복제"
+   ],
+   "rows": [
+    [
+     "커밋 시점",
+     "복제 확인 후",
+     "원본 기록 후"
+    ],
+    [
+     "데이터 유실",
+     "거의 없음",
+     "지연분 유실 가능"
+    ],
+    [
+     "적합 거리",
+     "근거리",
+     "원거리 DR"
+    ]
+   ],
+   "note": "복제는 오삭제도 전파하므로 백업을 별도로 유지함"
   }
  },
  {

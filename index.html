@@ -316,6 +316,17 @@
         .v2-cmp-side { flex: 1; display: flex; flex-direction: column; gap: 4px; }
         .v2-cmp-item { font-size: 0.74rem; color: #e2e8f0; border-bottom: 1px dotted rgba(148,163,184,0.3); padding: 2px 4px; }
         .v2-vs { align-self: center; color: #fbbf24; font-weight: 900; font-size: 0.8rem; }
+        .v2-svg svg { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; }
+        .v2-seq { width: 100%; max-width: 420px; margin: 0 auto; border-collapse: collapse; table-layout: fixed; }
+        .v2-seq th { color: #fbbf24; font-size: 0.8rem; padding: 2px 4px 6px; border-bottom: 2px solid #94a3b8; text-align: center; }
+        .v2-seq td { padding: 4px; text-align: center; font-size: 0.78rem; color: #f1f5f9; }
+        .v2-seq .v2-seq-mid { width: 24%; }
+        .v2-seq td.v2-seq-mid { background: linear-gradient(#64748b, #64748b) center / 2px 100% no-repeat; }
+        .v2-seq td.v2-seq-mid span { display: inline-block; min-width: 34px; padding: 1px 5px; border: 1px solid #60a5fa; border-radius: 4px; background: #172554; color: #bfdbfe; font-size: 0.7rem; }
+        .v2-seq tr.hi b { color: #fca5a5; }
+        .v2-seq tr.hi td.v2-seq-mid span { border-color: #f87171; background: #450a0a; color: #fecaca; }
+        .v2-seq-title { text-align: center; color: #93c5fd; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
+        .v2-seq-result { text-align: center; color: #fca5a5; font-size: 0.76rem; margin-top: 8px; }
         .v2-cap { font-size: 0.72rem; color: #94a3b8; text-align: center; }
         .v2-figtype { font-size: 0.62rem; color: #475569; text-align: right; }
         .v2-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
@@ -537,6 +548,11 @@
                 <button class="back-btn" onclick="goHome()">← 홈으로</button>
                 <button class="ai-tutor-btn" id="ai-tutor-open-btn" onclick="openAiTutorModal(event)">🤖 AI 튜터</button>
                 <div class="progress-text card-counter" id="progress-text">1 / 10</div>
+            </div>
+
+            <div id="flow-bar" style="display:none; flex-direction:column; gap:4px; width:100%;">
+                <select id="flow-group" onchange="jumpFlowGroup(this.value)" aria-label="묶음 이동" style="width:100%; box-sizing:border-box; padding:8px 10px; border-radius:10px; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-primary); font-size:0.88rem; font-weight:800;"></select>
+                <div id="flow-near" style="font-size:0.74rem; color:var(--text-secondary); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
             </div>
 
             <div class="card-container" onclick="flipCard()">
@@ -931,7 +947,8 @@
         </div>
     </div>
 
-    <script src="topics.js?v=1798416652"></script>
+    <script src="topics.js?v=1798418257"></script>
+    <script src="flow.js?v=1798418257"></script>
     <script>
         let currentDeck = [];
         let currentIndex = 0;
@@ -1210,6 +1227,55 @@
             });
         }
 
+        /* ===== 학습 순서: 도메인별 학습은 flow.js의 연관 묶음 순, 전체 학습은 셔플 ===== */
+        let flowDeckId = '';
+        let flowIndexCache = null;
+        function flowIndex() {
+            if (flowIndexCache) return flowIndexCache;
+            const m = new Map();
+            let n = 0;
+            const flow = typeof STUDY_FLOW === 'undefined' ? {} : STUDY_FLOW;
+            CARD_DOMAINS.forEach(d => (flow[d] || []).forEach(([group, list]) => list.forEach(topic => m.set(`${d}::${topic}`, { n: n++, group }))));
+            return (flowIndexCache = m);
+        }
+        const flowGroupOf = t => (flowIndex().get(getTopicKey(t)) || {}).group || '기타';
+        function sortByFlow(list) {
+            const rank = t => { const f = flowIndex().get(getTopicKey(t)); return f ? f.n : 1e6; };
+            return list.map((t, i) => ({ t, i })).sort((a, b) =>
+                CARD_DOMAINS.indexOf(a.t.domain) - CARD_DOMAINS.indexOf(b.t.domain) || rank(a.t) - rank(b.t) || a.i - b.i).map(x => x.t);
+        }
+        function loadFlowPos() {
+            try { return JSON.parse(localStorage.getItem('itpe_flow_pos') || '{}') || {}; } catch (e) { return {}; }
+        }
+        function saveFlowPos(card) {
+            const pos = loadFlowPos();
+            pos[flowDeckId] = getTopicKey(card);
+            try { localStorage.setItem('itpe_flow_pos', JSON.stringify(pos)); } catch (e) {}
+        }
+        function renderFlowBar(card) {
+            const bar = document.getElementById('flow-bar');
+            if (!bar) return;
+            if (!flowDeckId) { bar.style.display = 'none'; return; }
+            saveFlowPos(card);
+            const groups = [];
+            currentDeck.forEach((t, i) => {
+                const g = flowGroupOf(t), last = groups[groups.length - 1];
+                if (last && last.g === g && last.d === t.domain) last.count++;
+                else groups.push({ g, d: t.domain, start: i, count: 1 });
+            });
+            const multi = new Set(groups.map(x => x.d)).size > 1;
+            const cur = groups.findIndex(x => currentIndex >= x.start && currentIndex < x.start + x.count);
+            const sel = document.getElementById('flow-group');
+            sel.innerHTML = groups.map((x, i) => `<option value="${x.start}"${i === cur ? ' selected' : ''}>${escapeHtml(`${multi ? x.d + ' · ' : ''}${i + 1}. ${x.g} (${i === cur ? `${currentIndex - x.start + 1}/` : ''}${x.count})`)}</option>`).join('');
+            const name = i => currentDeck[i] ? currentDeck[i].topic.replace(/\s*\([^)]*\)/g, '') : '';
+            document.getElementById('flow-near').innerText = [name(currentIndex - 1) && `← ${name(currentIndex - 1)}`, name(currentIndex + 1) && `${name(currentIndex + 1)} →`].filter(Boolean).join('   |   ');
+            bar.style.display = 'flex';
+        }
+        function jumpFlowGroup(v) {
+            currentIndex = Number(v) || 0;
+            renderCard();
+        }
+
         function startStudy(domain) {
             const pool = (domain === 'ALL' ? topics.filter(t => isCardDomain(t.domain)) : topics.filter(t => t.domain === domain)).filter(passLevelFilter);
 
@@ -1218,11 +1284,17 @@
                 return;
             }
 
-            const unmastered = pool.filter(t => !isMastered(t)).sort(() => Math.random() - 0.5);
-            const mastered = pool.filter(t => isMastered(t)).sort(() => Math.random() - 0.5);
-            currentDeck = [...unmastered, ...mastered];
-
-            currentIndex = 0;
+            flowDeckId = '';
+            if (domain !== 'ALL') {
+                currentDeck = sortByFlow(pool);
+                flowDeckId = `${domain}|${studyLevelFilter}`;
+                currentIndex = Math.max(0, currentDeck.findIndex(t => getTopicKey(t) === loadFlowPos()[flowDeckId]));
+            } else {
+                const unmastered = pool.filter(t => !isMastered(t)).sort(() => Math.random() - 0.5);
+                const mastered = pool.filter(t => isMastered(t)).sort(() => Math.random() - 0.5);
+                currentDeck = [...unmastered, ...mastered];
+                currentIndex = 0;
+            }
             isFlipped = false;
             document.getElementById('app-header').style.display = 'none';
             document.getElementById('home-view').style.display = 'none';
@@ -1261,10 +1333,11 @@
             if (!box) return;
             const opts = [['ALL', '전체'], ['기본', '기본'], ['중급', '중급'], ['심화', '심화'], ['FIRE', '🔥 출제예상'], ['MOCK141', '📝 141회 오답']];
             const cnt = v => topics.filter(t => isCardDomain(t.domain) && (v === 'ALL' || (v === 'FIRE' ? t.fire : v === 'MOCK141' ? t.mock141 : t.lv === v))).length;
-            box.innerHTML = '<span style="font-size:0.76rem; color:var(--text-secondary); font-weight:800;">난이도</span>' + opts.map(([v, l]) => `<button onclick="setStudyLevelFilter('${v}')" style="padding:5px 9px; border-radius:999px; font-size:0.76rem; font-weight:800; cursor:pointer; border:1px solid ${studyLevelFilter === v ? 'var(--accent)' : 'var(--border-color)'}; background:${studyLevelFilter === v ? 'rgba(56,189,248,0.18)' : 'transparent'}; color:${studyLevelFilter === v ? 'var(--accent)' : 'var(--text-secondary)'};">${l} ${cnt(v)}</button>`).join('');
+box.innerHTML = '<span style="font-size:0.76rem; color:var(--text-secondary); font-weight:800;">난이도</span>' + opts.map(([v, l]) => `<button onclick="setStudyLevelFilter('${v}')" style="padding:5px 9px; border-radius:999px; font-size:0.76rem; font-weight:800; cursor:pointer; border:1px solid ${studyLevelFilter === v ? 'var(--accent)' : 'var(--border-color)'}; background:${studyLevelFilter === v ? 'rgba(56,189,248,0.18)' : 'transparent'}; color:${studyLevelFilter === v ? 'var(--accent)' : 'var(--text-secondary)'};">${l} ${cnt(v)}</button>`).join('');
         }
         function openStudyDeck(deck, idx) {
             if (!deck.length) return;
+            flowDeckId = '';
             currentDeck = [...deck];
             currentIndex = Math.max(0, Math.min(idx || 0, deck.length - 1));
             isFlipped = false;
@@ -1643,8 +1716,14 @@
                 const side = (o) => `<div class="v2-cmp-side"><div class="v2-box center"><b>${safeInline(o.t)}</b></div>${(o.items || []).map(x => `<div class="v2-cmp-item">${safeInline(x)}</div>`).join('')}</div>`;
                 body = `<div class="v2-cmp">${side(f.left || {})}<div class="v2-vs">vs</div>${side(f.right || {})}</div>`;
             }
-            const typeName = { flow: '흐름형', cycle: '순환형', layer: '계층형', hub: '허브형', compare: '비교형' }[f.type] || '';
-            return `<div class="v2-fig">${body}</div>${f.caption ? `<div class="v2-cap">${safeInline(f.caption)}</div>` : ''}<div class="v2-figtype">${typeName}</div>`;
+            else if (f.type === 'svg') {
+                body = `<div class="v2-svg">${f.svg || ''}</div>`;
+            } else if (f.type === 'seq') {
+                const op = (x) => x ? `<b>${safeInline(x)}</b>` : '';
+                body = `${f.title ? `<div class="v2-seq-title">${safeInline(f.title)}</div>` : ''}<table class="v2-seq"><thead><tr><th>T1</th><th class="v2-seq-mid">${safeInline(f.mid || '시간')}</th><th>T2</th></tr></thead><tbody>${(f.rows || []).map(r => `<tr${r.hi ? ' class="hi"' : ''}><td>${op(r.a)}</td><td class="v2-seq-mid"><span>${safeInline(r.v || '')}</span></td><td>${op(r.b)}</td></tr>`).join('')}</tbody></table>${f.result ? `<div class="v2-seq-result">⚠ ${safeInline(f.result)}</div>` : ''}`;
+            }
+            const typeName = { svg: '개념도', seq: '시간축형', flow: '흐름형', cycle: '순환형', layer: '계층형', hub: '허브형', compare: '비교형' }[f.type] || '';
+            return `<div class="v2-fig">${body}</div>${f.caption ? `<div class="v2-cap">${safeInline(f.caption)}</div>` : ''}<div class="v2-figtype">${typeName}</div>${(f.more || []).map(v2FigureHtml).join('')}`;
         }
         function v2ComponentsHtml(rows, heads = ['구분', '구성요소', '설명']) {
             if (!Array.isArray(rows) || !rows.length) return '';
@@ -1690,7 +1769,7 @@
             if (Array.isArray(card.groups)) return renderGroupsHtml(card);
             const name = safeInline(String(card.topic || '').replace(/\s*\([^)]*\)\s*$/, ''));
             const ft = (card.figure || {}).type;
-            const figName = (ft === 'flow' || ft === 'cycle') ? '절차도' : ft === 'compare' ? '비교도' : '구성도';
+            const figName = (ft === 'flow' || ft === 'cycle' || ft === 'seq') ? '절차도' : ft === 'compare' ? '비교도' : '구성도';
             const h1 = (no, t) => `<div class="as-h1"><span>${no}.</span>${t}</div>`;
             const h2 = (no, t) => `<div class="as-h2"><span>${no}.</span>${t}</div>`;
             const feat = (card.feat || []).map((x, i) => `<span class="as-feat">${'①②③'[i]} ${safeInline(x)}</span>`).join('');
@@ -1911,6 +1990,7 @@
 
             document.getElementById('front-domain').innerText = mastered ? `${card.domain} · ✅ 이해완료` : card.domain;
             document.getElementById('progress-text').innerText = `${currentIndex + 1} / ${currentDeck.length}`;
+            renderFlowBar(card);
         }
 
         /* ==========================================
@@ -2577,7 +2657,9 @@ ${application ? `- 4단락 적용·사례: ${application}
                 masteredSet.add(key);
                 saveMastered();
 
-                if (currentDeck.length > 1) {
+                if (flowDeckId) {
+                    if (currentIndex < currentDeck.length - 1) currentIndex++;
+                } else if (currentDeck.length > 1) {
                     const [movedCard] = currentDeck.splice(currentIndex, 1);
                     currentDeck.push(movedCard);
                     if (currentIndex >= currentDeck.length) {
@@ -3863,6 +3945,8 @@ ${purpose ? `- 목적·필요성: ${purpose}
             if (!f) return [];
             const t = n => { const o = typeof n === 'string' ? { t: n } : (n || {}); return stripMd(o.t) + (o.s ? ` (${stripMd(o.s)})` : ''); };
             if (f.type === 'flow' || f.type === 'cycle') return [(f.nodes || []).map(t).join(' → ')];
+            if (f.type === 'svg') return f.lines || [];
+            if (f.type === 'seq') return [...(f.title ? [f.title] : []), ...(f.rows || []).map(r => r.a ? `T1 ${r.a}` : `T2 ${r.b}`), ...(f.result ? [`→ ${f.result}`] : [])];
             if (f.type === 'layer') return [(f.nodes || []).map(t).join(' / ')];
             if (f.type === 'hub') return [[...(f.left || []), f.center, ...(f.right || [])].filter(Boolean).map(t).join(' · ')];
             if (f.type === 'compare') return [`${stripMd((f.left || {}).t)} vs ${stripMd((f.right || {}).t)}`];
