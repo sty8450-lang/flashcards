@@ -494,7 +494,7 @@
             <div class="recall-options" id="recall-options">
                 <label>⏱ 제한시간
                     <select id="recall-opt-seconds" onchange="handleRecallOptionChange()">
-                        <option value="30">30초</option><option value="45">45초</option><option value="60">60초</option><option value="90">90초</option><option value="0">무제한</option>
+                        <option value="30">개념 30초 + 30초</option><option value="45">개념 30초 + 45초</option><option value="60">개념 30초 + 60초</option><option value="90">개념 30초 + 90초</option><option value="0">무제한</option>
                     </select>
                 </label>
                 <label>순서
@@ -803,9 +803,14 @@
                     <div class="recall-goal" id="recall-goal">핵심 키워드 <b>0개</b>를 떠올려 적어 보세요</div>
                     <div class="recall-hint" id="recall-hint"></div>
                 </div>
+                <div id="recall-concept-block">
+                    <div class="recall-section-label">① 개념 (한 문장으로)</div>
+                    <textarea id="recall-concept-input" class="recall-input" style="min-height:74px;" oninput="handleRecallInput()" onkeydown="handleRecallKeydown(event)" placeholder="이 토픽이 무엇인지 답안지에 쓰듯 적어 보세요."></textarea>
+                </div>
+                <div class="recall-section-label" style="margin-bottom:-4px;">② 구성요소 키워드</div>
                 <textarea id="recall-input" class="recall-input" oninput="handleRecallInput()" onkeydown="handleRecallKeydown(event)" placeholder="떠오르는 키워드를 쉼표·줄바꿈으로 구분해 빠르게 적으세요.&#10;예) MTTR, RCA, KEDB, Workaround&#10;(Ctrl/⌘+Enter로 제출)"></textarea>
                 <div class="recall-live">
-                    <span>맞힌 키워드 <b id="recall-live-count">0</b> / <span id="recall-live-total">0</span></span>
+                    <span><span id="recall-live-concept"></span>키워드 <b id="recall-live-count">0</b> / <span id="recall-live-total">0</span></span>
                     <span id="recall-best"></span>
                 </div>
                 <div class="recall-actions">
@@ -819,8 +824,14 @@
                     <span class="recall-score-num" id="recall-score-num">0%</span>
                     <span class="recall-score-meta" id="recall-score-meta"></span>
                 </div>
+                <div id="recall-concept-result">
+                    <div class="recall-section-label" id="recall-concept-label">① 개념</div>
+                    <div class="recall-answer-line" id="recall-concept-answer" style="margin-bottom:8px;"></div>
+                    <div class="kw-chips" id="recall-concept-chips"></div>
+                    <div class="recall-tip" style="margin-top:6px;">내가 쓴 개념: <span id="recall-my-concept"></span></div>
+                </div>
                 <div>
-                    <div class="recall-section-label">핵심 키워드 (빨강을 눌러 동의어로 썼으면 정답 처리)</div>
+                    <div class="recall-section-label">② 구성요소 키워드 (빨강을 눌러 동의어로 썼으면 정답 처리)</div>
                     <div class="kw-chips" id="recall-kw-chips"></div>
                 </div>
                 <div id="recall-bonus-wrap">
@@ -3085,7 +3096,7 @@ ${purpose ? `- 목적·필요성: ${purpose}
                     <button onclick="(function(){const v=parseInt(document.getElementById('recall-count-custom').value,10);if(!v||v<1){return;}startRecallMode('${domain.replace(/'/g, "\\'")}', null, Math.min(v, ${available}));closeRecallCountPicker();})()" style="padding:10px 14px;border-radius:10px;border:none;background:#10b981;color:#052e16;font-weight:900;cursor:pointer;">시작</button>
                 </div>
                 <button onclick="closeRecallCountPicker(); startMindmap('${domain.replace(/'/g, "\\'")}')" style="width:100%;padding:12px;margin-bottom:4px;border-radius:10px;border:1px solid rgba(96,165,250,0.6);background:linear-gradient(135deg,rgba(59,130,246,0.22),rgba(52,211,153,0.18));color:#bfdbfe;font-weight:900;font-size:0.95rem;cursor:pointer;">🧠 빈칸 마인드맵 (1토픽 · 10분)</button>
-                <div style="font-size:0.75rem;color:#94a3b8;text-align:center;margin-bottom:10px;">랜덤 토픽 하나의 가지별 키워드를 떠올려 채워요</div>
+                <div style="font-size:0.75rem;color:#94a3b8;text-align:center;margin-bottom:10px;">랜덤 토픽 하나의 개념과 가지별 키워드를 떠올려 채워요</div>
                 <button onclick="closeRecallCountPicker()" style="width:100%;padding:9px;border-radius:10px;border:1px solid rgba(148,163,184,0.3);background:transparent;color:#94a3b8;cursor:pointer;">취소</button>
             </div>`;
             wrap.addEventListener('click', e => { if (e.target === wrap) closeRecallCountPicker(); });
@@ -3224,6 +3235,30 @@ ${purpose ? `- 목적·필요성: ${purpose}
             if (card.v2 && Array.isArray(card.components) && card.components.length) return v2CoreRows(card).map(r => r[1]);
             return Array.isArray(card.keywords) ? card.keywords.filter(k => normKw(k).length > 0) : [];
         }
+        // 개념(정의) 문장에서 핵심어를 뽑음
+        const CONCEPT_WEIGHT = 0.3;      // 총점에서 개념이 차지하는 비중 (나머지는 구성요소)
+        const CONCEPT_FULL_RATIO = 0.6;  // 핵심어의 60%를 쓰면 개념 만점 (문장 표현은 달라도 되므로)
+        const CONCEPT_EXTRA_SECONDS = 30;
+        const CONCEPT_STOP = new Set('위해 위한 통해 통한 대한 대해 따라 따른 의한 의해 기반 기반으로 바탕 중심 이용 활용 사용 제공 수행 가능 여러 모든 하나 하나의 각각 서로 다른 같은 있는 없는 하는 되는 관련 경우 이를 이와 그리고 또는 및 등의 등을 특정 해당 다양 일련 방법 방식 기법 기술 체계 개념 활동 과정 과정으로 것 수 있도록 때문 정도 이상 이하 전체 일정 직접 함께 만드는 만들 가지 가지는 두는 놓는 나누는 보는 의미 말함 말한다 이다 하고 두고 위에 없이 않게 않는 막지 만들어 나눠 찾는 쓰는 열린 스스로 번갈아 나중에 나중 얹어 골라 맞는 매년 시간을 더'.split(' '));
+        function conceptTerms(card) {
+            const def = String(card.def || card.definition || '').replace(/\*\*/g, '').replace(/\([^)]*\)/g, ' ');
+            const topic = normKw(card.topic);
+            const out = [];
+            def.split(/[\s,.·・\/~→:;"'“”‘’\[\]]+/).forEach(w => {
+                let t = w.replace(/^[^0-9A-Za-z가-힣]+|[^0-9A-Za-z가-힣+#]+$/g, '');
+                if (/^[가-힣][을를]$/.test(t)) return;
+                if (/[가-힣]$/.test(t)) {
+                    const strip = re => { const s = t.replace(re, ''); if (normKw(s).length >= 2) t = s; };
+                    strip(/(으로부터|로부터|에서는|에서의|에게서|으로써|으로서|이라는|까지의|에서|에게|까지|부터|마다|처럼|보다|으로|이나|이며|하고|하는|하여|하며|하게|하도록|한다|함|해|한|할|된|되는|되어|되도록|돼|됨|될|시키는|시켜|적인|적으로)$/);
+                    strip(/(을|를|은|는|이|가|의|에|와|과|로|도|만)$/);
+                }
+                const n = normKw(t);
+                if (n.length < 2 || CONCEPT_STOP.has(t) || CONCEPT_STOP.has(w) || topic === n) return;
+                if (/^\d+$/.test(n) || out.some(o => normKw(o) === n)) return;
+                out.push(t);
+            });
+            return out.slice(0, 8);
+        }
         function getRecallHint(card) {
             if (card.mnemonic) return card.mnemonic;
             if (!card.v2 || !Array.isArray(card.components)) return '';
@@ -3286,9 +3321,10 @@ ${purpose ? `- 목적·필요성: ${purpose}
             el.textContent = `⏱ ${recallRemaining}s`;
             el.classList.toggle('warn', recallRemaining <= 10);
         }
+        const recallTotalSeconds = () => recallSettings.seconds + (recallCurrent && recallCurrent.concept.length ? CONCEPT_EXTRA_SECONDS : 0);
         function startRecallTimer() {
             stopRecallTimer();
-            recallRemaining = recallSettings.seconds;
+            recallRemaining = recallTotalSeconds();
             updateRecallTimerUi();
             if (!recallSettings.seconds) return;
             recallTimerId = setInterval(() => {
@@ -3306,7 +3342,7 @@ ${purpose ? `- 목적·필요성: ${purpose}
             const kws = getCardKeywords(card);
             recallSubmitted = false;
             recallHintUsed = false;
-            recallCurrent = { card, kws: kws.map(kw => ({ kw, score: 0, status: 'miss', override: false })), bonus: [], input: '' };
+            recallCurrent = { card, kws: kws.map(kw => ({ kw, score: 0, status: 'miss', override: false })), concept: conceptTerms(card).map(kw => ({ kw, status: 'miss', override: false })), conceptInput: '', bonus: [], input: '' };
 
             document.getElementById('recall-play').style.display = 'flex';
             document.getElementById('recall-result').style.display = 'none';
@@ -3314,7 +3350,7 @@ ${purpose ? `- 목적·필요성: ${purpose}
             document.getElementById('recall-progress').textContent = `${recallIndex + 1} / ${recallDeck.length}`;
             document.getElementById('recall-sub').textContent = `${card.domain}${card.exam ? ' · ' + card.exam : ''} · 키워드 인출`;
             document.getElementById('recall-title').textContent = card.topic;
-            document.getElementById('recall-goal').innerHTML = `핵심 키워드 <b>${kws.length}개</b>를 떠올려 적어 보세요`;
+            document.getElementById('recall-goal').innerHTML = `<b>개념</b>을 한 문장으로 쓰고, 핵심 키워드 <b>${kws.length}개</b>를 떠올려 적어 보세요`;
             const hint = document.getElementById('recall-hint');
             hint.style.display = 'none';
             hint.textContent = '';
@@ -3326,9 +3362,13 @@ ${purpose ? `- 목적·필요성: ${purpose}
             document.getElementById('recall-best').textContent = st ? `지난번 ${st.last}% · 최고 ${st.best}% (${st.n}회)` : '첫 도전';
             const input = document.getElementById('recall-input');
             input.value = '';
+            const conceptInput = document.getElementById('recall-concept-input');
+            conceptInput.value = '';
+            const hasConcept = recallCurrent.concept.length > 0;
+            document.getElementById('recall-concept-block').style.display = hasConcept ? 'block' : 'none';
             handleRecallInput();
             startRecallTimer();
-            setTimeout(() => input.focus(), 50);
+            setTimeout(() => (hasConcept ? conceptInput : input).focus(), 50);
         }
         function showRecallHint() {
             const card = recallCurrent && recallCurrent.card;
@@ -3346,6 +3386,9 @@ ${purpose ? `- 목적·필요성: ${purpose}
             recallCurrent.kws.forEach(k => { if (scoreKeyword(k.kw, normInput) >= 0.999) hits++; });
             document.getElementById('recall-live-count').textContent = hits;
             document.getElementById('recall-live-total').textContent = recallCurrent.kws.length;
+            const normConcept = normKw(document.getElementById('recall-concept-input').value);
+            const cHits = recallCurrent.concept.filter(k => scoreKeyword(k.kw, normConcept) >= 0.999).length;
+            document.getElementById('recall-live-concept').innerHTML = recallCurrent.concept.length ? `개념 <b>${cHits}</b> / ${recallCurrent.concept.length} · ` : '';
         }
         function handleRecallKeydown(e) {
             if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
@@ -3353,11 +3396,18 @@ ${purpose ? `- 목적·필요성: ${purpose}
                 submitRecall();
             }
         }
-        function recallPercent() {
+        const recallPoints = list => list.reduce((s, k) => s + (k.override || k.status === 'hit' ? 1 : k.status === 'partial' ? 0.5 : 0), 0);
+        function conceptPercent() {
+            const list = recallCurrent.concept;
+            return list.length ? Math.min(100, Math.round(recallPoints(list) / Math.ceil(list.length * CONCEPT_FULL_RATIO) * 100)) : null;
+        }
+        function componentPercent() {
             const list = recallCurrent.kws;
-            if (!list.length) return 0;
-            const pts = list.reduce((s, k) => s + (k.override || k.status === 'hit' ? 1 : k.status === 'partial' ? 0.5 : 0), 0);
-            return Math.round(pts / list.length * 100);
+            return list.length ? recallPoints(list) / list.length * 100 : 0;
+        }
+        function recallPercent() {
+            const c = conceptPercent();
+            return Math.round(c === null ? componentPercent() : c * CONCEPT_WEIGHT + componentPercent() * (1 - CONCEPT_WEIGHT));
         }
         function submitRecall(byTimeout) {
             if (!recallCurrent || recallSubmitted) return;
@@ -3371,6 +3421,9 @@ ${purpose ? `- 목적·필요성: ${purpose}
                 k.score = scoreKeyword(k.kw, normInput);
                 k.status = statusFromScore(k.score);
             });
+            recallCurrent.conceptInput = document.getElementById('recall-concept-input').value;
+            const normConcept = normKw(recallCurrent.conceptInput);
+            recallCurrent.concept.forEach(k => { k.status = statusFromScore(scoreKeyword(k.kw, normConcept)); });
             const card = recallCurrent.card;
             recallCurrent.bonus = extractBonusTerms(card, recallCurrent.kws.map(k => k.kw))
                 .map(term => ({ term, hit: scoreKeyword(term, normInput) >= 0.999 }));
@@ -3386,6 +3439,7 @@ ${purpose ? `- 목적·필요성: ${purpose}
             const hitKws = recallCurrent.kws.filter(k => k.override || k.status === 'hit').map(k => k.kw);
             const partKws = recallCurrent.kws.filter(k => !k.override && k.status === 'partial').map(k => k.kw);
             const myInput = String(recallCurrent.input || '').trim().replace(/\s*\n\s*/g, ', ').slice(0, 300);
+            const myConcept = String(recallCurrent.conceptInput || '').trim().replace(/\s*\n\s*/g, ' ').slice(0, 300);
             if (recallCurrent.committed && prev) {
                 prev.last = pct;
                 prev.best = Math.max(prev.bestBefore || 0, pct);
@@ -3394,6 +3448,8 @@ ${purpose ? `- 목적·필요성: ${purpose}
                 prev.part = partKws;
                 prev.input = myInput;
                 prev.hint = recallHintUsed;
+                prev.concept = conceptPercent();
+                prev.cinput = myConcept;
                 if (Array.isArray(prev.h) && prev.h.length) prev.h[prev.h.length - 1] = pct;
             } else {
                 recallStats[key] = {
@@ -3406,6 +3462,8 @@ ${purpose ? `- 목적·필요성: ${purpose}
                     part: partKws,
                     input: myInput,
                     hint: recallHintUsed,
+                    concept: conceptPercent(),
+                    cinput: myConcept,
                     h: [...((prev && prev.h) || []), pct].slice(-5),
                     ts: Date.now()
                 };
@@ -3422,22 +3480,33 @@ ${purpose ? `- 목적·필요성: ${purpose}
             numEl.textContent = `${pct}%`;
             numEl.className = 'recall-score-num ' + (pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'bad');
             const hitN = recallCurrent.kws.filter(k => k.override || k.status === 'hit').length;
-            const meta = [`${hitN} / ${recallCurrent.kws.length} 키워드`];
-            if (recallSettings.seconds) meta.push(recallCurrent.byTimeout ? '⏰ 시간 초과' : `${recallSettings.seconds - recallRemaining}초 소요`);
+            const cPct = conceptPercent();
+            const meta = [...(cPct === null ? [] : [`개념 ${cPct}%`]), `${hitN} / ${recallCurrent.kws.length} 키워드`];
+            if (recallSettings.seconds) meta.push(recallCurrent.byTimeout ? '⏰ 시간 초과' : `${recallTotalSeconds() - recallRemaining}초 소요`);
             if (recallHintUsed) meta.push('💡 힌트 사용');
             document.getElementById('recall-score-meta').textContent = meta.join(' · ');
 
-            const chips = document.getElementById('recall-kw-chips');
-            chips.innerHTML = '';
-            recallCurrent.kws.forEach((k, i) => {
-                const span = document.createElement('span');
-                const status = k.override ? 'hit' : k.status;
-                span.className = `kw-chip ${status}`;
-                span.textContent = (status === 'hit' ? '✓ ' : status === 'partial' ? '△ ' : '✗ ') + k.kw + (k.override ? ' (인정)' : '');
-                span.title = status === 'hit' && !k.override ? '정답' : '탭하여 정답 인정/취소';
-                span.onclick = () => toggleRecallOverride(i);
-                chips.appendChild(span);
-            });
+            const fillChips = (id, list, group) => {
+                const chips = document.getElementById(id);
+                chips.innerHTML = '';
+                list.forEach((k, i) => {
+                    const span = document.createElement('span');
+                    const status = k.override ? 'hit' : k.status;
+                    span.className = `kw-chip ${status}`;
+                    span.textContent = (status === 'hit' ? '✓ ' : status === 'partial' ? '△ ' : '✗ ') + k.kw + (k.override ? ' (인정)' : '');
+                    span.title = status === 'hit' && !k.override ? '정답' : '탭하여 정답 인정/취소';
+                    span.onclick = () => toggleRecallOverride(i, group);
+                    chips.appendChild(span);
+                });
+            };
+            fillChips('recall-kw-chips', recallCurrent.kws, 'kws');
+            document.getElementById('recall-concept-result').style.display = cPct === null ? 'none' : 'block';
+            if (cPct !== null) {
+                document.getElementById('recall-concept-label').textContent = `① 개념 ${cPct}% (핵심어 ${Math.ceil(recallCurrent.concept.length * CONCEPT_FULL_RATIO)}개 이상이면 만점)`;
+                document.getElementById('recall-concept-answer').innerHTML = safeInline(recallCurrent.card.def || recallCurrent.card.definition || '');
+                document.getElementById('recall-my-concept').textContent = recallCurrent.conceptInput.trim() || '(없음)';
+                fillChips('recall-concept-chips', recallCurrent.concept, 'concept');
+            }
 
             const bonusWrap = document.getElementById('recall-bonus-wrap');
             const bonusChips = document.getElementById('recall-bonus-chips');
@@ -3458,9 +3527,10 @@ ${purpose ? `- 목적·필요성: ${purpose}
             al.style.display = card.answerLine ? 'block' : 'none';
             al.innerHTML = card.answerLine ? safeInline(card.answerLine) : '';
             document.getElementById('recall-my-input').textContent = recallCurrent.input.trim() ? recallCurrent.input.trim().replace(/\s*\n\s*/g, ', ') : '(없음)';
-            const hasMiss = recallCurrent.kws.some(k => !k.override && k.status !== 'hit');
+            const missed = k => !k.override && k.status !== 'hit';
+            const hasMiss = (recallCurrent.kws.some(missed) && recallCurrent.input.trim()) || (recallCurrent.concept.some(missed) && recallCurrent.conceptInput.trim());
             const aiBtn = document.getElementById('recall-ai-btn');
-            aiBtn.style.display = hasMiss && recallCurrent.input.trim() ? 'block' : 'none';
+            aiBtn.style.display = hasMiss ? 'block' : 'none';
             aiBtn.disabled = false;
             aiBtn.textContent = '🤖 놓친 키워드 AI 동의어 재판정';
             document.getElementById('recall-next-btn').textContent = recallIndex + 1 >= recallDeck.length ? '결과 보기 →' : '다음 토픽 →';
@@ -3468,8 +3538,8 @@ ${purpose ? `- 목적·필요성: ${purpose}
             document.getElementById('recall-play').style.display = 'none';
             document.getElementById('recall-result').style.display = 'flex';
         }
-        function toggleRecallOverride(i) {
-            const k = recallCurrent.kws[i];
+        function toggleRecallOverride(i, group) {
+            const k = recallCurrent[group || 'kws'][i];
             if (!k || (k.status === 'hit' && !k.override)) return;
             k.override = !k.override;
             commitRecallResult();
@@ -3481,13 +3551,14 @@ ${purpose ? `- 목적·필요성: ${purpose}
                 alert('상단 ⚙️ 버튼에서 Gemini API 키를 먼저 저장해 주세요.');
                 return;
             }
-            const misses = recallCurrent.kws.map((k, i) => ({ i, kw: k.kw, k })).filter(x => !x.k.override && x.k.status !== 'hit');
+            const misses = [...recallCurrent.concept.map(k => ({ kw: k.kw, k, concept: true })), ...recallCurrent.kws.map(k => ({ kw: k.kw, k }))]
+                .filter(x => !x.k.override && x.k.status !== 'hit' && (x.concept ? recallCurrent.conceptInput : recallCurrent.input).trim());
             if (!misses.length) return;
             const btn = document.getElementById('recall-ai-btn');
             btn.disabled = true;
             btn.textContent = '🤖 판정 중...';
             const card = recallCurrent.card;
-            const prompt = `정보관리기술사 키워드 인출 채점이다. 토픽: "${card.topic}".\n수험생이 적은 키워드: """${recallCurrent.input}"""\n\n아래 정답 키워드 각각에 대해, 수험생이 같은 개념을 동의어·영문/한글 표기·약어·풀어쓴 형태로 적었으면 true, 아니면 false로 판정하라. 단순히 관련만 있는 다른 개념은 false.\n정답 키워드 목록:\n${misses.map((m, n) => `${n}. ${m.kw}`).join('\n')}\n\n출력은 JSON 배열만: [{"idx":0,"ok":true}, ...]`;
+            const prompt = `정보관리기술사 키워드 인출 채점이다. 토픽: "${card.topic}".\n수험생이 쓴 개념 문장: """${recallCurrent.conceptInput}"""\n수험생이 적은 키워드: """${recallCurrent.input}"""\n[개념] 표시 항목은 개념 문장에서, 나머지는 적은 키워드에서만 찾는다.\n\n아래 정답 키워드 각각에 대해, 수험생이 같은 개념을 동의어·영문/한글 표기·약어·풀어쓴 형태로 적었으면 true, 아니면 false로 판정하라. 단순히 관련만 있는 다른 개념은 false.\n정답 키워드 목록:\n${misses.map((m, n) => `${n}. ${m.concept ? '[개념] ' : ''}${m.kw}`).join('\n')}\n\n출력은 JSON 배열만: [{"idx":0,"ok":true}, ...]`;
             try {
                 const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
                 const res = await fetch(endpoint, {
@@ -3637,7 +3708,12 @@ ${purpose ? `- 목적·필요성: ${purpose}
         let mm = null;
         function mmStats() { try { return JSON.parse(localStorage.getItem(MINDMAP_STATS_KEY) || '{}') || {}; } catch (e) { return {}; } }
         function mmSaveStats(s) { try { localStorage.setItem(MINDMAP_STATS_KEY, JSON.stringify(s)); } catch (e) {} }
+        // 맨 앞 가지는 항상 개념(정의 핵심어), 나머지는 구성요소
         function mmBranches(card) {
+            const terms = conceptTerms(card);
+            return [...(terms.length ? [{ title: '개념', kws: terms, concept: true }] : []), ...mmComponentBranches(card)];
+        }
+        function mmComponentBranches(card) {
             if (card.v2 && Array.isArray(card.components) && card.components.length) {
                 const order = [];
                 const map = {};
@@ -3666,7 +3742,7 @@ ${purpose ? `- 목적·필요성: ${purpose}
         }
         function startMindmap(domain) {
             const pool = (domain === 'ALL' ? topics.filter(t => isCardDomain(t.domain)) : topics.filter(t => t.domain === domain))
-                .filter(t => !t.refOnly && mmBranches(t).reduce((n, b) => n + b.kws.length, 0) >= 4);
+                .filter(t => !t.refOnly && mmComponentBranches(t).reduce((n, b) => n + b.kws.length, 0) >= 4);
             if (!pool.length) { alert('마인드맵으로 풀 토픽이 없습니다.'); return; }
             mm = { domain, pool, card: null, branches: [], found: new Set(), revealed: false, timer: null, remaining: MINDMAP_SECONDS, log: [] };
             let ov = document.getElementById('mm-overlay');
@@ -3691,6 +3767,8 @@ ${purpose ? `- 목적·필요성: ${purpose}
                     #mm-overlay .mm-center { justify-self: center; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; font-weight: 900; border-radius: 999px; padding: 12px 20px; text-align: center; word-break: keep-all; max-width: 100%; box-shadow: 0 6px 20px rgba(37,99,235,0.35); }
                     #mm-overlay .mm-col { display: flex; flex-direction: column; gap: 10px; }
                     #mm-overlay .mm-branch { background: #0f172a; border: 1px solid rgba(148,163,184,0.28); border-radius: 12px; padding: 10px 12px; position: relative; }
+                    #mm-overlay .mm-concept { grid-column: 1 / -1; border-color: rgba(96,165,250,0.6); }
+                    #mm-overlay .mm-def { font-size: 0.84rem; line-height: 1.5; color: #fef3c7; margin-bottom: 8px; }
                     #mm-overlay .mm-bt { font-size: 0.84rem; font-weight: 800; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; }
                     #mm-overlay .mm-bt span { color: #94a3b8; font-weight: 600; }
                     #mm-overlay .mm-leaves { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -3718,9 +3796,10 @@ ${purpose ? `- 목적·필요성: ${purpose}
                     }
                     @media (min-width: 760px) {
                         #mm-overlay .mm-map { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; column-gap: 26px; }
-                        #mm-overlay .mm-center { grid-column: 2; grid-row: 1; max-width: 200px; }
-                        #mm-overlay .mm-col.left { grid-column: 1; grid-row: 1; }
-                        #mm-overlay .mm-col.right { grid-column: 3; grid-row: 1; }
+                        #mm-overlay .mm-concept { grid-row: 1; }
+                        #mm-overlay .mm-center { grid-column: 2; grid-row: 2; max-width: 200px; }
+                        #mm-overlay .mm-col.left { grid-column: 1; grid-row: 2; }
+                        #mm-overlay .mm-col.right { grid-column: 3; grid-row: 2; }
                         #mm-overlay .mm-col.left .mm-branch::after, #mm-overlay .mm-col.right .mm-branch::before { content: ''; position: absolute; top: 50%; width: 26px; height: 2px; background: rgba(148,163,184,0.45); }
                         #mm-overlay .mm-col.left .mm-branch::after { right: -27px; }
                         #mm-overlay .mm-col.right .mm-branch::before { left: -27px; }
@@ -3781,7 +3860,7 @@ ${purpose ? `- 목적·필요성: ${purpose}
             document.getElementById('mm-title').textContent = card.topic;
             document.getElementById('mm-result').style.display = 'none';
             document.getElementById('mm-reveal').disabled = false;
-            document.getElementById('mm-msg').textContent = '가지별로 떠오르는 키워드를 입력하세요. 칸 안의 숫자는 글자 수 힌트예요.';
+            document.getElementById('mm-msg').textContent = '개념은 문장으로 써도 되고, 가지별 키워드를 입력하세요. 칸 안의 숫자는 글자 수 힌트예요.';
             const inp = document.getElementById('mm-input');
             inp.value = ''; inp.disabled = false;
             mmTick();
@@ -3811,14 +3890,17 @@ ${purpose ? `- 목적·필요성: ${purpose}
             };
             const branchHtml = (b, bi) => {
                 const got = b.kws.filter((_, ki) => mm.found.has(bi + ':' + ki)).length;
-                return `<div class="mm-branch"><div class="mm-bt">${escapeHtml(b.title)}<span>${got}/${b.kws.length}</span></div>
+                return `<div class="mm-branch${b.concept ? ' mm-concept' : ''}"><div class="mm-bt">${escapeHtml(b.title)}<span>${got}/${b.kws.length}</span></div>
+                    ${b.concept && mm.revealed ? `<div class="mm-def">${safeInline(mm.card.def || mm.card.definition || '')}</div>` : ''}
                     <div class="mm-leaves">${b.kws.map((k, ki) => leaf(k, bi + ':' + ki)).join('')}</div></div>`;
             };
-            const half = Math.ceil(mm.branches.length / 2);
-            const left = mm.branches.slice(0, half).map((b, i) => branchHtml(b, i)).join('');
+            const first = mm.branches[0] && mm.branches[0].concept ? 1 : 0;
+            const concept = first ? branchHtml(mm.branches[0], 0) : '';
+            const half = first + Math.ceil((mm.branches.length - first) / 2);
+            const left = mm.branches.slice(first, half).map((b, i) => branchHtml(b, i + first)).join('');
             const right = mm.branches.slice(half).map((b, i) => branchHtml(b, i + half)).join('');
             document.getElementById('mm-map').innerHTML =
-                `<div class="mm-center">${escapeHtml(mm.card.topic)}</div><div class="mm-col left">${left}</div><div class="mm-col right">${right}</div>`;
+                `<div class="mm-center">${escapeHtml(mm.card.topic)}</div>${concept}<div class="mm-col left">${left}</div><div class="mm-col right">${right}</div>`;
             const total = mmTotal();
             const pct = total ? Math.round(mm.found.size / total * 100) : 0;
             document.getElementById('mm-bar').style.width = pct + '%';
